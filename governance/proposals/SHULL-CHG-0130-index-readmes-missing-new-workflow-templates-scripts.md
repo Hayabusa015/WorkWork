@@ -1,0 +1,22 @@
+# SHULL-CHG-0130 — Index READMEs miss the textbook workflow, eight template folders and five scripts
+
+Extends: SHULL-CHG-0085 (`SHULL-CHG-0085-scripts-readme-missing-eleven.md`)
+
+| Field | Value |
+|---|---|
+| **Change ID** | SHULL-CHG-0130 |
+| **Date** | 2026-11-29 |
+| **Source** | Janitor findings, weekly sweep 2026-11-29 (`reports/2026-W48/janitor.md` rows 9, 10, 11) |
+| **Current Rule** | `workflows/README.md` lists `build-deliverable.md`, `weekly-system-review.md` and `legacy-migration.md`, and says "*Status: all three written (Phase 11).*" `README.md` line 36: "\| `workflows/` \| The build-deliverable, weekly-system-review, and legacy-migration chains \|". `templates/README.md` lists `slide/`, `worksheet/`, `notes/`, `lab/`, `practice/`, `snow_day/` and `unit-roadmap/` only. `scripts/README.md` has no row for the five scripts named below. |
+| **Proposed Rule** | (1) `workflows/README.md`: add a row for `unit-textbook.md`, and replace "all three written" with wording that does not restate a count. (2) `README.md` line 36: point at `workflows/README.md` instead of listing the workflows. (3) `templates/README.md`: add rows for `reading/`, `activity/`, `assessment/`, `missing-work/`, `quiz/`, `reference/`, `teacher_aids/` and `test/`. (4) New short `templates/reading/README.md` that points at `workflows/unit-textbook.md` and restates nothing. (5) `scripts/README.md`: add rows for `add_named_click_builds.py`, `audit_binding.py`, `desktop_queue.py`, `record_desktop_decision.py` and `repository_desk.py`, inside SHULL-CHG-0085's scope. |
+| **Supersedes** | Nothing. |
+| **Reason** | `workflows/unit-textbook.md` (SHULL-CHG-0106/0107, 2026-11-24) is the route for all three courses' readings and appears in neither index. The reading builder has been used for Chem U6, Chem U7 and Phys U4, but `templates/` does not list it. The five scripts arrived after the W47 sweep. Pointing README.md at workflows/README.md removes a second list that can go stale (CLAUDE.md §1). |
+| **Affected Agents** | Secretary or whoever is approved to edit these files. |
+| **Affected Skills** | None. |
+| **Affected Courses** | None. |
+| **Risk** | low |
+| **Recommendation** | Adopt. Take each row from the file's own docstring or header, not from its filename. Note that three of the five scripts belong to the desktop recorder, whose status depends on SHULL-CHG-0124. |
+| **Decision** | |
+| **Status** | **PENDING** |
+| **Implemented By** | |
+| **Verified** | |
