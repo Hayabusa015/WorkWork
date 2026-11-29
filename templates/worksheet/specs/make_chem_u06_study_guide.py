@@ -77,7 +77,7 @@ spec = {
     "sectionsContent": [{
         "code": "6.1", "coversSections": ["6.1", "6.2", "6.3", "6.4"],
         "chip": "U06 / S6.1–S6.4",
-        "title": "Unit 6 Study Guide: Chemical Nomenclature",
+        "title": "Unit 6 Study Guide",
         "conceptLabel": "HOW TO USE THIS",
         "concept": {"summary": "Decide the type first: an acid is H plus an anion in water (aq); ionic is a "
                                "cation and an anion; molecular is two nonmetals. Then use that type's rule. "
