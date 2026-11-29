@@ -1,5 +1,11 @@
-import math, sys
-th=math.radians(30); INK="#222"; GOLD="#896107"; BLUE="#2f5d8a"; GREY="#999"
+import math, sys, json, os
+# Colours come from brand/tokens.json (one fact, one place): ink = ground.graphite,
+# θ marks = physics primaryDeep, components = keyInk.arrow (teacher aid, not a student page),
+# construction lines = ground.footer.
+_T = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "brand", "tokens.json")))
+INK = _T["ground"]["graphite"]["hex"]; GOLD = _T["courses"]["physics"]["primaryDeep"]["hex"]
+BLUE = _T["keyInk"]["arrow"]["hex"]; GREY = _T["ground"]["footer"]["hex"]
+th=math.radians(30)
 out=[]
 def A(s): out.append(s)
 def line(p,q,c=INK,w=3,dash=None): A(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="{c}" stroke-width="{w}"'+(f' stroke-dasharray="{dash}"' if dash else '')+'/>')
