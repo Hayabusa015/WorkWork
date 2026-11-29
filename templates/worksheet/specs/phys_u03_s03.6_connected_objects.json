@@ -43,14 +43,14 @@
      "plain": "f_{k} = μ_{k}F_{N}     mg sin θ"
     }
    ],
-   "directions": "Draw a free-body diagram for each object, then solve. Up and right are positive; when objects move, each one's direction of motion is positive. Answers need units and directions.",
+   "directions": "Draw an FBD for each object, then solve. Up, right and the direction of motion are positive. Give units and directions.",
    "questions": [
     {
      "tier": "warm-up",
      "points": 2,
      "calculation": true,
      "selfCheck": "[  39.2 N up, each  ]",
-     "prompt": "The bakery's 8.00 kg wooden sign hangs from two vertical chains that share its weight equally. Find the tension in each chain.",
+     "prompt": "The bakery's 8.00 kg sign hangs evenly from two vertical chains. Find the tension in each chain.",
      "solution": "Up is positive. At rest, ∑Fy = 0. Fg = 8.00 × 9.8 = 78.4 N. 2T − 78.4 = 0, so T = 39.2 N up in each chain.",
      "finalAnswer": "39.2 N up in each chain",
      "keyImage": {
@@ -78,7 +78,7 @@
         ]
        }
       ],
-      "arrowPx": 150,
+      "arrowPx": 110,
       "labelPad": 24
      },
      "steps": [
@@ -119,10 +119,10 @@
      "points": 2,
      "calculation": true,
      "selfCheck": "[  114 N  ·  284 N  ]",
-     "prompt": "For homecoming, the student council hangs a 15.0 kg banner from two ropes, one at each top corner. Both ropes make the same angle above the horizontal.",
+     "prompt": "The student council hangs a 15.0 kg banner from two ropes at its top corners, both at the same angle above the horizontal.",
      "parts": [
-      "a.  The ropes are at 40.0° above the horizontal. Find the tension in each rope.",
-      "b.  Someone pulls the ropes tighter, so they sit at 15.0° above the horizontal. Find the tension now. Which angle is harder on the ropes?"
+      "a.  Find the tension in each rope at 40.0° above the horizontal.",
+      "b.  Find it again at 15.0° above the horizontal. Which angle is harder on the ropes?"
      ],
      "solution": "Up is positive. Fg = 15.0 × 9.8 = 147 N. The horizontal parts cancel. Vertically, 2T sin θ = 147 N, so T = 147/(2 sin θ).\na. T = 147/(2 sin 40.0°) = 114 N along each rope, 40.0° above the horizontal.\nb. T = 147/(2 sin 15.0°) = 284 N along each rope, 15.0° above the horizontal. The shallower angle needs more tension: each rope has less upward part, so it has to pull harder.",
      "finalAnswer": "a. 114 N along each rope, 40.0° above the horizontal. b. 284 N along each rope, 15.0° above the horizontal; the shallow angle is harder on the ropes.",
@@ -176,28 +176,12 @@
      "steps": [
       {
        "row": [
-        "up = +"
-       ]
-      },
-      {
-       "row": [
-        "F_{g} = (15.0 kg)(9.8 m/s^{2}) = 147 N"
+        "up = +,  F_{g} = (15.0 kg)(9.8 m/s^{2}) = 147 N"
        ]
       },
       {
        "row": [
         "∑F_{y} = 0:  2T sin θ − 147 N = 0"
-       ]
-      },
-      {
-       "row": [
-        "T =",
-        {
-         "frac": [
-          "147 N",
-          "2 sin θ"
-         ]
-        }
        ]
       },
       {
@@ -237,10 +221,6 @@
       {
        "say": "Shallower rope, smaller upward part, so more tension.",
        "ink": "pen"
-      },
-      {
-       "say": "∑F_{x} = 0 by symmetry: the two horizontal parts cancel.",
-       "ink": "arrow"
       }
      ]
     },
@@ -249,7 +229,7 @@
      "points": 3,
      "calculation": true,
      "selfCheck": "[  149 N  ·  229 N  ]",
-     "prompt": "A 30.0 kg traffic light hangs at rest over an intersection, at the point where two cables meet. The left cable makes 40.0° above the horizontal and the right cable makes 60.0° above the horizontal. Find the tension in each cable.",
+     "prompt": "A 30.0 kg traffic light hangs where two cables meet, the left at 40.0° and the right at 60.0° above the horizontal. Find each tension.",
      "solution": "Right and up are positive. Fg = 30.0 × 9.8 = 294 N.\n∑Fx = 0: TR cos 60.0° = TL cos 40.0°, so TL = 0.653 TR.\n∑Fy = 0: TL sin 40.0° + TR sin 60.0° = 294 N. (0.653 TR)(0.643) + 0.866 TR = 294 N, so TR = 229 N and TL = 149 N.\nTL = 149 N up and to the left at 40.0° above the horizontal; TR = 229 N up and to the right at 60.0° above the horizontal. The steeper cable carries more.",
      "finalAnswer": "Left cable 149 N at 40.0° above the horizontal; right cable 229 N at 60.0° above the horizontal",
      "keyImage": {
@@ -276,7 +256,7 @@
         "object": "dot"
        }
       ],
-      "arrowPx": 150,
+      "arrowPx": 115,
       "labelPad": 24
      },
      "steps": [
@@ -321,10 +301,6 @@
         "T_{L} ="
        ],
        "value": "149 N at 40.0° above horizontal"
-      },
-      {
-       "say": "The steeper cable carries more of the weight.",
-       "ink": "arrow"
       }
      ]
     },
@@ -333,7 +309,7 @@
      "points": 3,
      "calculation": true,
      "selfCheck": "[  1.96 m/s²  ·  47.0 N  ]",
-     "prompt": "Stage crew is testing a pulley over the stage. A 6.00 kg sandbag and a 4.00 kg prop basket hang from opposite ends of one rope, and they let go. Find the acceleration of each and the tension in the rope.",
+     "prompt": "A 6.00 kg sandbag and a 4.00 kg prop basket hang from a rope over a stage pulley. Find their acceleration and the rope's tension.",
      "solution": "Take each object's direction of motion as positive: the sandbag moves down, the basket up. ∑F on the system = (6.00 − 4.00)(9.8) = 19.6 N. a = 19.6/10.0 = 1.96 m/s². Basket: T − 4.00(9.8) = 4.00(1.96), so T = 47.0 N.\nSandbag 1.96 m/s² down, basket 1.96 m/s² up, T = 47.0 N.",
      "finalAnswer": "a = 1.96 m/s² (sandbag down, basket up); T = 47.0 N, pulling up on each",
      "keyImage": {
@@ -410,12 +386,7 @@
       },
       {
        "row": [
-        "basket: T − m g = m a"
-       ]
-      },
-      {
-       "row": [
-        "T = (4.00 kg)(9.8 + 1.96) m/s^{2}"
+        "basket: T = m(g + a) = (4.00 kg)(9.8 + 1.96) m/s^{2}"
        ]
       },
       {
@@ -435,7 +406,7 @@
      "points": 3,
      "calculation": true,
      "selfCheck": "[  3.68 m/s²  ·  7.35 N  ]",
-     "prompt": "In lab, Mateo puts a 2.00 kg cart on a level track. A string tied to the cart runs over a pulley at the end of the track to a 1.20 kg hanging mass. Ignore friction. Find the acceleration of the cart and the tension in the string.",
+     "prompt": "In lab, Mateo ties a 2.00 kg cart on a level track to a string that runs over a pulley to a 1.20 kg hanging mass. Ignore friction. Find the cart's acceleration and the tension in the string.",
      "solution": "Take each object's direction of motion as positive: the cart moves toward the pulley, the mass moves down. Only the hanging weight drives the system: ∑F = 1.20 × 9.8 = 11.76 N. a = 11.76/3.20 = 3.68 m/s². Cart: T = 2.00 × 3.68 = 7.35 N.\nCart 3.68 m/s² toward the pulley; T = 7.35 N.",
      "finalAnswer": "a = 3.68 m/s² (cart toward the pulley, mass down); T = 7.35 N toward the pulley on the cart",
      "keyImage": {
@@ -525,7 +496,7 @@
        "value": "7.35 N toward the pulley"
       },
       {
-       "say": "The cart's F_{N} and F_{g} (19.6 N) cancel, so they drop out of the system's ∑F.",
+       "say": "The cart's F_{N} and F_{g} cancel.",
        "ink": "arrow"
       }
      ]
@@ -535,10 +506,10 @@
      "points": 4,
      "calculation": true,
      "selfCheck": "[  9.80 N  ·  2.80 m/s²  ·  21.0 N  ]",
-     "prompt": "Marcus clamps a pulley to the edge of his workbench. A rope over it ties a 4.00 kg toolbox on the bench to a 3.00 kg bucket of sand hanging off the edge. The bucket pulls the toolbox across the bench, and μk between the toolbox and the bench is 0.250.",
+     "prompt": "Marcus clamps a pulley to his workbench. A rope over it ties a 4.00 kg toolbox on the bench to a 3.00 kg bucket of sand hanging off the edge. μk between the toolbox and the bench is 0.250.",
      "parts": [
       "a.  Find the kinetic friction force on the toolbox.",
-      "b.  Find the acceleration of the toolbox and bucket.",
+      "b.  Find the acceleration of the toolbox and the bucket.",
       "c.  Find the tension in the rope."
      ],
      "solution": "Take each object's direction of motion as positive: the toolbox moves toward the pulley, the bucket moves down.\na. FN = 4.00 × 9.8 = 39.2 N. fk = 0.250 × 39.2 = 9.80 N, away from the pulley.\nb. ∑F on the system = 3.00(9.8) − 9.80 = 19.6 N. a = 19.6/7.00 = 2.80 m/s², toolbox toward the pulley, bucket down.\nc. Toolbox: T − 9.80 = 4.00(2.80), so T = 21.0 N, pulling the toolbox toward the pulley.",
@@ -598,12 +569,7 @@
       },
       {
        "row": [
-        "a. F_{N} = (4.00 kg)(9.8 m/s^{2}) = 39.2 N"
-       ]
-      },
-      {
-       "row": [
-        "f_{k} = μ_{k}F_{N} = (0.250)(39.2 N)"
+        "a. f_{k} = μ_{k}F_{N} = (0.250)(4.00 kg)(9.8 m/s^{2})"
        ]
       },
       {
@@ -614,7 +580,7 @@
       },
       {
        "row": [
-        "b. ∑F = 29.4 N − 9.80 N = 19.6 N"
+        "b. ∑F = (3.00 kg)(9.8 m/s^{2}) − 9.80 N = 19.6 N"
        ]
       },
       {
@@ -636,12 +602,7 @@
       },
       {
        "row": [
-        "c. toolbox: T − f_{k} = m_{1}a"
-       ]
-      },
-      {
-       "row": [
-        "T = (4.00 kg)(2.80 m/s^{2}) + 9.80 N"
+        "c. toolbox: T = m_{1}a + f_{k} = (4.00 kg)(2.80 m/s^{2}) + 9.80 N"
        ]
       },
       {
@@ -651,7 +612,7 @@
        "value": "21.0 N toward the pulley"
       },
       {
-       "say": "T (21.0 N) is less than the bucket's weight (29.4 N), so the bucket speeds up going down.",
+       "say": "T is less than the bucket's 29.4 N weight.",
        "ink": "arrow"
       }
      ]
@@ -660,7 +621,7 @@
      "tier": "multi-topic",
      "points": 5,
      "calculation": true,
-     "prompt": "At a garden center, a 20.0 kg crate of mulch sits on a smooth loading ramp tilted 30.0° above the horizontal. A rope runs from the crate up the ramp, over a pulley at the top and down to a 15.0 kg counterweight. Ignore friction.",
+     "prompt": "At a garden center, a 20.0 kg crate of mulch sits on a frictionless ramp tilted 30.0° above the horizontal. A rope runs from the crate up the ramp, over a pulley at the top and down to a 15.0 kg counterweight.",
      "parts": [
       "a.  Find the acceleration of the crate.",
       "b.  Find the tension in the rope.",
@@ -720,17 +681,12 @@
       },
       {
        "row": [
-        "counterweight: (15.0 kg)(9.8 m/s^{2}) = 147 N"
-       ]
-      },
-      {
-       "row": [
         "crate, down the ramp: (20.0 kg)(9.8 m/s^{2}) sin 30.0° = 98.0 N"
        ]
       },
       {
        "row": [
-        "a. ∑F = 147 N − 98.0 N = 49.0 N"
+        "a. ∑F = (15.0 kg)(9.8 m/s^{2}) − 98.0 N = 49.0 N"
        ]
       },
       {
@@ -752,7 +708,7 @@
       },
       {
        "row": [
-        "b. 147 N − T = (15.0 kg)(1.40 m/s^{2})"
+        "b. counterweight: 147 N − T = (15.0 kg)(1.40 m/s^{2})"
        ]
       },
       {
@@ -773,7 +729,7 @@
        "value": "10.0 kg"
       },
       {
-       "say": "F_{N} = 170 N balances the crate's weight into the ramp; it does not enter ∑F along the ramp.",
+       "say": "F_{N} (170 N) is not along the ramp.",
        "ink": "arrow"
       }
      ]
