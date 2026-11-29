@@ -165,12 +165,12 @@ spec = {
  "sectionsContent": [{
   "code": "3.5", "title": "Friction", "compactTop": True,
   "priorKnowledge": {"items": [
-    "∑F = ma (S3.4). On a ramp, gravity splits into mg sin θ down the ramp and mg cos θ into it (S3.3). v² = v₀² + 2aΔx (S1.2)."]},
+    "∑F = ma (S3.4). On a ramp, gravity splits into a part down the ramp and a part into it (S3.3). v² = v₀² + 2aΔx (S1.2)."]},
   "equations": [
     {"note": "static", "plain": "f_{s} ≤ μ_{s}F_{N}     f_{s,max} = μ_{s}F_{N}"},
     {"note": "kinetic", "plain": "f_{k} ≈ μ_{k}F_{N}"},
     {"note": "second law", "plain": "∑F = ma     F_{g} = mg     g = 9.8 m/s²"},
-    {"note": "ramp", "plain": "F_{N} = mg cos θ"}],
+    {"note": "ramp", "plain": "down the ramp: mg sin θ     F_{N} = mg cos θ"}],
   "directions": "Draw a free-body diagram, then solve. Forward, up and down the hill are positive. Answers need units and directions.",
   "questions": qs}]}
 json.dump(spec, open(OUT, "w"), ensure_ascii=False, indent=1)
