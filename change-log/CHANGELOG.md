@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0145 | — | Study guides: answer space on the sheet | PENDING | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
+| SHULL-CHG-0145 | 2026-11-30 | Study guides: answer space on the sheet | APPROVED | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
 
 ## 2026-11-26
 

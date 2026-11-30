@@ -23,8 +23,8 @@
 | **Affected Courses** | Option A: Physics only. Option B: all three. |
 | **Risk** | medium. The Physics worksheet profile is enforced in code: `templates/worksheet/README.md` lines 19 and 26–27 say "a work box or a ruled answer line on a Physics sheet is a refusal, not a warning." So the rule change alone will not let the builder produce the sheet. A builder change has to go with it (section 5). |
 | **Recommendation** | Ask Matt the scope question first (section 3). The Secretary suggests nothing beyond the words quoted below. "My study guides" could mean every course or only the Physics guide he was planning. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-11-30: "Approve 0145", then, asked which scope: "Option B — All three courses". |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
