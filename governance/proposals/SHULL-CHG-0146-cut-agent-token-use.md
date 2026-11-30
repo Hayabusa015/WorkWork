@@ -18,8 +18,8 @@
 | **Affected Courses** | All three. No `DECISIONS.md` edit. |
 | **Risk** | medium. Part 1 trades capability for cost. Sonnet and Haiku may do worse on QA and Drive work, so the Auditor is the agent to watch. Part 2 removes the second pair of eyes on content: the Auditor re-solves independently, so independence from the builder holds, but the Researcher is no longer a second check on the Auditor. Part 3 relies on the main session to judge "cosmetic", so the definition below must be strict. The builder-never-audits-own-build rule is unchanged by all three. No LOCKED rule is contradicted. |
 | **Recommendation** | Approve all three. Part 1 is the biggest saving. Parts 2 and 3 remove whole passes. Re-measure token use on the next midterm-sized build and revisit part 1 if Auditor quality drops. |
-| **Decision** | _(none yet; the main session records it)_ |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-11-30: "Approve 0146b. Push all to main" (answering the options "Approve 0146" / "Approve 0146 with 1b"; read as parts 1, 2, 3 and sub-option 1b). |
+| **Status** | **APPROVED** |
 | **Implemented By** | _(pending)_ |
 | **Verified** | _(pending)_ |
 
