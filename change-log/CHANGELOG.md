@@ -29,6 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0146 | 2026-11-30 | Cut agent tokens: models, audit, re-audit | PROPOSED | `governance/proposals/SHULL-CHG-0146-cut-agent-token-use.md` |
 | SHULL-CHG-0145 | 2026-11-30 | Study guides: answer space on the sheet | PARTIAL | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
 
 ## 2026-11-26
