@@ -64,3 +64,53 @@
 | g sign form | Items treat g as a magnitude with a direction word, which is consistent with the U2 sheet; DECISIONS 2026-10-21 writes g = −9.8 (blueprint §4 row 6). No item depends on the sign form |
 | ∑F vs Fnet | Students saw Fnet on the taught U3 deck; item 32 glosses "∑F (net force)" once. Acceptable; Matt may want the gloss in the test instructions |
 | Naming | NAMING.md has no grammar for a cumulative or midterm assessment (a standards gap, not a defect in this deliverable) |
+
+---
+
+## Re-audit (rebuild at commit 4764c5d), 2026-11-30
+
+**Verdict: PASS** for the re-audited scope. All 14 routed findings (F-1 to F-6, F-8 to F-15) are closed, and nothing regressed. **F-7 (Drive filing) stays open by design**, so the deliverable is not shipped until the Librarian files it and the location is checked. Accepted as an Overseer decision and not re-litigated: the key shows θ through the SHULL-CHG-0072 fallback, while bank stems say "incline angle"/"tilted" so they paste cleanly into Edulastic.
+
+### Finding closure
+
+| # | Status | Evidence |
+|---|---|---|
+| F-1 | CLOSED | The docx now has subscript runs (i 9, f 8, g 5, N 5, x 1, y 1, k 1), and they render correctly on bank p1, p2, p4, p5, p6 and every key page. The bank note and the key note both say the CSV writes subscripts inline because an Edulastic paste drops formatting. Kinematics use vi/vf consistently |
+| F-2 | CLOSED | Item 38 stands alone ("A box slides down a frictionless ramp with an incline angle of 20°…") |
+| F-3 | CLOSED | Item 33: "What is Newton's third-law partner…" |
+| F-4 | CLOSED | Item 11: the cueing sentence is removed |
+| F-5 | CLOSED | Item 36: "The only horizontal forces…" |
+| F-6 | CLOSED | Item 38: every option now gives its reason in words; no formula in the options |
+| F-8 | CLOSED | Item 30: "at an angle above the horizontal"; D is now "…a shorter time and lands closer" |
+| F-9 | CLOSED | "Ignore air resistance" is now in 15, 16, 24–30 (every free-fall and projectile item) |
+| F-10 | CLOSED | Item 44: "magnitude" |
+| F-11 | CLOSED | Item 9: "Take +x as positive." |
+| F-12 | CLOSED | Item 16 B: "in one-sixteenth the time" |
+| F-13 | CLOSED | Item 43 D is now 5.1 = 50. N ÷ 9.8 (push divided by g); the key rationale matches |
+| F-14 | CLOSED | Key calculation lines are in `keyInk.pencil` #5A6068 (110 runs); answers are in `keyInk.pen` |
+| F-15 | CLOSED | "Figure file:" caption is 8.0 pt; smallest body size in the bank is 8.0 |
+| F-7 | OPEN (by design) | Drive filing |
+
+### Regression checks
+
+| Check | Result |
+|---|---|
+| Changed items re-solved | 4 B a = (vf² − vi²)/(2Δx) ✓ · 9 A (4.0 − 12)/2.0 = −4.0 m/s² ✓ · 11 A, the only option with no t ✓ · 16 C ✓ · 30 A (extra drop height → longer time → farther) ✓ · 33 D ✓ · 34 D ✓ · 36 B √(25 + 144) = 13 N, tan⁻¹(12/5) = 67° N of E ✓ · 38 C FN = mg cos θ, cos 50° = 0.64 < cos 20° = 0.94 ✓ · 43 C 50/196 = 0.255 → 0.26 ✓, D 50/9.8 = 5.1 ✓ · 44 A (1.0)(9.8)/5.0 = 1.96 → 2.0 m/s² ✓ |
+| One defensible answer | 45/45 |
+| CSV ↔ docx ↔ key | Parsed again: 45 stems, 180 choices, 45 letters and 45 section codes identical; 0 mismatches |
+| Letters | A 11 / B 11 / C 12 / D 11, longest run 2 (unchanged) |
+| Q13 figure | PNG unchanged (same md5); still matches key D +40. m |
+| Fonts | `pdffonts` shows ArchivoRoman Regular/Bold only on both PDFs; `audit_fonts.py --physics` OK; `--key --physics` OK |
+| Ink | Bank worst 4.59% toner, key worst 4.70%, widest solid band 0.00 in |
+| Re-render | soffice gives bank 6 pp and key 4 pp, matching the shipped PDFs |
+| Clipped text | None on any page |
+
+### Bank page 5, item 37 near the footer
+
+The last line of item 37 ("D. 5.0 N down the slope") ends at y = 744.9 pt and the running footer starts at 746.8 pt, a **2.0 pt gap**. At 250 dpi it is **not clipped and does not overlap**; it is only crowded. Every other page has 13–52 pt clearance. Cause, and it predates this rebuild (the original docx has the same `pgMar`): the footer distance is 0.50 in (`w:footer="720"`) but the bottom margin is only 0.44 in (`w:bottom="634"`). The footer therefore sits inside the text area, and only the renderer pushing the body up keeps the two apart.
+
+| # | Check | Problem | Fix | Severity |
+|---|---|---|---|---|
+| R-1 | Bank p5, item 37 | 2.0 pt between the last option and the footer. Not clipped, but crowded, and it depends on the renderer's footer handling because the footer distance (0.50 in) is larger than the bottom margin (0.44 in) | Set the bottom margin to at least footer distance + footer line height, or reduce the footer distance. Do not shrink the item | nice-to-have |
+
+No other findings.
