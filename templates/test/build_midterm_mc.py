@@ -109,6 +109,18 @@ def header(doc, pal, sub, key=False):
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 
 
+def new_doc(pal, footer_text):
+    """Q.new_doc, then a bottom margin that clears the footer: footer distance plus one footer line
+    (printFooter size at 1.2 leading) plus 8 pt of clear space, so body text never crowds the footer."""
+    from _shull_docx import FOOTER_FLOOR
+    doc = Q.new_doc(pal, footer_text)
+    sec = doc.sections[0]
+    need = sec.footer_distance + Pt(FOOTER_FLOOR * 1.2 + 8)
+    if sec.bottom_margin < need:
+        sec.bottom_margin = need
+    return doc
+
+
 def note_block(doc, pal, lines):
     gap(doc, 4)
     c = one_cell(doc); borders(c, pal.display, sz=18, edges=("left",))
@@ -207,7 +219,7 @@ def line(doc, text, size, *, prefix="", indent=0.0, hang=0.0, before=0, after=1,
 
 def bank(items, fig, out):
     pal = Palette("physics")
-    doc = Q.new_doc(pal, "SHULL SCIENCE / PHYSICS / MIDTERM 2026 / UNITS 0–3 / MULTIPLE-CHOICE BANK")
+    doc = new_doc(pal, "SHULL SCIENCE / PHYSICS / MIDTERM 2026 / UNITS 0–3 / MULTIPLE-CHOICE BANK")
     header(doc, pal, "MULTIPLE-CHOICE BANK  ·  45 ITEMS")
     note_block(doc, pal, [CONVENTIONS, NOTE, CSV_NOTE])
     by_unit = {u: [it for it in items if it["sec"] in secs] for u, _, secs in D.UNITS}
@@ -230,7 +242,7 @@ def bank(items, fig, out):
 
 def key(items, out):
     pal = Palette("physics")
-    doc = Q.new_doc(pal, "SHULL SCIENCE / PHYSICS / MIDTERM 2026 / UNITS 0–3 / MULTIPLE-CHOICE BANK / TEACHER KEY")
+    doc = new_doc(pal, "SHULL SCIENCE / PHYSICS / MIDTERM 2026 / UNITS 0–3 / MULTIPLE-CHOICE BANK / TEACHER KEY")
     header(doc, pal, "MULTIPLE-CHOICE BANK  ·  45 ITEMS", key=True)
     note_block(doc, pal, [CSV_NOTE])
 

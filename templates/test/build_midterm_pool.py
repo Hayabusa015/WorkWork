@@ -90,7 +90,7 @@ def steps_s3(g, s):
         row(f"{P.SUM}F_{{x}} = {n(s['fx'])} N        {P.SUM}F_{{y}} = {n(s['fy'])} N"),
         row(f"{P.SUM}F =", {"sqrt": f"({n(s['fx'])})^{{2}} + ({n(s['fy'])})^{{2}}"}, f"= {s['net']:.2f} N"),
         row("angle = tan^{−1}", {"frac": [f"{abs(s['fy']):.2f}", f"{abs(s['fx']):.2f}"]}, f"= {s['ref']:.1f}°"),
-        say(f"{P.SUM}Fx is + and {P.SUM}Fy is −, so ∑F points into quadrant IV:  360° − {s['ref']:.1f}° = {s['th']:.0f}°."),
+        say(f"{P.SUM}Fx is + and {P.SUM}Fy is −, so ∑F points into quadrant IV:  360° − {s['ref']:.1f}° = {s['th']:.1f}°, which rounds to {s['th']:.0f}°."),
         ans(A[0][0], A[0][1]),
         say(f"same direction: {A[1][1]}", "arrow"),
         row("a =", {"frac": [f"{P.SUM}F", "m"]}, "=", {"frac": [f"{s['net']:.2f} N", f"{g['m']:g} kg"]},
@@ -131,8 +131,9 @@ def steps_s5(g, s):
         row(f"{t2:.1f}–{t3:.1f} s:  a =", {"frac": [f"{v3:.0f} − {v2:.1f}", f"{t3:.1f} − {t2:.1f}"]}, f"= {n(s['a3'])} m/s^{{2}}"),
         row(f"F_{{N}} = {m:g}(9.8 + ({n(s['a3'])})) = {s['N3']:.0f} N"),
         ans(A[1][0], A[1][1]),
-        say("How far = area under the v–t graph: triangle + rectangle + triangle."),
-        row(f"½({t1 - t0:.1f})({v1:.1f}) + ({t2 - t1:.1f})({v1:.1f}) + ½({t3 - t2:.1f})({v1:.1f}) = {s['h']:.1f} m"),
+        say("Average velocity = displacement over total time. Displacement is the area under the v–t graph."),
+        row(f"Δy = ½({t1 - t0:.1f})({v1:.1f}) + ({t2 - t1:.1f})({v1:.1f}) + ½({t3 - t2:.1f})({v1:.1f}) = {s['h']:.1f} m"),
+        row("v_{avg} =", {"frac": ["Δy", "Δt"]}, "=", {"frac": [f"{s['h']:.1f} m", f"{s['T']:.1f} s"]}, f"= {s['vavg']:.3f} m/s"),
         ans(A[2][0], A[2][1]),
         say(f"At constant velocity ({t1:.1f}–{t2:.1f} s) the scale reads mg = {s['W']:.0f} N. Moving up does not raise the reading. Speeding up does.", "arrow"),
     ]
@@ -201,7 +202,7 @@ def handwritten(steps):
         if not isinstance(t, str):
             return t
         keep = t.startswith("same direction:")
-        for a, b in (("\u00b2", "^{2}"), ("\u00b3", "^{3}"), ("v_iy", "v_{iy}"), ("v_ix", "v_{ix}"), ("F_N", "F_{N}"), ("v_y ", "v_{y} ")):
+        for a, b in (("\u00b2", "^{2}"), ("\u00b3", "^{3}"), ("v_iy", "v_{iy}"), ("v_ix", "v_{ix}"), ("F_N", "F_{N}"), ("v_y ", "v_{y} "), ("v_avg", "v_{avg}")):
             t = t.replace(a, b)
         if keep:
             return t
@@ -228,15 +229,18 @@ STEPS = {"S1": steps_s1, "S2": steps_s2, "S3": steps_s3, "S4": steps_s4, "S5": s
 WATCH = {
     "S1": "Watch for: a positive acceleration while the cart rolls up; cos instead of sin; distance and displacement "
           "given as the same number (DECISIONS: speed vs. velocity). Some students will expect the 18 kg to matter.",
-    "S2": "Watch for: using 3.0 N instead of ∑F; the 1.2 N friction applied after the plate leaves the counter; "
-          "dropping the 2 in t² = 2h/g. The push direction and up are named in the statement.",
-    "S3": "Watch for: adding 50 N + 40 N; sin for an x-component; dropping the minus on Elsa's y-component; the angle "
-          "left at −8.7° or 8.7° instead of 351° (any form in the same-direction line is correct).",
+    "S2": "Watch for: using the {F:.1f} N push instead of ∑F; the {f:.1f} N friction applied after the plate leaves the "
+          "counter; dropping the 2 in t² = 2h/g. The push direction and up are named in the statement.".format(
+              **P.PROBLEMS["S2"]["givens"]),
+    "S3": "Watch for: adding 50 N + 40 N; sin for an x-component; dropping the minus on Elsa's y-component. Only +8.7° "
+          "(north of east) is a wrong direction: −8.7° or −9° is the same direction as 351°, and so is every form in "
+          "the same-direction line. The key rounds every form to the nearest degree, like the boxed 351°.",
     "S4": "Watch for: a = 0 or a = +9.8 m/s² just after the cut (DECISIONS: the bucket is moving up, so students think "
           "the net force is up); the total mass left out of the denominator. Tension is not asked; it is "
           f"{P.sf(P.PROBLEMS['S4']['solve'](P.PROBLEMS['S4']['givens'])['T'])} N if you want a part (d).",
     "S5": "Watch for: the scale reading mg in every interval (DECISIONS: normal force always equals weight); the "
-          "slowing-down reading made larger instead of smaller; triangle areas without the ½. The graph is part of the statement.",
+          "slowing-down reading made larger instead of smaller; average velocity taken as the top speed, or as half of it, "
+          "instead of displacement over total time. The graph is part of the statement.",
     "L1": "Watch for: sliding at the launch speed instead of vix; FN = mg cos θ carried over from a ramp; friction "
           "force reported with no direction. Mass is needed for the friction force but cancels from the acceleration.",
     "L2": "Watch for: FN = mg (DECISIONS: normal force always equals weight); a motion arrow on the FBD; friction drawn "
@@ -261,7 +265,7 @@ def vt_figure(g, path):
         except Exception:
             pass
         return f
-    x0, x1, y0, y1 = 190 * S, 1440 * S, 540 * S, 50 * S
+    x0, x1, y0, y1 = 190 * S, 1400 * S, 540 * S, 50 * S
     tmax, vmax = 14.0, 2.8
     X = lambda t: x0 + (x1 - x0) * t / tmax
     Y = lambda v: y0 - (y0 - y1) * v / vmax
@@ -289,6 +293,17 @@ def vt_figure(g, path):
 
 # ---- document --------------------------------------------------------------------------------
 
+def _span(ids, k):
+    """Total minutes for the k quickest and k slowest picks: '19\u201323'."""
+    lo = sorted(int(P.PROBLEMS[i]["minutes"].split("\u2013")[0]) for i in ids)[:k]
+    hi = sorted(int(P.PROBLEMS[i]["minutes"].split("\u2013")[-1]) for i in ids)[-k:]
+    return f"about {sum(lo)}\u2013{sum(hi)}"
+
+
+SHORT_SPAN = _span([i for i in P.ORDER if P.PROBLEMS[i]["label"] == "Short"], 3)
+LONG_SPAN = _span([i for i in P.ORDER if P.PROBLEMS[i]["label"] == "Long"], 2)
+
+
 def caps(cell, text, pal, first=False, color=None, size=7.5):
     return para(cell, text, size, bold=True, color=color or pal.accent, caps_track=True, first=first)
 
@@ -296,8 +311,8 @@ def caps(cell, text, pal, first=False, color=None, size=7.5):
 def intro(doc, pal):
     gap(doc, 6)
     c = one_cell(doc); borders(c, pal.display, sz=18, edges=("left",)); cell_margins(c, 20, 20, 140, 40)
-    para(c, "Seven word problems for the midterm’s written part. Pick three Short problems (about 20 minutes "
-            "together) or two Long ones (about 25–28). Each problem spans at least two units, and no two follow "
+    para(c, "Seven word problems for the midterm’s written part. Pick three Short problems (" + SHORT_SPAN +
+            " minutes together, depending on the set) or two Long ones (" + LONG_SPAN + "). Each problem spans at least two units, and no two follow "
             "the same chain. Each pick becomes A/B/C forms later by changing the givens in midterm_pool_data.py; "
             "the statement, solution and boxed answers all follow from the givens.", 9, color=pal.ink, first=True)
     para(c, "Minutes are my estimate for a student who writes givens, the equation and units on every step. "
@@ -399,6 +414,14 @@ def problem(doc, pal, pid, tmp):
         WK.picture(c, png, 3.4)
     png, h = solution_image({"prompt": pid, "steps": handwritten(STEPS[pid](g, s))}, os.path.join(tmp, f"{pid}.png"), width_in=7.2, size=20)
     WK.picture(c, png, 7.2)
+    if "carry" in pr:
+        gap(doc, 3)
+        c = one_cell(doc); borders(c, pal.display, sz=12, edges=("left",)); cell_margins(c, 10, 10, 120, 40)
+        cf = "  \u00b7  ".join(f"{lab} {P.sf(v)} {u}" for lab, v, u in pr["carry"](g, s))
+        p = para(c, "", 8, first=True)
+        run(p, "Carry-forward.  ", 8, bold=True, color=pal.ink)
+        run(p, f"A student who reuses their own rounded (2 s.f.) answers in later parts gets: {cf}. "
+               "Your call whether these earn full credit.", 8, color=pal.ink)
     gap(doc, 4)
     c = one_cell(doc); borders(c, pal.hair, sz=4, edges=("top",))
     para(c, WATCH[pid], 8, color=pal.label, first=True)

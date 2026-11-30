@@ -42,6 +42,16 @@ def sf(x, n=2):
     return f"{sign}{abs(r):.{max(n - 1 - e, 0)}f}"
 
 
+def article(x):
+    """'a' or 'an' for a number as it is read aloud: an 8 kg, an 11 kg, an 18 kg, an 80 kg, a 12 kg."""
+    whole = str(int(abs(x)))
+    if whole.startswith("8"):
+        return "an"
+    if whole[:2] in ("11", "18") and len(whole) % 3 == 2:      # eleven, eighteen, eleven thousand...
+        return "an"
+    return "a"
+
+
 def deg(x):
     return f"{x:.0f}°"
 
@@ -51,11 +61,11 @@ def deg(x):
 # ---------------------------------------------------------------------------------------------
 
 def text_s1(g):
-    return (f"Homer Simpson gives a {g['m']:g} kg shopping cart a shove up a parking-lot ramp tilted "
+    return (f"Homer Simpson gives {article(g['m'])} {g['m']:g} kg shopping cart a shove up a parking-lot ramp tilted "
             f"{g['ang']:.1f}° above the horizontal, then forgets about it. The cart leaves his hands at "
             f"{g['vi']:.1f} m/s, rolls up the ramp, stops, and rolls back down to him. Ignore friction. "
             "Take up the ramp as positive. Find (a) the cart’s acceleration, (b) how far up the ramp it "
-            "rolls before it stops, (c) how long it takes to roll back to Homer’s hands, and (d) the "
+            "rolls before it stops, (c) the total time from when the cart leaves his hands until it is back in them, and (d) the "
             "cart’s total distance traveled and its displacement for the round trip.")
 
 
@@ -66,6 +76,14 @@ def solve_s1(g):
     t = 2 * g["vi"] / (G * s)                    # Δx = 0 = vi t + ½ a t^2
     return {"sin": s, "a": a, "d": d, "t_up": g["vi"] / (G * s), "t": t, "dist": 2 * d, "disp": 0.0,
             "vf": g["vi"] + a * t}
+
+
+def carry_s1(g, s):
+    """Each later part worked from the student's own 2-s.f. boxed values (content-verify finding 4)."""
+    a = float(sf(abs(s["a"])))
+    d = float(sf(g["vi"] ** 2 / (2 * a)))
+    t = float(sf(2 * g["vi"] / a))
+    return [("(b)", d, "m"), ("(c)", t, "s"), ("(d) distance", float(sf(2 * d)), "m")]
 
 
 def ans_s1(s):
@@ -80,7 +98,7 @@ def ans_s1(s):
 # ---------------------------------------------------------------------------------------------
 
 def text_s2(g):
-    return (f"SpongeBob slides a {g['m']:.2f} kg plate of Krabby Patties along the counter toward a customer. "
+    return (f"SpongeBob slides {article(g['m'])} {g['m']:.2f} kg plate of Krabby Patties along the counter toward a customer. "
             f"Starting from rest, he pushes it with a constant {g['F']:.1f} N force for {g['d']:.2f} m and lets go "
             f"right at the end of the counter. Kinetic friction on the plate is {g['f']:.1f} N. The plate leaves the "
             f"counter moving horizontally, {g['h']:.1f} m above the floor. The customer does not catch it. Take the "
@@ -97,6 +115,12 @@ def solve_s2(g):
     return {"net": net, "a": a, "v": v, "t": t, "x": v * t}
 
 
+def carry_s2(g, s):
+    a = float(sf(s["a"]))
+    v = float(sf(math.sqrt(2 * a * g["d"])))
+    return [("(b)", v, "m/s"), ("(c)", float(sf(v * s["t"])), "m")]
+
+
 def ans_s2(s):
     return [(f"(a) {SUM}F =", f"{sf(s['net'])} N in the +x direction"),
             ("a =", f"{sf(s['a'])} m/s² in the +x direction"),
@@ -110,7 +134,7 @@ def ans_s2(s):
 
 def text_s3(g):
     (f1, a1), (f2, a2) = g["pulls"]
-    return (f"Anna and Elsa drag a {g['m']:g} kg sled of firewood across a frozen lake. The ice is level and "
+    return (f"Anna and Elsa drag {article(g['m'])} {g['m']:g} kg sled of firewood across a frozen lake. The ice is level and "
             f"smooth enough to ignore friction. Seen from above, Anna pulls with {f1:g} N at {a1:g}° and Elsa "
             f"pulls with {f2:g} N at {a2:g}°. Angles run counterclockwise from east (east is 0°, north is "
             f"90°). The sled starts from rest. Find (a) the net force {SUM}F on the sled, magnitude and "
@@ -152,8 +176,8 @@ def ans_s3(s):
 # ---------------------------------------------------------------------------------------------
 
 def text_s4(g):
-    return (f"Phineas and Ferb hang a {g['M']:.1f} kg bag of sand and a {g['m']:.1f} kg bucket from opposite ends of a "
-            "rope over a frictionless pulley and release both from rest. The bag goes down and the bucket goes up. "
+    return (f"Phineas and Ferb hang {article(g['M'])} {g['M']:.1f} kg bag of sand and {article(g['m'])} {g['m']:.1f} kg bucket from opposite "
+            "ends of a light rope over an ideal pulley and release both from rest. The bag goes down and the bucket goes up. "
             f"After {g['t']:.1f} s, Ferb cuts the rope just above the bucket. Take up as positive. Find (a) the "
             "bucket’s acceleration while the rope is attached, (b) the bucket’s velocity at the moment the "
             "rope is cut, and (c) the bucket’s acceleration just after the cut, and how much higher the bucket "
@@ -165,6 +189,12 @@ def solve_s4(g):
     v = a * g["t"]
     T = g["m"] * (G + a)
     return {"a": a, "v": v, "T": T, "y_cut": 0.5 * a * g["t"] ** 2, "a2": -G, "rise": v * v / (2 * G)}
+
+
+def carry_s4(g, s):
+    a = float(sf(s["a"]))
+    v = float(sf(a * g["t"]))
+    return [("(b)", v, "m/s"), ("(c) rise", float(sf(v * v / (2 * G))), "m")]
 
 
 def ans_s4(s):
@@ -181,9 +211,9 @@ def ans_s4(s):
 def text_s5(g):
     (t0, v0), (t1, v1), (t2, v2), (t3, v3) = g["graph"]
     return (f"Spider-Man skips the web-slinging today and rides an elevator up, standing on a bathroom scale. "
-            f"His mass is {g['m']:g} kg. The graph shows the elevator’s velocity, with up as positive. Find "
+            f"His mass is {g['m']:g} kg, and the scale reads the normal force on him in newtons. The graph shows the elevator’s velocity, with up as positive. Find "
             f"(a) the scale reading during the first {t1 - t0:.1f} s, (b) the scale reading from {t2:.1f} s to "
-            f"{t3:.1f} s, and (c) how far up the elevator travels.")
+            f"{t3:.1f} s, and (c) the elevator\u2019s average velocity for the whole ride.")
 
 
 def solve_s5(g):
@@ -192,13 +222,14 @@ def solve_s5(g):
     area = sum(0.5 * (pts[i][1] + pts[i + 1][1]) * (pts[i + 1][0] - pts[i][0]) for i in range(3))
     m = g["m"]
     return {"a1": slopes[0], "a2": slopes[1], "a3": slopes[2], "W": m * G,
-            "N1": m * (G + slopes[0]), "N2": m * (G + slopes[1]), "N3": m * (G + slopes[2]), "h": area}
+            "N1": m * (G + slopes[0]), "N2": m * (G + slopes[1]), "N3": m * (G + slopes[2]), "h": area,
+            "T": pts[-1][0] - pts[0][0], "vavg": area / (pts[-1][0] - pts[0][0])}
 
 
 def ans_s5(s):
     return [("(a) scale reads", f"{sf(s['N1'])} N"),
             ("(b) scale reads", f"{sf(s['N3'])} N"),
-            ("(c) Δy =", f"{sf(s['h'])} m upward")]
+            ("(c) v_avg =", f"{sf(s['vavg'])} m/s upward")]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -228,6 +259,15 @@ def solve_l1(g):
     return {"vx": vx, "vy": vy, "t": t, "R": R, "FN": FN, "fk": fk, "a": a, "slide": slide, "total": R + slide}
 
 
+def carry_l1(g, s):
+    vx, vy = float(sf(s["vx"])), float(sf(s["vy"]))
+    t = float(sf(2 * vy / G))
+    R_ = float(sf(vx * t))
+    a = float(sf(g["mu"] * G))
+    slide = float(sf(vx * vx / (2 * a)))
+    return [("(b) t", t, "s"), ("(b) range", R_, "m"), ("(d) slide", slide, "m"), ("(d) total", float(sf(R_ + slide)), "m")]
+
+
 def ans_l1(s):
     return [("(a)", f"vix = {sf(s['vx'])} m/s forward,  viy = {sf(s['vy'])} m/s upward"),
             ("(b)", f"t = {sf(s['t'])} s,  Δx = {sf(s['R'])} m forward"),
@@ -246,7 +286,7 @@ def text_l2(g):
             f"the horizontal. The coefficient of kinetic friction between the toolbox and the shingles is "
             f"{g['mu']:.2f}. It leaves the edge of the roof moving at {g['ang']:g}° below the horizontal, "
             f"{g['h']:.1f} m above the ground. On the roof, take down the slope as positive; once it leaves the roof, "
-            "take up as +y. (a) Draw a free-body diagram of the toolbox while it slides. Then find (b) its "
+            "take up as +y and away from the house as +x. (a) Draw a free-body diagram of the toolbox while it slides. Then find (b) its "
             "acceleration down the roof, (c) its speed at the edge of the roof, and (d) the time it takes to reach "
             "the ground and how far from the edge of the roof, measured horizontally, it lands.")
 
@@ -284,13 +324,13 @@ PROBLEMS = {
            "title": "Cart up a ramp and back",
            "chain": "incline (sin) → a → stopping distance and time → distance vs. displacement",
            "givens": {"m": 18.0, "ang": 6.0, "vi": 3.0},
-           "text": text_s1, "solve": solve_s1, "answers": ans_s1},
+           "text": text_s1, "solve": solve_s1, "answers": ans_s1, "carry": carry_s1},
     "S2": {"label": "Short", "minutes": "6–7", "codes": ["1.2", "2.3", "3.4"],
            "title": "Pushed off the counter",
            "chain": "∑F with friction given → a → speed (kinematics) → flat launch → landing distance",
-           "givens": {"m": 0.60, "F": 3.0, "f": 1.2, "d": 0.50, "h": 1.1},
-           "text": text_s2, "solve": solve_s2, "answers": ans_s2},
-    "S3": {"label": "Short", "minutes": "6–7", "codes": ["1.2", "2.1", "2.2", "3.2", "3.4"],
+           "givens": {"m": 0.60, "F": 3.3, "f": 1.2, "d": 0.50, "h": 1.1},
+           "text": text_s2, "solve": solve_s2, "answers": ans_s2, "carry": carry_s2},
+    "S3": {"label": "Short", "minutes": "7–9", "codes": ["1.2", "2.1", "2.2", "3.2", "3.4"],
            "title": "Two pulls on a sled",
            "chain": "force components (0–360°) → resultant ∑F → a → distance from rest",
            "givens": {"m": 40.0, "pulls": [(50.0, 30.0), (40.0, 300.0)], "t": 3.0},
@@ -298,19 +338,19 @@ PROBLEMS = {
     "S4": {"label": "Short", "minutes": "6–7", "codes": ["1.2", "1.4", "3.6"],
            "title": "Atwood machine, then the rope is cut",
            "chain": "connected objects a → velocity at the cut → free fall upward to the top",
-           "givens": {"M": 3.0, "m": 2.0, "t": 1.2},
-           "text": text_s4, "solve": solve_s4, "answers": ans_s4},
-    "S5": {"label": "Short", "minutes": "6", "codes": ["1.3", "3.1", "3.4"],
+           "givens": {"M": 4.0, "m": 2.5, "t": 1.2},
+           "text": text_s4, "solve": solve_s4, "answers": ans_s4, "carry": carry_s4},
+    "S5": {"label": "Short", "minutes": "6\u20137", "codes": ["1.1", "1.3", "3.1", "3.4"],
            "title": "Elevator graph and a bathroom scale",
-           "chain": "v–t slope → a → apparent weight (FN − mg = ma); v–t area → height",
+           "chain": "v–t slope → a → apparent weight (FN − mg = ma); v–t area over total time → average velocity",
            "givens": {"m": 76.0, "graph": [(0.0, 0.0), (2.0, 2.4), (10.0, 2.4), (13.0, 0.0)]},
            "text": text_s5, "solve": solve_s5, "answers": ans_s5, "figure": "vt"},
     "L1": {"label": "Long", "minutes": "12–13", "codes": ["1.2", "2.1", "2.3", "3.4", "3.5"],
            "title": "Snowmobile jump, then a slide to a stop",
            "chain": "angled launch components → level-ground time and range → friction → a → stopping distance",
            "givens": {"m": 320.0, "vi": 14.0, "ang": 25.0, "mu": 0.20},
-           "text": text_l1, "solve": solve_l1, "answers": ans_l1},
-    "L2": {"label": "Long", "minutes": "13–15", "codes": ["1.2", "2.1", "2.3", "3.2", "3.3", "3.4", "3.5"],
+           "text": text_l1, "solve": solve_l1, "answers": ans_l1, "carry": carry_l1},
+    "L2": {"label": "Long", "minutes": "15–18", "codes": ["1.2", "2.1", "2.3", "3.2", "3.3", "3.4", "3.5"],
            "title": "Toolbox down the roof and over the edge",
            "chain": "FBD on an incline → friction → a → speed → launch below horizontal from a height (quadratic)",
            "givens": {"m": 4.0, "L": 3.0, "ang": 30.0, "mu": 0.25, "h": 5.0},

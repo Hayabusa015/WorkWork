@@ -150,7 +150,9 @@ def S5(g, s, ans):
     N1, N3 = g["m"] * (G + a1), g["m"] * (G + a3)
     check("S5 slope 1", a1, s["a1"]); check("S5 slope 3", a3, s["a3"]); check("S5 N1", N1, s["N1"])
     check("S5 N3", N3, s["N3"]); check("S5 area", area, s["h"])
-    boxed("S5 (a)", ans[0][1], N1); boxed("S5 (b)", ans[1][1], N3); boxed("S5 (c)", ans[2][1], area)
+    vavg = area / T
+    check("S5 average velocity", vavg, s["vavg"])
+    boxed("S5 (a)", ans[0][1], N1); boxed("S5 (b)", ans[1][1], N3); boxed("S5 (c)", ans[2][1], vavg)
 
 
 def L1(g, s, ans):
@@ -183,12 +185,42 @@ def L2(g, s, ans):
     boxed("L2 (d) x", ans[2][1], xland)
 
 
+def r2(x):
+    return float(P.sf(x))
+
+
+def carry_expected(pid, g):
+    """The carry-forward values, re-derived step by step from the 2-s.f. answer of each earlier part."""
+    if pid == "S1":
+        a = r2(G * math.sin(math.radians(g["ang"])))
+        d = r2(g["vi"] ** 2 / (2 * a))
+        return [d, r2(2 * g["vi"] / a), r2(2 * d)]
+    if pid == "S2":
+        v = r2(math.sqrt(2 * r2((g["F"] - g["f"]) / g["m"]) * g["d"]))
+        return [v, r2(v * math.sqrt(2 * g["h"] / G))]
+    if pid == "S4":
+        v = r2(r2((g["M"] - g["m"]) * G / (g["M"] + g["m"])) * g["t"])
+        return [v, r2(v * v / (2 * G))]
+    if pid == "L1":
+        z = cmath.rect(g["vi"], math.radians(g["ang"]))
+        vx, vy = r2(z.real), r2(z.imag)
+        t = r2(2 * vy / G); R = r2(vx * t)
+        sl = r2(vx * vx / (2 * r2(g["mu"] * G)))
+        return [t, R, sl, r2(R + sl)]
+
+
 CHECKS = {"S1": S1, "S2": S2, "S3": S3, "S4": S4, "S5": S5, "L1": L1, "L2": L2}
 
 for pid in P.ORDER:
     p = P.PROBLEMS[pid]
     s = p["solve"](p["givens"])
     CHECKS[pid](p["givens"], s, p["answers"](s))
+    if "carry" in p:
+        got = [v for _, v, _ in p["carry"](p["givens"], s)]
+        want = carry_expected(pid, p["givens"])
+        ok = got == want
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + f"{pid} carry-forward {got} vs {want}")
     # every code must exist in the course DECISIONS file, and every problem must span two units or more
     units = {P.unit_of(c) for c in p["codes"]}
     if len(units) < 2:
