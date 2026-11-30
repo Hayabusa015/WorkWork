@@ -24,9 +24,9 @@
 | **Risk** | medium. The Physics worksheet profile is enforced in code: `templates/worksheet/README.md` lines 19 and 26–27 say "a work box or a ruled answer line on a Physics sheet is a refusal, not a warning." So the rule change alone will not let the builder produce the sheet. A builder change has to go with it (section 5). |
 | **Recommendation** | Ask Matt the scope question first (section 3). The Secretary suggests nothing beyond the words quoted below. "My study guides" could mean every course or only the Physics guide he was planning. |
 | **Decision** | Approved by the user in chat, 2026-11-30: "Approve 0145", then, asked which scope: "Option B — All three courses". |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** (authoritative text only, Option B, section 5 item 1; the changelog says PARTIAL because section 5 items 2–3, builder/validator/README and skill, are open Designer work) |
+| **Implemented By** | Commit: _(SHA pending; the main session commits)_. Secretary, 2026-11-30, section 5 item 1 only: `standards/QA_GATE.md` new **Study guides** line under Deliverable-specific additions (lines 143–145); `courses/physics/DECISIONS.md` scope sentence in "Worksheets — CONFIRMED" (lines 142–145) and dated decision-log entry (lines 327–337), header date; `courses/chemistry/DECISIONS.md` pointer-only decision-log entry (lines 447–453), header date; `courses/geology/DECISIONS.md` pointer-only decision-log entry (lines 268–274), header date. Not touched (open, Designer): `templates/worksheet/build_worksheet_docx.py`, `templates/worksheet/README.md` lines 19 and 26–27, `scripts/validate_profiles.py`, `.claude/skills/build-document/SKILL.md` lines 98–101, and the optional `build-assessment` line. |
+| **Verified** | Partial. Plan step 1 (grep): the rule text ("ruled lines for written ... open boxes for problems") appears only in `standards/QA_GATE.md:143–145` across `standards/`, `courses/` and `brand/`; each course entry points to it and does not restate it. The Physics Worksheets blockquote (line 139–140) and the Tests cross-reference (lines 163–165) still name study guides in their original wording. This record lists them as unedited, and the new scope sentence and log entry override them. Plan steps 2–4 (validator, rebuilds, Physics study-guide build) are not done; they wait on section 5 items 2–3. Until then the builder still refuses work areas on a Physics study guide. |
 
 ---
 

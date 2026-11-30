@@ -140,6 +140,10 @@ sized to the expected answer; fill-in tables and ruled answer lines are allowed
 exactly one unambiguously best answer · parallel versions carry identical blueprints, standards
 coverage, and point totals.
 
+**Study guides** — all three courses · answer space on the sheet: ruled lines for written and
+sentence answers, open boxes for problems · this covers study guides only; practice sets, homework
+worksheets, and pre-lab and post-lab prompts keep their course's rule (SHULL-CHG-0145).
+
 **Labs** — every formula appears with its name · percent error wherever an accepted value exists,
 and the accepted value is supplied · **no write-lines, answer spaces, or data tables on the handout**
 where the course uses lab notebooks · no invented safety claim.
