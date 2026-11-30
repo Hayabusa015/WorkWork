@@ -19,9 +19,9 @@
 | **Risk** | medium. Part 1 trades capability for cost. Sonnet and Haiku may do worse on QA and Drive work, so the Auditor is the agent to watch. Part 2 removes the second pair of eyes on content: the Auditor re-solves independently, so independence from the builder holds, but the Researcher is no longer a second check on the Auditor. Part 3 relies on the main session to judge "cosmetic", so the definition below must be strict. The builder-never-audits-own-build rule is unchanged by all three. No LOCKED rule is contradicted. |
 | **Recommendation** | Approve all three. Part 1 is the biggest saving. Parts 2 and 3 remove whole passes. Re-measure token use on the next midterm-sized build and revisit part 1 if Auditor quality drops. |
 | **Decision** | Approved by the user in chat, 2026-11-30: "Approve 0146b. Push all to main" (answering the options "Approve 0146" / "Approve 0146 with 1b"; read as parts 1, 2, 3 and sub-option 1b). |
-| **Status** | **APPROVED** |
-| **Implemented By** | _(pending)_ |
-| **Verified** | _(pending)_ |
+| **Status** | **IMPLEMENTED** (commit SHA pending, main session commits) |
+| **Implemented By** | Commit SHA: _(pending)_. Files: `model:` on line 3 of the eight `.claude/agents/*.md`; `.claude/agents/overseer.md` lines 47, 50, 98-99; `.claude/agents/auditor.md` lines 15-17; `.claude/agents/researcher.md` lines 12-14; `standards/QA_GATE.md` §9 pointer and new §11 (cosmetic, single home); `.claude/skills/verify-content/SKILL.md` "Who runs it"; `.claude/skills/build-assessment` (18), `build-document` (56), `build-lab` (38), `build-presentation` (77) SKILL.md; `.claude/skills/README.md` line 19; `workflows/weekly-system-review.md` Schedule (1b note). Re-grep found no further file routing a separate Researcher verify step. `unit-textbook.md` line 54 and `ANSWER_KEYS.md` line 102 needed no edit. 1b: a frontmatter line cannot vary per invocation, so researcher stays `opus` in frontmatter and the sweep's `sonnet` is set in the Routine's model setting, which is outside the repo and still has to be changed by Matt in the Routine. |
+| **Verified** | Partly. Grep confirms eight `model:` lines with the table values; `validate_agents.py` checks only required keys, so the extra line is unaffected. The validators were NOT run (the Secretary has no shell). The main session must run `scripts/validate_*.py`. Verification plan step 5 (token re-measure) is still open. The Routine model setting is unverified. |
 
 ---
 

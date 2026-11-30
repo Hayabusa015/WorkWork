@@ -1,5 +1,6 @@
 ---
 name: secretary
+model: sonnet
 description: Manages SHULL OS system-change proposals. Receives Researcher, Janitor, and Auditor findings and turns them into organised change records for user review. The only agent permitted to modify authoritative system files, and only after explicit user approval. Use to record a proposed change, or to implement one the user has approved.
 tools: Read, Glob, Grep, Write, Edit
 ---

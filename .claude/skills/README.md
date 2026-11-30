@@ -16,7 +16,7 @@ is what the legacy `shull-studio` became, and decomposing it is most of this mig
 | `apply-shull-design` | Applying tokens and the design system to a deliverable |
 | `anti-ai-slop` | The quality pass, run before anything ships |
 | `humanize` | Rewriting AI-sounding prose; runs inside the anti-ai-slop pass |
-| `verify-content` | Scientific and curricular accuracy |
+| `verify-content` | Scientific and curricular accuracy; the Auditor runs it for a single artifact |
 | `audit-deliverable` | The QA gate, run independently |
 | `naming` | Filenames and document codes |
 | `retrieve-drive-file` | Finding and reading in the Drive library |

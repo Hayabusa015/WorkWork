@@ -1,5 +1,6 @@
 ---
 name: librarian
+model: haiku
 description: Manages the canonical Google Drive document library - retrieval, creation, naming, filing, organisation, and verification. Locates canonical files, shelves finished work into the correct location, detects misplaced files and duplicates, and maintains naming conventions. Use for anything about where a file is or should be.
 tools: Read, Glob, Grep, Bash, Write, mcp__Google_Drive__search_files, mcp__Google_Drive__get_file_metadata, mcp__Google_Drive__read_file_content, mcp__Google_Drive__download_file_content, mcp__Google_Drive__create_file, mcp__Google_Drive__update_file, mcp__Google_Drive__copy_file, mcp__Google_Drive__list_recent_files
 ---

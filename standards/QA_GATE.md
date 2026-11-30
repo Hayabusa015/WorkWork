@@ -106,6 +106,9 @@ If the document has answers, the key is its own file ending `_Key`.
 Including in **each** parallel version. A/B/C/D versions are not shuffles — re-solve each one from
 scratch. Ugly or unrealistic answers mean changing the numbers, not shipping them.
 
+For a single artifact the Auditor runs `.claude/skills/verify-content/SKILL.md` as part of this gate
+(SHULL-CHG-0146).
+
 ## 10. Density and adjacency
 
 - Body prose does not exceed roughly 80 characters per line. If a text column runs edge-to-edge on
@@ -117,6 +120,22 @@ scratch. Ugly or unrealistic answers mean changing the numbers, not shipping the
   `brand/SHULL_DESIGN_SYSTEM.md` to print documents).
 - Nothing on the page exists only to fill space. Anything that doesn't pass the §6 decoration test
   in `brand/SHULL_DESIGN_SYSTEM.md` gets cut, not shrunk. SHULL-CHG-0023.
+
+## 11. Cosmetic fixes (SHULL-CHG-0146)
+
+This is the only definition of "cosmetic"; other files point here.
+
+**Cosmetic:** a change that alters no content a student, sub or key-reader would read as
+information. Spacing, margins, page breaks, font size or family, colour, alignment, footer and header
+layout, and a typo that does not change a word's meaning or any number, unit or label.
+
+**Not cosmetic, always a full re-audit:** wording of an item, any number, unit, answer, key entry,
+figure or diagram, adding, removing or reordering items, point values, directions, and anything the
+fixer is unsure about. When in doubt, it is not cosmetic.
+
+**For a cosmetic fix**, the main session or Overseer verifies directly instead of routing back to the
+Auditor: re-render, check page count, check fonts, look at every affected page. Log the check in the
+audit report. A builder never audits its own build, so a Designer never self-certifies its own fix.
 
 ---
 

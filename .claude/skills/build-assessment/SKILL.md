@@ -15,7 +15,7 @@ Voice: `standards/VOICE.md`. Assessment shape is a **course fact** — read
 - Tests the intended reasoning, not confusing wording.
 - Uses vocabulary already taught, or defines it.
 - Any molecular structure is built with `scripts/build_diagram_molecule.py` from a SMILES string
-  verified by `verify-content` — never hand-drawn, generated, or pasted. SHULL-CHG-0042.
+  verified by `verify-content` (the Auditor performs it) — never hand-drawn, generated, or pasted. SHULL-CHG-0042.
 - **Distractors are real student misconceptions**, never random wrong values.
 - No "all of the above" or "none of the above". No trick questions on wording.
 - **Exactly one unambiguously best answer.**
