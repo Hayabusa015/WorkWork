@@ -226,7 +226,7 @@ def bank(items, fig, out):
     for u, title, _ in D.UNITS:
         unit_label(doc, pal, title)
         for it in by_unit[u]:
-            line(doc, it["stem"], 10, prefix=f"{it['n']}.", hang=0.32, before=5, after=2)
+            line(doc, it["stem"], 10, prefix=f"{it['n']}.", hang=0.32, before=4, after=2)
             if it["fig"]:
                 p = doc.add_paragraph()
                 p.paragraph_format.left_indent = Inches(0.32)
