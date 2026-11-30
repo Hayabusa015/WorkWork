@@ -16,21 +16,25 @@ Items live in midterm_mc_data.py, which re-solves every number before anything i
 comes from brand/tokens.json through Palette; nothing here types a hex value or a font name.
 Items are plain paragraphs rather than table cells so a copy-and-paste carries clean text.
 """
-import csv, os, subprocess, sys
+import csv, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
-from docx.shared import Pt, Inches
+from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-for p in (HERE, os.path.join(REPO, "templates"), os.path.join(REPO, "templates", "quiz")):
+for p in (HERE, os.path.join(REPO, "templates"), os.path.join(REPO, "templates", "quiz"),
+          os.path.join(REPO, "templates", "reading")):
     sys.path.insert(0, p)
 import midterm_mc_data as D                                            # noqa: E402
 import build_quiz_s22_docx as Q                                        # noqa: E402
-from _shull_docx import (Palette, hexof, borders, para, run, fix_widths, gap, one_cell,  # noqa: E402
+from _shull_docx import (T, FONT, Palette, hexof, borders, para, run, fix_widths, gap, one_cell,  # noqa: E402
                          tight_cells, no_split)
+import build_reading_docx as RD                                        # noqa: E402  (math_glyph, SHULL-CHG-0072)
 
-KEY_INK = Q.KEY_INK
+KEY_INK = Q.KEY_INK                               # keyInk.pen: written answers (standards/ANSWER_KEYS.md §2)
+KEY_MATH = T["keyInk"]["pencil"]["hex"]           # keyInk.pencil: every calculation
+RD.math_fallback_for("physics")
 LET = "ABCD"
 STEM = "Physics 2026 Midterm Units 0-3 - MC Bank"
 TITLE = "PHYSICS MIDTERM · UNITS 0–3"
@@ -40,6 +44,8 @@ CONVENTIONS = ("Conventions for the test instructions: g = 9.8 m/s², ignore air
                "counterclockwise.")
 NOTE = ("45 items, four choices, one correct. Item 13 needs its figure: upload “" + D.FIG13 + "” with it. "
         "Answers and section codes are in the Key file and in mc_bank.csv.")
+CSV_NOTE = ("mc_bank.csv writes subscripts inline (vi, vf, FN, μk, fs,max) because an Edulastic paste drops "
+            "formatting; this file and the Key set them as real subscripts.")
 
 
 # ---- figure ------------------------------------------------------------------------------------
@@ -132,6 +138,53 @@ def smart(text):
     return text.replace("'", "\u2019")
 
 
+_MARK = re.compile(r"_\{([^}]*)\}|\^\{([^}]*)\}|(θ)")
+
+
+def plain(text):
+    """CSV form: subscripts written inline (v_{i} -> vi), apostrophes typographic."""
+    return smart(re.sub(r"_\{([^}]*)\}", r"\1", re.sub(r"\^\{([^}]*)\}", r"\1", text)))
+
+
+def srun(p, text, size, *, bold=False, color=None):
+    """Write text into paragraph p: `_{..}` as a subscript run, `^{..}` as a superscript run, and θ
+    (which Archivo lacks) drawn from typography.mathFallback by the reading builder's math_glyph."""
+    text, at = smart(text), 0
+
+    def piece(chunk, vert=None):
+        if not chunk:
+            return
+        r = p.add_run(chunk)
+        r.font.name = FONT
+        r.font.size = Pt(size)
+        r.bold = bold
+        if vert == "sub":
+            r.font.subscript = True
+        elif vert == "sup":
+            r.font.superscript = True
+        if color:
+            r.font.color.rgb = RGBColor.from_string(hexof(color))
+
+    for m in _MARK.finditer(text):
+        piece(text[at:m.start()])
+        if m.group(1) is not None:
+            piece(m.group(1), "sub")
+        elif m.group(2) is not None:
+            piece(m.group(2), "sup")
+        else:
+            RD.math_glyph(p, "θ", size, color, bold=bold)
+        at = m.end()
+    piece(text[at:])
+    return p
+
+
+def spara(cell, text, size, *, bold=False, color=None, first=False):
+    p = cell.paragraphs[0] if first else cell.add_paragraph()
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.space_before = Pt(0)
+    return srun(p, text, size, bold=bold, color=color)
+
+
 def line(doc, text, size, *, prefix="", indent=0.0, hang=0.0, before=0, after=1, keep=True, color=None):
     """One paragraph. With `hang`, the prefix (item number or letter) sits in the hanging indent and
     wrapped lines align under the text, not under the number."""
@@ -146,7 +199,7 @@ def line(doc, text, size, *, prefix="", indent=0.0, hang=0.0, before=0, after=1,
     pf.keep_together = True
     if prefix:
         run(p, prefix + ("\t" if hang else ""), size, bold=True, color=color)
-    run(p, smart(text), size, color=color)
+    srun(p, text, size, color=color)
     return p
 
 
@@ -156,7 +209,7 @@ def bank(items, fig, out):
     pal = Palette("physics")
     doc = Q.new_doc(pal, "SHULL SCIENCE / PHYSICS / MIDTERM 2026 / UNITS 0–3 / MULTIPLE-CHOICE BANK")
     header(doc, pal, "MULTIPLE-CHOICE BANK  ·  45 ITEMS")
-    note_block(doc, pal, [CONVENTIONS, NOTE])
+    note_block(doc, pal, [CONVENTIONS, NOTE, CSV_NOTE])
     by_unit = {u: [it for it in items if it["sec"] in secs] for u, _, secs in D.UNITS}
     for u, title, _ in D.UNITS:
         unit_label(doc, pal, title)
@@ -167,7 +220,7 @@ def bank(items, fig, out):
                 p.paragraph_format.left_indent = Inches(0.32)
                 p.paragraph_format.keep_with_next = True
                 p.add_run().add_picture(fig, width=Inches(4.2))
-                line(doc, "Figure file: " + it["fig"], 7.5, indent=0.32, color=pal.label, after=2)
+                line(doc, "Figure file: " + it["fig"], 8, indent=0.32, color=pal.label, after=2)
             for k, (text, _) in enumerate(it["choices"]):
                 line(doc, text, 10, prefix=f"{LET[k]}.", indent=0.32, hang=0.28, keep=(k < 3))
     Q.finish(doc, out)
@@ -179,6 +232,7 @@ def key(items, out):
     pal = Palette("physics")
     doc = Q.new_doc(pal, "SHULL SCIENCE / PHYSICS / MIDTERM 2026 / UNITS 0–3 / MULTIPLE-CHOICE BANK / TEACHER KEY")
     header(doc, pal, "MULTIPLE-CHOICE BANK  ·  45 ITEMS", key=True)
+    note_block(doc, pal, [CSV_NOTE])
 
     gap(doc, 5)
     c = one_cell(doc); borders(c, pal.display, sz=18, edges=("left",))
@@ -215,15 +269,15 @@ def key(items, out):
         para(row.cells[0], str(it["n"]), 8, bold=True, first=True)
         para(row.cells[1], it["letter"], 9, bold=True, color=KEY_INK, first=True)
         para(row.cells[1], it["sec"], 7.5, color=pal.label)
-        para(row.cells[2], smart(it["answer"][0]), 8, bold=True, color=KEY_INK, first=True)
-        para(row.cells[2], smart(it["answer"][1]), 7.5, color=KEY_INK)
+        spara(row.cells[2], it["answer"][0], 8, bold=True, color=KEY_INK, first=True)
+        spara(row.cells[2], it["answer"][1], 7.5, color=KEY_MATH)
         if it["sec"].startswith("0."):
             para(row.cells[2], D.U0_FLAG, 7.5, bold=True, color=pal.ink)
         first = True
         for k, (text, why) in enumerate(it["choices"]):
             if k == it["ans"]:
                 continue
-            para(row.cells[3], f"{LET[k]}  {smart(why)}", 7.5, color=pal.ink, first=first)
+            spara(row.cells[3], f"{LET[k]}  {why}", 7.5, color=pal.ink, first=first)
             first = False
     Q.finish(doc, out)
 
@@ -235,8 +289,8 @@ def write_csv(items, out):
         w = csv.writer(f)
         w.writerow(["question", "A", "B", "C", "D", "correct", "section"])
         for it in items:
-            q = smart(it["stem"]) + (f" [Figure: {it['fig']}]" if it["fig"] else "")
-            w.writerow([q] + [smart(c[0]) for c in it["choices"]] + [it["letter"], it["sec"]])
+            q = plain(it["stem"]) + (f" [Figure: {it['fig']}]" if it["fig"] else "")
+            w.writerow([q] + [plain(c[0]) for c in it["choices"]] + [it["letter"], it["sec"]])
 
 
 def to_pdf(path):
