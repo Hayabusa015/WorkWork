@@ -5,9 +5,9 @@
 Then build (Option A, the production path):
 
     python3 templates/notes/build_notes_docx.py templates/notes/specs/chem_u06_notes_student.json \
-        "OUT/Unit 6 Guided Notes.docx" --verify
+        "OUT/Unit 6 Guided Notes - Nomenclature.docx" --verify
     python3 templates/notes/build_notes_docx.py templates/notes/specs/chem_u06_notes_key.json \
-        "OUT/Unit 6 Guided Notes Key.docx" --verify
+        "OUT/Unit 6 Guided Notes Key - Nomenclature.docx" --verify
 
 Source: Matt's deck "SHULL_Chemistry_Chemical_Nomenclature.pptx" (37 slides, uploaded 2026-11-20;
 Drive copy 15bOPjF9SqSH95Ro3EcmJiN5yyQfuUB6I). Three deck sections: molecular (slides 4-12), ionic
