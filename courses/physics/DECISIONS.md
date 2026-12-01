@@ -1,7 +1,7 @@
 # PHYSICS — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-30
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -138,6 +138,11 @@ not an answer.
 
 > **No work areas on Physics worksheets.** Practice sets, homework worksheets, and study guides
 > carry problems and prompts only — no ruled lines, no work boxes.
+
+**Study guides are out of this rule (SHULL-CHG-0145).** They follow the all-course **Study guides**
+line in `standards/QA_GATE.md` (Deliverable-specific additions), which is not restated here. This
+overrides the mention of study guides in the rule above and in the Tests section below. Practice
+sets, homework worksheets, and pre-lab and post-lab prompts keep no work area.
 
 Students do all calculation and reasoning in their lab notebooks. Instead, include a
 **prior-knowledge and equations reminder block at the top** of the worksheet.
@@ -318,6 +323,18 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | 3.1 | Newton's Laws |
 
 ## Decision log
+
+### 2026-11-30 — Study guides carry answer space on the sheet
+Study guides leave the Worksheets no-work-area rule. They follow the all-course **Study guides**
+line in `standards/QA_GATE.md` (Deliverable-specific additions); the rule is stated there and not
+here. Practice sets, homework worksheets, and pre-lab and post-lab prompts keep no work area. Matt,
+2026-11-30: "So, for study guides, let's have them do it on the paper." He approved with "Approve
+0145" and, asked which scope, chose "Option B — All three courses". Until the Designer follow-ups in
+the record's §5 land, the Physics worksheet builder still refuses work areas on every Physics sheet.
+Supersedes: "Worksheets — CONFIRMED" above, for study guides only; and, for study guides, the
+cross-references in "Tests — CONFIRMED", the 2026-11-26 entry (SHULL-CHG-0122, scope item 2) and
+the 2026-09-24 entry (SHULL-CHG-0024). Those texts are left unedited.
+Status: CONFIRMED · SHULL-CHG-0145 — Path B (standard). Builder, validator and skill follow-ups open.
 
 ### 2026-11-26 — Unit readings end with "Putting It Together"
 Every Physics unit reading from U1 onward ends with a "Putting It Together" section, placed after

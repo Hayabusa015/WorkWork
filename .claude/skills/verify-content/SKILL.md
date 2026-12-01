@@ -8,6 +8,9 @@ description: Check the academic and scientific accuracy of a deliverable against
 Course facts: `courses/<course>/DECISIONS.md`. Integrity rules:
 `standards/ANTI_AI_SLOP_STANDARD.md` §4.
 
+**Who runs it:** the Auditor, inside the QA gate, for a single artifact. The Researcher runs it only
+when a Researcher task needs it. SHULL-CHG-0146.
+
 ## Check, in this order
 
 **1. Does it belong here?** Is the content in this course, this unit, this section — and does the

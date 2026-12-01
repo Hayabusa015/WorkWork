@@ -35,7 +35,7 @@ structure is the standard.
   `brand/SHULL_DESIGN_SYSTEM.md` §8.
 - **Every formula appears with its name.**
 - **Molecular structures come from `scripts/build_diagram_molecule.py`**, from a SMILES string
-  verified by `verify-content`. Never hand-drawn, generated, or pasted. SHULL-CHG-0042.
+  verified by `verify-content` (the Auditor performs it). Never hand-drawn, generated, or pasted. SHULL-CHG-0042.
 - **Percent error wherever an accepted value exists** — and the accepted value is always supplied.
 - **"Human error" is never an acceptable error analysis.**
 - **Never invent a safety claim.** Flag uncertain handling or disposal for verification.

@@ -1,7 +1,7 @@
 # GEOLOGY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-08
+**Last updated:** 2026-11-30
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -264,6 +264,14 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | U2 | Geologic Time |
 
 ## Decision log
+
+### 2026-11-30 — Study guides: answer space on the sheet
+Geology study guides follow the all-course **Study guides** line in `standards/QA_GATE.md`
+(Deliverable-specific additions); the rule is stated there and not here. It writes down what
+Geology study guides already do. Matt approved with "Approve 0145" and chose "Option B — All three
+courses" on 2026-11-30.
+Supersedes: None (no Geology rule on study-guide work areas existed).
+Status: CONFIRMED · SHULL-CHG-0145
 
 ### 2026-11-08 — U1 section-code offset raised as open question 7
 The built U1 material (notes spec `templates/notes/specs/geo_u01_s01.2-s01.4.json` and the filed
