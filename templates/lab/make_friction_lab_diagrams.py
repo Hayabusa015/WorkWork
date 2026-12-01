@@ -32,8 +32,8 @@ FONT = "Archivo"
 
 
 class Svg:
-    def __init__(self, w, h):
-        self.w, self.h, self.out = w, h, []
+    def __init__(self, w, h, top=0):
+        self.w, self.h, self.top, self.out = w, h, top, []
 
     def add(self, s):
         self.out.append(s)
@@ -85,14 +85,14 @@ class Svg:
     def write(self, path):
         body = "\n".join(self.out)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-               f'viewBox="0 0 {self.w} {self.h}">\n'
-               f'<rect width="100%" height="100%" fill="{WHITE}"/>\n{body}\n</svg>\n')
+               f'viewBox="0 {self.top} {self.w} {self.h}">\n'
+               f'<rect x="0" y="{self.top}" width="{self.w}" height="{self.h}" fill="{WHITE}"/>\n{body}\n</svg>\n')
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
 
 
 def setup_diagram(path):
-    s = Svg(1000, 368)
+    s = Svg(1000, 312, top=52)
     track_top, track_bot = 262, 280
 
     # Bench and track
@@ -101,27 +101,28 @@ def setup_diagram(path):
     for x in (70, 930):                          # feet
         s.rect(x - 14, track_bot, 28, 16, INK, 1.6)
     s.text(500, 322, "Dynamics Track, level: a cart left at rest in the middle does not roll  (step 1)",
-           14, INK, "normal", "middle")
+           16, INK, "normal", "middle")
 
     # Block, labelled inside its own outline
-    bx, by, bw, bh = 120, 202, 190, 60
+    bx, by, bw, bh = 110, 202, 200, 60
     s.rect(bx, by, bw, bh, INK, 2.4, 2)
-    s.text(bx + bw / 2, 228, "wood block", 15, INK, "bold", "middle")
-    s.text(bx + bw / 2, 246, "same face down  (step 2)", 13, INK, "normal", "middle")
+    s.text(bx + bw / 2, 228, "wood block", 17, INK, "bold", "middle")
+    s.text(bx + bw / 2, 246, "same face down  (step 2)", 16, INK, "normal", "middle")
     # Masses stacked flat and centred
     mx, mw = bx + bw / 2 - 52, 104
     for k in range(3):
         s.rect(mx, by - 18 * (k + 1), mw, 18, INK, 1.8, 2)
-    # Pull point on the block
+    # The block's hook (Matt, 2026-12-01: the wood blocks have hooks)
     eye_y = 222
-    s.circle(bx + bw + 6, eye_y, 6, INK, 2.2)
+    s.line(bx + bw, eye_y, bx + bw + 12, eye_y, INK, 2.4)
+    s.path(f"M{bx + bw + 12},{eye_y} q7,0 7,-6 q0,-5 -5,-5", INK, 2.4)
 
     # Cart
     cx0, cx1, ctop, cbot = 600, 830, 196, 246
     s.rect(cx0, ctop, cx1 - cx0, cbot - ctop, INK, 2.4, 8)
     for wx in (640, 790):
         s.circle(wx, cbot + 8, 8, INK, 2.2)
-    s.text((cx0 + cx1) / 2, 227, "Go Direct Sensor Cart", 15, INK, "bold", "middle")
+    s.text((cx0 + cx1) / 2, 227, "Go Direct Sensor Cart", 17, INK, "bold", "middle")
     # Force sensor hook on the end that faces the block
     s.line(cx0, eye_y, cx0 - 16, eye_y, INK, 2.4)
     s.path(f"M{cx0 - 16},{eye_y} q-9,0 -9,-7 q0,-6 6,-6", INK, 2.4)
@@ -137,87 +138,80 @@ def setup_diagram(path):
     s.head(x_b, dy, "r", QUIET, 9)
     s.line(x_a, eye_y + 8, x_a, dy + 6, QUIET, 1.2)
     s.line(x_b, eye_y + 8, x_b, dy + 6, QUIET, 1.2)
-    s.text((x_a + x_b) / 2, dy - 6, "string 30–50 cm, level  (steps 4–5)", 13, QUIET, "bold", "middle")
+    s.text((x_a + x_b) / 2, dy - 6, "30–50 cm, level  (steps 4–5)", 16, QUIET, "bold", "middle")
 
     # Pull arrow (accent)
     s.line(842, 214, 950, 214, ACC, 4)
     s.head(962, 214, "r", ACC, 16)
-    s.text(902, 200, "PULL", 15, ACC, "bold", "middle")
-    s.text(902, 238, "slow, steady", 13, ACC, "bold", "middle")
+    s.text(902, 200, "PULL", 16, ACC, "bold", "middle")
+    s.text(902, 238, "slow, steady", 16, ACC, "bold", "middle")
 
     # Callouts: two lines of text, a leader from (lx, ly) to a dot on the part
     def callout(tx, ty, first, second, lx, ly, px, py):
-        s.text(tx, ty, first, 14, INK, "bold")
-        s.text(tx, ty + 16, second, 14, INK, "normal")
-        s.line(lx, ly, px, py, QUIET, 1.2)
+        s.text(tx, ty, first, 16, INK, "bold")
+        s.text(tx, ty + 18, second, 16, INK, "normal")
+        s.line(lx, ly + 1, px, py, QUIET, 1.2)
         s.circle(px, py, 2.6, QUIET, 1, QUIET)
 
     callout(40, 112, "Added masses: stacked flat,", "centred on the block  (step 7)",
             150, 136, 178, 160)
-    callout(330, 74, "Screw-eye or string loop at the", "same height as the cart’s hook  (step 3)",
-            338, 96, 318, 214)
-    callout(590, 98, "Force sensor hook: zero it", "with the string slack  (step 8)",
-            598, 120, 586, 212)
+    callout(290, 74, "Block\u2019s hook: string tied here,", "level with the cart\u2019s hook  (step 3)",
+            298, 96, bx + bw + 8, eye_y - 8)
+    callout(600, 98, "Force sensor hook: zero it", "with the string slack  (step 8)",
+            606, 120, 586, 212)
     callout(690, 150, "Pull the cart by its body,", "never the hook or string  (step 9)",
             700, 172, 716, 197)
 
     # Block motion note, below the track
     s.text(40, 352, "Once it breaks free, the block slides toward the cart. Stop when it has slid about 20 cm  (step 10).",
-           14, QUIET, "normal")
+           16, QUIET, "normal")
     s.write(path)
 
 
 def ft_graph(path):
-    s = Svg(620, 330)
-    ox, oy, xmax, ytop = 70, 250, 590, 30
-    s.line(ox, oy, xmax, oy, INK, 2)
-    s.head(xmax + 8, oy, "r", INK, 11)
-    s.line(ox, oy, ox, ytop, INK, 2)
-    s.head(ox, ytop - 8, "u", INK, 11)
-    s.text(xmax, oy + 22, "time (s)", 14, INK, "normal", "end")
-    s.add(f'<text x="{ox - 22}" y="{(oy + ytop) / 2:.0f}" font-family="{FONT}" font-size="14" '
-          f'fill="{INK}" text-anchor="middle" transform="rotate(-90 {ox - 22} {(oy + ytop) / 2:.0f})">'
+    """Sized to print at about 3.3 in wide: 23 px text lands at about 8 pt (the printBody floor)."""
+    s = Svg(640, 380)
+    T = 23
+    ox, oy, xmax, ytop = 80, 290, 612, 30
+    s.line(ox, oy, xmax, oy, INK, 2.4)
+    s.head(xmax + 10, oy, "r", INK, 14)
+    s.line(ox, oy, ox, ytop, INK, 2.4)
+    s.head(ox, ytop - 10, "u", INK, 14)
+    s.text(xmax + 10, oy + 32, "time (s)", T, INK, "normal", "end")
+    my = (oy + ytop) / 2 + 10
+    s.add(f'<text x="{ox - 22}" y="{my:.0f}" font-family="{FONT}" font-size="{T}" '
+          f'fill="{INK}" text-anchor="middle" transform="rotate(-90 {ox - 22} {my:.0f})">'
           f'force on the string (N)</text>')
 
-    # Curve
-    peak_x, peak_y, plat_y = 250, 72, 132
-    d = (f"M{ox},{oy} L118,{oy} "
-         f"C165,{oy - 40} 215,{peak_y + 40} {peak_x},{peak_y} "
-         f"L262,{plat_y + 6} ")
-    wig = [(280, -5), (300, 4), (320, -3), (340, 5), (360, -4), (380, 3), (400, -5),
-           (420, 4), (440, -2), (458, 3)]
-    for x, dy in wig:
+    peak_x, peak_y, plat_y = 280, 80, 150
+    d = (f"M{ox},{oy} L125,{oy} "
+         f"C180,{oy - 45} 240,{peak_y + 50} {peak_x},{peak_y} "
+         f"L294,{plat_y + 6} ")
+    for x, dy in [(312, -6), (334, 5), (356, -4), (378, 6), (400, -5), (422, 4), (444, -6),
+                  (466, 5), (488, -3), (506, 3)]:
         d += f"L{x},{plat_y + dy} "
-    d += f"L474,{oy} L560,{oy}"
-    s.path(d, INK, 2.6)
+    d += f"L522,{oy} L600,{oy}"
+    s.path(d, INK, 3)
 
-    # Peak mark
-    s.circle(peak_x, peak_y, 6, ACC, 2.4)
-    s.line(peak_x + 8, peak_y - 6, 300, 46, ACC, 1.4)
-    s.text(304, 44, [("static max:  f", None), ("s,max", "sub")], 15, ACC, "bold")
-    s.text(304, 62, "read the peak", 13, INK, "normal")
+    # Peak
+    s.circle(peak_x, peak_y, 7, ACC, 2.8)
+    s.text(300, 62, [("static max:  f", None), ("s,max", "sub")], T, ACC, "bold")
+    s.text(300, 88, "read the peak", T, INK, "normal")
 
-    # Plateau bracket
-    by = plat_y - 22
-    s.line(272, by, 458, by, ACC, 1.6)
-    s.line(272, by, 272, by + 7, ACC, 1.6)
-    s.line(458, by, 458, by + 7, ACC, 1.6)
-    s.text(470, by - 6, [("kinetic:  f", None), ("k", "sub")], 15, ACC, "bold")
-    s.text(470, by + 11, "average this", 13, INK, "normal")
-    s.text(470, by + 26, "flat part", 13, INK, "normal")
+    # Plateau bracket, below the plateau
+    by = plat_y + 22
+    s.line(304, by, 506, by, ACC, 2)
+    s.line(304, by, 304, by - 8, ACC, 2)
+    s.line(506, by, 506, by - 8, ACC, 2)
+    s.text(316, by + 30, [("kinetic:  f", None), ("k", "sub")], T, ACC, "bold")
+    s.text(316, by + 56, "average this part", T, INK, "normal")
 
     # Regions under the axis
-    s.line(118, oy + 34, peak_x, oy + 34, QUIET, 1.2)
-    s.line(118, oy + 29, 118, oy + 39, QUIET, 1.2)
-    s.line(peak_x, oy + 29, peak_x, oy + 39, QUIET, 1.2)
-    s.text((118 + peak_x) / 2, oy + 54, "block at rest", 13, QUIET, "bold", "middle")
-    s.text((118 + peak_x) / 2, oy + 70, "static friction grows", 13, QUIET, "normal", "middle")
-    s.line(262, oy + 34, 466, oy + 34, QUIET, 1.2)
-    s.line(262, oy + 29, 262, oy + 39, QUIET, 1.2)
-    s.line(466, oy + 29, 466, oy + 39, QUIET, 1.2)
-    s.text(364, oy + 54, "block sliding", 13, QUIET, "bold", "middle")
-    s.text(364, oy + 70, "at a steady speed", 13, QUIET, "normal", "middle")
-    s.text(118, oy + 18, "start pulling", 12, QUIET, "normal", "middle")
+    for x0, x1, label in ((125, peak_x, "block at rest"), (294, 514, "block sliding")):
+        s.line(x0, oy + 46, x1, oy + 46, QUIET, 1.6)
+        s.line(x0, oy + 40, x0, oy + 52, QUIET, 1.6)
+        s.line(x1, oy + 40, x1, oy + 52, QUIET, 1.6)
+        s.text((x0 + x1) / 2, oy + 76, label, T, QUIET, "bold", "middle")
     s.write(path)
 
 
