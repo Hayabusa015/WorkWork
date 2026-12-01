@@ -289,6 +289,21 @@
   .figure .figcap { text-align: left; }
   .figright { float: right; width: 3.3in; margin: 0 0 4pt 12pt; }
   .figright img { width: 100%; display: block; }
+
+  /* Empty table skeletons to COPY (Matt, 2026-12-01). Light cell borders, outline only, no fill. */
+  .copynote { font-family: var(--display); font-weight: 600; font-size: 7pt; letter-spacing: 0.14em;
+    color: var(--warn); margin-bottom: 3pt; }
+  .skelrow { display: flex; gap: 12pt; align-items: flex-start; }
+  .skel { margin: 6pt 0 4pt 0; page-break-inside: avoid; }
+  .skel .cap { font-family: var(--display); font-weight: 600; font-size: 6.8pt; letter-spacing: 0.16em;
+    color: var(--ink); border-bottom: 1pt solid var(--accent); padding-bottom: 2.5pt; margin-bottom: 3pt; }
+  .skel table { width: 100%; border-collapse: collapse; }
+  .skel th { font-family: var(--display); font-weight: 600; font-size: 7.6pt; text-align: left;
+    padding: 2.5pt 3pt; border: 0.6pt solid var(--rule-hairline); border-bottom: 0.9pt solid var(--ink);
+    vertical-align: bottom; line-height: 1.15; }
+  .skel td { padding: 1.2pt 3pt; font-size: 8.6pt; height: 11.5pt; line-height: 1.15;
+    border: 0.6pt solid var(--rule-hairline); }
+  .skel .pre { font-size: 8.6pt; margin: 2pt 0 3pt 0; }
 </style>
 </head>
 
@@ -389,10 +404,9 @@ these graphs, one for f<sub>s,max</sub> and one for f<sub>k</sub>.</p>
 <div class="runhead">U3 / S3.5 · FRICTION LAB · PRE-LAB &amp; SETUP</div>
 
 <h2>PRE-LAB — DUE AT THE START OF DAY 1</h2>
-<p class="lead">Answer these in your lab notebook before you walk in. Also copy the headings of
-Tables 1–3 (last page) into your notebook, with room for 15 rows in Table 1, 5 rows in Table 2 and
-4 rows in Table 3.
-Do not write on this handout.</p>
+<p class="lead">Answer these in your lab notebook before you walk in. Also copy Tables 1–3 (Data Tables section)
+into your notebook exactly as shown, every row and label included, so your notebook is ready before
+you take the first pull. Do not write on this handout.</p>
 <ol class="q">
   <li>A wood block has a mass of 0.250 kg. You stack 400 g on top of it and set it on a level track.
       Find the normal force on the block. Show the masses in kg.</li>
@@ -552,44 +566,73 @@ stays about the same, just as sliding friction grew with F<sub>N</sub>.</p>
 <div class="runhead">U3 / S3.5 · FRICTION LAB · DATA &amp; POST-LAB</div>
 
 <h2>DATA TABLES</h2>
-<p>Copy the headings into your notebook before Day 1. The filled rows show what a finished row looks
-like. Fill in your own rows <b>as you take each pull</b>, with units, not from memory at the end.</p>
+<p class="copynote">Copy into your notebook; do not write on this handout.</p>
+<p>Copy all three tables before Day 1, exactly as shown: every heading, unit, row and label. The empty
+cells stay empty until you measure. Fill in each row <b>as you take each pull</b>, not from memory at the end. A wrong number gets one line through it, with the correct value beside it. Never scribble or erase.</p>
 
-<div class="extbl">
-  <div class="caprow"><span class="cap">TABLE 1 · EVERY PULL, PARTS A AND B</span><span class="exnote">EXAMPLE – YOUR NUMBERS WILL DIFFER</span></div>
+<div class="skelrow">
+  <div class="skel" style="flex: 1 1 0">
+    <div class="cap">TABLE 1 · EVERY PULL, PARTS A AND B</div>
+    <p class="pre">Above the table, write the block mass (kg).</p>
+    <table>
+      <colgroup><col style="width:30%"><col style="width:14%"><col style="width:28%"><col style="width:28%"></colgroup>
+      <tr><th>Added mass (g)</th><th>Trial</th><th>f<sub>s,max</sub> (N)</th><th>f<sub>k</sub> (N)</th></tr>
+    <tr><td>0 (block alone)</td><td>1</td><td></td><td></td></tr>
+    <tr><td>0 (block alone)</td><td>2</td><td></td><td></td></tr>
+    <tr><td>0 (block alone)</td><td>3</td><td></td><td></td></tr>
+    <tr><td>200</td><td>1</td><td></td><td></td></tr>
+    <tr><td>200</td><td>2</td><td></td><td></td></tr>
+    <tr><td>200</td><td>3</td><td></td><td></td></tr>
+    <tr><td>400</td><td>1</td><td></td><td></td></tr>
+    <tr><td>400</td><td>2</td><td></td><td></td></tr>
+    <tr><td>400</td><td>3</td><td></td><td></td></tr>
+    <tr><td>600</td><td>1</td><td></td><td></td></tr>
+    <tr><td>600</td><td>2</td><td></td><td></td></tr>
+    <tr><td>600</td><td>3</td><td></td><td></td></tr>
+    <tr><td>800</td><td>1</td><td></td><td></td></tr>
+    <tr><td>800</td><td>2</td><td></td><td></td></tr>
+    <tr><td>800</td><td>3</td><td></td><td></td></tr>
+    </table>
+  </div>
+  <div style="flex: 1.15 1 0">
+    <div class="skel">
+      <div class="cap">TABLE 3 · PART D — COASTING CART</div>
+      <p class="pre">Above the table, write the cart mass and the cart + bar mass (kg).</p>
+      <table>
+        <tr><th>Setup</th><th>Push direction</th><th>|a| (m/s²)</th><th>Average |a| (m/s²)</th><th>f (N)</th><th>μ<sub>roll</sub></th></tr>
+        <tr><td>Cart only</td><td>one way</td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr>
+        <tr><td>Cart only</td><td>other way</td><td></td></tr>
+        <tr><td>Cart + bar</td><td>one way</td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr>
+        <tr><td>Cart + bar</td><td>other way</td><td></td></tr>
+      </table>
+    </div>
+    <div class="skel">
+      <div class="cap">PART E TABLE · CONTACT AREA (ONLY IF YOU DO PART E)</div>
+      <table>
+        <tr><th>Face down</th><th>Added mass (g)</th><th>Trial</th><th>f<sub>s,max</sub> (N)</th><th>f<sub>k</sub> (N)</th></tr>
+        <tr><td>narrow side</td><td>0</td><td>1</td><td></td><td></td></tr>
+        <tr><td>narrow side</td><td>0</td><td>2</td><td></td><td></td></tr>
+        <tr><td>narrow side</td><td>0</td><td>3</td><td></td><td></td></tr>
+      </table>
+      <p class="pre">Compare with your 0 g rows in Table 1.</p>
+    </div>
+  </div>
+</div>
+
+<div class="skel">
+  <div class="cap">TABLE 2 · AVERAGES FOR THE GRAPH, PARTS B AND C</div>
   <table>
-    <tr><th>Added mass (g)</th><th>Pull</th><th>Peak force f<sub>s,max</sub> (N)</th><th>Average of flat part f<sub>k</sub> (N)</th></tr>
-    <tr><td>0</td><td>1</td><td>0.79</td><td>0.57</td></tr>
-    <tr><td>0</td><td>2</td><td>0.84</td><td>0.60</td></tr>
+    <tr><th>Added mass (g)</th><th>Total mass (kg)</th><th>F<sub>N</sub> (N)</th><th>Average f<sub>s,max</sub> (N)</th><th>Average f<sub>k</sub> (N)</th></tr>
+    <tr><td>0 (block alone)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>200</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>400</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>600</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>800</td><td></td><td></td><td></td><td></td></tr>
   </table>
-  <p class="after">Above the table, record the block’s mass from the balance. <i>Example:</i> block mass = 0.231 kg.</p>
+  <p class="pre">Below the table: slope and y-intercept of the f<sub>s,max</sub> line (this slope is μ<sub>s</sub>) and of the f<sub>k</sub> line (this slope is μ<sub>k</sub>).</p>
 </div>
 
-<div class="extbl">
-  <div class="caprow"><span class="cap">TABLE 2 · AVERAGES FOR THE GRAPH, PART B</span><span class="exnote">EXAMPLE – YOUR NUMBERS WILL DIFFER</span></div>
-  <table>
-    <tr><th>Added mass (g)</th><th>Total mass (kg)</th><th>Normal force F<sub>N</sub> (N)</th><th>Average f<sub>s,max</sub> (N)</th><th>Average f<sub>k</sub> (N)</th></tr>
-    <tr><td>0</td><td>0.231</td><td>2.26</td><td>0.83</td><td>0.61</td></tr>
-    <tr><td>200</td><td>0.431</td><td>4.22</td><td>1.55</td><td>1.12</td></tr>
-  </table>
-  <p class="after">Below the table: the slope and y-intercept of each line from Part C, and which slope is μ<sub>s</sub> and which is μ<sub>k</sub>.
-  If you do Part E, add a short table with the same columns as Table 1, with the face (wide or narrow) in place of the added mass.</p>
-</div>
 
-<div class="extbl">
-  <div class="caprow"><span class="cap">TABLE 3 · PART D — COASTING CART</span><span class="exnote">EXAMPLE – YOUR NUMBERS WILL DIFFER</span></div>
-  <table>
-    <tr><th>Cart setup</th><th>Mass (kg)</th><th>Push direction</th><th>Size of coasting slope |a| (m/s²)</th></tr>
-    <tr><td>cart only</td><td>0.282</td><td>toward the left end</td><td>0.104</td></tr>
-    <tr><td>cart only</td><td>0.282</td><td>toward the right end</td><td>0.098</td></tr>
-  </table>
-  <p class="after">Below the table, for cart only and for cart + bar: average |a| (m/s²), f = m|a| (N), and μ<sub>roll</sub>.</p>
-</div>
-
-<div class="rule-note">
-  If you write a number wrong, draw one line through it and write the correct value beside it. Never
-  scribble it out and never erase.
-</div>
 
 <h2>POST-LAB ANALYSIS</h2>
 <p class="lead">Answer these in your lab notebook. Show every calculation with units.</p>
