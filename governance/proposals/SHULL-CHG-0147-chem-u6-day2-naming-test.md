@@ -17,8 +17,8 @@
 | **Affected Courses** | Chemistry only. |
 | **Risk** | low. One unit, one test day. Modeled on the U3 exception (SHULL-CHG-0054). |
 | **Recommendation** | Approve. |
-| **Decision** | _(main session records the user's verbatim words and date, §4)_ |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-01: "Only replace Day 2, keep the multiple choice day" (answering whether the 2026-11-29 naming format replaces both test days or only Day 2). |
+| **Status** | **APPROVED** |
 | **Implemented By** | _(commit SHA)_ |
 | **Verified** | _(yes/no — and how)_ |
 
