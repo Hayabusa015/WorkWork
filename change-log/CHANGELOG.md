@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0147 | 2026-12-01 | Chem U6: Day 2 of unit test is a naming test | APPROVED | `governance/proposals/SHULL-CHG-0147-chem-u6-day2-naming-test.md` |
+| SHULL-CHG-0147 | 2026-12-01 | Chem U6: Day 2 of unit test is a naming test | IMPLEMENTED | `governance/proposals/SHULL-CHG-0147-chem-u6-day2-naming-test.md` |
 | SHULL-CHG-0146 | 2026-11-30 | Cut agent tokens: models, audit, re-audit | APPROVED | `governance/proposals/SHULL-CHG-0146-cut-agent-token-use.md` |
 | SHULL-CHG-0145 | 2026-11-30 | Study guides: answer space on the sheet | PARTIAL | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
 

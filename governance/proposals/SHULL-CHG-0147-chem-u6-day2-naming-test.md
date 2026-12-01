@@ -18,9 +18,9 @@
 | **Risk** | low. One unit, one test day. Modeled on the U3 exception (SHULL-CHG-0054). |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-01: "Only replace Day 2, keep the multiple choice day" (answering whether the 2026-11-29 naming format replaces both test days or only Day 2). |
-| **Status** | **APPROVED** |
-| **Implemented By** | _(commit SHA)_ |
-| **Verified** | _(yes/no — and how)_ |
+| **Status** | **IMPLEMENTED** (commit SHA pending, main session commits) |
+| **Implemented By** | Commit SHA: _(pending)_. Secretary, 2026-12-01, against the APPROVED record committed in 56402d3 (proposal 008c5cb). Files: `courses/chemistry/DECISIONS.md`: header date to 2026-12-01 (line 4), U6 exception pointer under "Unit tests — two days" (lines 160–161), decision-log entry at the top (lines 449–462); `templates/unit-roadmap/specs/chem_u06.json` `measured` line 62; `change-log/CHANGELOG.md` row to IMPLEMENTED. |
+| **Verified** | Partly. Grep (excluding `legacy/`): the U6 Day 2 rule appears only in `courses/chemistry/DECISIONS.md` (one pointer at line 160, one log entry ending line 462) and in this record's section 1 draft. `make_chem_u06_study_guide.py` describes the study guide only, not the test. The roadmap `measured` line now agrees with Assessment shape. NOT done (the Secretary has no shell): `scripts/validate_*.py` and the U6 roadmap rebuild with a one-page check. The main session runs those and confirms here. |
 
 ---
 
