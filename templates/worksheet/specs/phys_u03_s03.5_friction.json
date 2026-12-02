@@ -1,0 +1,694 @@
+{
+ "$comment": "Physics 3.5 practice set, Friction: 7 problems, modelled on the 3.4 set. One-time build override: RAMP['physics'] = 2/3/1/1 in memory for 7 items (see build script). Tier tags hidden (tierTags: false). No graph item (waived by Matt for these sets). Coefficients in 6 and 7 from the deck table (OpenStax College Physics 2e, Table 5.1). Descriptor 'Friction' (3.5 has no short-title row).",
+ "course": "physics",
+ "unit": 3,
+ "sections": [
+  "3.5"
+ ],
+ "docType": "Practice_Set",
+ "timeTargetMin": "30–40",
+ "equationLabel": "EQUATIONS YOU MAY USE",
+ "pagesPerSection": 1,
+ "equationStyle": "inline",
+ "equationColumns": 2,
+ "tierTags": false,
+ "keyLayout": "side",
+ "keyFbdIn": 2.6,
+ "keyStepScale": 0.85,
+ "sectionsContent": [
+  {
+   "code": "3.5",
+   "title": "Friction",
+   "compactTop": true,
+   "priorKnowledge": {
+    "items": [
+     "∑F = ma (S3.4). On a ramp, gravity splits into a part down the ramp and a part into it (S3.3). v² = v₀² + 2aΔx (S1.2)."
+    ]
+   },
+   "equations": [
+    {
+     "note": "static",
+     "plain": "f_{s} ≤ μ_{s}F_{N}     f_{s,max} = μ_{s}F_{N}"
+    },
+    {
+     "note": "kinetic",
+     "plain": "f_{k} ≈ μ_{k}F_{N}"
+    },
+    {
+     "note": "second law",
+     "plain": "∑F = ma     F_{g} = mg     g = 9.8 m/s²"
+    },
+    {
+     "note": "ramp",
+     "plain": "down the ramp: mg sin θ     F_{N} = mg cos θ"
+    }
+   ],
+   "directions": "Draw a free-body diagram, then solve. Forward, up and down the hill are positive. Answers need units and directions.",
+   "questions": [
+    {
+     "tier": "warm-up",
+     "points": 2,
+     "calculation": true,
+     "selfCheck": "[  245 N up  ·  73.5 N backward  ]",
+     "prompt": "Marcus shoves a 25.0 kg box of books across the classroom floor and lets go. The coefficient of kinetic friction is 0.30. As the box slides, find the normal force and the kinetic friction on it.",
+     "solution": "Up is positive. FN = mg = 25.0 × 9.8 = 245 N up. fk = μkFN = 0.30 × 245 = 73.5 N backward, opposite the slide.",
+     "finalAnswer": "FN = 245 N up; fk = 73.5 N backward",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "f_{k} = 73.5 N",
+          "dir": "left",
+          "mag": 73.5
+         },
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 45
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 45
+         }
+        ],
+        "surface": true
+       }
+      ],
+      "arrowPx": 150,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "row": [
+        "level floor: F_{N} = mg = (25.0 kg)(9.8 m/s^{2})"
+       ]
+      },
+      {
+       "answer": [
+        "F_{N} ="
+       ],
+       "value": "245 N up"
+      },
+      {
+       "row": [
+        "f_{k} = μ_{k}F_{N} = (0.30)(245 N)"
+       ]
+      },
+      {
+       "answer": [
+        "f_{k} ="
+       ],
+       "value": "73.5 N backward"
+      },
+      {
+       "say": "No arrow for the shove: his hands are off the box. F_{N}, F_{g} not to scale.",
+       "ink": "arrow"
+      }
+     ]
+    },
+    {
+     "tier": "warm-up",
+     "points": 2,
+     "calculation": true,
+     "selfCheck": "[  110 N backward  ·  0.321  ]",
+     "prompt": "Dev pushes a 35.0 kg recycling bin down the driveway at constant velocity with 110 N forward. Find the kinetic friction on the bin and the coefficient of kinetic friction.",
+     "solution": "Constant velocity means a = 0, so ∑F = 0 and fk = 110 N backward. FN = mg = 35.0 × 9.8 = 343 N. μk = fk/FN = 110/343 = 0.321, no units.",
+     "finalAnswer": "fk = 110 N backward; μk = 0.321 (no units)",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "110 N",
+          "dir": "right",
+          "mag": 110
+         },
+         {
+          "label": "f_{k}",
+          "dir": "left",
+          "mag": 110
+         },
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 60
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 60
+         }
+        ],
+        "surface": true
+       }
+      ],
+      "arrowPx": 150,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "answer": [
+        "constant velocity, ∑F = 0: f_{k} ="
+       ],
+       "value": "110 N backward"
+      },
+      {
+       "row": [
+        "F_{N} = mg = (35.0 kg)(9.8 m/s^{2}) = 343 N"
+       ]
+      },
+      {
+       "row": [
+        "μ_{k} =",
+        {
+         "frac": [
+          "f_{k}",
+          "F_{N}"
+         ]
+        },
+        "=",
+        {
+         "frac": [
+          "110 N",
+          "343 N"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "μ_{k} ="
+       ],
+       "value": "0.321"
+      },
+      {
+       "say": "N ÷ N cancels: μ has no units. F_{N}, F_{g} not to scale.",
+       "ink": "arrow"
+      }
+     ]
+    },
+    {
+     "tier": "practice",
+     "points": 3,
+     "calculation": true,
+     "selfCheck": "[  150 N backward  ·  1.86 m/s² forward  ]",
+     "prompt": "Ava is moving her 50.0 kg dresser. Its coefficients of friction with the floor are 0.40 (static) and 0.30 (kinetic).",
+     "parts": [
+      "a.  She pushes with 150 N forward. Does it move? How big is the friction force?",
+      "b.  Her brother helps, and together they push 240 N forward. Does it slide? If so, find its acceleration."
+     ],
+     "solution": "Forward is positive. FN = 50.0 × 9.8 = 490 N. fs,max = 0.40 × 490 = 196 N.\na. 150 N < 196 N, so it stays put. Static friction matches the push: fs = 150 N backward (not 196 N).\nb. 240 N > 196 N, so it slides. fk = 0.30 × 490 = 147 N. ∑F = 240 − 147 = 93.0 N forward. a = 93.0/50.0 = 1.86 m/s² forward.",
+     "finalAnswer": "a. No; fs = 150 N backward. b. Yes; a = 1.86 m/s² forward.",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "240 N",
+          "dir": "right",
+          "mag": 240
+         },
+         {
+          "label": "f_{k} = 147 N",
+          "dir": "left",
+          "mag": 147
+         },
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 120
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 120
+         }
+        ],
+        "surface": true,
+        "caption": "b. sliding"
+       }
+      ],
+      "arrowPx": 150,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "row": [
+        "F_{N} = mg = (50.0 kg)(9.8 m/s^{2}) = 490 N"
+       ]
+      },
+      {
+       "row": [
+        "f_{s,max} = μ_{s}F_{N} = (0.40)(490 N) = 196 N"
+       ]
+      },
+      {
+       "answer": [
+        "a. 150 N < 196 N, stays put: f_{s} ="
+       ],
+       "value": "150 N backward"
+      },
+      {
+       "row": [
+        "b. 240 N > 196 N, slides: f_{k} = (0.30)(490 N) = 147 N"
+       ]
+      },
+      {
+       "row": [
+        "∑F = 240 N − 147 N = 93.0 N"
+       ]
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "93.0 N",
+          "50.0 kg"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "1.86 m/s^{2} forward"
+      },
+      {
+       "say": "In a, f_{s} matches the push; 196 N is its maximum.",
+       "ink": "arrow"
+      }
+     ]
+    },
+    {
+     "tier": "practice",
+     "points": 3,
+     "calculation": true,
+     "selfCheck": "[  62.9 N forward  ]",
+     "prompt": "Leo pulls a 16.0 kg cooler across the deck by a level handle. The coefficient of kinetic friction is 0.35. How hard must he pull to speed it up at 0.500 m/s²?",
+     "solution": "Forward is positive. FN = 16.0 × 9.8 = 156.8 N. fk = 0.35 × 156.8 = 54.9 N backward. ∑F = ma = 16.0 × 0.500 = 8.00 N. F − 54.9 = 8.00, so F = 62.9 N forward.",
+     "finalAnswer": "62.9 N forward",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "F",
+          "dir": "right",
+          "mag": 62.9
+         },
+         {
+          "label": "f_{k} = 54.9 N",
+          "dir": "left",
+          "mag": 54.9
+         },
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 35
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 35
+         }
+        ],
+        "surface": true
+       }
+      ],
+      "arrowPx": 150,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "row": [
+        "forward = +"
+       ]
+      },
+      {
+       "row": [
+        "F_{N} = (16.0 kg)(9.8 m/s^{2}) = 156.8 N"
+       ]
+      },
+      {
+       "row": [
+        "f_{k} = (0.35)(156.8 N) = 54.9 N"
+       ]
+      },
+      {
+       "row": [
+        "∑F = ma = (16.0 kg)(0.500 m/s^{2}) = 8.00 N"
+       ]
+      },
+      {
+       "row": [
+        "F − 54.9 N = 8.00 N"
+       ]
+      },
+      {
+       "answer": [
+        "F ="
+       ],
+       "value": "62.9 N forward"
+      },
+      {
+       "say": "Most of the pull cancels friction. F_{N}, F_{g} not to scale.",
+       "ink": "arrow"
+      }
+     ]
+    },
+    {
+     "tier": "practice",
+     "points": 3,
+     "calculation": true,
+     "selfCheck": "[  156 N  ·  39.0 N  ·  1.51 m/s² forward  ]",
+     "prompt": "Sofia drags her 20.0 kg hockey bag across the floor, pulling its strap with 80.0 N at 30.0° above the horizontal. The coefficient of kinetic friction is 0.25.",
+     "parts": [
+      "a.  Find the normal force and the kinetic friction on the bag.",
+      "b.  Find the bag's acceleration."
+     ],
+     "solution": "Forward and up are positive. Fx = 80.0 cos 30.0° = 69.3 N; Fy = 80.0 sin 30.0° = 40.0 N. mg = 196 N.\na. FN + 40.0 − 196 = 0, so FN = 156 N up. fk = 0.25 × 156 = 39.0 N backward.\nb. ∑F = 69.3 − 39.0 = 30.3 N forward. a = 30.3/20.0 = 1.51 m/s² forward.",
+     "finalAnswer": "a. FN = 156 N up; fk = 39.0 N backward. b. 1.51 m/s² forward.",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "80.0 N",
+          "dir": 30,
+          "mag": 80.0
+         },
+         {
+          "label": "f_{k} = 39.0 N",
+          "dir": "left",
+          "mag": 39.0
+         },
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 47.755102040816325
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 60.0
+         }
+        ],
+        "surface": true
+       }
+      ],
+      "arrowPx": 170,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "row": [
+        "forward = +, up = +"
+       ]
+      },
+      {
+       "row": [
+        "F_{x} = (80.0 N) cos 30.0° = 69.3 N"
+       ]
+      },
+      {
+       "row": [
+        "F_{y} = (80.0 N) sin 30.0° = 40.0 N"
+       ]
+      },
+      {
+       "row": [
+        "a. F_{N} = mg − F_{y} = 196 N − 40.0 N"
+       ]
+      },
+      {
+       "answer": [
+        "F_{N} ="
+       ],
+       "value": "156 N up"
+      },
+      {
+       "answer": [
+        "f_{k} = (0.25)(156 N) ="
+       ],
+       "value": "39.0 N backward"
+      },
+      {
+       "row": [
+        "b. ∑F = 69.3 N − 39.0 N = 30.3 N"
+       ]
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "30.3 N",
+          "20.0 kg"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "1.51 m/s^{2} forward"
+      },
+      {
+       "say": "The strap lifts, so F_{N} < mg and friction drops. F_{N}, F_{g} not to scale.",
+       "ink": "arrow"
+      }
+     ]
+    },
+    {
+     "tier": "challenge",
+     "points": 4,
+     "calculation": true,
+     "selfCheck": "[  slides  ·  0.737 m/s²  ]",
+     "prompt": "Maya sits at rest on her waxed wooden toboggan on a wet-snow hill tilted 10.0° above the horizontal. She and the toboggan are 40.0 kg. Waxed wood on wet snow has coefficients 0.14 (static) and 0.10 (kinetic).",
+     "parts": [
+      "a.  Will she slide without a push? Compare mg sin 10.0° with the maximum static friction.",
+      "b.  Find her acceleration down the hill."
+     ],
+     "solution": "Down the hill is positive. mg = 392 N. mg sin 10.0° = 68.1 N; FN = mg cos 10.0° = 386 N.\na. fs,max = 0.14 × 386 = 54.0 N. 68.1 N > 54.0 N, so yes, she slides.\nb. fk = 0.10 × 386 = 38.6 N up the hill. ∑F = 68.1 − 38.6 = 29.5 N down the hill. a = 29.5/40.0 = 0.737 m/s² down the hill.",
+     "finalAnswer": "a. Yes: 68.1 N > 54.0 N. b. 0.737 m/s² down the hill.",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "F_{N}",
+          "dir": 100,
+          "mag": 100
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 100
+         },
+         {
+          "label": "f_{k}",
+          "dir": 10,
+          "mag": 55
+         }
+        ],
+        "tiltDeg": 10,
+        "surface": true
+       }
+      ],
+      "arrowPx": 100,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "row": [
+        "down the hill = +, mg = (40.0 kg)(9.8 m/s^{2}) = 392 N"
+       ]
+      },
+      {
+       "row": [
+        "mg sin 10.0° = 68.1 N"
+       ]
+      },
+      {
+       "row": [
+        "F_{N} = mg cos 10.0° = 386 N"
+       ]
+      },
+      {
+       "row": [
+        "a. f_{s,max} = (0.14)(386 N) = 54.0 N"
+       ]
+      },
+      {
+       "answer": [
+        "a.  68.1 N > 54.0 N:"
+       ],
+       "value": "yes, she slides"
+      },
+      {
+       "row": [
+        "b. f_{k} = (0.10)(386 N) = 38.6 N"
+       ]
+      },
+      {
+       "row": [
+        "∑F = 68.1 N − 38.6 N = 29.5 N"
+       ]
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "29.5 N",
+          "40.0 kg"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "0.737 m/s^{2} down the hill"
+      },
+      {
+       "say": "Friction points up the hill. f_{k} drawn longer than scale.",
+       "ink": "arrow"
+      }
+     ]
+    },
+    {
+     "tier": "multi-topic",
+     "points": 5,
+     "calculation": true,
+     "prompt": "A 1200 kg car is going 25.0 m/s on a concrete road when a deer steps out. The driver brakes hard and the tires skid. Rubber on concrete has a coefficient of kinetic friction of 0.70 when dry and 0.50 when wet.",
+     "parts": [
+      "a.  On a dry road, find the friction force and the car's acceleration.",
+      "b.  Find the acceleration on a wet road.",
+      "c.  How far does the car skid before stopping on each road?"
+     ],
+     "solution": "Forward is positive. FN = mg = 1200 × 9.8 = 11,760 N.\na. fk = 0.70 × 11,760 = 8230 N backward. a = −8230/1200 = −6.86 m/s², so 6.86 m/s² backward.\nb. fk = 0.50 × 11,760 = 5880 N. a = −5880/1200 = −4.90 m/s², so 4.90 m/s² backward.\nc. v² = v₀² + 2aΔx with v = 0: Δx = v₀²/(2a). Dry: 25.0²/(2 × 6.86) = 45.6 m. Wet: 25.0²/(2 × 4.90) = 63.8 m.",
+     "finalAnswer": "a. 8230 N backward; 6.86 m/s² backward. b. 4.90 m/s² backward. c. Dry 45.6 m; wet 63.8 m.",
+     "keyImage": {
+      "scene": "fbd",
+      "panels": [
+       {
+        "forces": [
+         {
+          "label": "f_{k} = 8230 N",
+          "dir": "left",
+          "mag": 8232.0
+         },
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 4116.0
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 4116.0
+         }
+        ],
+        "surface": true,
+        "caption": "a. dry road"
+       }
+      ],
+      "arrowPx": 150,
+      "labelPad": 24
+     },
+     "steps": [
+      {
+       "row": [
+        "forward = +"
+       ]
+      },
+      {
+       "row": [
+        "F_{N} = mg = (1200 kg)(9.8 m/s^{2}) = 11,760 N"
+       ]
+      },
+      {
+       "answer": [
+        "a. f_{k} = (0.70)(11,760 N) ="
+       ],
+       "value": "8230 N backward"
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "−8230 N",
+          "1200 kg"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "6.86 m/s^{2} backward"
+      },
+      {
+       "row": [
+        "b. f_{k} = (0.50)(11,760 N) = 5880 N"
+       ]
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "−5880 N",
+          "1200 kg"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "4.90 m/s^{2} backward"
+      },
+      {
+       "row": [
+        "c. v^{2} = v_{0}^{2} + 2aΔx with v = 0"
+       ]
+      },
+      {
+       "answer": [
+        "dry: Δx = (25.0 m/s)^{2} ÷ (2 × 6.86 m/s^{2}) ="
+       ],
+       "value": "45.6 m"
+      },
+      {
+       "answer": [
+        "wet: Δx = (25.0 m/s)^{2} ÷ (2 × 4.90 m/s^{2}) ="
+       ],
+       "value": "63.8 m"
+      },
+      {
+       "say": "Mass cancels: a = μ_{k}g. F_{N}, F_{g} not to scale.",
+       "ink": "arrow"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
