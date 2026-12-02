@@ -19,7 +19,7 @@
 #   - keys: no tier tags; problems 5 and 6 get the pencil scene sketch above the FBD and steps
 #     (standards/ANSWER_KEYS.md section 6), problem 7 (the ramp) does not; FBD beside the steps
 #     ("keyLayout": "side"); footer "U03 · KEY A"
-#   - keys: the digit 2 (superscript too) and the colon are drawn in the key face's own fallback,
+#   - keys: the digits 2, 9 and 6 (superscripts too), the colon and the semicolon are drawn in the key face's own fallback,
 #     typography.keyHandwriting's "Fallback for any missing glyph: Patrick Hand", because in the
 #     hand face a 2 reads as "a" and a colon as a heavy dot (standards/ANSWER_KEYS.md section 7:
 #     an ambiguous character falls back to the face's fallback named in the token)
@@ -192,9 +192,9 @@ UNIT = f"U{int(spec['unit']):02d}"
 
 # ANSWER_KEYS.md section 7: an ambiguous character falls back to the face's fallback named in the
 # token (typography.keyHandwriting: Patrick Hand). key_ink already draws any character the hand face
-# lacks in that fallback; dropping 2 and the colon from the hand face's character map sends them
+# lacks in that fallback; dropping 2, 9, 6, the colon and the semicolon from the hand face's character map sends them
 # there too, and their hand-drawn alternates go with them.
-FALLBACK = "2:"
+FALLBACK = "2:9;6"
 _init = key_ink.Page.__init__
 def _page_init(self, *a, **kw):
     _init(self, *a, **kw)
