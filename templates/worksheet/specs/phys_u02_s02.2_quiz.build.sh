@@ -9,7 +9,7 @@
 #   - 16 points: three angle-restating questions at 2, two vector problems at 5
 #   - keys: full-size hand, short rows merged, cards may break at a seam, and every boxed direction
 #     is followed by a "same direction:" line (standards/ANSWER_KEYS.md section 10, SHULL-CHG-0046)
-# Names follow standards/NAMING.md: "2.2 Quiz A", "2.2 Quiz A Key" (2.2 has no short title).
+# Names follow standards/NAMING.md: "P2.2 Quiz A", "P2.2 Quiz A Key" (2.2 has no short title).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
@@ -19,8 +19,8 @@ python3 -I "$HERE/phys_u02_s02.2_quiz.verify.py"
 
 for VER in A B; do
 SPEC="$HERE/phys_u02_s02.2_quiz_${VER,,}.json"
-STU="$OUT/2.2 Quiz $VER.docx"
-KEY="$OUT/2.2 Quiz $VER Key.docx"
+STU="$OUT/P2.2 Quiz $VER.docx"
+KEY="$OUT/P2.2 Quiz $VER Key.docx"
 echo "===== Version $VER"
 cd "$REPO/templates/worksheet"
 python3 "$REPO/templates/quiz/build_quiz_docx.py" "$SPEC" "$STU"
@@ -111,9 +111,9 @@ soffice --headless --convert-to pdf "$STU" "$KEY" --outdir "$OUT"
 
 cd "$REPO"
 python3 scripts/audit_worksheet.py "$STU" "$SPEC"
-python3 scripts/audit_fonts.py "$OUT/2.2 Quiz $VER.pdf"
-python3 scripts/audit_fonts.py "$OUT/2.2 Quiz $VER Key.pdf"
-python3 scripts/audit_print_ink.py "$OUT/2.2 Quiz $VER.pdf"
-python3 scripts/audit_print_ink.py "$OUT/2.2 Quiz $VER Key.pdf"
+python3 scripts/audit_fonts.py "$OUT/P2.2 Quiz $VER.pdf"
+python3 scripts/audit_fonts.py "$OUT/P2.2 Quiz $VER Key.pdf"
+python3 scripts/audit_print_ink.py "$OUT/P2.2 Quiz $VER.pdf"
+python3 scripts/audit_print_ink.py "$OUT/P2.2 Quiz $VER Key.pdf"
 done
 echo "Builds and audits finished. Next: rasterize and inspect each page visually."

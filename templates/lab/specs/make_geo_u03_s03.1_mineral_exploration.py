@@ -112,7 +112,7 @@ GUIDE = """
 
 
 def student():
-    h = head("SHULL_Lab_TEMPLATE_MASTER.html", "3.1 Lab - Mineral Exploration")
+    h = head("SHULL_Lab_TEMPLATE_MASTER.html", "G3.1 Lab - Mineral Exploration")
     body = f"""{EXTRA_CSS}
 </head>
 <body class="geo">
@@ -167,7 +167,7 @@ mineral trays, test the samples, and find the property each mineral is best know
 
 
 def key():
-    h = head("SHULL_Lab_TEMPLATE_TEACHER_KEY.html", "3.1 Lab Key - Mineral Exploration")
+    h = head("SHULL_Lab_TEMPLATE_TEACHER_KEY.html", "G3.1 Lab Key - Mineral Exploration")
     body = f"""{EXTRA_CSS}
 </head>
 <body class="geo key">
@@ -225,8 +225,8 @@ Cleanup and tray check: 5 min.</p>
     return h + body
 
 
-for name, fn in (("3.1 Lab - Mineral Exploration.html", student),
-                 ("3.1 Lab Key - Mineral Exploration.html", key)):
+for name, fn in (("G3.1 Lab - Mineral Exploration.html", student),
+                 ("G3.1 Lab Key - Mineral Exploration.html", key)):
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
         f.write(fn())
 print("ok")

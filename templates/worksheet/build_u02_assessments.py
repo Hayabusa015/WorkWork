@@ -990,17 +990,17 @@ def main():
             assert z in MASS, z
     for ver in VERSIONS:
         for key in (False, True):
-            name = document_name("Quiz", ["2.3", "2.4"], 2, version=ver, key=key)
+            name = document_name("Quiz", ["2.3", "2.4"], 2, version=ver, key=key, course="chemistry")
             build_quiz(os.path.join(outdir, name), ver, key)
             print("wrote", name)
     tmp = os.path.join(outdir, ".dots"); os.makedirs(tmp, exist_ok=True)
     for key in (False, True):
-        name = document_name("Practice_Set", ["2.5"], 2, key=key)
+        name = document_name("Practice_Set", ["2.5"], 2, key=key, course="chemistry")
         build_spectra(os.path.join(outdir, name), key, tmp)
         print("wrote", name)
     check_study_guide()
     for key in (False, True):
-        name = document_name("Study_Guide", ["2.1", "2.2", "2.3", "2.4", "2.5"], 2, key=key)
+        name = document_name("Study_Guide", ["2.1", "2.2", "2.3", "2.4", "2.5"], 2, key=key, course="chemistry")
         build_study_guide(os.path.join(outdir, name), key)
         print("wrote", name)
 

@@ -51,11 +51,11 @@ hand-typed hexes permitted in this directory and `validate_tokens.py` must allow
 1. Copy the two HTML files and rename them to the `standards/NAMING.md` grammar:
 
    ```
-   1.4 Lab - Isotope Beans.html
-   1.4 Lab Key - Isotope Beans.html
+   C1.3 Lab - Isotope Beans.html
+   C1.3 Lab Key - Isotope Beans.html
    ```
 
-   *Names follow SHULL-CHG-0024: section-led, no course prefix. The course is the folder.*
+   *Names follow `standards/NAMING.md` §2: the course letter, then the section code (SHULL-CHG-0148).*
 
 2. Set the course class on `<body>`: `chem`, `phys`, or `geo`.
 
@@ -65,7 +65,7 @@ hand-typed hexes permitted in this directory and `validate_tokens.py` must allow
 4. Render:
 
    ```
-   python3 templates/lab/build_lab.py "1.4 Lab - Isotope Beans.html"
+   python3 templates/lab/build_lab.py "C1.3 Lab - Isotope Beans.html"
    ```
 
    It writes the PDF, lists any token you missed, and reports the page count. Pass an expected page

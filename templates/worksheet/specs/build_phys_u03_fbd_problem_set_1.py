@@ -8,8 +8,8 @@ sys.path.insert(0, WS); sys.path.insert(0, os.path.join(REPO, "templates"))
 from _shull_name import document_name
 SPEC = os.path.join(WS, "specs", "phys_u03_fbd_problem_set_1.json")
 OUT = os.path.join(REPO, "output", "physics", "u03")
-stu = os.path.join(OUT, document_name("Practice_Set", ["3.2", "x"], 3, descriptor="Free-Body Diagrams"))
-key = os.path.join(OUT, document_name("Practice_Set", ["3.2", "x"], 3, descriptor="Free-Body Diagrams", key=True))
+stu = os.path.join(OUT, document_name("Practice_Set", ["3.2", "x"], 3, descriptor="Free-Body Diagrams", course="physics"))
+key = os.path.join(OUT, document_name("Practice_Set", ["3.2", "x"], 3, descriptor="Free-Body Diagrams", key=True, course="physics"))
 
 import build_worksheet_docx as b
 b.RAMP["physics"] = {"warm-up": 3, "practice": 4, "challenge": 4, "multi-topic": 1}

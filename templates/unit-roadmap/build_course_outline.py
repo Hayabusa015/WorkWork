@@ -93,7 +93,7 @@ def main():
     page, n_units, n_sections = render(course)
     out = REPO / "output" / course / "reference"
     out.mkdir(parents=True, exist_ok=True)
-    name = document_name("Reference", [], None, topic=TOPIC, scope="course")
+    name = document_name("Reference", [], None, topic=TOPIC, scope="course", course=course)
     html_path = out / name.replace(".pdf", ".html")
     html_path.write_text(page)
 

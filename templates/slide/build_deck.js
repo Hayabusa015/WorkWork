@@ -77,7 +77,7 @@ const UNIT = `U${pad(spec.unit)}`;
 const SECT = `S${pad(spec.section.split(".")[0])}.${spec.section.split(".")[1]}`;
 const { documentName, shortTitle } = require("../shull_name.cjs");
 const sectionTopic = shortTitle(fs.readFileSync(DECISIONS, "utf8"), spec.section);
-const OUT = process.argv[3] || documentName({ type: "Slides", sections: [spec.section], unit: spec.unit,
+const OUT = process.argv[3] || documentName({ course: spec.course, type: "Slides", sections: [spec.section], unit: spec.unit,
   topic: sectionTopic, extension: "pptx" });
 
 const EYEBROW = `UNIT ${pad(spec.unit)}  •  ${spec.course.toUpperCase()}`;

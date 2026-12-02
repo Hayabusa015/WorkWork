@@ -1,7 +1,7 @@
 # CHEMISTRY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -156,6 +156,9 @@ calculation just to make it cumulative.
 
 **Exception — U3 only:** U3 ends with one quiz in the Quizzes shape above, not a unit test. Every
 other unit keeps the two-day test. See the 2026-10-26 decision-log entry.
+
+**Exception — U6 only:** Day 2 is a naming test instead of calculation problems; Day 1 is
+unchanged. Every other unit keeps the two-day test. See the 2026-12-01 decision-log entry.
 
 Brief durable-skill recall may appear on quizzes and the conceptual test; the computational
 test stays focused on the current unit. No curve. No retakes. Study guides align to concepts
@@ -443,6 +446,20 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-01 — U6: Day 2 of the unit test is a naming test
+U6 Chemical Nomenclature keeps the two-day unit test. Day 1 is unchanged: ~25 conceptual multiple
+choice, versions A–D. Day 2 is a naming test instead of free-response calculation problems: 25
+formulas to name and 25 names to write as formulas, 50 items. Each side mixes molecular, acid,
+fixed-charge ionic, variable-charge metal (Roman numeral) and polyatomic-ion items; the count per
+type is not set. The study-guide rule in "Assessment shape" still holds, so the test uses a
+different compound set from the U6 study guide. This is a U6-only exception; every other unit keeps
+the two-day test. Decided by Matt: asking for the U6 study guide on 2026-11-29, he wrote "This is
+also how I want the test for this unit to be formatted once we get there."; asked whether that
+replaces both test days or only Day 2, he answered on 2026-12-01 "Only replace Day 2, keep the
+multiple choice day".
+Supersedes: Assessment shape, "Unit tests — two days", Day 2, as applied to U6.
+Status: CONFIRMED · SHULL-CHG-0147
 
 ### 2026-11-30 — Study guides: answer space on the sheet
 Chemistry study guides follow the all-course **Study guides** line in `standards/QA_GATE.md`

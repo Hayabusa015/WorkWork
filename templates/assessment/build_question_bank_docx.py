@@ -213,7 +213,8 @@ def main():
     pal = Palette(course)
     out = args[1] if len(args) > 1 else document_name(
         spec["docType"], spec["sections"], spec["unit"], key=is_key,
-        unit_title=short_title(course, f"U{spec['unit']}"), descriptor=spec.get("descriptor"))
+        unit_title=short_title(course, f"U{spec['unit']}"), descriptor=spec.get("descriptor"),
+        course=course)
 
     doc = Document()
     s = page_setup(doc)

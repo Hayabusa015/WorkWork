@@ -1,13 +1,9 @@
 """The SHULL filename grammar, in one place for the Python builders.
 
-Rule: standards/NAMING.md §2 (SHULL-CHG-0024, short topics SHULL-CHG-0041). The JS builders and the app use
-templates/shull_name.cjs, which implements the same grammar; both are pinned to
-the same examples by their tests.
-
-    1.2 Practice Set - Balancing.docx                  one section, short title
-    1.2 Quiz A Key - Balancing.docx                    version letter, key
-    Unit 1 Guided Notes - 1D Motion.docx               more than one section
-    Reference - Polyatomic Ions.pdf                    course-level, whole year (SHULL-CHG-0069)
+Rule and worked examples: standards/NAMING.md §2 (SHULL-CHG-0024, short topics SHULL-CHG-0041,
+course-level SHULL-CHG-0069, course letter SHULL-CHG-0148). The JS builders and the app use
+templates/shull_name.cjs, which implements the same grammar; both are pinned to the same
+examples by their tests, and both pin the same COURSE_LETTER map.
 """
 import os, re
 
@@ -21,6 +17,21 @@ def clean(text):
 
 
 MAX_TOPIC = 20
+
+# The course prefix (SHULL-CHG-0148). Kept equal to COURSE_LETTER in shull_name.cjs by the tests.
+COURSE_LETTER = {"chemistry": "C", "physics": "P", "geology": "G"}
+_COURSE_ALIASES = {"chem": "chemistry", "phys": "physics", "geo": "geology"}
+
+
+def course_letter(course):
+    """The one-letter prefix for a course. Accepts the course folder name (chemistry, physics,
+    geology) or the short form the repo uses (chem/CHEM, phys/PHYS, geo/GEO); raises otherwise."""
+    key = str(course or "").strip().lower()
+    key = _COURSE_ALIASES.get(key, key)
+    if key not in COURSE_LETTER:
+        raise ValueError(f"unknown course {course!r}: expected chemistry, physics or geology "
+                         "(or chem, phys, geo)")
+    return COURSE_LETTER[key]
 
 
 def short_title(course, key):
@@ -61,10 +72,11 @@ def reference_titles(course):
 
 
 def document_name(type_, sections, unit, topic=None, unit_title=None,
-                  version=None, key=False, ext="docx", descriptor=None, scope=None):
-    """`type_` may use underscores ("Practice_Set"); the name uses spaces.
-    scope="course" is a whole-year document: Reference only, no code and no course word, because
-    the folder ([Course]/Reference/) carries the course (SHULL-CHG-0069, SHULL-CHG-0024)."""
+                  version=None, key=False, ext="docx", descriptor=None, scope=None, *, course):
+    """`course` is required (keyword-only) and gives the one-letter prefix (SHULL-CHG-0148).
+    `type_` may use underscores ("Practice_Set"); the name uses spaces.
+    scope="course" is a whole-year document: Reference only, no code (SHULL-CHG-0069)."""
+    letter = course_letter(course)
     if scope == "course":
         if str(type_) != "Reference":
             raise ValueError(f"course-level names are for Reference only, not {type_!r}")
@@ -77,7 +89,7 @@ def document_name(type_, sections, unit, topic=None, unit_title=None,
         if len(tail) > MAX_TOPIC:
             raise ValueError(f"topic {tail!r} is {len(tail)} characters; the limit is {MAX_TOPIC}. "
                              "Use the short title from the course decisions file.")
-        return f"Reference - {tail}.pdf"
+        return f"{letter} Reference - {tail}.pdf"
     label = str(type_).replace("_", " ")
     if version:
         label += f" {version}"
@@ -85,9 +97,9 @@ def document_name(type_, sections, unit, topic=None, unit_title=None,
         label += " Key"
     sections = [str(s) for s in sections]
     if len(sections) == 1:
-        head, tail = sections[0], topic
+        head, tail = f"{letter}{sections[0]}", topic
     else:
-        head, tail = f"Unit {int(unit)}", unit_title
+        head, tail = f"{letter} Unit {int(unit)}", unit_title
     name = f"{head} {label}"
     if tail:
         tail = clean(tail)

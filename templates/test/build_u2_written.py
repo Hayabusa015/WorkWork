@@ -218,7 +218,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for L in D.VERS:
             for key in (False, True):
-                p = os.path.join(outdir, document_name("Test", ["2.1", "2.2", "2.3"], 2, version=L, key=key, descriptor="Day 2 Written"))
+                p = os.path.join(outdir, document_name("Test", ["2.1", "2.2", "2.3"], 2, version=L, key=key, descriptor="Day 2 Written", course="physics"))
                 (worked_key(L, p, tmp) if key else student(L, p))
                 n = Q.pages(p)
                 limit = 3 if key else 2

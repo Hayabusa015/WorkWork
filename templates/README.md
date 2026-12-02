@@ -14,7 +14,8 @@ detail lives there, not here.
 | `unit-roadmap/` | One-page Unit Roadmap at the front of each unit's binder section (PDF) | `unit-roadmap/README.md` |
 
 `_shull_docx.py`, `_shull_name.py` and `shull_name.cjs` are shared helpers: document furniture and
-the filename rule from `standards/NAMING.md`.
+the filename rule from `standards/NAMING.md` (the naming helpers take the course and derive the
+letter prefix).
 
 Colours reach a template only through a file generated from `brand/tokens.json`
 (`slide/tokens.generated.js`, `lab/shull-lab-tokens.css`, and the builders' own token reads).

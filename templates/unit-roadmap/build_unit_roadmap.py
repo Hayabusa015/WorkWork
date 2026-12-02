@@ -175,7 +175,8 @@ def main():
     page, course, unit, title = render(spec)
     out = REPO / "output" / course / f"u{unit:02d}"
     out.mkdir(parents=True, exist_ok=True)
-    name = document_name("Roadmap", ["a", "b"], unit, unit_title=short_title(course, f"U{unit}"), ext="pdf")
+    name = document_name("Roadmap", ["a", "b"], unit, unit_title=short_title(course, f"U{unit}"), ext="pdf",
+                         course=course)
     html_path = out / name.replace(".pdf", ".html")
     html_path.write_text(page)
 

@@ -1,0 +1,339 @@
+{
+ "course": "chemistry",
+ "unit": 6,
+ "sections": [
+  "6.1",
+  "6.2",
+  "6.3",
+  "6.4"
+ ],
+ "docType": "Study_Guide",
+ "docLabel": "STUDY GUIDE",
+ "pagesPerSection": 2,
+ "sectionsContent": [
+  {
+   "code": "6.1",
+   "coversSections": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4"
+   ],
+   "chip": "U06 / S6.1–S6.4",
+   "title": "Unit 6 Study Guide",
+   "conceptLabel": "HOW TO USE THIS",
+   "concept": {
+    "summary": "Decide the type first: an acid is H plus an anion in water (aq); ionic is a cation and an anion; molecular is two nonmetals. Then use that type's rule. Use your reference packet for polyatomic ions and metals with more than one charge.",
+    "keyIdeas": []
+   },
+   "directions": "Part A: write the name of each compound. Part B, on the back: write the formula for each name. Types are mixed on purpose.",
+   "questions": [],
+   "blocks": [
+    {
+     "kind": "table",
+     "label": "PART A · NAME EACH COMPOUND",
+     "headers": [
+      "#",
+      "Formula",
+      "Name"
+     ],
+     "widths": [
+      0.07,
+      0.36,
+      0.57
+     ],
+     "rows": [
+      [
+       "1",
+       "Na₂S",
+       "sodium sulfide"
+      ],
+      [
+       "2",
+       "SiCl₄",
+       "silicon tetrachloride"
+      ],
+      [
+       "3",
+       "HCl(aq)",
+       "hydrochloric acid"
+      ],
+      [
+       "4",
+       "CuCl",
+       "copper(I) chloride"
+      ],
+      [
+       "5",
+       "KMnO₄",
+       "potassium permanganate"
+      ],
+      [
+       "6",
+       "ClF₃",
+       "chlorine trifluoride"
+      ],
+      [
+       "7",
+       "Ca₃N₂",
+       "calcium nitride"
+      ],
+      [
+       "8",
+       "Fe(NO₃)₃",
+       "iron(III) nitrate"
+      ],
+      [
+       "9",
+       "HNO₃(aq)",
+       "nitric acid"
+      ],
+      [
+       "10",
+       "SnCl₂",
+       "tin(II) chloride"
+      ],
+      [
+       "11",
+       "SeO₂",
+       "selenium dioxide"
+      ],
+      [
+       "12",
+       "(NH₄)₂CO₃",
+       "ammonium carbonate"
+      ],
+      [
+       "13",
+       "AlBr₃",
+       "aluminum bromide"
+      ],
+      [
+       "14",
+       "NiCl₂",
+       "nickel(II) chloride"
+      ],
+      [
+       "15",
+       "HClO₂(aq)",
+       "chlorous acid"
+      ],
+      [
+       "16",
+       "S₂F₁₀",
+       "disulfur decafluoride"
+      ],
+      [
+       "17",
+       "Mg₃(PO₄)₂",
+       "magnesium phosphate"
+      ],
+      [
+       "18",
+       "ZnO",
+       "zinc oxide"
+      ],
+      [
+       "19",
+       "CoO",
+       "cobalt(II) oxide"
+      ],
+      [
+       "20",
+       "IF₇",
+       "iodine heptafluoride"
+      ],
+      [
+       "21",
+       "Al₂(SO₄)₃",
+       "aluminum sulfate"
+      ],
+      [
+       "22",
+       "AgCl",
+       "silver chloride"
+      ],
+      [
+       "23",
+       "H₃PO₄(aq)",
+       "phosphoric acid"
+      ],
+      [
+       "24",
+       "MnO₂",
+       "manganese(IV) oxide"
+      ],
+      [
+       "25",
+       "CO",
+       "carbon monoxide"
+      ]
+     ],
+     "rowHeightIn": 0.29,
+     "bodySize": 10.5,
+     "boldFirst": false,
+     "blankCols": [
+      2
+     ],
+     "points": 25
+    },
+    {
+     "kind": "table",
+     "label": "PART B · WRITE EACH FORMULA",
+     "headers": [
+      "#",
+      "Name",
+      "Formula"
+     ],
+     "widths": [
+      0.07,
+      0.36,
+      0.57
+     ],
+     "rows": [
+      [
+       "1",
+       "potassium sulfide",
+       "K₂S"
+      ],
+      [
+       "2",
+       "nitrogen trifluoride",
+       "NF₃"
+      ],
+      [
+       "3",
+       "hydrofluoric acid",
+       "HF(aq)"
+      ],
+      [
+       "4",
+       "iron(II) oxide",
+       "FeO"
+      ],
+      [
+       "5",
+       "calcium carbonate",
+       "CaCO₃"
+      ],
+      [
+       "6",
+       "dinitrogen tetroxide",
+       "N₂O₄"
+      ],
+      [
+       "7",
+       "magnesium iodide",
+       "MgI₂"
+      ],
+      [
+       "8",
+       "copper(II) bromide",
+       "CuBr₂"
+      ],
+      [
+       "9",
+       "sulfuric acid",
+       "H₂SO₄(aq)"
+      ],
+      [
+       "10",
+       "phosphorus pentabromide",
+       "PBr₅"
+      ],
+      [
+       "11",
+       "sodium phosphate",
+       "Na₃PO₄"
+      ],
+      [
+       "12",
+       "aluminum nitride",
+       "AlN"
+      ],
+      [
+       "13",
+       "lead(IV) chloride",
+       "PbCl₄"
+      ],
+      [
+       "14",
+       "nitrous acid",
+       "HNO₂(aq)"
+      ],
+      [
+       "15",
+       "sulfur dichloride",
+       "SCl₂"
+      ],
+      [
+       "16",
+       "ammonium sulfide",
+       "(NH₄)₂S"
+      ],
+      [
+       "17",
+       "barium fluoride",
+       "BaF₂"
+      ],
+      [
+       "18",
+       "tin(IV) oxide",
+       "SnO₂"
+      ],
+      [
+       "19",
+       "diboron trioxide",
+       "B₂O₃"
+      ],
+      [
+       "20",
+       "barium hydroxide",
+       "Ba(OH)₂"
+      ],
+      [
+       "21",
+       "silver sulfide",
+       "Ag₂S"
+      ],
+      [
+       "22",
+       "chromium(III) chloride",
+       "CrCl₃"
+      ],
+      [
+       "23",
+       "acetic acid",
+       "HC₂H₃O₂(aq)"
+      ],
+      [
+       "24",
+       "tetraphosphorus hexoxide",
+       "P₄O₆"
+      ],
+      [
+       "25",
+       "iron(III) sulfate",
+       "Fe₂(SO₄)₃"
+      ]
+     ],
+     "rowHeightIn": 0.29,
+     "bodySize": 10.5,
+     "boldFirst": false,
+     "blankCols": [
+      2
+     ],
+     "points": 25,
+     "pageBreakBefore": true
+    }
+   ],
+   "keyNotes": [
+    "Part A types · M: 2, 6, 11, 16, 20, 25 · A: 3, 9, 15, 23 · I: 1, 7, 13, 18, 22 · V: 4, 10, 14, 19, 24 · P: 5, 8, 12, 17, 21",
+    "Part B types · M: 2, 6, 10, 15, 19, 24 · A: 3, 9, 14, 23 · I: 1, 7, 12, 17, 21 · V: 4, 8, 13, 18, 22 · P: 5, 11, 16, 20, 25",
+    "M molecular · A acid · I fixed-charge ionic · V variable-charge metal · P polyatomic ion.",
+    "Reductions to watch: A24 MnO₂ and B18 SnO₂ (criss-cross gives Mn₂O₄, Sn₂O₄).",
+    "Fixed-charge exceptions, no Roman numeral: A18 ZnO, A22 AgCl, B21 Ag₂S."
+   ]
+  }
+ ]
+}

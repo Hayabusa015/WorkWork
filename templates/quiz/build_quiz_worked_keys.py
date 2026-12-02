@@ -3,7 +3,7 @@
 
     python3 templates/quiz/build_quiz_worked_keys.py OUTDIR
 
-Writes `2.2 Quiz A Key.docx`, `B`, `C` (and nothing else). Each key is two pages: page 1 the
+Writes `P2.2 Quiz A Key.docx`, `B`, `C` (and nothing else). Each key is two pages: page 1 the
 three direction questions and Q4, page 2 Q5 and the grading notes. The solutions are drawn in the
 key-handwriting face (standards/ANSWER_KEYS.md, SHULL-CHG-0043/0044): pencil for the math, pen for
 written lines, a box round each final answer, arrow ink for notes, one struck-through slip where a
@@ -243,7 +243,7 @@ def main():
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         for L in "ABC":
-            p = os.path.join(outdir, document_name("Quiz", ["2.2"], 2, version=L, key=True))
+            p = os.path.join(outdir, document_name("Quiz", ["2.2"], 2, version=L, key=True, course="physics"))
             worked_key(L, data[L], p, tmp)
             pages = Q.pages(p)
             print(f"{'ok ' if pages <= 2 else 'BAD'} {pages} page  {os.path.basename(p)}")
