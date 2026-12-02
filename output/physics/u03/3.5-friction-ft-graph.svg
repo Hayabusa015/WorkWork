@@ -8,12 +8,12 @@
 <text x="58" y="170" font-family="Archivo" font-size="23" fill="#2E3338" text-anchor="middle" transform="rotate(-90 58 170)">force on the string (N)</text>
 <path d="M80,290 L125,290 C180,245 240,130 280,80 L294,156 L312,144 L334,155 L356,146 L378,156 L400,145 L422,154 L444,144 L466,155 L488,147 L506,153 L522,290 L600,290" fill="none" stroke="#2E3338" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="280.0" cy="80.0" r="7" fill="none" stroke="#896107" stroke-width="2.8"/>
-<text x="300.0" y="62.0" font-family="Archivo" font-size="23" fill="#896107" font-weight="bold" text-anchor="start"><tspan>static max:  f</tspan><tspan dy="4" font-size="16.6">s,max</tspan><tspan dy="-4"> </tspan></text>
+<text x="300.0" y="62.0" font-family="Archivo" font-size="28" fill="#896107" font-weight="bold" text-anchor="start"><tspan>static max:  f</tspan><tspan dy="5.0" font-size="22.4">s,max</tspan><tspan dy="-5.0"> </tspan></text>
 <text x="300.0" y="88.0" font-family="Archivo" font-size="23" fill="#2E3338" font-weight="normal" text-anchor="start"><tspan>read the peak</tspan></text>
 <line x1="304.0" y1="172.0" x2="506.0" y2="172.0" stroke="#896107" stroke-width="2" stroke-linecap="butt"/>
 <line x1="304.0" y1="172.0" x2="304.0" y2="164.0" stroke="#896107" stroke-width="2" stroke-linecap="butt"/>
 <line x1="506.0" y1="172.0" x2="506.0" y2="164.0" stroke="#896107" stroke-width="2" stroke-linecap="butt"/>
-<text x="316.0" y="202.0" font-family="Archivo" font-size="23" fill="#896107" font-weight="bold" text-anchor="start"><tspan>kinetic:  f</tspan><tspan dy="4" font-size="16.6">k</tspan><tspan dy="-4"> </tspan></text>
+<text x="316.0" y="204.0" font-family="Archivo" font-size="28" fill="#896107" font-weight="bold" text-anchor="start"><tspan>kinetic:  f</tspan><tspan dy="5.0" font-size="22.4">k</tspan><tspan dy="-5.0"> </tspan></text>
 <text x="316.0" y="228.0" font-family="Archivo" font-size="23" fill="#2E3338" font-weight="normal" text-anchor="start"><tspan>average this part</tspan></text>
 <line x1="125.0" y1="336.0" x2="280.0" y2="336.0" stroke="#61675B" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="125.0" y1="330.0" x2="125.0" y2="342.0" stroke="#61675B" stroke-width="1.6" stroke-linecap="butt"/>
