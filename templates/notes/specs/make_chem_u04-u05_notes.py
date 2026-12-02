@@ -7,12 +7,12 @@ Then build:
     OUT=/home/user/WorkWork/build/chem_u04-u05_guided_notes
     mkdir -p "$OUT"
     python3 templates/notes/build_notes_docx.py templates/notes/specs/chem_u04-u05_notes_student.json \
-        "$OUT/Unit 4-5 Guided Notes.docx" --verify
+        "$OUT/C Unit 4-5 Guided Notes.docx" --verify
     python3 templates/notes/build_notes_docx.py templates/notes/specs/chem_u04-u05_notes_key.json \
-        "$OUT/Unit 4-5 Guided Notes Key.docx" --verify
+        "$OUT/C Unit 4-5 Guided Notes Key.docx" --verify
     (cd "$OUT" && soffice --headless --convert-to pdf *.docx)
-    python3 scripts/audit_fonts.py "$OUT/Unit 4-5 Guided Notes.pdf"
-    python3 scripts/audit_print_ink.py "$OUT/Unit 4-5 Guided Notes.pdf"
+    python3 scripts/audit_fonts.py "$OUT/C Unit 4-5 Guided Notes.pdf"
+    python3 scripts/audit_print_ink.py "$OUT/C Unit 4-5 Guided Notes.pdf"
     (and the same two audits on the Key PDF)
 
 Needs the builder's opt-in "inline" prompt and "notesFirst" row keys.

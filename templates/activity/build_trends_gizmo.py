@@ -166,7 +166,7 @@ def main():
     if bad:
         sys.exit(f"build_trends_gizmo: {bad} not in courses/{COURSE}/DECISIONS.md")
     for key in (False, True):
-        build(os.path.join(outdir, document_name("Activity", SECTIONS, UNIT, key=key,
+        build(os.path.join(outdir, document_name("Activity", SECTIONS, UNIT, key=key, course=COURSE,
                                                  descriptor="Trends Gizmo")), key)
 
 

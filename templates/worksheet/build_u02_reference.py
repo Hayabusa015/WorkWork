@@ -296,7 +296,7 @@ def build(out, imgdir):
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else "."
     imgdir = os.path.join(outdir, ".dots"); os.makedirs(imgdir, exist_ok=True)
-    name = document_name("Reference", ["2.2", "2.4"], 2, descriptor="Periodic Table by Sublevel")
+    name = document_name("Reference", ["2.2", "2.4"], 2, descriptor="Periodic Table by Sublevel", course="chemistry")
     build(os.path.join(outdir, name), imgdir)
     print("wrote", name)
 

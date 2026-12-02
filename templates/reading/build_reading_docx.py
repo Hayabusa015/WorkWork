@@ -2214,8 +2214,10 @@ def filenames(spec):
     if not topic:
         raise SystemExit(f"U{spec['unit']} has no short title in courses/{spec['course']}/DECISIONS.md "
                          "- stop and ask")
-    stu = document_name("Reading", spec["sections"], spec["unit"], unit_title=topic, ext="docx")
-    key = document_name("Reading", spec["sections"], spec["unit"], unit_title=topic, key=True, ext="docx")
+    stu = document_name("Reading", spec["sections"], spec["unit"], unit_title=topic, ext="docx",
+                        course=spec["course"])
+    key = document_name("Reading", spec["sections"], spec["unit"], unit_title=topic, key=True, ext="docx",
+                        course=spec["course"])
     return stu, key
 
 

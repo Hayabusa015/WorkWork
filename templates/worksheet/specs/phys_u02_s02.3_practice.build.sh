@@ -8,7 +8,7 @@
 # and the question text on the same line as its number. Keys use the answer-key builder with:
 # full-size hand, short rows merged, cards that may break at a seam, and a "same direction:" line
 # after every boxed angle (standards/ANSWER_KEYS.md section 10, SHULL-CHG-0046).
-# Five problems per set at Matt's request. Names per standards/NAMING.md ("2.3 Practice Set - Part N").
+# Five problems per set at Matt's request. Names per standards/NAMING.md ("P2.3 Practice Set - Part N").
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
@@ -18,8 +18,8 @@ python3 -I "$HERE/phys_u02_s02.3_practice.verify.py"
 
 for PART in 1 2 3; do
 SPEC="$HERE/phys_u02_s02.3_part${PART}.json"
-STU="$OUT/2.3 Practice Set - Part $PART.docx"
-KEY="$OUT/2.3 Practice Set Key - Part $PART.docx"
+STU="$OUT/P2.3 Practice Set - Part $PART.docx"
+KEY="$OUT/P2.3 Practice Set Key - Part $PART.docx"
 echo "===== Part $PART"
 cd "$REPO/templates/worksheet"
 python3 "$REPO/templates/worksheet/build_practice_docx.py" "$SPEC" "$STU"
@@ -110,9 +110,9 @@ soffice --headless --convert-to pdf "$STU" "$KEY" --outdir "$OUT"
 
 cd "$REPO"
 python3 scripts/audit_worksheet.py "$STU" "$SPEC"
-python3 scripts/audit_fonts.py "$OUT/2.3 Practice Set - Part $PART.pdf"
-python3 scripts/audit_fonts.py "$OUT/2.3 Practice Set Key - Part $PART.pdf"
-python3 scripts/audit_print_ink.py "$OUT/2.3 Practice Set - Part $PART.pdf"
-python3 scripts/audit_print_ink.py "$OUT/2.3 Practice Set Key - Part $PART.pdf"
+python3 scripts/audit_fonts.py "$OUT/P2.3 Practice Set - Part $PART.pdf"
+python3 scripts/audit_fonts.py "$OUT/P2.3 Practice Set Key - Part $PART.pdf"
+python3 scripts/audit_print_ink.py "$OUT/P2.3 Practice Set - Part $PART.pdf"
+python3 scripts/audit_print_ink.py "$OUT/P2.3 Practice Set Key - Part $PART.pdf"
 done
 echo "Builds and audits finished. Next: rasterize and inspect each page visually."

@@ -13,8 +13,8 @@ structure is the standard.
 ## Procedure
 
 1. **Confirm the code exists** in `courses/<course>/DECISIONS.md`. Stop and ask if not.
-2. **Copy both files** — master and teacher key — and rename per `standards/NAMING.md`:
-   `1.4 Lab - Isotope Beans.html` and `1.4 Lab Key - Isotope Beans.html`.
+2. **Copy both files** — master and teacher key — and rename per `standards/NAMING.md` §2
+   (course letter, section code, `Lab`, then `Lab Key` for the key). Check the name with `naming`.
 3. **Set the course class** on `<body>`: `chem` · `phys` · `geo`. This now drives the accent colour.
 4. **Fill every `[[ TOKEN ]]`.** Search for `[[`.
 5. **Delete blocks you do not need** — each is marked `BLOCK:` in a comment.

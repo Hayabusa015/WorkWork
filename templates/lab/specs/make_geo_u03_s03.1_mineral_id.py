@@ -56,7 +56,7 @@ STRIP = ('<div class="strip"><span><b>Hardness tools:</b> fingernail ≈ 2.5 · 
          '<span><b>Cleavage</b> = flat planes · <b>Fracture</b> = uneven or curved</span></div>')
 
 def student():
-    h = head("SHULL_Lab_TEMPLATE_MASTER.html", "3.1 Lab - Mineral ID Data Sheet")
+    h = head("SHULL_Lab_TEMPLATE_MASTER.html", "G3.1 Lab - Mineral ID Data Sheet")
     return h + CSS + f"""</head><body class="geo">
 <div class="meta"><span class="m-course">GEOLOGY</span><span class="m-code">U03 / S03.1</span><span class="m-fright">MINERAL ID DATA SHEET</span></div>
 <div class="masthead"><div class="eyebrow">UNIT 3 — ROCKS &amp; MINERALS · SECTION 1 · MINERAL LAB</div>
@@ -104,7 +104,7 @@ REF = [
 ]
 
 def key():
-    h = head("SHULL_Lab_TEMPLATE_TEACHER_KEY.html", "3.1 Lab Key - Mineral ID Data Sheet")
+    h = head("SHULL_Lab_TEMPLATE_TEACHER_KEY.html", "G3.1 Lab Key - Mineral ID Data Sheet")
     body = "".join(f"<tr><td><b>{r[0]}</b></td>" + "".join(f"<td>{x}</td>" for x in r[1:]) + "</tr>" for r in REF)
     return h + CSS + f"""</head><body class="geo key">
 <div class="meta"><span class="m-course">GEOLOGY</span><span class="m-code">U03 / S03.1</span></div>
@@ -119,6 +119,6 @@ Hardness range is what the field tools can show (fingernail 2.5 · copper 3.5 ·
 <b>Acid:</b> if you run the fizz test, verify the acid against the SDS and district policy first; students bring samples to you.</p>
 </body></html>"""
 
-for name, fn in (("3.1 Lab - Mineral ID Data Sheet.html", student), ("3.1 Lab Key - Mineral ID Data Sheet.html", key)):
+for name, fn in (("G3.1 Lab - Mineral ID Data Sheet.html", student), ("G3.1 Lab Key - Mineral ID Data Sheet.html", key)):
     open(os.path.join(HERE, name), "w", encoding="utf-8").write(fn())
 print("ok")

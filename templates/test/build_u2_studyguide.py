@@ -160,7 +160,7 @@ def main():
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         for key in (False, True):
-            p = os.path.join(outdir, document_name("Study_Guide", ["2.1", "2.2", "2.3"], 2, key=key))
+            p = os.path.join(outdir, document_name("Study_Guide", ["2.1", "2.2", "2.3"], 2, key=key, course="physics"))
             key_doc(p, tmp) if key else student(p)
             nn = Q.pages(p)
             ok = nn <= (4 if key else 3)

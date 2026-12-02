@@ -280,9 +280,9 @@ def main():
     sections = ["3.1", "3.2", "3.3", "3.4", "3.6"]
     assert len(DATA["elements"]) == 118
     render([student_page()], os.path.join(outdir, document_name(
-        "Organizer", sections, 3, descriptor="Periodic Table", ext="pdf")))
+        "Organizer", sections, 3, descriptor="Periodic Table", ext="pdf", course="chemistry")))
     render([student_page(key=True), key_page()], os.path.join(outdir, document_name(
-        "Organizer", sections, 3, key=True, descriptor="Periodic Table", ext="pdf")))
+        "Organizer", sections, 3, key=True, descriptor="Periodic Table", ext="pdf", course="chemistry")))
 
 
 if __name__ == "__main__":

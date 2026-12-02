@@ -374,7 +374,7 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, document_name(
         kind, spec["sections"], spec["unit"], key=True,
         unit_title=short_title(course, f"U{spec['unit']}"),
-        topic=short_title(course, spec["sections"][0])))
+        topic=short_title(course, spec["sections"][0]), course=course))
 
     doc = Document()
     s = page_setup(doc)

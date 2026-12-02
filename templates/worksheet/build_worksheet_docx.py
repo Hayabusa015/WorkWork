@@ -1468,7 +1468,7 @@ def main():
     out = argv[2] if len(argv) > 2 else os.path.join(HERE, document_name(
         "Rubric" if sheet_mode else kind, spec["sections"], spec["unit"],
         unit_title=short_title(course, f"U{spec['unit']}"),
-        topic=short_title(course, spec["sections"][0])))
+        topic=short_title(course, spec["sections"][0]), course=course))
 
     doc = Document()
     s = page_setup(doc)

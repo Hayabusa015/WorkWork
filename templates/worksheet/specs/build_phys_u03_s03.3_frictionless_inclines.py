@@ -12,8 +12,8 @@ sys.path.insert(0, WS); sys.path.insert(0, os.path.join(REPO, "templates"))
 from _shull_name import document_name
 SPEC = os.path.join(WS, "specs", "phys_u03_s03.3_frictionless_inclines.json")
 OUT = os.path.join(REPO, "output", "physics", "u03")
-stu = os.path.join(OUT, document_name("Practice_Set", ["3.3"], 3, descriptor="Frictionless Inclines"))
-key = os.path.join(OUT, document_name("Practice_Set", ["3.3"], 3, descriptor="Frictionless Inclines", key=True))
+stu = os.path.join(OUT, document_name("Practice_Set", ["3.3"], 3, descriptor="Frictionless Inclines", course="physics"))
+key = os.path.join(OUT, document_name("Practice_Set", ["3.3"], 3, descriptor="Frictionless Inclines", key=True, course="physics"))
 
 import build_worksheet_docx as b
 sys.argv = ["build_worksheet_docx.py", SPEC, stu]

@@ -4,7 +4,7 @@ all combined into 1 slide"). Each slide keeps its own section footer (U03 • S0
 title slide opens the deck. Run phys_u03_specs.py first.
 
     python3 templates/slide/decks/phys_u03_combined.py
-    node templates/slide/build_deck.js templates/slide/decks/phys_u03_all.json "Unit 3 Slides.pptx"
+    node templates/slide/build_deck.js templates/slide/decks/phys_u03_all.json "P Unit 3 Slides.pptx"
 """
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))

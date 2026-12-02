@@ -152,11 +152,11 @@ export function documentTypes(namingText) {
 }
 
 /**
- * The filename from standards/NAMING.md §2 (SHULL-CHG-0024), built by the same
+ * The filename from standards/NAMING.md §2 (SHULL-CHG-0024, course letter SHULL-CHG-0148), built by the same
  * helper the repository builders use so the app cannot drift from them.
  */
 import {createRequire} from 'node:module';
-const {documentName: buildName, shortTitle: buildShortTitle, referenceTitles: buildReferenceTitles} = createRequire(import.meta.url)('../templates/shull_name.cjs');
+const {documentName: buildName, courseLetter: buildCourseLetter, COURSE_LETTER: LETTERS, shortTitle: buildShortTitle, referenceTitles: buildReferenceTitles} = createRequire(import.meta.url)('../templates/shull_name.cjs');
 
 /** The short title for a section code ("1.3") or unit ("U1"), from a course's decisions text. */
 export const shortTitle = (decisionsText, key) => buildShortTitle(decisionsText, key);
@@ -166,6 +166,10 @@ export const referenceTitles = (decisionsText) => buildReferenceTitles(decisions
 
 export const COURSE_CODE = {chemistry: 'CHEM', physics: 'PHYS', geology: 'GEO'};
 
-export function documentName({type, unit, sections: codes = [], topic, unitTitle, version, key, extension = 'docx', descriptor, scope}) {
-  return buildName({type, sections: codes, unit, topic, unitTitle, version, key, extension, descriptor, scope});
+/** The one-letter filename prefix for a course (SHULL-CHG-0148); the map lives in shull_name.cjs. */
+export const COURSE_LETTER = LETTERS;
+export const courseLetter = (course) => buildCourseLetter(course);
+
+export function documentName({course, type, unit, sections: codes = [], topic, unitTitle, version, key, extension = 'docx', descriptor, scope}) {
+  return buildName({course, type, sections: codes, unit, topic, unitTitle, version, key, extension, descriptor, scope});
 }

@@ -191,7 +191,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     bad = 0
     for key in (False, True):
-        p = os.path.join(outdir, document_name("Activity", ["2.3"], 2, key=key))
+        p = os.path.join(outdir, document_name("Activity", ["2.3"], 2, key=key, course="physics"))
         build(p, key)
         n = pages(p)
         print("ok" if n == 1 else "FAIL", n, "page", p)

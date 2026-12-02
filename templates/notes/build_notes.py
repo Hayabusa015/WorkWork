@@ -139,7 +139,8 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, document_name(
         "Guided_Notes", spec["sections"], spec["unit"],
         unit_title=short_title(spec["course"], f"U{spec['unit']}"),
-        topic=short_title(spec["course"], spec["sections"][0]), ext="pdf"))
+        topic=short_title(spec["course"], spec["sections"][0]), ext="pdf",
+        course=spec["course"]))
 
     tpl = open(os.path.join(HERE, "SHULL_Notes_TEMPLATE.html")).read()
     doc = (tpl
