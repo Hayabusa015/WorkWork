@@ -21,9 +21,9 @@
 | **Risk** | **medium.** The rule is one line, but it renames existing files (Drive links, gradebook and Classroom references can break), touches about 35 builders, two shared helpers and two test suites, and the helper has no course parameter today. Mitigations in sections 4 and 5. |
 | **Recommendation** | Approve. Have the main session change the tooling and the Secretary change the standard and skill in the same sequence, so the standard never describes names the helpers cannot produce. Rename existing files only after the helpers and tests are green, and in the batches in section 5. |
 | **Decision** | Approved by the user in chat, 2026-12-02. Request: "If a file is unit 5 section 3 its called 5.3 What of we put a letter in front to denote which class. Like what if its chemistry 5.3 it becomes C 5.3. So i can identify which 5.3 it is without opening." Answers to the main session's questions: format "C5.3 (no space)" (option examples: `C5.3 Practice Set - Moles.docx`, `C Unit 6 Study Guide - Nomenclature.pdf`, `C Reference - Polyatomic Ions.pdf`); existing files "Rename existing too". |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | No. Not yet implemented. |
+| **Status** | **IMPLEMENTED** (repository; Drive renames in progress) |
+| **Implemented By** | Commit 3f2e4af (standards, skills, naming helpers, 34 builders, app, tests, tracked output renames). Drive renames: Librarian, logged under reports/drive-operations/. |
+| **Verified** | Repository: test_shull_name 7/7, npm test 45/45 (root) and 19/19 (app), all nine validators pass, smoke builds produce C/P/G names. Drive: pending. |
 
 ---
 

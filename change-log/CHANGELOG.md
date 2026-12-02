@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0148 | 2026-12-02 | Filenames carry a one-letter course prefix | APPROVED | `governance/proposals/SHULL-CHG-0148-course-letter-filename-prefix.md` |
+| SHULL-CHG-0148 | 2026-12-02 | Filenames carry a one-letter course prefix | IMPLEMENTED | `governance/proposals/SHULL-CHG-0148-course-letter-filename-prefix.md` |
 
 ## 2026-11-30
 
