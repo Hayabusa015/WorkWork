@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-02
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0148 | 2026-12-02 | Filenames carry a one-letter course prefix | PENDING | `governance/proposals/SHULL-CHG-0148-course-letter-filename-prefix.md` |
+
 ## 2026-11-30
 
 | ID | Date | Change | Status | Record |
