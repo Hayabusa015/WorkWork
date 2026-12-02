@@ -7,12 +7,13 @@ This list was rebuilt on 2026-12-02 from the live remote. A branch is listed onl
 not in `main`** right now (`git rev-list --count origin/main..branch`). Three branches from the first
 version of this list (`ccr-409568ba-rajfce`, `claude/focused-mendel-cefeca`, `claude/sharp-bell-376uzt`)
 gained new commits after 2026-11-25 and were taken off it. Re-check before deleting if more time has passed.
+`design/armoury-workspace` has one commit ID that is not in `main` because PR #18 merged it under a different ID, but all 7 files it changed are identical in `main` (checked), so nothing is lost.
 To restore a deleted branch: `git push origin <sha>:refs/heads/<name>`.
 
-## Delete these 41 (PowerShell or Git Bash, in a clone of the repo)
+## Delete these 42 (PowerShell or Git Bash, in a clone of the repo)
 
 ```
-git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9ufnw ccr-bdef5882-q3dzu3 ccr-d66537fd-2kw1gf ccr-eb4ada9c-82lvgm ccr-edc47f20-6cob4k claude/affectionate-cori-edhqsd claude/amazing-newton-knlwi2 claude/amazing-ritchie-hql8dw claude/app-redesign-dark-mode-r502l0 claude/blissful-dijkstra-xkbx5q claude/bold-edison-rclt4e claude/cool-bohr-qh1dfa claude/dazzling-maxwell-19rdw4 claude/eager-heisenberg-hk87nv claude/ecstatic-pascal-9cro1w claude/elegant-bohr-8hkbpj claude/elegant-bohr-8hkbpj-sept-archive claude/elegant-planck-f7l6hm claude/festive-noether-yhgdn7 claude/gracious-galileo-drxzqh claude/keen-cerf-my1dha claude/laughing-euler-dmaohs claude/lucid-maxwell-d8ddes claude/next-build-phase-2vuvzm claude/nice-fermat-vehaxv claude/physics-midterm-materials-5pznqp claude/physics-unit-1-study-guide-c1wzx2 claude/physics-unit-2-slides-g0q9a9 claude/reaction-time-free-fall-lab-jfktxs claude/repo-refamiliarization-zykuqi claude/upbeat-hawking-p2d08y claude/visual-design-student-learning-dhkzof claude/wizardly-mendel-p73co4 claude/wonderful-galileo-b4f6mb claude/zealous-lovelace-cwygoq claude/zealous-lovelace-nyknbz claude/zealous-lovelace-rngqm4 claude/zealous-lovelace-vhmwmt feature/repository-desk
+git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9ufnw ccr-bdef5882-q3dzu3 ccr-d66537fd-2kw1gf ccr-eb4ada9c-82lvgm ccr-edc47f20-6cob4k claude/affectionate-cori-edhqsd claude/amazing-newton-knlwi2 claude/amazing-ritchie-hql8dw claude/app-redesign-dark-mode-r502l0 claude/blissful-dijkstra-xkbx5q claude/bold-edison-rclt4e claude/cool-bohr-qh1dfa claude/dazzling-maxwell-19rdw4 claude/eager-heisenberg-hk87nv claude/ecstatic-pascal-9cro1w claude/elegant-bohr-8hkbpj claude/elegant-bohr-8hkbpj-sept-archive claude/elegant-planck-f7l6hm claude/festive-noether-yhgdn7 claude/gracious-galileo-drxzqh claude/keen-cerf-my1dha claude/laughing-euler-dmaohs claude/lucid-maxwell-d8ddes claude/next-build-phase-2vuvzm claude/nice-fermat-vehaxv claude/physics-midterm-materials-5pznqp claude/physics-unit-1-study-guide-c1wzx2 claude/physics-unit-2-slides-g0q9a9 claude/reaction-time-free-fall-lab-jfktxs claude/repo-refamiliarization-zykuqi claude/upbeat-hawking-p2d08y claude/visual-design-student-learning-dhkzof claude/wizardly-mendel-p73co4 claude/wonderful-galileo-b4f6mb claude/zealous-lovelace-cwygoq claude/zealous-lovelace-nyknbz claude/zealous-lovelace-rngqm4 claude/zealous-lovelace-vhmwmt feature/repository-desk design/armoury-workspace
 ```
 
 | Branch | Last commit | Date |
@@ -58,6 +59,7 @@ git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9
 | claude/zealous-lovelace-rngqm4 | c5829200564bd013427d7e2dbde952b7e684e0b8 | 2026-11-08 |
 | claude/zealous-lovelace-vhmwmt | b955feb7e8bba23ca0aef8ce0f20ba7212fb44d2 | 2026-11-22 |
 | feature/repository-desk | 523084d9c2161d8a4345dd1c584aefe169b2997e | 2026-11-23 |
+| design/armoury-workspace | 16d301902e66504de9479a97e983620ed840f90b | 2026-11-23 |
 
 ## Do NOT delete: unmerged work
 
@@ -67,4 +69,3 @@ git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9
 | claude/focused-mendel-cefeca | 10 | 2026-12-01 | see `git log origin/main..origin/claude/focused-mendel-cefeca` |
 | claude/funny-heisenberg-vu0q4r | 2 | 2026-11-23 | see `git log origin/main..origin/claude/funny-heisenberg-vu0q4r` |
 | claude/sharp-bell-376uzt | 17 | 2026-12-02 | see `git log origin/main..origin/claude/sharp-bell-376uzt` |
-| design/armoury-workspace | 1 | 2026-11-23 | see `git log origin/main..origin/design/armoury-workspace` |
