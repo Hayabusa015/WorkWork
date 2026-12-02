@@ -34,7 +34,25 @@
         "F_{N} = mg cos θ",
         "F_{g,parallel} = mg sin θ"
       ],
-      "directions": "For problems 5–7, draw a free-body diagram, show your setup in the box, and box your final answer with its unit and direction. Forward, east, up and down the ramp are positive. Round answers to two significant figures. Use g = 9.8 m/s².",
+      "equationNames": [
+        [
+          "Newton's second law",
+          "∑F = ma"
+        ],
+        [
+          "weight",
+          "F_{g} = mg     g = 9.8 m/s^2"
+        ],
+        [
+          "normal force on a ramp",
+          "F_{N} = mg cos θ"
+        ],
+        [
+          "gravity along the ramp",
+          "F_{g,parallel} = mg sin θ"
+        ]
+      ],
+      "directions": "In problems 5–7, draw an FBD, show your setup in the box, and box your answer with its unit and direction. Forward and east are positive. On the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8 m/s².",
       "questions": [
         {
           "points": 2,
@@ -111,7 +129,7 @@
           "answerLines": 4,
           "inRow": true,
           "cardHeightIn": 2.45,
-          "solution": "Constant velocity means a = 0, so ∑F = 0. The friction equal the forward force: 38 N. Newton's first law.",
+          "solution": "Constant velocity means a = 0, so ∑F = 0. The friction equals the forward force: 38 N. Newton's first law.",
           "finalAnswer": "∑F = 0; backward force 38 N; first law",
           "steps": [
             {
@@ -161,7 +179,7 @@
         },
         {
           "points": 2,
-          "prompt": "A full 24 kg box and an empty 8.0 kg box each slide from rest down the same frictionless roller ramp at Ana's job. Her coworker says the heavier box will speed up faster. Compare the net force on each, then their accelerations, using ∑F = ma.",
+          "prompt": "A full 12 kg box and an empty 4.0 kg box each slide from rest down the same frictionless roller ramp at Ana's job. Her coworker says the heavier box will speed up faster. Compare the net force on each, then their accelerations, using ∑F = ma.",
           "answerLines": 4,
           "inRow": true,
           "cardHeightIn": 2.45,
@@ -175,7 +193,7 @@
               ]
             },
             {
-              "say": "the full box has 3 times the mass, so 3 times the net force.",
+              "say": "The full box has 3 times the mass, so 3 times the net force.",
               "ink": "pen"
             },
             {
@@ -199,7 +217,7 @@
             },
             {
               "mistake": [
-                "the full box has the larger a"
+                "The full box has the larger a"
               ],
               "note": "heavier objects do not speed up faster here"
             },
@@ -378,7 +396,8 @@
                     "mag": 42
                   }
                 ],
-                "surface": true
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
               }
             ],
             "arrowPx": 130,
@@ -416,14 +435,14 @@
         },
         {
           "points": 5,
-          "prompt": "Owen paddles his kayak on a calm lake. He and the kayak have a mass of 95 kg, and water drag on the kayak is 29 N. He wants to speed up at 0.40 m/s². What forward push from his paddling does he need?",
+          "prompt": "Owen pulls his little sister on a sled across a level, snowy yard with a horizontal rope. The sled and his sister have a mass of 28 kg, and friction from the snow is 16 N. He wants the sled to speed up at 0.75 m/s². What forward pull does he need?",
           "cardHeightIn": 3.15,
-          "solution": "Forward positive. ∑F = ma = 95 kg × 0.40 m/s² = 38 N. ∑F = F_app − f, so F_app = 38 N + 29 N = 67 N forward.",
-          "finalAnswer": "F_app = 67 N forward",
+          "solution": "Forward positive. ∑F = ma = 28 kg × 0.75 m/s² = 21 N. ∑F = F_app − f, so F_app = 21 N + 16 N = 37 N forward.",
+          "finalAnswer": "F_app = 37 N forward",
           "steps": [
             {
               "row": [
-                "forward +:   ∑F = ma = (95 kg)(0.40 m/s^{2}) = 38 N"
+                "forward +:   ∑F = ma = (28 kg)(0.75 m/s^{2}) = 21 N"
               ]
             },
             {
@@ -433,26 +452,26 @@
             },
             {
               "row": [
-                "38 N = F_{app} − 29 N"
+                "21 N = F_{app} − 16 N"
               ],
-              "note": "add 29 N to both sides"
+              "note": "add 16 N to both sides"
             },
             {
               "row": [
-                "F_{app} = 38 N + 29 N = 67 N"
+                "F_{app} = 21 N + 16 N = 37 N"
               ]
             },
             {
               "mistake": [
-                "F_{app} = ma = 38 N"
+                "F_{app} = ma = 21 N"
               ],
-              "note": "that is only the net force; the push must also cancel the opposing force"
+              "note": "that is only the net force; the pull must also cancel the opposing force"
             },
             {
               "answer": [
                 "F_{app} ="
               ],
-              "value": "67 N forward"
+              "value": "37 N forward"
             },
             {
               "label": "Grading (5): FBD 1 · ∑F = ma 1 · ∑F value 1"
@@ -472,25 +491,26 @@
                   {
                     "label": "F_{app}",
                     "dir": "right",
-                    "mag": 67.0
+                    "mag": 37.0
                   },
                   {
-                    "label": "f = 29 N",
+                    "label": "f = 16 N",
                     "dir": "left",
-                    "mag": 29
+                    "mag": 16
                   },
                   {
                     "label": "F_{N}",
                     "dir": "up",
-                    "mag": 60.300000000000004
+                    "mag": 33.300000000000004
                   },
                   {
                     "label": "F_{g}",
                     "dir": "down",
-                    "mag": 60.300000000000004
+                    "mag": 33.300000000000004
                   }
                 ],
-                "surface": true
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
               }
             ],
             "arrowPx": 130,
@@ -501,22 +521,22 @@
             "find": "F_{app} (N)",
             "lanes": [
               {
-                "name": "kayak, 95 kg",
-                "a": "0.40 m/s^{2}",
+                "name": "sled, 28 kg",
+                "a": "0.75 m/s^{2}",
                 "a_dir": 1
               }
             ]
           },
           "blueprint": "P2",
           "givens": {
-            "m": 95,
-            "a": 0.4,
-            "f": 29
+            "m": 28,
+            "a": 0.75,
+            "f": 16
           }
         },
         {
           "points": 8,
-          "prompt": "Hailey pushes a 9.2 kg box of dishes up a roller ramp tilted 18° above the horizontal. She pushes with 13 N, parallel to the ramp and up it. The rollers make the ramp frictionless.",
+          "prompt": "Hailey tries to push a 9.2 kg box of dishes up a roller ramp tilted 18° above the horizontal. She pushes with 13 N, parallel to the ramp and up it. The rollers make the ramp frictionless.",
           "parts": [
             "(a)  Draw the free-body diagram of the box.",
             "(b)  Find the normal force on the box.",

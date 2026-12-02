@@ -60,12 +60,12 @@ CASES = {
     "a": dict(c1=1500, c2=(80, 40), c3=25, c4=(90, 30),
               p1=dict(m=45, f=[(46, +1), (38, +1), (12, -1)], pos="east", neg="west"),
               p2=dict(m=36, a=0.50, f=14), p3=dict(m=8.5, th=35, F=19)),
-    "b": dict(c1=45, c2=(45, 15), c3=40, c4=(45, 15),
-              p1=dict(m=32, f=[(55, -1), (27, -1), (18, +1)], pos="east", neg="west"),
+    "b": dict(c1=45, c2=(45, 15), c3=40, c4=(54, 18),
+              p1=dict(m=32, f=[(55, +1), (27, +1), (18, -1)], pos="east", neg="west"),
               p2=dict(m=48, a=0.75, f=21), p3=dict(m=7.2, th=25, F=14)),
-    "c": dict(c1=38, c2=(72, 36), c3=30, c4=(24, 8.0),
+    "c": dict(c1=38, c2=(72, 36), c3=30, c4=(12, 4.0),
               p1=dict(m=34, f=[(42, +1), (24, +1), (15, -1)], pos="forward", neg="backward"),
-              p2=dict(m=95, a=0.40, f=29), p3=dict(m=9.2, th=18, F=13)),
+              p2=dict(m=28, a=0.75, f=16), p3=dict(m=9.2, th=18, F=13)),
 }
 
 BAD_STUDENT = [("Σ (Greek sigma)", r"Σ"), ("Fnet", r"F\s?net"), ("+x", r"\+\s?x\b"), ("μ", r"μ"),
@@ -164,9 +164,20 @@ def check_specs():
         txt = student_text(spec)
         for name, pat in BAD_STUDENT:
             report(not re.search(pat, txt), f"{V}: student text free of {name}")
-        report("Round answers to two significant figures. Use g = 9.8 m/s²." in sec["directions"],
+        report("Round answers to two significant figures. Use g = 9.8 m/s²." in sec["directions"].replace("\u00a0", " "),
                f"{V}: directions state the rounding and g")
         report(not re.search(r"[Ee]xplain your answer", txt), f"{V}: no 'Explain your answer'")
+        report("Forward and east are positive. On the ramp, down the ramp is positive." in sec["directions"]
+               and "up and down" not in sec["directions"], f"{V}: one sign convention per context")
+        names = [n for n, _ in sec.get("equationNames", [])]
+        report(names == ["Newton's second law", "weight", "normal force on a ramp", "gravity along the ramp"],
+               f"{V}: equations carry short names")
+        report(all(s_ in " ".join(e for _, e in sec["equationNames"]) for s_ in sec["equations"]),
+               f"{V}: every listed equation appears in the named block")
+        report(all(p["f"][0][1] > 0 for p in [c["p1"]]), f"{V} P1: motion in the positive direction")
+        report(not re.search(r"kayak|paddl|buoyan|rolling friction", txt), f"{V}: no floating object, no 'rolling friction'")
+        c2m, c4m = c["c2"], c["c4"]
+        report(set(c2m) != set(c4m), f"{V}: C2 and C4 use different masses")
     report(shape["a"] == shape["b"] == shape["c"], "A/B/C: same blueprint, points and box heights per item")
     report(len({tuple(o) for o in orders.values()}) == 3 and all(sorted(o) == ["C1", "C2", "C3", "C4"]
            for o in orders.values()), f"A/B/C: short answers reordered {orders}")
@@ -184,6 +195,9 @@ def check_pages(out):
         report("/  26" in txt or "/ 26" in txt, f"{v} PDF: score line out of 26")
         keypdf = os.path.join(out, f"P Unit 3 Quiz {v} Key.pdf")
         report(os.path.exists(keypdf), f"{v}: separate key file exists")
+        ktxt = subprocess.run(["pdftotext", "-layout", keypdf, "-"], capture_output=True, text=True).stdout
+        report(f"U03 · QUIZ {v}" in txt and "S3." not in txt, f"{v} PDF: unit-level chip and footer, no span code")
+        report(f"U03 · KEY {v}" in ktxt and "S3." not in ktxt, f"{v} key PDF: footer KEY {v}, no span code")
     report(len(set(counts.values())) == 1 and max(counts.values()) <= 2, f"student page counts {counts}")
 
 

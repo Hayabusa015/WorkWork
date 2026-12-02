@@ -34,7 +34,25 @@
         "F_{N} = mg cos θ",
         "F_{g,parallel} = mg sin θ"
       ],
-      "directions": "For problems 5–7, draw a free-body diagram, show your setup in the box, and box your final answer with its unit and direction. Forward, east, up and down the ramp are positive. Round answers to two significant figures. Use g = 9.8 m/s².",
+      "equationNames": [
+        [
+          "Newton's second law",
+          "∑F = ma"
+        ],
+        [
+          "weight",
+          "F_{g} = mg     g = 9.8 m/s^2"
+        ],
+        [
+          "normal force on a ramp",
+          "F_{N} = mg cos θ"
+        ],
+        [
+          "gravity along the ramp",
+          "F_{g,parallel} = mg sin θ"
+        ]
+      ],
+      "directions": "In problems 5–7, draw an FBD, show your setup in the box, and box your answer with its unit and direction. Forward and east are positive. On the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8 m/s².",
       "questions": [
         {
           "points": 2,
@@ -96,12 +114,12 @@
         },
         {
           "points": 2,
-          "prompt": "Ella (45 kg) and her brother Sam (15 kg) each sled from rest down the same frictionless hill. Sam says Ella will speed up faster because she is heavier. Compare the net force on each, then their accelerations, using ∑F = ma.",
+          "prompt": "Nora (54 kg) and her brother Sam (18 kg) each sled from rest down the same frictionless hill. Sam says Nora will speed up faster because she is heavier. Compare the net force on each, then their accelerations, using ∑F = ma.",
           "answerLines": 4,
           "inRow": true,
           "cardHeightIn": 2.45,
-          "solution": "∑F = mg sin θ, so Ella has 3 times the net force. a = ∑F/m = g sin θ for both: the accelerations are the same.",
-          "finalAnswer": "Ella 3× the net force; same acceleration",
+          "solution": "∑F = mg sin θ, so Nora has 3 times the net force. a = ∑F/m = g sin θ for both: the accelerations are the same.",
+          "finalAnswer": "Nora 3× the net force; same acceleration",
           "steps": [
             {
               "row": [
@@ -110,7 +128,7 @@
               ]
             },
             {
-              "say": "Ella has 3 times the mass, so 3 times the net force.",
+              "say": "Nora has 3 times the mass, so 3 times the net force.",
               "ink": "pen"
             },
             {
@@ -134,7 +152,7 @@
             },
             {
               "mistake": [
-                "Ella has the larger a"
+                "Nora has the larger a"
               ],
               "note": "heavier objects do not speed up faster here"
             },
@@ -163,7 +181,7 @@
           "answerLines": 4,
           "inRow": true,
           "cardHeightIn": 2.45,
-          "solution": "Constant velocity means a = 0, so ∑F = 0. The friction equal the forward force: 45 N. Newton's first law.",
+          "solution": "Constant velocity means a = 0, so ∑F = 0. The friction equals the forward force: 45 N. Newton's first law.",
           "finalAnswer": "∑F = 0; backward force 45 N; first law",
           "steps": [
             {
@@ -282,21 +300,21 @@
         },
         {
           "points": 5,
-          "prompt": "Ava and Liam pull a sled with their little brother on it west across a frozen pond. The sled and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N west and Liam pulls 27 N west. The wind pushes on the sled with 18 N east. Find the net force on the sled and its acceleration.",
+          "prompt": "Ava and Liam pull a sled with their little brother on it east across a frozen pond. The sled and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N east and Liam pulls 27 N east. The wind pushes on the sled with 18 N west. Find the net force on the sled and its acceleration.",
           "cardHeightIn": 2.4,
-          "solution": "east positive: ∑F = −55 − 27 + 18 = −64 N, so 64 N west. a = ∑F/m = −64 N / 32 kg = −2 m/s², so 2.0 m/s² west.",
-          "finalAnswer": "∑F = 64 N west; a = 2.0 m/s² west",
+          "solution": "east positive: ∑F = 55 + 27 − 18 = 64 N, so 64 N east. a = ∑F/m = 64 N / 32 kg = 2 m/s², so 2.0 m/s² east.",
+          "finalAnswer": "∑F = 64 N east; a = 2.0 m/s² east",
           "steps": [
             {
               "row": [
-                "east +:   ∑F = −55 − 27 + 18 = −64 N"
+                "east +:   ∑F = 55 + 27 − 18 = 64 N"
               ]
             },
             {
               "answer": [
                 "∑F ="
               ],
-              "value": "64 N west"
+              "value": "64 N east"
             },
             {
               "mistake": [
@@ -316,18 +334,18 @@
                 "=",
                 {
                   "frac": [
-                    "−64 N",
+                    "64 N",
                     "32 kg"
                   ]
                 },
                 "=",
                 {
                   "frac": [
-                    "−64 kg m/s^{2}",
+                    "64 kg m/s^{2}",
                     "32 kg"
                   ]
                 },
-                "= −2.0 m/s^{2}"
+                "= 2.0 m/s^{2}"
               ],
               "note": "kg cancels"
             },
@@ -335,7 +353,7 @@
               "answer": [
                 "a ="
               ],
-              "value": "2.0 m/s^{2} west"
+              "value": "2.0 m/s^{2} east"
             },
             {
               "label": "Grading (5): FBD 1 · ∑F setup with signs 1 · ∑F 1"
@@ -351,19 +369,19 @@
                 "forces": [
                   {
                     "label": "Ava 55 N",
-                    "dir": "left",
+                    "dir": "right",
                     "mag": 55,
                     "offset": -0.4
                   },
                   {
                     "label": "Liam 27 N",
-                    "dir": "left",
+                    "dir": "right",
                     "mag": 27,
                     "offset": 0.4
                   },
                   {
                     "label": "wind 18 N",
-                    "dir": "right",
+                    "dir": "left",
                     "mag": 18,
                     "offset": 0.0
                   },
@@ -378,7 +396,8 @@
                     "mag": 55
                   }
                 ],
-                "surface": true
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
               }
             ],
             "arrowPx": 130,
@@ -391,7 +410,7 @@
               {
                 "name": "sled, 32 kg",
                 "a": "?",
-                "a_dir": -1
+                "a_dir": 1
               }
             ]
           },
@@ -401,22 +420,22 @@
             "forces": [
               [
                 55,
-                -1
+                1
               ],
               [
                 27,
-                -1
+                1
               ],
               [
                 18,
-                1
+                -1
               ]
             ]
           }
         },
         {
           "points": 5,
-          "prompt": "Marcus pushes a 48 kg cart of mulch bags across a level parking lot at the garden center. Rolling friction on the wheels is 21 N. He wants the cart to speed up at 0.75 m/s². What forward push does he need?",
+          "prompt": "Marcus pushes a 48 kg cart of mulch bags across a level parking lot at the garden center. Friction on the wheels is 21 N. He wants the cart to speed up at 0.75 m/s². What forward push does he need?",
           "cardHeightIn": 3.15,
           "solution": "Forward positive. ∑F = ma = 48 kg × 0.75 m/s² = 36 N. ∑F = F_app − f, so F_app = 36 N + 21 N = 57 N forward.",
           "finalAnswer": "F_app = 57 N forward",
@@ -490,7 +509,8 @@
                     "mag": 51.300000000000004
                   }
                 ],
-                "surface": true
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
               }
             ],
             "arrowPx": 130,
@@ -516,7 +536,7 @@
         },
         {
           "points": 8,
-          "prompt": "Diego pushes his 7.2 kg cooler up a slick, wet boat ramp tilted 25° above the horizontal. He pushes with 14 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
+          "prompt": "Diego tries to push his 7.2 kg cooler up a slick, wet boat ramp tilted 25° above the horizontal. He pushes with 14 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
           "parts": [
             "(a)  Draw the free-body diagram of the cooler.",
             "(b)  Find the normal force on the cooler.",

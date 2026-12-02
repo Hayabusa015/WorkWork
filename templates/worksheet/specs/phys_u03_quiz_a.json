@@ -34,7 +34,25 @@
         "F_{N} = mg cos θ",
         "F_{g,parallel} = mg sin θ"
       ],
-      "directions": "For problems 5–7, draw a free-body diagram, show your setup in the box, and box your final answer with its unit and direction. Forward, east, up and down the ramp are positive. Round answers to two significant figures. Use g = 9.8 m/s².",
+      "equationNames": [
+        [
+          "Newton's second law",
+          "∑F = ma"
+        ],
+        [
+          "weight",
+          "F_{g} = mg     g = 9.8 m/s^2"
+        ],
+        [
+          "normal force on a ramp",
+          "F_{N} = mg cos θ"
+        ],
+        [
+          "gravity along the ramp",
+          "F_{g,parallel} = mg sin θ"
+        ]
+      ],
+      "directions": "In problems 5–7, draw an FBD, show your setup in the box, and box your answer with its unit and direction. Forward and east are positive. On the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8 m/s².",
       "questions": [
         {
           "points": 2,
@@ -42,7 +60,7 @@
           "answerLines": 4,
           "inRow": true,
           "cardHeightIn": 2.45,
-          "solution": "Constant velocity means a = 0, so ∑F = 0. The drag plus friction equal the forward force: 1500 N. Newton's first law.",
+          "solution": "Constant velocity means a = 0, so ∑F = 0. The drag plus friction equals the forward force: 1500 N. Newton's first law.",
           "finalAnswer": "∑F = 0; backward force 1500 N; first law",
           "steps": [
             {
@@ -378,7 +396,8 @@
                     "mag": 46
                   }
                 ],
-                "surface": true
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
               }
             ],
             "arrowPx": 130,
@@ -416,7 +435,7 @@
         },
         {
           "points": 5,
-          "prompt": "Grace pulls her little brother in a wagon across a level sidewalk. The wagon and her brother have a mass of 36 kg, and rolling friction on the wheels is 14 N. She wants the wagon to speed up at 0.50 m/s². What forward pull does she need?",
+          "prompt": "Grace pulls her little brother in a wagon across a level sidewalk. The wagon and her brother have a mass of 36 kg, and friction on the wheels is 14 N. She wants the wagon to speed up at 0.50 m/s². What forward pull does she need?",
           "cardHeightIn": 3.15,
           "solution": "Forward positive. ∑F = ma = 36 kg × 0.50 m/s² = 18 N. ∑F = F_app − f, so F_app = 18 N + 14 N = 32 N forward.",
           "finalAnswer": "F_app = 32 N forward",
@@ -490,7 +509,8 @@
                     "mag": 28.8
                   }
                 ],
-                "surface": true
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
               }
             ],
             "arrowPx": 130,
@@ -516,7 +536,7 @@
         },
         {
           "points": 8,
-          "prompt": "Ruby is pushing an 8.5 kg toolbox up a smooth metal ramp into her truck. The ramp is tilted 35° above the horizontal, and she pushes on the toolbox with 19 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
+          "prompt": "Ruby tries to push an 8.5 kg toolbox up a smooth metal ramp into her truck. The ramp is tilted 35° above the horizontal, and she pushes on the toolbox with 19 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
           "parts": [
             "(a)  Draw the free-body diagram of the toolbox.",
             "(b)  Find the normal force on the toolbox.",

@@ -31,14 +31,23 @@ def neg(x):
     return (f"{x:g}" if not isinstance(x, str) else x).replace("-", "−")
 
 
+def cap(t):
+    """Sentence start: capitalise the first letter only."""
+    return t[:1].upper() + t[1:]
+
+
 def mstr(x):
     return f"{x:g}" if x >= 10 else f"{x:.1f}"
 
 
 EQUATIONS = ["∑F = ma", "F_{g} = mg", "g = 9.8 m/s^2", "F_{N} = mg cos θ", "F_{g,parallel} = mg sin θ"]
-DIRECTIONS = ("For problems 5–7, draw a free-body diagram, show your setup in the box, and box your final "
-              "answer with its unit and direction. Forward, east, up and down the ramp are positive. Round "
-              "answers to two significant figures. Use g = 9.8 m/s².")
+# Short names, drawn beside the equations (audit fix 10). g = 9.8 m/s^2 shares the weight cell.
+EQUATION_NAMES = [["Newton's second law", "∑F = ma"], ["weight", "F_{g} = mg     g = 9.8 m/s^2"],
+                  ["normal force on a ramp", "F_{N} = mg cos θ"],
+                  ["gravity along the ramp", "F_{g,parallel} = mg sin θ"]]
+DIRECTIONS = ("In problems 5–7, draw an FBD, show your setup in the box, and box your answer with its unit and "
+              "direction. Forward and east are positive. On the ramp, down the ramp is positive. Round answers to "
+              "two significant figures. Use g = 9.8\u00a0m/s².")
 
 # ------------------------------------------------------------------ givens per version
 V = {
@@ -57,11 +66,11 @@ V = {
                 m=45, forces=[(46, +1, "Jalen 46 N"), (38, +1, "Rosa 38 N"), (12, -1, "f = 12 N")],
                 pos="east", neg="west", name="cart, 45 kg", find="Find the net force on the cart and its acceleration."),
         p2=dict(text="Grace pulls her little brother in a wagon across a level sidewalk. The wagon and her brother "
-                "have a mass of 36 kg, and rolling friction on the wheels is 14 N. She wants the wagon to speed up "
+                "have a mass of 36 kg, and friction on the wheels is 14 N. She wants the wagon to speed up "
                 "at 0.50 m/s². What forward pull does she need?",
                 m=36, a=0.50, f=14, app="pull", name="wagon, 36 kg"),
-        p3=dict(text="Ruby is pushing an 8.5 kg toolbox up a smooth metal ramp into her truck. The ramp is tilted 35° "
-                "above the horizontal, and she pushes on the toolbox with 19 N, parallel to the ramp and up it. "
+        p3=dict(text="Ruby tries to push an 8.5 kg toolbox up a smooth metal ramp into her truck. The ramp is tilted "
+                "35° above the horizontal, and she pushes on the toolbox with 19 N, parallel to the ramp and up it. "
                 "Treat the ramp as frictionless.", m=8.5, th=35, F=19, obj="toolbox"),
         order=["c1", "c2", "c3", "c4"],
     ),
@@ -72,18 +81,18 @@ V = {
         c2=dict(text="At the grocery store, Ellie's full 45 kg cart rolls into Ben's empty 15 kg cart.",
                 big="Ellie's cart", small="Ben's cart", M=45, m=15),
         c3=dict(text="Leo's toy car rolls down a smooth, frictionless ramp tilted 40°.", obj="toy car", th=40),
-        c4=dict(text="Ella (45 kg) and her brother Sam (15 kg) each sled from rest down the same "
-                "frictionless hill. Sam says Ella will speed up faster because she is heavier.",
-                big="Ella", small="Sam", M=45, m=15, ride="hill"),
-        p1=dict(text="Ava and Liam pull a sled with their little brother on it west across a frozen pond. The sled "
-                "and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N west and Liam "
-                "pulls 27 N west. The wind pushes on the sled with 18 N east.",
-                m=32, forces=[(55, -1, "Ava 55 N"), (27, -1, "Liam 27 N"), (18, +1, "wind 18 N")],
+        c4=dict(text="Nora (54 kg) and her brother Sam (18 kg) each sled from rest down the same "
+                "frictionless hill. Sam says Nora will speed up faster because she is heavier.",
+                big="Nora", small="Sam", M=54, m=18, ride="hill"),
+        p1=dict(text="Ava and Liam pull a sled with their little brother on it east across a frozen pond. The sled "
+                "and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N east and Liam "
+                "pulls 27 N east. The wind pushes on the sled with 18 N west.",
+                m=32, forces=[(55, +1, "Ava 55 N"), (27, +1, "Liam 27 N"), (18, -1, "wind 18 N")],
                 pos="east", neg="west", name="sled, 32 kg", find="Find the net force on the sled and its acceleration."),
         p2=dict(text="Marcus pushes a 48 kg cart of mulch bags across a level parking lot at the garden center. "
-                "Rolling friction on the wheels is 21 N. He wants the cart to speed up at 0.75 m/s². What "
+                "Friction on the wheels is 21 N. He wants the cart to speed up at 0.75 m/s². What "
                 "forward push does he need?", m=48, a=0.75, f=21, app="push", name="cart, 48 kg"),
-        p3=dict(text="Diego pushes his 7.2 kg cooler up a slick, wet boat ramp tilted 25° above the horizontal. "
+        p3=dict(text="Diego tries to push his 7.2 kg cooler up a slick, wet boat ramp tilted 25° above the horizontal. "
                 "He pushes with 14 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
                 m=7.2, th=25, F=14, obj="cooler"),
         order=["c2", "c4", "c1", "c3"],
@@ -95,18 +104,19 @@ V = {
         c2=dict(text="Theo (72 kg) and Jake (36 kg) sit on skateboards facing each other on a smooth, level floor "
                 "and push off each other.", big="Theo", small="Jake", M=72, m=36),
         c3=dict(text="Grace's box slides down a frictionless roller ramp tilted 30°.", obj="box", th=30),
-        c4=dict(text="A full 24 kg box and an empty 8.0 kg box each slide from rest down the same frictionless "
+        c4=dict(text="A full 12 kg box and an empty 4.0 kg box each slide from rest down the same frictionless "
                 "roller ramp at Ana's job. Her coworker says the heavier box will speed up faster.",
-                big="the full box", small="the empty box", M=24, m=8.0, ride="ramp"),
+                big="the full box", small="the empty box", M=12, m=4.0, ride="ramp"),
         p1=dict(text="Noah pushes a 34 kg shopping cart forward down a level store aisle with 42 N while his "
                 "sister Mia pulls the front of it forward with 24 N. Friction on the wheels is 15 N backward.",
                 m=34, forces=[(42, +1, "Noah 42 N"), (24, +1, "Mia 24 N"), (15, -1, "f = 15 N")],
                 pos="forward", neg="backward", name="cart, 34 kg",
                 find="Find the net force on the cart and its acceleration."),
-        p2=dict(text="Owen paddles his kayak on a calm lake. He and the kayak have a mass of 95 kg, and water "
-                "drag on the kayak is 29 N. He wants to speed up at 0.40 m/s². What forward push from his "
-                "paddling does he need?", m=95, a=0.40, f=29, app="push", name="kayak, 95 kg"),
-        p3=dict(text="Hailey pushes a 9.2 kg box of dishes up a roller ramp tilted 18° above the horizontal. She "
+        p2=dict(text="Owen pulls his little sister on a sled across a level, snowy yard with a horizontal rope. The "
+                "sled and his sister have a mass of 28 kg, and friction from the snow is 16 N. He wants the sled to "
+                "speed up at 0.75 m/s². What forward pull does he need?", m=28, a=0.75, f=16, app="pull",
+                name="sled, 28 kg"),
+        p3=dict(text="Hailey tries to push a 9.2 kg box of dishes up a roller ramp tilted 18° above the horizontal. She "
                 "pushes with 13 N, parallel to the ramp and up it. The rollers make the ramp frictionless.",
                 m=9.2, th=18, F=13, obj="box"),
         order=["c3", "c1", "c4", "c2"],
@@ -134,7 +144,7 @@ def c1(d):
         {"label": "Grading (2): ∑F = 0 with the reason 1"},
         {"label": "    backward force = forward force, first law named 1"},
     ]
-    sol = (f"Constant velocity means a = 0, so ∑F = 0. The {d['back']} equal the forward force: {F} N. "
+    sol = (f"Constant velocity means a = 0, so ∑F = 0. The {d['back']} equals the forward force: {F} N. "
            f"Newton's first law.")
     return dict(points=2, prompt=prompt, answerLines=LINES, inRow=True, cardHeightIn=CARD_H,
                 solution=sol, finalAnswer=f"∑F = 0; backward force {F} N; first law", steps=steps, blueprint="C1")
@@ -195,9 +205,9 @@ def c4(d):
     prompt = f"{d['text']} Compare the net force on each, then their accelerations, using ∑F\u00a0=\u00a0ma."
     steps = [
         {"row": ["∑F = mg sin θ", "(down the " + d["ride"] + ")"]},
-        {"say": f"{d['big']} has {r} times the mass, so {r} times the net force.", "ink": "pen"},
+        {"say": f"{cap(d['big'])} has {r} times the mass, so {r} times the net force.", "ink": "pen"},
         {"row": ["a =", {"frac": ["∑F", "m"]}, "=", {"frac": ["mg sin θ", "m"]}, "= g sin θ"]},
-        {"mistake": [f"{d['big']} has the larger a"], "note": "heavier objects do not speed up faster here"},
+        {"mistake": [f"{cap(d['big'])} has the larger a"], "note": "heavier objects do not speed up faster here"},
         {"answer": ["a:"], "value": "the same for both"},
         {"say": "The bigger net force is matched by the bigger mass, so m cancels.", "ink": "pen"},
         {"label": f"Grading (2): heavier one has {r} times the net force 1"},
@@ -246,7 +256,8 @@ def p1(d):
         fbd_forces.append({"label": lab, "dir": "right" if s > 0 else "left", "mag": F, "offset": off})
     vmag = max(F for F, _, _ in d["forces"])
     fbd_forces += [{"label": "F_{N}", "dir": "up", "mag": vmag}, {"label": "F_{g}", "dir": "down", "mag": vmag}]
-    key_image = {"scene": "fbd", "panels": [{"forces": fbd_forces, "surface": True}], "arrowPx": 130,
+    key_image = {"scene": "fbd", "panels": [{"forces": fbd_forces, "surface": True,
+                                            "caption": "F_{N} and F_{g} not to scale"}], "arrowPx": 130,
                  "labelPad": 24}
     sketch = {"scene": "linear", "find": "∑F and a", "lanes": [
         {"name": d["name"], "a": "?", "a_dir": 1 if net > 0 else -1}]}
@@ -279,7 +290,8 @@ def p2(d):
         {"label": "F_{app}", "dir": "right", "mag": F},
         {"label": f"f = {f} N", "dir": "left", "mag": f},
         {"label": "F_{N}", "dir": "up", "mag": vmag},
-        {"label": "F_{g}", "dir": "down", "mag": vmag}], "surface": True}], "arrowPx": 130, "labelPad": 24}
+        {"label": "F_{g}", "dir": "down", "mag": vmag}], "surface": True,
+        "caption": "F_{N} and F_{g} not to scale"}], "arrowPx": 130, "labelPad": 24}
     sketch = {"scene": "linear", "find": "F_{app} (N)", "lanes": [
         {"name": d["name"], "a": f"{a:.2f} m/s^{{2}}", "a_dir": 1}]}
     sol = (f"Forward positive. ∑F = ma = {m:g} kg × {a:.2f} m/s² = {f2(net)} N. ∑F = F_app − f, so "
@@ -368,6 +380,7 @@ for v, d in V.items():
             "coversSections": ["3.1", "3.2", "3.3", "3.4"],
             "title": f"Unit 3 Quiz, Version {v.upper()}",
             "equations": EQUATIONS,
+            "equationNames": EQUATION_NAMES,
             "directions": DIRECTIONS,
             "questions": qs,
         }],
