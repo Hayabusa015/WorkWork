@@ -1,0 +1,663 @@
+{
+  "$comment": "Physics U3 quiz, version B, sections 3.1-3.4. Built by phys_u03_quiz.build.sh (quiz builder plus in-memory layout overrides; shared builders not edited). Checked by phys_u03_quiz.verify.py. Blueprint field per item: C1-C4, P1-P3.",
+  "course": "physics",
+  "unit": 3,
+  "sections": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4"
+  ],
+  "docType": "Quiz",
+  "version": "B",
+  "tierTags": false,
+  "keyLayout": "side",
+  "keyFbdIn": 2.6,
+  "keyStepScale": 0.85,
+  "key": {
+    "title": "Unit 3 Quiz, Version B"
+  },
+  "sectionsContent": [
+    {
+      "code": "3.1",
+      "coversSections": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "title": "Unit 3 Quiz, Version B",
+      "equations": [
+        "∑F = ma",
+        "F_{g} = mg",
+        "g = 9.8 m/s^2",
+        "F_{N} = mg cos θ",
+        "F_{g,parallel} = mg sin θ"
+      ],
+      "directions": "For problems 5–7, draw a free-body diagram, show your setup in the box, and box your final answer with its unit and direction. Forward, east, up and down the ramp are positive. Round answers to two significant figures. Use g = 9.8 m/s².",
+      "questions": [
+        {
+          "points": 2,
+          "prompt": "At the grocery store, Ellie's full 45 kg cart rolls into Ben's empty 15 kg cart. Compare the force each puts on the other. Then say which one has the larger acceleration, how many times larger, and why.",
+          "answerLines": 4,
+          "inRow": true,
+          "cardHeightIn": 2.45,
+          "solution": "The forces are equal in size and opposite in direction (third law). Same force, so a = ∑F/m is larger for the smaller mass: Ben's cart's acceleration is 45/15 = 3 times Ellie's cart's.",
+          "finalAnswer": "equal forces; Ben's cart 3× the acceleration",
+          "steps": [
+            {
+              "say": "Third law: the two forces are equal in size and opposite in direction.",
+              "ink": "pen"
+            },
+            {
+              "mistake": [
+                "Ellie's cart pushes harder"
+              ],
+              "note": "the bigger one does not push harder"
+            },
+            {
+              "row": [
+                "a =",
+                {
+                  "frac": [
+                    "∑F",
+                    "m"
+                  ]
+                },
+                "same F, so the smaller mass gets the larger a"
+              ]
+            },
+            {
+              "row": [
+                {
+                  "frac": [
+                    "45 kg",
+                    "15 kg"
+                  ]
+                },
+                "= 3"
+              ],
+              "note": "mass ratio = acceleration ratio"
+            },
+            {
+              "answer": [
+                "larger a:"
+              ],
+              "value": "Ben's cart, 3 times larger"
+            },
+            {
+              "label": "Grading (2): forces equal and opposite (third law) 1"
+            },
+            {
+              "label": "    smaller mass, 3 times the acceleration, from a = ∑F/m 1"
+            }
+          ],
+          "blueprint": "C2"
+        },
+        {
+          "points": 2,
+          "prompt": "Ella (45 kg) and her brother Sam (15 kg) each sled from rest down the same frictionless hill. Sam says Ella will speed up faster because she is heavier. Compare the net force on each, then their accelerations, using ∑F = ma.",
+          "answerLines": 4,
+          "inRow": true,
+          "cardHeightIn": 2.45,
+          "solution": "∑F = mg sin θ, so Ella has 3 times the net force. a = ∑F/m = g sin θ for both: the accelerations are the same.",
+          "finalAnswer": "Ella 3× the net force; same acceleration",
+          "steps": [
+            {
+              "row": [
+                "∑F = mg sin θ",
+                "(down the hill)"
+              ]
+            },
+            {
+              "say": "Ella has 3 times the mass, so 3 times the net force.",
+              "ink": "pen"
+            },
+            {
+              "row": [
+                "a =",
+                {
+                  "frac": [
+                    "∑F",
+                    "m"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "mg sin θ",
+                    "m"
+                  ]
+                },
+                "= g sin θ"
+              ]
+            },
+            {
+              "mistake": [
+                "Ella has the larger a"
+              ],
+              "note": "heavier objects do not speed up faster here"
+            },
+            {
+              "answer": [
+                "a:"
+              ],
+              "value": "the same for both"
+            },
+            {
+              "say": "The bigger net force is matched by the bigger mass, so m cancels.",
+              "ink": "pen"
+            },
+            {
+              "label": "Grading (2): heavier one has 3 times the net force 1"
+            },
+            {
+              "label": "    same acceleration, mass cancels in a = ∑F/m 1"
+            }
+          ],
+          "blueprint": "C4"
+        },
+        {
+          "points": 2,
+          "prompt": "Tyler pulls his sister's sled across level snow at a steady speed in a straight line. His rope is horizontal and pulls with 45 N. She says his pull must be bigger than the friction. Give the net force on the sled, the size of the friction, and the law that settles it.",
+          "answerLines": 4,
+          "inRow": true,
+          "cardHeightIn": 2.45,
+          "solution": "Constant velocity means a = 0, so ∑F = 0. The friction equal the forward force: 45 N. Newton's first law.",
+          "finalAnswer": "∑F = 0; backward force 45 N; first law",
+          "steps": [
+            {
+              "say": "Steady speed in a straight line means constant velocity, so a = 0.",
+              "ink": "pen"
+            },
+            {
+              "row": [
+                "∑F = ma = m(0) = 0"
+              ]
+            },
+            {
+              "answer": [
+                "∑F ="
+              ],
+              "value": "0 N"
+            },
+            {
+              "mistake": [
+                "∑F = 45 N forward"
+              ],
+              "note": "a moving object does not need a net force"
+            },
+            {
+              "row": [
+                "forward 45 N − backward = 0, so backward = 45 N"
+              ]
+            },
+            {
+              "answer": [
+                "backward ="
+              ],
+              "value": "45 N (friction)"
+            },
+            {
+              "say": "Newton's first law: with ∑F = 0 the sled keeps its constant velocity. So the claim is wrong.",
+              "ink": "pen"
+            },
+            {
+              "label": "Grading (2): ∑F = 0 with the reason 1"
+            },
+            {
+              "label": "    backward force = forward force, first law named 1"
+            }
+          ],
+          "blueprint": "C1"
+        },
+        {
+          "points": 2,
+          "prompt": "Leo's toy car rolls down a smooth, frictionless ramp tilted 40°. Draw its free-body diagram in the box, with labeled arrows scaled to size. Is the normal force larger than, smaller than, or equal to the weight? Give the reason.",
+          "answerLines": 0,
+          "inRow": true,
+          "cardHeightIn": 2.45,
+          "solution": "FBD: F_g straight down; F_N perpendicular to the ramp, shorter than F_g. No motion arrow. F_N = mg cos 40° = 0.77mg, so the normal force is smaller than the weight.",
+          "finalAnswer": "F_N smaller than F_g",
+          "steps": [
+            {
+              "say": "Two forces: weight straight down, normal force perpendicular to the ramp. No arrow for motion.",
+              "ink": "pen"
+            },
+            {
+              "row": [
+                "F_{N} = mg cos 40° = 0.77 mg"
+              ]
+            },
+            {
+              "mistake": [
+                "F_{N} = F_{g}"
+              ],
+              "note": "only true on level ground"
+            },
+            {
+              "answer": [
+                "F_{N} is"
+              ],
+              "value": "smaller than F_{g}"
+            },
+            {
+              "say": "The ramp only pushes back against the part of the weight pressing into it, mg cos θ.",
+              "ink": "pen"
+            },
+            {
+              "label": "Grading (2): FBD: F_{g} down, F_{N} perpendicular,"
+            },
+            {
+              "label": "    labeled, F_{N} shorter 1"
+            },
+            {
+              "label": "    F_{N} smaller, with the reason 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "F_{N}",
+                    "dir": 130,
+                    "mag": 0.766
+                  },
+                  {
+                    "label": "F_{g}",
+                    "dir": "down",
+                    "mag": 1.0
+                  }
+                ],
+                "tiltDeg": 40,
+                "surface": true
+              }
+            ],
+            "arrowPx": 120,
+            "labelPad": 24
+          },
+          "blueprint": "C3"
+        },
+        {
+          "points": 5,
+          "prompt": "Ava and Liam pull a sled with their little brother on it west across a frozen pond. The sled and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N west and Liam pulls 27 N west. The wind pushes on the sled with 18 N east. Find the net force on the sled and its acceleration.",
+          "cardHeightIn": 2.4,
+          "solution": "east positive: ∑F = −55 − 27 + 18 = −64 N, so 64 N west. a = ∑F/m = −64 N / 32 kg = −2 m/s², so 2.0 m/s² west.",
+          "finalAnswer": "∑F = 64 N west; a = 2.0 m/s² west",
+          "steps": [
+            {
+              "row": [
+                "east +:   ∑F = −55 − 27 + 18 = −64 N"
+              ]
+            },
+            {
+              "answer": [
+                "∑F ="
+              ],
+              "value": "64 N west"
+            },
+            {
+              "mistake": [
+                "∑F = 55 + 27 + 18 = 100 N"
+              ],
+              "note": "forces in opposite directions get opposite signs"
+            },
+            {
+              "row": [
+                "a =",
+                {
+                  "frac": [
+                    "∑F",
+                    "m"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "−64 N",
+                    "32 kg"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "−64 kg m/s^{2}",
+                    "32 kg"
+                  ]
+                },
+                "= −2.0 m/s^{2}"
+              ],
+              "note": "kg cancels"
+            },
+            {
+              "answer": [
+                "a ="
+              ],
+              "value": "2.0 m/s^{2} west"
+            },
+            {
+              "label": "Grading (5): FBD 1 · ∑F setup with signs 1 · ∑F 1"
+            },
+            {
+              "label": "    a 1 · unit and direction 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "Ava 55 N",
+                    "dir": "left",
+                    "mag": 55,
+                    "offset": -0.4
+                  },
+                  {
+                    "label": "Liam 27 N",
+                    "dir": "left",
+                    "mag": 27,
+                    "offset": 0.4
+                  },
+                  {
+                    "label": "wind 18 N",
+                    "dir": "right",
+                    "mag": 18,
+                    "offset": 0.0
+                  },
+                  {
+                    "label": "F_{N}",
+                    "dir": "up",
+                    "mag": 55
+                  },
+                  {
+                    "label": "F_{g}",
+                    "dir": "down",
+                    "mag": 55
+                  }
+                ],
+                "surface": true
+              }
+            ],
+            "arrowPx": 130,
+            "labelPad": 24
+          },
+          "sketch": {
+            "scene": "linear",
+            "find": "∑F and a",
+            "lanes": [
+              {
+                "name": "sled, 32 kg",
+                "a": "?",
+                "a_dir": -1
+              }
+            ]
+          },
+          "blueprint": "P1",
+          "givens": {
+            "m": 32,
+            "forces": [
+              [
+                55,
+                -1
+              ],
+              [
+                27,
+                -1
+              ],
+              [
+                18,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "points": 5,
+          "prompt": "Marcus pushes a 48 kg cart of mulch bags across a level parking lot at the garden center. Rolling friction on the wheels is 21 N. He wants the cart to speed up at 0.75 m/s². What forward push does he need?",
+          "cardHeightIn": 3.15,
+          "solution": "Forward positive. ∑F = ma = 48 kg × 0.75 m/s² = 36 N. ∑F = F_app − f, so F_app = 36 N + 21 N = 57 N forward.",
+          "finalAnswer": "F_app = 57 N forward",
+          "steps": [
+            {
+              "row": [
+                "forward +:   ∑F = ma = (48 kg)(0.75 m/s^{2}) = 36 N"
+              ]
+            },
+            {
+              "row": [
+                "∑F = F_{app} − f"
+              ]
+            },
+            {
+              "row": [
+                "36 N = F_{app} − 21 N"
+              ],
+              "note": "add 21 N to both sides"
+            },
+            {
+              "row": [
+                "F_{app} = 36 N + 21 N = 57 N"
+              ]
+            },
+            {
+              "mistake": [
+                "F_{app} = ma = 36 N"
+              ],
+              "note": "that is only the net force; the push must also cancel the opposing force"
+            },
+            {
+              "answer": [
+                "F_{app} ="
+              ],
+              "value": "57 N forward"
+            },
+            {
+              "label": "Grading (5): FBD 1 · ∑F = ma 1 · ∑F value 1"
+            },
+            {
+              "label": "    F_{app} setup with opposing force 1"
+            },
+            {
+              "label": "    F_{app} with unit and direction 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "F_{app}",
+                    "dir": "right",
+                    "mag": 57.0
+                  },
+                  {
+                    "label": "f = 21 N",
+                    "dir": "left",
+                    "mag": 21
+                  },
+                  {
+                    "label": "F_{N}",
+                    "dir": "up",
+                    "mag": 51.300000000000004
+                  },
+                  {
+                    "label": "F_{g}",
+                    "dir": "down",
+                    "mag": 51.300000000000004
+                  }
+                ],
+                "surface": true
+              }
+            ],
+            "arrowPx": 130,
+            "labelPad": 24
+          },
+          "sketch": {
+            "scene": "linear",
+            "find": "F_{app} (N)",
+            "lanes": [
+              {
+                "name": "cart, 48 kg",
+                "a": "0.75 m/s^{2}",
+                "a_dir": 1
+              }
+            ]
+          },
+          "blueprint": "P2",
+          "givens": {
+            "m": 48,
+            "a": 0.75,
+            "f": 21
+          }
+        },
+        {
+          "points": 8,
+          "prompt": "Diego pushes his 7.2 kg cooler up a slick, wet boat ramp tilted 25° above the horizontal. He pushes with 14 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
+          "parts": [
+            "(a)  Draw the free-body diagram of the cooler.",
+            "(b)  Find the normal force on the cooler.",
+            "(c)  Find the net force along the ramp, with its direction.",
+            "(d)  Find the cooler's acceleration, with its direction."
+          ],
+          "cardHeightIn": 6.55,
+          "solution": "(a) F_g down, F_N perpendicular to the ramp, F_app = 14 N up the ramp. (b) F_N = mg cos θ = 7.2(9.8) cos 25° = 63.9 N, so 64 N. (c) Down the ramp positive: F_g,parallel = 7.2(9.8) sin 25° = 29.8 N; ∑F = 29.8 − 14 = 15.8 N, so 16 N down the ramp. (d) a = 15.8 N / 7.2 kg = 2.20 m/s², so 2.2 m/s² down the ramp.",
+          "finalAnswer": "F_N = 64 N; ∑F = 16 N down the ramp; a = 2.2 m/s² down the ramp",
+          "steps": [
+            {
+              "label": "(a) above: F_{g} down, F_{N} perpendicular to the ramp, F_{app} up the ramp"
+            },
+            {
+              "label": "(b) normal force"
+            },
+            {
+              "row": [
+                "F_{N} = mg cos θ = (7.2 kg)(9.8 m/s^{2}) cos 25° = 63.9 N"
+              ]
+            },
+            {
+              "mistake": [
+                "F_{N} = mg = 70.6 N"
+              ],
+              "note": "on a ramp the normal force is only mg cos θ"
+            },
+            {
+              "answer": [
+                "F_{N} ="
+              ],
+              "value": "64 N, perpendicular to the ramp"
+            },
+            {
+              "label": "(c) down the ramp +"
+            },
+            {
+              "row": [
+                "F_{g,parallel} = mg sin θ = (7.2 kg)(9.8 m/s^{2}) sin 25° = 29.8 N"
+              ]
+            },
+            {
+              "row": [
+                "∑F = F_{g,parallel} − F_{app} = 29.8 N − 14 N = 15.8 N"
+              ]
+            },
+            {
+              "answer": [
+                "∑F ="
+              ],
+              "value": "16 N down the ramp"
+            },
+            {
+              "label": "(d) acceleration"
+            },
+            {
+              "row": [
+                "a =",
+                {
+                  "frac": [
+                    "∑F",
+                    "m"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "15.8 N",
+                    "7.2 kg"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "15.8 kg m/s^{2}",
+                    "7.2 kg"
+                  ]
+                },
+                "= 2.20 m/s^{2}"
+              ],
+              "note": "kg cancels"
+            },
+            {
+              "answer": [
+                "a ="
+              ],
+              "value": "2.2 m/s^{2} down the ramp"
+            },
+            {
+              "say": "The push is smaller than the pull of gravity along the ramp, so a points down the ramp.",
+              "ink": "pen"
+            },
+            {
+              "label": "Grading (8): (a) FBD, 3 labeled forces 2"
+            },
+            {
+              "label": "    (b) F_{N} setup 1, value and unit 1"
+            },
+            {
+              "label": "    (c) ∑F setup 1, value and direction 1"
+            },
+            {
+              "label": "    (d) a setup 1, value, unit, direction 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "F_{app}",
+                    "dir": 25,
+                    "mag": 14
+                  },
+                  {
+                    "label": "F_{N}",
+                    "dir": 115,
+                    "mag": 63.95
+                  },
+                  {
+                    "label": "F_{g}",
+                    "dir": "down",
+                    "mag": 70.56
+                  }
+                ],
+                "tiltDeg": 25,
+                "surface": true
+              }
+            ],
+            "arrowPx": 150,
+            "labelPad": 24
+          },
+          "blueprint": "P3",
+          "givens": {
+            "m": 7.2,
+            "th": 25,
+            "F": 14
+          }
+        }
+      ]
+    }
+  ]
+}
