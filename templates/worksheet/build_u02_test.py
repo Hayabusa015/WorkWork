@@ -632,11 +632,11 @@ def main():
     for ver in WVERSIONS:
         for key in (False, True):
             name = document_name("Test", ["2.1", "2.5"], 2, version=ver, key=key,
-                                 descriptor="Day 2 Written")
+                                 descriptor="Day 2 Written", course="chemistry")
             build_written(os.path.join(outdir, name), ver, key, total)
             print("wrote", name)
     pts = check_edulastic()
-    name = document_name("Test", ["2.1", "2.5"], 2, descriptor="Day 1 Edulastic Build Sheet")
+    name = document_name("Test", ["2.1", "2.5"], 2, descriptor="Day 1 Edulastic Build Sheet", course="chemistry")
     build_edulastic(os.path.join(outdir, name), imgdir, pts)
     print("wrote", name)
 

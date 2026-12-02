@@ -12,8 +12,8 @@ sys.path.insert(0, WS); sys.path.insert(0, os.path.join(REPO, "templates"))
 from _shull_name import document_name
 SPEC = os.path.join(WS, "specs", "phys_u03_s03.2_net_force.json")
 OUT = os.path.join(REPO, "output", "physics", "u03")
-stu = os.path.join(OUT, document_name("Practice_Set", ["3.2"], 3, descriptor="Net Force"))
-key = os.path.join(OUT, document_name("Practice_Set", ["3.2"], 3, descriptor="Net Force", key=True))
+stu = os.path.join(OUT, document_name("Practice_Set", ["3.2"], 3, descriptor="Net Force", course="physics"))
+key = os.path.join(OUT, document_name("Practice_Set", ["3.2"], 3, descriptor="Net Force", key=True, course="physics"))
 
 import build_worksheet_docx as b
 b.RAMP["physics"] = {"warm-up": 2, "practice": 3, "challenge": 1, "multi-topic": 1}

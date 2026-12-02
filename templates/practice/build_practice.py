@@ -438,8 +438,8 @@ def build(s,out,checks=True):
     assets=out/".assets";assets.mkdir(exist_ok=True)
     kind="Activity" if s["course"]=="geology" else "Practice_Set"
     sec=f'{float(s["section"]):.1f}';topic=short_title(s["course"],sec)
-    student=out/document_name(kind,[sec],s["unit"],topic=topic)
-    key=out/document_name(kind,[sec],s["unit"],topic=topic,key=True)
+    student=out/document_name(kind,[sec],s["unit"],topic=topic,course=s["course"])
+    key=out/document_name(kind,[sec],s["unit"],topic=topic,key=True,course=s["course"])
     apply_binding(build_student(s,assets,checks)).save(student)
     apply_binding(build_key(s)).save(key)
     save_dotx(student,out/(f'SHULL_{CODE[s["course"]]}_Worksheet_TEMPLATE.dotx'))

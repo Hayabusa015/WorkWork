@@ -13,8 +13,8 @@ structure is the standard.
 ## Procedure
 
 1. **Confirm the code exists** in `courses/<course>/DECISIONS.md`. Stop and ask if not.
-2. **Copy both files** — master and teacher key — and rename per `standards/NAMING.md`:
-   `1.4 Lab - Isotope Beans.html` and `1.4 Lab Key - Isotope Beans.html`.
+2. **Copy both files** — master and teacher key — and rename per `standards/NAMING.md` §2
+   (course letter, section code, `Lab`, then `Lab Key` for the key). Check the name with `naming`.
 3. **Set the course class** on `<body>`: `chem` · `phys` · `geo`. This now drives the accent colour.
 4. **Fill every `[[ TOKEN ]]`.** Search for `[[`.
 5. **Delete blocks you do not need** — each is marked `BLOCK:` in a comment.
@@ -35,7 +35,7 @@ structure is the standard.
   `brand/SHULL_DESIGN_SYSTEM.md` §8.
 - **Every formula appears with its name.**
 - **Molecular structures come from `scripts/build_diagram_molecule.py`**, from a SMILES string
-  verified by `verify-content`. Never hand-drawn, generated, or pasted. SHULL-CHG-0042.
+  verified by `verify-content` (the Auditor performs it). Never hand-drawn, generated, or pasted. SHULL-CHG-0042.
 - **Percent error wherever an accepted value exists** — and the accepted value is always supplied.
 - **"Human error" is never an acceptable error analysis.**
 - **Never invent a safety claim.** Flag uncertain handling or disposal for verification.

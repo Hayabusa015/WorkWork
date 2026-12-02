@@ -1,7 +1,7 @@
 # PHYSICS — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-30
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -139,6 +139,11 @@ not an answer.
 > **No work areas on Physics worksheets.** Practice sets, homework worksheets, and study guides
 > carry problems and prompts only — no ruled lines, no work boxes.
 
+**Study guides are out of this rule (SHULL-CHG-0145).** They follow the all-course **Study guides**
+line in `standards/QA_GATE.md` (Deliverable-specific additions), which is not restated here. This
+overrides the mention of study guides in the rule above and in the Tests section below. Practice
+sets, homework worksheets, and pre-lab and post-lab prompts keep no work area.
+
 Students do all calculation and reasoning in their lab notebooks. Instead, include a
 **prior-knowledge and equations reminder block at the top** of the worksheet.
 
@@ -169,6 +174,59 @@ explicitly does not carry it over. Nothing in this file or in any Physics skill 
 matching two-day architecture for Physics — "Day 2" here describes the one test built, not a
 confirmed course-wide structure. Do not assume the Chemistry split applies; ask Matt if a Physics
 test architecture question comes up.
+
+---
+
+## Unit readings: Putting It Together — CONFIRMED
+
+> **Every Physics unit reading ends with a "Putting It Together" section.** It shows how this
+> unit connects to earlier ones. It does not introduce new content.
+
+**Placement.** After the last numbered section's content, and before the tear-off leaf and any
+blank back placed before it (`workflows/unit-textbook.md` step 3). It has no section code. It is
+not listed in the cover's In This Unit box, and it gets no tear-off question.
+
+**Contents, in this order:**
+1. **One problem, solved two ways.** Solve one problem twice: once with this unit's tool, and
+   once with a tool from an earlier unit. Both solutions reach the same answer, and the text says
+   so. Example (U4): a crate's final speed, found first from ∑F = ma plus a kinematic equation,
+   then from W_net = KE_f − KE_i. Both solutions follow the build rules above: units cancel, the
+   sign convention is stated, net force is written ∑F, and g = 9.8 m/s² with its significant
+   figures.
+2. **A small chain diagram.** For U1–U5 it shows the mechanics units: U1/U2 kinematics → U3
+   forces → U4 energy → U5 momentum. From U6 onward it shows the relevant chain of earlier units
+   this unit builds on. The Overseer names that chain at intake. Either way, the current unit is
+   highlighted by outline or line weight, not a solid fill. Unit numbers and titles come from the
+   curriculum map above. They are never typed from memory.
+3. **What's next.** One sentence pointing to the next unit, by its number and title from the
+   curriculum map. U10 is the last unit, so instead it closes with one sentence looking back over
+   the course and tying it together.
+
+**Limits.**
+- No new bold terms. Nothing here counts toward the ten vocabulary terms.
+- No tear-off question draws on this section, on either side of the leaf.
+- No new content. Every equation and idea used has already been taught in this unit or an
+  earlier one.
+- Facts and numbers are sourced, solved independently and audited like the rest of the reading.
+- It does not replace the per-section Connection box or the cover's Key Refreshers.
+- U0 has no earlier unit, so it gets no Putting It Together section, just as it gets no Key
+  Refreshers. A reading filed before SHULL-CHG-0123 gets the section only at a revision, and
+  only if the teacher asks. U4 is the first application.
+
+**Audit check.** The Auditor confirms that:
+- the section sits after the last numbered section and before the tear-off leaf and any blank
+  back;
+- both solutions, solved independently from the printed givens, agree on the same answer to the
+  same significant figures;
+- the second tool really belongs to an earlier unit in the curriculum map;
+- the chain diagram's unit numbers and titles match the map, the highlighted unit is the current
+  one, and the diagram reads in grayscale at print size;
+- the closing sentence names the correct next unit, or, in U10, is one sentence that looks back
+  over the course and introduces nothing new;
+- there is no bold term and nothing not already taught, and no tear-off question draws on the
+  section.
+
+A failure goes back to the designer, like any other reading finding.
 
 ---
 
@@ -256,6 +314,7 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | Code | Short title |
 |---|---|
 | U1 | 1D Motion |
+| U4 | Work & Energy |
 | 0.4 | Physics Graphing |
 | 1.1 | Distance & Velocity |
 | 1.2 | Acceleration |
@@ -264,6 +323,62 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | 3.1 | Newton's Laws |
 
 ## Decision log
+
+### 2026-11-30 — Study guides carry answer space on the sheet
+Study guides leave the Worksheets no-work-area rule. They follow the all-course **Study guides**
+line in `standards/QA_GATE.md` (Deliverable-specific additions); the rule is stated there and not
+here. Practice sets, homework worksheets, and pre-lab and post-lab prompts keep no work area. Matt,
+2026-11-30: "So, for study guides, let's have them do it on the paper." He approved with "Approve
+0145" and, asked which scope, chose "Option B — All three courses". Until the Designer follow-ups in
+the record's §5 land, the Physics worksheet builder still refuses work areas on every Physics sheet.
+Supersedes: "Worksheets — CONFIRMED" above, for study guides only; and, for study guides, the
+cross-references in "Tests — CONFIRMED", the 2026-11-26 entry (SHULL-CHG-0122, scope item 2) and
+the 2026-09-24 entry (SHULL-CHG-0024). Those texts are left unedited.
+Status: CONFIRMED · SHULL-CHG-0145 — Path B (standard). Builder, validator and skill follow-ups open.
+
+### 2026-11-26 — Unit readings end with "Putting It Together"
+Every Physics unit reading from U1 onward ends with a "Putting It Together" section, placed after
+the last section and before the tear-off leaf. It has one problem solved two ways (this unit's
+tool and an earlier unit's), a small chain diagram of the units with the current one highlighted,
+and one sentence about the next unit. U10, the last unit, closes instead with one sentence looking
+back over the course. The section adds no bold terms, no tear-off question and no new content. The
+rule and its audit check are the "Unit readings: Putting It Together" section above. Asked "Approve
+SHULL-CHG-0123 ('Putting It Together' for every Physics unit reading) as summarized above?", Matt
+answered "Approve". Asked "Unit 10 is the last unit, so it has no 'next unit.' What should its
+closing line be?", he chose "Look back over the year (Recommended)". Earlier he had chosen "Physics
+readings (Recommended)" ("Make it a rule for Physics readings."), and "Yes, revise and re-file" for
+the filed U4 reading. U4 is the first application.
+Supersedes: None (new rule; the Connection box and Key Refreshers rules are unchanged).
+Status: CONFIRMED · SHULL-CHG-0123
+
+### 2026-11-26 — Scoped exception: work space in the U4 reading's On Your Own boxes
+In the U4 unit reading, each On Your Own box gets open space to work in, like the Chemistry
+readings. Matt was asked "Your Physics rule says no work areas on student pages (students work in
+notebooks). How should the On Your Own boxes look?" and chose "Add work space" ("Give each On Your
+Own box room to work, like the Chemistry readings."). The tear-off leaf keeps its handwriting space
+and ruled vocabulary write-in lines, which `workflows/unit-textbook.md` requires for every unit
+reading whatever this entry says.
+
+**Scope, stated plainly:**
+1. Scoped to the U4 unit reading only: `Unit 4 Reading - Work & Energy` and its
+   `Unit 4 Reading Key - Work & Energy`.
+2. **Not a precedent.** The Worksheets rule above stays in force everywhere else: practice sets,
+   homework worksheets, study guides, pre-lab and post-lab prompts. Another Physics reading
+   needing work space needs its own explicit request and its own record. It may not cite this one.
+3. No validator or builder changes. `scripts/validate_profiles.py` exercises only the worksheet
+   builder, and the reading builder's On Your Own box already reserves work space.
+
+Supersedes: None. A scoped exception to the Worksheets rule, whose text is unchanged.
+Status: CONFIRMED · SHULL-CHG-0122 — Path A (course-specific; no standard, skill, builder or validator touched).
+
+### 2026-11-26 — U4 short title
+U4 Work, Energy & Power gets the short title "Work & Energy", so its unit-level files are named
+`Unit 4 [Type] - Work & Energy`, e.g. `Unit 4 Reading - Work & Energy` and
+`Unit 4 Reading Key - Work & Energy`. The unit title stays "Work, Energy & Power". Files already built
+under U4 keep their names until a confirmed, logged rename. Decided by Matt 2026-11-26 ("Work & Energy
+(Recommended)"), answering the question on the Physics U4 short title.
+Supersedes: None (new short-title row; no rule replaced).
+Status: CONFIRMED · SHULL-CHG-0121
 
 ### 2026-11-12 — Lab equipment inventory
 Confirmed by Matt in chat: 10 Vernier Go Direct Sensor Carts, 2 of them broken · 5 lab groups ·

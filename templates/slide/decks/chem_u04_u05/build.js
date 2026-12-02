@@ -24,7 +24,7 @@ const pres = require("../../build");
 const K = require("../../tokens.generated");
 
 const HERE = __dirname;
-const OUT = process.argv[2] || path.join(HERE, "Unit 4-5 Slides.pptx");
+const OUT = process.argv[2] || path.join(HERE, "C Unit 4-5 Slides.pptx");
 
 /* Same check build_deck.js makes: every section code used here must exist in the decisions file. */
 const DECISIONS = fs.readFileSync(path.join(HERE, "..", "..", "..", "..", "courses", "chemistry", "DECISIONS.md"), "utf8");

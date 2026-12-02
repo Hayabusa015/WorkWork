@@ -4,7 +4,7 @@
     python3 templates/test/build_u2_gradesheet.py OUTDIR
 
 For each version and problem: the checkpoint values to look for in a student's work, the final answer, and the
-range to accept. Pairs with the worked keys (`Unit 2 Test A/B/C Key - Day 2 Written`). Every number is read from
+range to accept. Pairs with the worked keys (`P Unit 2 Test A/B/C Key - Day 2 Written`). Every number is read from
 u2_data.py (solved in code, re-solved in verify_u2.py); nothing is typed here.
 """
 import math, os, sys
@@ -121,7 +121,7 @@ def build(path):
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
     os.makedirs(outdir, exist_ok=True)
-    p = os.path.join(outdir, document_name("Test", ["2.1", "2.2", "2.3"], 2, key=True, descriptor="Day 2 Written Grade Sheet"))
+    p = os.path.join(outdir, document_name("Test", ["2.1", "2.2", "2.3"], 2, key=True, descriptor="Day 2 Written Grade Sheet", course="physics"))
     build(p)
     n = Q.pages(p)
     print("ok " if n == 1 else "BAD", n, "page", os.path.basename(p))

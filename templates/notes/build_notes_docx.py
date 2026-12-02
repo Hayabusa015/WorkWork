@@ -1745,12 +1745,12 @@ def main():
     u = f"U{unit:02d}"
     labels = [sec_label(s["code"]) for s in spec["sectionsContent"]]
     span = f"{labels[0]}-{labels[-1]}" if len(labels) > 1 else labels[0]
-    # standards/NAMING.md §2 (SHULL-CHG-0024): short, section-led, the course is the folder.
+    # standards/NAMING.md §2 (SHULL-CHG-0024, -0148): short, section-led, with the course letter.
     # A key gets "Key", so the default for a key spec can never overwrite its student copy.
     codes = [str(s["code"]) for s in spec["sectionsContent"]]
     out = args[1] if len(args) > 1 else os.path.join(HERE, document_name(
         "Guided_Notes", codes, unit, key=key, unit_title=short_title(course, f"U{unit}"),
-        topic=short_title(course, codes[0])))
+        topic=short_title(course, codes[0]), course=course))
 
     doc = Document()
     st = doc.styles["Normal"]

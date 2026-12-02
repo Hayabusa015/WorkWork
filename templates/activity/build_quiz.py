@@ -98,7 +98,8 @@ def main():
     pal = Palette(spec["course"])
     for v, qs in vs.items():
         for key in (False, True):
-            name = document_name(spec["docType"], spec["sections"], spec["unit"], version=v, key=key)
+            name = document_name(spec["docType"], spec["sections"], spec["unit"], version=v, key=key,
+                                 course=spec["course"])
             build(spec, pal, v, qs, key, os.path.join(sys.argv[2], name))
             print("wrote", os.path.join(sys.argv[2], name))
 

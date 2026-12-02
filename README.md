@@ -63,7 +63,7 @@ Values live in [`brand/tokens.json`](brand/tokens.json) — the only place a hex
 | Background | White by default; Parchment as a special-purpose surface only |
 | Typography | Trade Gothic Next, falling back to Archivo / Archivo Narrow |
 | Coloured type on white | Each course's text-safe deep variant, never the display colour |
-| Filenames | `[S.S] [Type] - [Topic]` or `Unit [X] [Type] - [Unit Title]`, no course prefix (`standards/NAMING.md`) |
+| Filenames | `standards/NAMING.md` §2 |
 | Geology numbering | Plate Tectonics = U4 |
 | Drive | `SHULL Science/`. Folder layout and routing rules: `standards/DRIVE_ARCHITECTURE.md` |
 

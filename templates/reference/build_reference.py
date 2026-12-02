@@ -432,12 +432,12 @@ def main(out):
     for short, fn in SHEETS:
         if short not in titles:
             sys.exit(f"'{short}' has no REF row in courses/chemistry/DECISIONS.md - refusing to invent a filename")
-        pdf = document_name("Reference", [], None, topic=short, scope="course")
+        pdf = document_name("Reference", [], None, topic=short, scope="course", course="chemistry")
         path = os.path.join(out, pdf[:-4] + ".html")
         open(path, "w").write(fn())
         order.append(pdf)
     if "Full Packet" not in titles: sys.exit("no REF row for Full Packet")
-    open(os.path.join(out, "order.txt"), "w").write("\n".join(order + [document_name("Reference", [], None, topic="Full Packet", scope="course")]))
+    open(os.path.join(out, "order.txt"), "w").write("\n".join(order + [document_name("Reference", [], None, topic="Full Packet", scope="course", course="chemistry")]))
     print("\n".join(order))
 
 if __name__ == "__main__":

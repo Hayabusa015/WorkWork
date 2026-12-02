@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {curriculum, parseCurriculum, documentTypes, documentName, shortTitle, referenceTitles} from './curriculum.mjs';
+import {spawnSync} from 'node:child_process';
+import {curriculum, parseCurriculum, documentTypes, documentName, courseLetter, COURSE_LETTER, shortTitle, referenceTitles} from './curriculum.mjs';
 import {checkScope} from './agents.mjs';
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -106,38 +107,64 @@ test('short titles come from the course decisions file and are never auto-shorte
   assert.equal(shortTitle(text, '1.3'), 'Motion Graphs');
   assert.equal(shortTitle(text, 'U01'), '1D Motion');
   assert.equal(shortTitle(text, '1.4'), undefined);
-  assert.throws(() => documentName({type: 'Lab', unit: 1, sections: ['1.3'], topic: 'Position-Velocity-Acceleration Graphing'}), /limit is 20/);
-  assert.equal(documentName({type: 'Lab', unit: 1, sections: ['1.3'], topic: shortTitle(text, '1.3')}), '1.3 Lab - Motion Graphs.docx');
-  assert.equal(documentName({type: 'Practice_Set', unit: 2, sections: ['2.3'], topic: 'Electron Configs', descriptor: 'Longhand', key: true}),
-    '2.3 Practice Set Key - Electron Configs Longhand.docx');
-  assert.equal(documentName({type: 'Lab', unit: 1, sections: ['1.3'], topic: 'Motion Graphs', descriptor: 'Motion Graphs Version 1'}),
-    '1.3 Lab - Motion Graphs Version 1.docx');
+  assert.throws(() => documentName({course: 'physics', type: 'Lab', unit: 1, sections: ['1.3'], topic: 'Position-Velocity-Acceleration Graphing'}), /limit is 20/);
+  assert.equal(documentName({course: 'physics', type: 'Lab', unit: 1, sections: ['1.3'], topic: shortTitle(text, '1.3')}), 'P1.3 Lab - Motion Graphs.docx');
+  assert.equal(documentName({course: 'chemistry', type: 'Practice_Set', unit: 2, sections: ['2.3'], topic: 'Electron Configs', descriptor: 'Longhand', key: true}),
+    'C2.3 Practice Set Key - Electron Configs Longhand.docx');
+  assert.equal(documentName({course: 'physics', type: 'Lab', unit: 1, sections: ['1.3'], topic: 'Motion Graphs', descriptor: 'Motion Graphs Version 1'}),
+    'P1.3 Lab - Motion Graphs Version 1.docx');
 });
 
-test('the filename follows the NAMING grammar: short, section-led, no course prefix', () => {
-  assert.equal(documentName({type: 'Practice_Set', unit: 4, sections: ['4.1'], topic: 'Layers of the Earth'}),
-    '4.1 Practice Set - Layers of the Earth.docx');
-  assert.equal(documentName({type: 'Quiz', unit: 1, sections: ['1.4'], topic: 'Reaction Time',
+test('the filename follows the NAMING grammar: short, section-led, with the course letter (SHULL-CHG-0148)', () => {
+  // Section-level: letter then code, no space.
+  assert.equal(documentName({course: 'chemistry', type: 'Practice_Set', unit: 5, sections: ['5.3'], topic: 'Moles'}),
+    'C5.3 Practice Set - Moles.docx');
+  assert.equal(documentName({course: 'chemistry', type: 'Practice_Set', unit: 5, sections: ['5.3'], topic: 'Moles', key: true, extension: 'pdf'}),
+    'C5.3 Practice Set Key - Moles.pdf');
+  assert.equal(documentName({course: 'geology', type: 'Practice_Set', unit: 4, sections: ['4.1'], topic: 'Layers of the Earth'}),
+    'G4.1 Practice Set - Layers of the Earth.docx');
+  assert.equal(documentName({course: 'physics', type: 'Quiz', unit: 1, sections: ['1.4'], topic: 'Reaction Time',
                              version: 'A', key: true, extension: 'pdf'}),
-    '1.4 Quiz A Key - Reaction Time.pdf');
-  assert.equal(documentName({type: 'Guided_Notes', unit: 3, sections: ['3.1', '3.2', '3.3'],
+    'P1.4 Quiz A Key - Reaction Time.pdf');
+  assert.equal(documentName({course: 'geology', type: 'Slides', unit: 10, sections: ['10.2'], extension: 'pptx'}),
+    'G10.2 Slides.pptx');
+  // Unit-level: letter, space, "Unit".
+  assert.equal(documentName({course: 'chemistry', type: 'Study_Guide', unit: 6, sections: ['6.1', '6.2'], unitTitle: 'Nomenclature', extension: 'pdf'}),
+    'C Unit 6 Study Guide - Nomenclature.pdf');
+  assert.equal(documentName({course: 'chemistry', type: 'Guided_Notes', unit: 3, sections: ['3.1', '3.2', '3.3'],
                              unitTitle: 'Atomic Structure'}),
-    'Unit 3 Guided Notes - Atomic Structure.docx');
-  assert.equal(documentName({type: 'Slides', unit: 10, sections: ['10.2'], extension: 'pptx'}),
-    '10.2 Slides.pptx');
-  assert.equal(documentName({type: 'Test', unit: 8, sections: ['8.1', '8.2'], unitTitle: 'Stoichiometry: Part 1'}),
-    'Unit 8 Test - Stoichiometry Part 1.docx');
+    'C Unit 3 Guided Notes - Atomic Structure.docx');
+  assert.equal(documentName({course: 'physics', type: 'Test', unit: 2, sections: ['2.1', '2.2'], unitTitle: '2D Motion', version: 'B'}),
+    'P Unit 2 Test B - 2D Motion.docx');
+  assert.equal(documentName({course: 'geology', type: 'Test', unit: 8, sections: ['8.1', '8.2'], unitTitle: 'Rocks: Part 1'}),
+    'G Unit 8 Test - Rocks Part 1.docx');
 });
 
-test('a whole-year Reference is named at course level, with no code and no course word (SHULL-CHG-0069)', () => {
+test('the course letter is required, derived from the course, and matches the Python helper', () => {
+  for (const [forms, letter] of [[['chemistry', 'chem', 'CHEM'], 'C'], [['physics', 'phys', 'PHYS'], 'P'], [['geology', 'geo', 'GEO'], 'G']]) {
+    for (const course of forms) assert.equal(courseLetter(course), letter);
+  }
+  for (const bad of ['biology', '', undefined, 'C']) assert.throws(() => courseLetter(bad), /unknown course/);
+  assert.throws(() => documentName({type: 'Lab', unit: 1, sections: ['1.3']}), /unknown course/);
+  assert.throws(() => documentName({course: 'biology', type: 'Lab', unit: 1, sections: ['1.3']}), /unknown course/);
+  const py = spawnSync('python3', ['-c', 'import json,sys; sys.path.insert(0, sys.argv[1]); from _shull_name import COURSE_LETTER; print(json.dumps(COURSE_LETTER))',
+    fileURLToPath(new URL('../templates', import.meta.url))], {encoding: 'utf8'});
+  if (py.error) return; // no python3 here: the Python test pins the other direction
+  assert.equal(py.status, 0, py.stderr);
+  assert.deepEqual(JSON.parse(py.stdout), {...COURSE_LETTER});
+});
+
+test('a whole-year Reference is named at course level: letter, no code (SHULL-CHG-0069, -0148)', () => {
   const text = `## Short titles\n\n| Code | Short title |\n|---|---|\n| U1 | Matter & Atoms |\n| REF | Polyatomic Ions |\n| REF | Multi-Charge Metals |\n| REF | Full Packet |\n\n## Decision log\n`;
   assert.deepEqual(referenceTitles(text), ['Polyatomic Ions', 'Multi-Charge Metals', 'Full Packet']);
-  assert.equal(documentName({type: 'Reference', scope: 'course', topic: 'Polyatomic Ions'}), 'Reference - Polyatomic Ions.pdf');
-  assert.equal(documentName({type: 'Reference', scope: 'course', topic: 'Multi-Charge Metals'}), 'Reference - Multi-Charge Metals.pdf');
-  assert.equal(documentName({type: 'Reference', scope: 'course', topic: 'Full Packet'}), 'Reference - Full Packet.pdf');
-  assert.throws(() => documentName({type: 'Organizer', scope: 'course', topic: 'Naming'}), /Reference only/);
-  assert.throws(() => documentName({type: 'Reference', scope: 'course'}), /always has a topic/);
-  assert.throws(() => documentName({type: 'Reference', scope: 'course', topic: 'Metals with Multiple Charges'}), /limit is 20/);
+  assert.equal(documentName({course: 'chemistry', type: 'Reference', scope: 'course', topic: 'Polyatomic Ions'}), 'C Reference - Polyatomic Ions.pdf');
+  assert.equal(documentName({course: 'chemistry', type: 'Reference', scope: 'course', topic: 'Multi-Charge Metals'}), 'C Reference - Multi-Charge Metals.pdf');
+  assert.equal(documentName({course: 'chemistry', type: 'Reference', scope: 'course', topic: 'Full Packet'}), 'C Reference - Full Packet.pdf');
+  assert.equal(documentName({course: 'physics', type: 'Reference', scope: 'course', topic: 'Course Outline'}), 'P Reference - Course Outline.pdf');
+  assert.equal(documentName({course: 'geology', type: 'Reference', scope: 'course', topic: 'Course Outline'}), 'G Reference - Course Outline.pdf');
+  assert.throws(() => documentName({course: 'chemistry', type: 'Organizer', scope: 'course', topic: 'Naming'}), /Reference only/);
+  assert.throws(() => documentName({course: 'chemistry', type: 'Reference', scope: 'course'}), /always has a topic/);
+  assert.throws(() => documentName({course: 'chemistry', type: 'Reference', scope: 'course', topic: 'Metals with Multiple Charges'}), /limit is 20/);
 });
 
 test('the curriculum endpoint serves each course and refuses anything else', async () => {

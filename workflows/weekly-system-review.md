@@ -30,6 +30,9 @@ verification  a change is not done until it has been checked
 **Scheduled 2026-09-24 (Phase 13 activated).** A Routine fires a fresh session weekly, Sunday
 21:56 UTC, running this workflow end to end and stopping at PENDING proposals for user sign-off.
 Push and email notification is on, so a sweep with findings reaches the user even outside a session.
+The sweep's researcher runs on `sonnet` (SHULL-CHG-0146, 1b), while the agent's frontmatter default
+stays `opus`. A frontmatter line cannot vary per invocation, so the model is set where the sweep is
+launched: the Routine's model setting, which lives outside this repository.
 Activated once the system had real exercise behind it — see the 2026-09-24 CLAUDE.md/README
 stale-status correction, found and fixed by hand, as the case in point for why this needed to be
 routine rather than incidental.

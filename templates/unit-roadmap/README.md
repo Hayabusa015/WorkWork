@@ -59,7 +59,7 @@ together).
 python3 templates/unit-roadmap/build_course_outline.py chemistry
 ```
 
-Writes `output/<course>/reference/Reference - Course Outline.pdf` (and the HTML). Everything comes from
+Writes `output/<course>/reference/<L> Reference - Course Outline.pdf` (`<L>` is the course letter, `standards/NAMING.md` §2) (and the HTML). Everything comes from
 the curriculum map through the same parser as the roadmaps: phases, units, taught sections, `EXT`
 tags. Retired, dropped and folded codes are left out. The unit and section counts in the header are
 counted, not typed. No dates, quarters or pacing. The build stops if `Course Outline` is not a `REF`

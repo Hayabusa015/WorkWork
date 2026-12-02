@@ -167,7 +167,7 @@ parent given in the Level column. Nothing is created.
 | Presentations | Unit | Decks built on the slide template, plus exported PDFs. Same reasoning as Guided Notes. |
 | Quiz | Unit | Quizzes, unit tests, exit tickets, bell ringers, A–D versions, keys. Formerly `Tests-Quizizz` at the Section level; renamed and moved up by **SHULL-CHG-0030** for the same reason as Guided Notes and Presentations. |
 | Labs-Case Studies-Projects | Section | Lab handouts, case studies, project instructions, rubrics |
-| Reference | Course | Whole-year Reference documents, named at course level (`Reference - [Topic].pdf`, `standards/NAMING.md` §2): each sheet and the combined print packet. Section-scope `Reference` files stay loose in their Section (row below). **SHULL-CHG-0069.** |
+| Reference | Course | Whole-year Reference documents, named at course level (`standards/NAMING.md` §2): each sheet and the combined print packet. Section-scope `Reference` files stay loose in their Section (row below). **SHULL-CHG-0069.** |
 | *(no folder — loose in Section)* | Section | Homework: practice sets, worksheets, take-home work, keys. Filed directly in `Section ##.# - Section Name/`, not in a subfolder. **SHULL-CHG-0030.** |
 | *(no folder — loose in Section)* | Section | Activities and any other file for a single section with no matching folder, including `Reference` and `Organizer` files (SHULL-CHG-0035). |
 | *(no folder — loose in Unit)* | Unit | Unit reviews, study guides, homework or files spanning several sections, and unit-scope files with no matching folder (SHULL-CHG-0035). |

@@ -25,6 +25,38 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-02
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0148 | 2026-12-02 | Filenames carry a one-letter course prefix | IMPLEMENTED | `governance/proposals/SHULL-CHG-0148-course-letter-filename-prefix.md` |
+
+## 2026-11-30
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0147 | 2026-12-01 | Chem U6: Day 2 of unit test is a naming test | IMPLEMENTED | `governance/proposals/SHULL-CHG-0147-chem-u6-day2-naming-test.md` |
+| SHULL-CHG-0146 | 2026-11-30 | Cut agent tokens: models, audit, re-audit | APPROVED | `governance/proposals/SHULL-CHG-0146-cut-agent-token-use.md` |
+| SHULL-CHG-0145 | 2026-11-30 | Study guides: answer space on the sheet | PARTIAL | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
+
+## 2026-11-26
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0123 | 2026-11-26 | Physics readings end with "Putting It Together" | CONFIRMED | `governance/proposals/SHULL-CHG-0123-physics-reading-putting-it-together.md` |
+| SHULL-CHG-0122 | 2026-11-26 | Physics U4 reading: On Your Own work space | CONFIRMED | `governance/proposals/SHULL-CHG-0122-physics-u4-reading-on-your-own-work-space.md` |
+| SHULL-CHG-0121 | 2026-11-26 | Physics U4 short title | CONFIRMED | `governance/proposals/SHULL-CHG-0121-physics-u4-short-title.md` |
+| SHULL-CHG-0120 | 2026-11-26 | Reading cover: chapter-opener layout; wrapping refreshers (amends 0117, 0119 in part) | APPROVED | `governance/proposals/SHULL-CHG-0120-reading-cover-chapter-opener.md` |
+
+## 2026-11-25
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0119 | 2026-11-25 | Unit readings: stacked single-column cover | CONFIRMED | `governance/proposals/SHULL-CHG-0119-unit-reading-stacked-cover.md` |
+| SHULL-CHG-0118 | 2026-11-25 | Tear-off vocabulary: students write definitions | CONFIRMED | `governance/proposals/SHULL-CHG-0118-tear-off-vocabulary-write-in.md` |
+| SHULL-CHG-0117 | 2026-11-25 | Unit readings open with Key Refreshers | CONFIRMED | `governance/proposals/SHULL-CHG-0117-unit-reading-key-refreshers.md` |
+| SHULL-CHG-0116 | 2026-11-25 | Chemistry U6 short title | CONFIRMED | `governance/proposals/SHULL-CHG-0116-chem-u6-short-title.md` |
+
 ## 2026-11-24
 
 | ID | Date | Change | Status | Record |

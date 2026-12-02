@@ -1,5 +1,6 @@
 ---
 name: janitor
+model: haiku
 description: Inspects SHULL OS system health. Detects duplicate skills and rules, conflicting instructions, stale documentation, broken references, orphaned files, and deprecated rules still being referenced. Maintains repository organisation and identifies cleanup opportunities. Produces a maintenance report. Reports only - never rewrites a standard.
 tools: Read, Glob, Grep, Bash, Write, mcp__Google_Drive__search_files, mcp__Google_Drive__get_file_metadata, mcp__Google_Drive__list_recent_files
 ---

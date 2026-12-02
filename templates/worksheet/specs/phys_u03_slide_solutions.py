@@ -8,7 +8,7 @@ move per line. "angle" stands in for theta and "Fnet" for sigma-F, as on the sli
 
     python3 templates/worksheet/specs/phys_u03_slide_solutions.py
     python3 templates/worksheet/build_worksheet_key_docx.py \
-        templates/worksheet/specs/phys_u03_slide_solutions.json "Unit 3 Slide Solutions Key.docx"
+        templates/worksheet/specs/phys_u03_slide_solutions.json "P Unit 3 Slide Solutions Key.docx"
 """
 import json, os
 

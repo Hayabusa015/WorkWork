@@ -428,7 +428,7 @@ def main():
     code = f"U{int(spec['unit']):02d} / S{spec['sections'][0]}–S{spec['sections'][-1]}"
     outdir = sys.argv[2]
     for key, fn in ((False, build_student), (True, build_key)):
-        name = document_name(spec["docType"], spec["sections"], spec["unit"], key=key,
+        name = document_name(spec["docType"], spec["sections"], spec["unit"], key=key, course=spec["course"],
                              descriptor=spec["descriptor"])
         fn(spec, pal, code, os.path.join(outdir, name))
         print("wrote", os.path.join(outdir, name))

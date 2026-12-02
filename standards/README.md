@@ -4,7 +4,7 @@
 |---|---|
 | `ANTI_AI_SLOP_STANDARD.md` | The binding quality standard: documents, slides, voice, and interactive output |
 | `VOICE.md` | How Mr. Shull writes to his own students |
-| `NAMING.md` | `[S.S] [Type] - [Topic]` or `Unit [X] [Type] - [Unit Title]`; the course is the folder |
+| `NAMING.md` | Document and image names, the document code, and renaming (SHULL-CHG-0148) |
 | `DRIVE_ARCHITECTURE.md` | The Drive tree, folder grammar, and routing rules |
 | `QA_GATE.md` | The ten checks every deliverable passes before it ships |
 | `ANSWER_KEYS.md` | The handwritten look on teacher answer keys: inks, steps, stacked division, physics sketches, legibility (SHULL-CHG-0043) |

@@ -270,7 +270,7 @@ def build_html():
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
     os.makedirs(outdir, exist_ok=True)
-    pdf = os.path.join(outdir, document_name("Reference", ["2.1", "2.2", "2.3"], 2, ext="pdf"))
+    pdf = os.path.join(outdir, document_name("Reference", ["2.1", "2.2", "2.3"], 2, ext="pdf", course="physics"))
     from weasyprint import HTML
     HTML(string=build_html(), base_url=outdir).write_pdf(pdf)
     print("wrote", pdf)

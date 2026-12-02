@@ -374,7 +374,7 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, document_name(
         kind, spec["sections"], spec["unit"], key=True,
         unit_title=short_title(course, f"U{spec['unit']}"),
-        topic=short_title(course, spec["sections"][0])))
+        topic=short_title(course, spec["sections"][0]), course=course))
 
     doc = Document()
     s = page_setup(doc)
@@ -451,6 +451,7 @@ def main():
             else:
                 return refuse(f"unknown key block kind {block['kind']!r}.")
 
+    span = spec.get("footerSpan", span)   # same opt-in as the student builder
     running_footer(s, f"SHULL SCIENCE          {unit} · {span} · KEY", pal,
                    with_page_numbers=True)
     trim_tail(doc)

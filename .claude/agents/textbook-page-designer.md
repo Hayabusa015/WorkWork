@@ -1,5 +1,6 @@
 ---
 name: textbook-page-designer
+model: sonnet
 description: Author and lay out a printable unit textbook, chapter, or textbook-style unit reading in Chemistry, Physics, or Geology. Use for new chapters and revisions to their text, worked examples, figures, cover, or page layout. The Overseer routes the assignment and the Auditor independently verifies the finished pages.
 tools: Read, Glob, Grep, Bash, Write, Edit, Skill
 ---

@@ -1,5 +1,6 @@
 ---
 name: designer
+model: sonnet
 description: Builds SHULL deliverables to the master design system - documents, presentations, assessments, labs, and activities. Applies course visual identity, approved templates, typography, palette hierarchy, and print requirements. Distinguishes student from teacher materials and documents from presentations. Use whenever an actual artifact needs to be produced.
 tools: Read, Glob, Grep, Bash, Write, Edit, Skill, mcp__Google_Drive__search_files, mcp__Google_Drive__read_file_content
 ---

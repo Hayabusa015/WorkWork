@@ -1468,7 +1468,7 @@ def main():
     out = argv[2] if len(argv) > 2 else os.path.join(HERE, document_name(
         "Rubric" if sheet_mode else kind, spec["sections"], spec["unit"],
         unit_title=short_title(course, f"U{spec['unit']}"),
-        topic=short_title(course, spec["sections"][0])))
+        topic=short_title(course, spec["sections"][0]), course=course))
 
     doc = Document()
     s = page_setup(doc)
@@ -1719,6 +1719,9 @@ def main():
             for x in sec["close"].get("checklist", []):
                 check_item(c, x, pal)
 
+    # Opt-in "footerSpan": a unit test spans several sections, so its footer carries the
+    # same range as its header chip instead of the first section alone.
+    span = spec.get("footerSpan", span)
     running_footer(s, f"SHULL SCIENCE          {unit} · {span}", pal,
                    with_page_numbers=True)
     trim_tail(doc)
