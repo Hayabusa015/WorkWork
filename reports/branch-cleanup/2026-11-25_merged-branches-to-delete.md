@@ -1,19 +1,18 @@
-# Merged branches to delete (refreshed 2026-12-02)
+# Merged branches to delete (refreshed 2026-12-02, after PRs #20 to #22)
 
 **Status: NOT deleted.** The user approved deleting merged branches on 2026-11-25. The session's git proxy
 answers 403 to a branch delete, so it has to be done from the user's own computer or the GitHub page.
 
-This list was rebuilt on 2026-12-02 from the live remote. A branch is listed only if it has **0 commits
-not in `main`** right now (`git rev-list --count origin/main..branch`). Three branches from the first
-version of this list (`ccr-409568ba-rajfce`, `claude/focused-mendel-cefeca`, `claude/sharp-bell-376uzt`)
-gained new commits after 2026-11-25 and were taken off it. Re-check before deleting if more time has passed.
-`design/armoury-workspace` has one commit ID that is not in `main` because PR #18 merged it under a different ID, but all 7 files it changed are identical in `main` (checked), so nothing is lost.
+Rebuilt on 2026-12-02 from the live remote, after PRs #20, #21 and #22 merged. A branch is listed only if
+it has **0 commits not in `main`** right now (`git rev-list --count origin/main..branch`).
+`design/armoury-workspace` is listed although one commit ID differs: PR #18 merged it under a different ID
+and all 7 files it changed are identical in `main` (checked). Re-check before deleting if time has passed.
 To restore a deleted branch: `git push origin <sha>:refs/heads/<name>`.
 
-## Delete these 42 (PowerShell or Git Bash, in a clone of the repo)
+## Delete these 45 (PowerShell or Git Bash, in a clone of the repo)
 
 ```
-git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9ufnw ccr-bdef5882-q3dzu3 ccr-d66537fd-2kw1gf ccr-eb4ada9c-82lvgm ccr-edc47f20-6cob4k claude/affectionate-cori-edhqsd claude/amazing-newton-knlwi2 claude/amazing-ritchie-hql8dw claude/app-redesign-dark-mode-r502l0 claude/blissful-dijkstra-xkbx5q claude/bold-edison-rclt4e claude/cool-bohr-qh1dfa claude/dazzling-maxwell-19rdw4 claude/eager-heisenberg-hk87nv claude/ecstatic-pascal-9cro1w claude/elegant-bohr-8hkbpj claude/elegant-bohr-8hkbpj-sept-archive claude/elegant-planck-f7l6hm claude/festive-noether-yhgdn7 claude/gracious-galileo-drxzqh claude/keen-cerf-my1dha claude/laughing-euler-dmaohs claude/lucid-maxwell-d8ddes claude/next-build-phase-2vuvzm claude/nice-fermat-vehaxv claude/physics-midterm-materials-5pznqp claude/physics-unit-1-study-guide-c1wzx2 claude/physics-unit-2-slides-g0q9a9 claude/reaction-time-free-fall-lab-jfktxs claude/repo-refamiliarization-zykuqi claude/upbeat-hawking-p2d08y claude/visual-design-student-learning-dhkzof claude/wizardly-mendel-p73co4 claude/wonderful-galileo-b4f6mb claude/zealous-lovelace-cwygoq claude/zealous-lovelace-nyknbz claude/zealous-lovelace-rngqm4 claude/zealous-lovelace-vhmwmt feature/repository-desk design/armoury-workspace
+git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9ufnw ccr-409568ba-rajfce ccr-bdef5882-q3dzu3 ccr-d66537fd-2kw1gf ccr-eb4ada9c-82lvgm ccr-edc47f20-6cob4k claude/affectionate-cori-edhqsd claude/amazing-newton-knlwi2 claude/amazing-ritchie-hql8dw claude/app-redesign-dark-mode-r502l0 claude/blissful-dijkstra-xkbx5q claude/bold-edison-rclt4e claude/cool-bohr-qh1dfa claude/dazzling-maxwell-19rdw4 claude/eager-heisenberg-hk87nv claude/ecstatic-pascal-9cro1w claude/elegant-bohr-8hkbpj claude/elegant-bohr-8hkbpj-sept-archive claude/elegant-planck-f7l6hm claude/festive-noether-yhgdn7 claude/funny-heisenberg-vu0q4r claude/gracious-galileo-drxzqh claude/keen-cerf-my1dha claude/laughing-euler-dmaohs claude/lucid-maxwell-d8ddes claude/next-build-phase-2vuvzm claude/nice-fermat-vehaxv claude/physics-midterm-materials-5pznqp claude/physics-unit-1-study-guide-c1wzx2 claude/physics-unit-2-slides-g0q9a9 claude/reaction-time-free-fall-lab-jfktxs claude/repo-refamiliarization-zykuqi claude/sharp-bell-376uzt claude/upbeat-hawking-p2d08y claude/visual-design-student-learning-dhkzof claude/wizardly-mendel-p73co4 claude/wonderful-galileo-b4f6mb claude/zealous-lovelace-cwygoq claude/zealous-lovelace-nyknbz claude/zealous-lovelace-rngqm4 claude/zealous-lovelace-vhmwmt design/armoury-workspace feature/repository-desk
 ```
 
 | Branch | Last commit | Date |
@@ -21,6 +20,7 @@ git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9
 | ccr-009bc097-kut7zs | 1724a39956419f60930c21d03654aa738c8fa431 | 2026-11-04 |
 | ccr-0e393b80-9whfe8 | 9b1c8a7faca5f350c0bee0182ae2d561cbe5f76b | 2026-10-16 |
 | ccr-3f548b83-n9ufnw | 0c766a2a24acd08cdd83cbc4cf1079f2b45b5407 | 2026-10-19 |
+| ccr-409568ba-rajfce | cc298d2899d058072a0472272e2f743e733782a5 | 2026-11-25 |
 | ccr-bdef5882-q3dzu3 | 1b584e890a0204b8b0ad1ffbf4ea2b2aad2f7a4a | 2026-11-13 |
 | ccr-d66537fd-2kw1gf | 8d94e7b703ccdb51c4fe1ab19cbd4fac93eab1a3 | 2026-10-04 |
 | ccr-eb4ada9c-82lvgm | c57bb6e41f5b848d77b4d1766bf80df299795328 | 2026-11-10 |
@@ -39,6 +39,7 @@ git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9
 | claude/elegant-bohr-8hkbpj-sept-archive | f003fb077e59752e7e3941ae0498bc1ef1f6278c | 2026-09-25 |
 | claude/elegant-planck-f7l6hm | 182d1b7be521a78a500d719aaeab775fe1e512fa | 2026-11-23 |
 | claude/festive-noether-yhgdn7 | 1f2069989510480041e8821860d0c9523994b238 | 2026-10-22 |
+| claude/funny-heisenberg-vu0q4r | 900f7c74ab34d757de91bd4ef80a827e1055f566 | 2026-11-23 |
 | claude/gracious-galileo-drxzqh | 9793fb8f1caff4d87b84af1c78901b782f74e524 | 2026-10-15 |
 | claude/keen-cerf-my1dha | 839eb810eefc89e793db6405c1162f84dda84185 | 2026-11-12 |
 | claude/laughing-euler-dmaohs | 84d07737c144f80a0707ad223b9919eb6830e069 | 2026-10-06 |
@@ -50,6 +51,7 @@ git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9
 | claude/physics-unit-2-slides-g0q9a9 | 481dd344132c14b7b1a8c434ae67160416c91866 | 2026-10-07 |
 | claude/reaction-time-free-fall-lab-jfktxs | ea97e02c13a03231724db53544e860e3fb997785 | 2026-09-24 |
 | claude/repo-refamiliarization-zykuqi | 3dd1c72ade08485caaccdbe03ffdd6c2e8d01ad7 | 2026-09-14 |
+| claude/sharp-bell-376uzt | 6e80e7e9f73ceca8bcf33ce9fd025fb364a91aae | 2026-12-02 |
 | claude/upbeat-hawking-p2d08y | a7217f4a0216140984abbc2c076014e25c5e3840 | 2026-09-28 |
 | claude/visual-design-student-learning-dhkzof | c2cff9116babbabfa6518ec70f5bad4b3fe0f17a | 2026-09-16 |
 | claude/wizardly-mendel-p73co4 | 1dcf5f02a41ef55e10abbf4e45f329115ef0b000 | 2026-10-29 |
@@ -58,14 +60,11 @@ git push origin --delete ccr-009bc097-kut7zs ccr-0e393b80-9whfe8 ccr-3f548b83-n9
 | claude/zealous-lovelace-nyknbz | e5d92753976463c1feb294041a8e66468680507b | 2026-11-15 |
 | claude/zealous-lovelace-rngqm4 | c5829200564bd013427d7e2dbde952b7e684e0b8 | 2026-11-08 |
 | claude/zealous-lovelace-vhmwmt | b955feb7e8bba23ca0aef8ce0f20ba7212fb44d2 | 2026-11-22 |
-| feature/repository-desk | 523084d9c2161d8a4345dd1c584aefe169b2997e | 2026-11-23 |
 | design/armoury-workspace | 16d301902e66504de9479a97e983620ed840f90b | 2026-11-23 |
+| feature/repository-desk | 523084d9c2161d8a4345dd1c584aefe169b2997e | 2026-11-23 |
 
 ## Do NOT delete: unmerged work
 
-| Branch | Commits not in main | Last commit | What |
-|---|---|---|---|
-| ccr-409568ba-rajfce | 1 | 2026-11-25 | see `git log origin/main..origin/ccr-409568ba-rajfce` |
-| claude/focused-mendel-cefeca | 10 | 2026-12-01 | see `git log origin/main..origin/claude/focused-mendel-cefeca` |
-| claude/funny-heisenberg-vu0q4r | 2 | 2026-11-23 | see `git log origin/main..origin/claude/funny-heisenberg-vu0q4r` |
-| claude/sharp-bell-376uzt | 17 | 2026-12-02 | see `git log origin/main..origin/claude/sharp-bell-376uzt` |
+| Branch | Commits not in main | Why |
+|---|---|---|
+| claude/focused-mendel-cefeca | 10 | conflicts with main in 4 files; its 3.5 friction lab is marked WIP |
