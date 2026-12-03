@@ -132,7 +132,7 @@
         },
         {
           "points": 5,
-          "prompt": "Ava and Liam pull a sled with their little brother on it east across a frozen pond. The sled and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N east and Liam pulls 27 N east. The wind pushes on the sled with 18 N west. Find the net force on the sled and its acceleration.",
+          "prompt": "Ava and Liam pull their little brother on a sled across a frozen pond. The sled and brother total 32 kg. Ava pulls 55 N east, Liam pulls 27 N east, and the wind pushes 18 N west. Find the net force on the sled and its acceleration.",
           "solution": "east positive: ∑F = 55 + 27 − 18 = 64 N, so 64 N east. a = ∑F/m = 64 N / 32 kg = 2 m/s², so 2.0 m/s² east.",
           "finalAnswer": "∑F = 64 N east; a = 2.0 m/s² east",
           "steps": [
@@ -340,7 +340,7 @@
         },
         {
           "points": 9,
-          "prompt": "At the ice rink, Mateo and Jada drag a 15 kg bag of hockey gear across the ice with two straps. Mateo pulls 71 N at 30° north of east, and Jada pulls 26 N at 45° north of west. You are looking down from above, so north is up the page. Ignore friction.",
+          "prompt": "Mateo and Jada drag a 15 kg bag of hockey gear across the ice rink. Mateo pulls 71 N at 30° north of east, and Jada pulls 26 N at 45° north of west. You are looking down from above, so north is up the page. Ignore friction.",
           "parts": [
             "(a)  Draw the free-body diagram, seen from above.",
             "(b)  Find ∑F_{x} and ∑F_{y}.",

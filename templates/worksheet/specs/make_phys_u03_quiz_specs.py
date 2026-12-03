@@ -170,15 +170,14 @@ V = {
                 n1="Owen", n2="Grace", obj="sled"),
     ),
     "b": dict(
-        p1=dict(text="Ava and Liam pull a sled with their little brother on it east across a frozen pond. The sled "
-                "and their brother have a mass of 32 kg. Both ropes are horizontal: Ava pulls 55 N east and Liam "
-                "pulls 27 N east. The wind pushes on the sled with 18 N west.",
+        p1=dict(text="Ava and Liam pull their little brother on a sled across a frozen pond. The sled and brother "
+                "total 32 kg. Ava pulls 55 N east, Liam pulls 27 N east, and the wind pushes 18 N west.",
                 m=32, forces=[(55, +1, "Ava 55 N"), (27, +1, "Liam 27 N"), (18, -1, "wind 18 N")],
                 pos="east", neg="west", name="sled, 32 kg", find="Find the net force on the sled and its acceleration."),
         p2=dict(text="Sophie's empty 7.5 kg sled slides down an icy hill tilted 20°. Treat the hill as a "
                 "frictionless ramp.", m=7.5, th=20, obj="sled"),
-        p3=dict(text="At the ice rink, Mateo and Jada drag a 15 kg bag of hockey gear across the ice with two "
-                "straps. Mateo pulls 71 N at 30° north of east, and Jada pulls 26 N at 45° north of west. You are "
+        p3=dict(text="Mateo and Jada drag a 15 kg bag of hockey gear across the ice rink. "
+                "Mateo pulls 71 N at 30° north of east, and Jada pulls 26 N at 45° north of west. You are "
                 "looking down from above, so north is up the page. Ignore friction.", m=15, F1=71, a1=30, F2=26,
                 b=45, n1="Mateo", n2="Jada", obj="bag"),
     ),
