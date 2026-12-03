@@ -17,10 +17,12 @@
 #     binding-era text block (TEXT_W_IN), and apply_binding() runs before save (SHULL-CHG-0103)
 #   - chip and footer are unit-level, "U03", like the sibling unit-level FBD set; derived from the
 #     spec's unit, never typed here
-#   - 26 points: four 1-point multiple choice, problems of 5, 8 and 9 points
+#   - 26 points: four 1-point multiple choice, problems of 5, 8 and 9 points. Problem 7 is a
+#     two-dimensional net force seen from above (two angled pulls); its key restates a part with a
+#     subscript (∑F_x) through the quiz builder's marked(), in memory, not as raw markup
 #   - keys: a multiple-choice item shows its letter boxed in pen, the reason in arrow ink and the
 #     correct option in bold; no tier tags; problem 5 gets the pencil scene sketch above the FBD and
-#     steps (standards/ANSWER_KEYS.md section 6), the ramps do not; FBD beside the steps
+#     steps (standards/ANSWER_KEYS.md section 6), problems 6 and 7 do not; FBD beside the steps
 #     ("keyLayout": "side"); footer "U03 · KEY A"
 #   - keys: the digits 2, 9 and 6 (superscripts too), the colon and the semicolon are drawn in the key face's own fallback,
 #     typography.keyHandwriting's "Fallback for any missing glyph: Patrick Hand", because in the
@@ -73,7 +75,8 @@ LETTERS = "ABCD"
 
 
 def named_equations(doc, rows, pal):
-    """The equation bar, two per row, each equation after its short name."""
+    """The equation bar, two per row, each equation after its short name. With six cells the last two
+    (angled force, size and direction) share one full-width cell, so neither wraps."""
     gap(doc, 5)
     t = doc.add_table(rows=1, cols=1)
     fix_widths(t, [W])
@@ -85,12 +88,15 @@ def named_equations(doc, rows, pal):
     g = c.add_table(rows=(len(rows) + 1) // 2, cols=2)
     fix_widths(g, [round(W / 2 - 0.02, 2)] * 2)
     tight_cells(g, top=20, bottom=30, left=0, right=60)
+    merged = None
+    if len(rows) == 6:
+        merged = g.cell(2, 0).merge(g.cell(2, 1))
     for i, (name, eq) in enumerate(rows):
-        cell = g.rows[i // 2].cells[i % 2]
+        cell = merged if (merged is not None and i >= 4) else g.rows[i // 2].cells[i % 2]
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         pp = cell.paragraphs[0]
         pp.paragraph_format.space_after = Pt(0)
-        run(pp, name + "   ", 8.5, color=pal.label)
+        run(pp, ("        " if (merged is not None and i == 5) else "") + name + "   ", 8.5, color=pal.label)
         q.marked(pp, eq, 11, bold=True, color=pal.ink)
     unpad_cell(c)
 
@@ -356,7 +362,15 @@ def answer_block(doc, n, q, pal, tier_tags=True, side=None):
     if q.get("choices"):
         return mc_key(doc, n, q, pal)
     if not q.get("sketch"):
-        return _blk(doc, n, q, pal, tier_tags=False, side=side)
+        if not any("_" in x for x in q.get("parts", [])):
+            return _blk(doc, n, q, pal, tier_tags=False, side=side)
+        # A part with a subscript (∑F_{x}) is restated through the quiz builder's marked(), the same
+        # call that sets it on the student copy, so the key never shows the raw markup.
+        k.para = _marked_para
+        try:
+            return _blk(doc, n, q, pal, tier_tags=False, side=side)
+        finally:
+            k.para = _para
     t = doc.add_table(rows=1, cols=1)
     fix_widths(t, [TEXT_W_IN])
     no_split(t.rows[0])
@@ -377,6 +391,21 @@ def answer_block(doc, n, q, pal, tier_tags=True, side=None):
         png2, _ = ks.solution_image(rest, os.path.join(k._TMP, f"q{n}.png"), width_in=k.HAND_W_IN)
         c.add_paragraph().add_run().add_picture(png2, width=Inches(k.HAND_W_IN))
     return c
+
+_para = k.para
+sys.path.insert(0, "../quiz")
+from build_quiz_docx import marked
+
+
+def _marked_para(cell, text, size, **kw):
+    if "_" not in str(text):
+        return _para(cell, text, size, **kw)
+    p = _para(cell, "", size, **kw)
+    marked(p, str(text), size, bold=kw.get("bold", False), color=kw.get("color"))
+    for r in p.runs:
+        r.italic = True          # the key restates in italic; the builder sets runs[0] only
+    return p
+
 
 _blk = k.answer_block
 k.answer_block = answer_block

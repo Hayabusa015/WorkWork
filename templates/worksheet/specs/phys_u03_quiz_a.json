@@ -32,7 +32,11 @@
         "F_{g} = mg",
         "g = 9.8 m/s^2",
         "F_{N} = mg cos θ",
-        "F_{g,parallel} = mg sin θ"
+        "F_{g,parallel} = mg sin θ",
+        "F_{x} = F cos θ",
+        "F_{y} = F sin θ",
+        "∑F = √((∑F_{x})^{2} + (∑F_{y})^{2})",
+        "θ = tan^{−1}(∑F_{y} / ∑F_{x})"
       ],
       "equationNames": [
         [
@@ -50,9 +54,17 @@
         [
           "gravity along the ramp",
           "F_{g,parallel} = mg sin θ"
+        ],
+        [
+          "angled force",
+          "F_{x} = F cos θ     F_{y} = F sin θ"
+        ],
+        [
+          "size and direction",
+          "∑F = √((∑F_{x})^{2} + (∑F_{y})^{2})     θ = tan^{−1}(∑F_{y} / ∑F_{x})"
         ]
       ],
-      "directions": "For multiple choice, circle one letter. In problems 5–7, draw an FBD, show your setup in the work box, and box your answer with its unit and direction. Forward and east are positive. On the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8 m/s².",
+      "directions": "For multiple choice, circle one letter. In problems 5–7, draw an FBD, show your setup in the work box, and box your answer with its unit and direction. Forward, east and north are positive. On the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8 m/s².",
       "questions": [
         {
           "blueprint": "M1",
@@ -328,55 +340,103 @@
         },
         {
           "points": 9,
-          "prompt": "Ruby tries to push an 8.5 kg toolbox up a smooth metal ramp into her truck. The ramp is tilted 35° above the horizontal, and she pushes on the toolbox with 19 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
+          "prompt": "Owen and Grace pull a 28 kg sled of firewood across a frozen pond. Owen pulls 82 N at 20° north of east, and Grace pulls 55 N at 25° north of west. You are looking down from above, so north is up the page. Ignore friction.",
           "parts": [
-            "(a)  Draw the free-body diagram of the toolbox.",
-            "(b)  Find the force of gravity along the ramp.",
-            "(c)  Find the net force along the ramp, with its direction.",
-            "(d)  Find the toolbox's acceleration, with its direction."
+            "(a)  Draw the free-body diagram, seen from above.",
+            "(b)  Find ∑F_{x} and ∑F_{y}.",
+            "(c)  Find the net force: size and direction.",
+            "(d)  Find the sled's acceleration, with its direction."
           ],
-          "solution": "(a) F_g down, F_N perpendicular to the ramp, F_app = 19 N up the ramp. (b) F_g,parallel = mg sin θ = 8.5(9.8) sin 35° = 47.8 N, so 48 N down the ramp. (c) Down the ramp positive: ∑F = 47.8 − 19 = 28.8 N, so 29 N down the ramp. (d) a = 28.8 N / 8.5 kg = 3.39 m/s², so 3.4 m/s² down the ramp.",
-          "finalAnswer": "F_g,parallel = 48 N; ∑F = 29 N down the ramp; a = 3.4 m/s² down the ramp",
+          "solution": "East +x, north +y. Owen: F_x = 82 cos 20° = 77.1 N, F_y = 82 sin 20° = 28.0 N. Grace: F_x = −55 cos 25° = −49.8 N, F_y = 55 sin 25° = 23.2 N. ∑F_x = 77.1 − 49.8 = 27.3 N; ∑F_y = 28.0 + 23.2 = 51.2 N. ∑F = √(27.3² + 51.2²) = 58.0 N; θ = tan⁻¹(51.2/27.3) = 61.9°, so ∑F = 58 N at 62° north of east. a = 58.0 N / 28 kg = 2.07 m/s², so 2.1 m/s² at 62° north of east.",
+          "finalAnswer": "∑F = 58 N at 62° north of east; a = 2.1 m/s² at 62° north of east",
           "steps": [
             {
-              "label": "(a) left: F_{g} down, F_{N} perpendicular to the ramp, F_{app} up the ramp"
-            },
-            {
-              "label": "(b) gravity along the ramp"
-            },
-            {
               "row": [
-                "F_{g,parallel} = mg sin θ = (8.5 kg)(9.8 m/s^{2}) sin 35° = 47.8 N"
+                "east = +x, north = +y"
               ]
             },
             {
-              "answer": [
-                "F_{g,parallel} ="
-              ],
-              "value": "48 N down the ramp"
-            },
-            {
-              "label": "(c) down the ramp +"
+              "row": [
+                "Owen:  F_{x} = 82 N cos 20° = 77.1 N"
+              ]
             },
             {
               "row": [
-                "∑F = F_{g,parallel} − F_{app} = 47.8 N − 19 N = 28.8 N"
+                "F_{y} = 82 N sin 20° = 28.0 N"
+              ]
+            },
+            {
+              "row": [
+                "Grace:  F_{x} = −55 N cos 25° = −49.8 N"
+              ]
+            },
+            {
+              "row": [
+                "F_{y} = 55 N sin 25° = 23.2 N"
+              ]
+            },
+            {
+              "row": [
+                "∑F_{x} = 77.1 N − 49.8 N = 27.3 N"
               ]
             },
             {
               "mistake": [
-                "∑F = 47.8 N + 19 N"
+                "∑F_{x} = 77.1 N + 49.8 N"
               ],
-              "note": "the push is up the ramp, so it is negative"
+              "note": "Grace pulls west, so that x part is negative"
+            },
+            {
+              "row": [
+                "∑F_{y} = 28.0 N + 23.2 N = 51.2 N"
+              ]
+            },
+            {
+              "row": [
+                "∑F =",
+                {
+                  "sqrt": "(∑F_{x})^{2} + (∑F_{y})^{2}"
+                }
+              ]
+            },
+            {
+              "row": [
+                "∑F =",
+                {
+                  "sqrt": "(27.3 N)^{2} + (51.2 N)^{2}"
+                },
+                "= 58.0 N"
+              ]
+            },
+            {
+              "row": [
+                "θ = tan^{-1}(",
+                {
+                  "frac": [
+                    "∑F_{y}",
+                    "∑F_{x}"
+                  ]
+                },
+                ")"
+              ]
+            },
+            {
+              "row": [
+                "θ = tan^{-1}(",
+                {
+                  "frac": [
+                    "51.2 N",
+                    "27.3 N"
+                  ]
+                },
+                ") = 61.9°"
+              ]
             },
             {
               "answer": [
                 "∑F ="
               ],
-              "value": "29 N down the ramp"
-            },
-            {
-              "label": "(d) acceleration"
+              "value": "58 N at 62° north of east"
             },
             {
               "row": [
@@ -390,18 +450,18 @@
                 "=",
                 {
                   "frac": [
-                    "28.8 N",
-                    "8.5 kg"
+                    "58.0 N",
+                    "28 kg"
                   ]
                 },
                 "=",
                 {
                   "frac": [
-                    "28.8 kg m/s^{2}",
-                    "8.5 kg"
+                    "58.0 kg m/s^{2}",
+                    "28 kg"
                   ]
                 },
-                "= 3.39 m/s^{2}"
+                "= 2.07 m/s^{2}"
               ],
               "note": "kg cancels"
             },
@@ -409,23 +469,23 @@
               "answer": [
                 "a ="
               ],
-              "value": "3.4 m/s^{2} down the ramp"
+              "value": "2.1 m/s^{2} at 62° north of east"
             },
             {
-              "say": "The push is smaller than gravity along the ramp, so a points down the ramp.",
+              "say": "a points the same way as ∑F.",
               "ink": "pen"
             },
             {
-              "label": "Grading (9): (a) FBD, 3 labeled forces 2"
+              "label": "Grading (9): (a) FBD, 2 labeled forces with angles 1"
             },
             {
-              "label": "    (b) F_{g,parallel} setup 1 · value and unit 1"
+              "label": "    (b) component setup 1 · ∑F_{x} with signs 1 · ∑F_{y} 1"
             },
             {
-              "label": "    (c) ∑F setup with signs 1 · value 1 · direction 1"
+              "label": "    (c) ∑F 1 · θ 1 · direction words 1"
             },
             {
-              "label": "    (d) a setup 1 · value, unit and direction 1"
+              "label": "    (d) a, value and unit 1 · direction 1"
             }
           ],
           "keyImage": {
@@ -434,23 +494,18 @@
               {
                 "forces": [
                   {
-                    "label": "F_{app} = 19 N",
-                    "dir": 35,
-                    "mag": 19
+                    "label": "82 N",
+                    "dir": 20,
+                    "mag": 82
                   },
                   {
-                    "label": "F_{N}",
-                    "dir": 125,
-                    "mag": 68.24
-                  },
-                  {
-                    "label": "F_{g}",
-                    "dir": "down",
-                    "mag": 83.3
+                    "label": "55 N",
+                    "dir": 155,
+                    "mag": 55
                   }
                 ],
-                "tiltDeg": 35,
-                "surface": true
+                "object": "dot",
+                "caption": "seen from above"
               }
             ],
             "arrowPx": 150,

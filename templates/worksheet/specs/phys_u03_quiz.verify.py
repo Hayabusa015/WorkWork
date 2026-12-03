@@ -11,8 +11,11 @@ Re-solves every number from the givens typed below (not read from the spec's own
   - each given appears in the student prompt
   - P1: sum of collinear forces and a = sum F / m, magnitude and direction
   - P2: F_N = mg cos theta, F_g,parallel = mg sin theta, with units and directions
-  - P3: F_g,parallel = mg sin theta, sum F = mg sin theta - F_app (down the ramp +), a = sum F / m;
-    the push is smaller than mg sin theta; P2 and P3 use different angles
+  - P3: two pulls seen from above, F1 at alpha north of east and F2 at beta north of west (alpha !=
+    beta, F1 != F2): independent re-solve of the boxed sum F and a (size, angle, direction words);
+    sum F_y > 0, sum F_x != 0, resultant 20-75 degrees; the exact, 3-s.f. and 2-s.f. paths agree;
+    every shown value (components, sums, the root, tan^-1, a) follows from the values shown before
+    it, 3 s.f. half up; the key FBD has exactly the two forces, no tilt; givens differ across A/B/C
   - every answer is reported to 2 s.f., and rounding (3-s.f. intermediates, or 2-s.f. intermediates)
     gives the same answer
   - grading lines add up to each problem's points
@@ -37,7 +40,9 @@ def report(ok, msg):
 
 
 def s2(x):
-    return float(f"{x:.2g}")
+    """2 s.f., half up (a float like 26.949999999999996 counts as the 26.95 it stands for)."""
+    d = Decimal(f"{x:.9f}")
+    return float(d.quantize(Decimal(1).scaleb(d.copy_abs().adjusted() - 1), rounding=ROUND_HALF_UP))
 
 
 def s3(x):
@@ -50,11 +55,30 @@ def half_up3(x):
     return float(d.quantize(Decimal(1).scaleb(d.copy_abs().adjusted() - 2), rounding=ROUND_HALF_UP))
 
 
+def row_join(row):
+    return " ".join(x if isinstance(x, str) else " / ".join(x["frac"]) if "frac" in x else x["sqrt"]
+                    for x in row)
+
+
+def two_d(F1, a1, F2, b, m, n):
+    """Two pulls seen from above, east +x and north +y: (sum Fx, sum Fy, sum F, theta, a), every
+    step rounded to n s.f. (half up), or exact when n is None."""
+    R = (lambda x: x) if n is None else (lambda x: float(Decimal(f"{x:.9f}").quantize(
+        Decimal(1).scaleb(Decimal(f"{x:.9f}").copy_abs().adjusted() - n + 1), rounding=ROUND_HALF_UP)))
+    r = math.radians
+    x1, y1 = R(F1 * math.cos(r(a1))), R(F1 * math.sin(r(a1)))
+    x2, y2 = R(-F2 * math.cos(r(b))), R(F2 * math.sin(r(b)))
+    sx, sy = R(x1 + x2), R(y1 + y2)
+    S = R(math.hypot(sx, sy))
+    th = R(math.degrees(math.atan2(sy, sx)))
+    return sx, sy, S, th, R(S / m)
+
+
 def row_text(q, start):
     """The first worked row (plain string parts joined) that starts with `start`."""
     for st in q["steps"]:
         if "row" in st:
-            t = " ".join(x if isinstance(x, str) else " / ".join(x["frac"]) for x in st["row"])
+            t = row_join(st["row"])
             if t.startswith(start):
                 return t
     return ""
@@ -88,13 +112,13 @@ def same_2sf(*vals):
 # Givens, typed here from the problem statements. MC: the keyed option text, per blueprint.
 CASES = {
     "a": dict(p1=dict(m=45, f=[(46, +1), (38, +1), (12, -1)], pos="east", neg="west"),
-              p2=dict(m=5.5, th=30), p3=dict(m=8.5, th=35, F=19),
+              p2=dict(m=5.5, th=30), p3=dict(m=28, F1=82, a1=20, F2=55, b=25),
               mc={"M2": "∑F = 0", "M3": "Equal in size, opposite in direction", "M4": "The same for both"}),
     "b": dict(p1=dict(m=32, f=[(55, +1), (27, +1), (18, -1)], pos="east", neg="west"),
-              p2=dict(m=7.5, th=20), p3=dict(m=7.2, th=25, F=14),
+              p2=dict(m=7.5, th=20), p3=dict(m=15, F1=71, a1=30, F2=26, b=45),
               mc={"M2": "∑F = 0", "M3": "Equal in size, opposite in direction", "M4": "The same for both"}),
     "c": dict(p1=dict(m=34, f=[(42, +1), (24, +1), (15, -1)], pos="forward", neg="backward"),
-              p2=dict(m=6.5, th=40), p3=dict(m=9.2, th=18, F=13),
+              p2=dict(m=6.5, th=40), p3=dict(m=24, F1=43, a1=25, F2=38, b=55),
               mc={"M2": "∑F = 0", "M3": "Equal in size, opposite in direction", "M4": "The same for both"}),
 }
 M1_RIGHT = "kg·m/s²"
@@ -131,6 +155,7 @@ def grading_total(q):
 def check_specs():
     shape = {}
     letters = {}
+    p3_givens = {}
     for v, c in CASES.items():
         spec = json.load(open(os.path.join(HERE, f"phys_u03_quiz_{v}.json"), encoding="utf-8"))
         sec = spec["sectionsContent"][0]
@@ -210,40 +235,73 @@ def check_specs():
                f"{V} P2: key FBD has F_N (perpendicular, shorter) and F_g on a {p['th']}° ramp")
         report(len(q["parts"]) == 3 and not q.get("sketch"), f"{V} P2: parts (a)-(c), no scene sketch")
 
-        # ---------------------------------------------------------- P3: push up a frictionless ramp
+        # ---------------------------------------------------------- P3: two angled pulls, seen from above
         p3 = c["p3"]; q = by["P3"]
-        mg = p3["m"] * G
-        par3 = mg * math.sin(math.radians(p3["th"]))
-        net = par3 - p3["F"]; a = net / p3["m"]
-        report(kg(p3["m"]) in q["prompt"] and f"{p3['th']}°" in q["prompt"] and f"{p3['F']} N" in q["prompt"]
-               and "frictionless" in q["prompt"], f"{V} P3: givens in prompt, frictionless")
-        report(0 < p3["F"] < par3, f"{V} P3: push {p3['F']} N is smaller than mg sin θ = {par3:.2f} N")
-        report(p3["th"] != p["th"], f"{V}: P2 angle {p['th']}° differs from P3 angle {p3['th']}°")
-        report(boxed(q, "F_{g,parallel}") == [f"{s2(par3):g} N down the ramp"],
-               f"{V} P3: F_g,parallel = {par3:.3f} -> {s2(par3):g} N down the ramp")
-        report(boxed(q, "∑F") == [f"{s2(net):g} N down the ramp"],
-               f"{V} P3: ∑F = {par3:.3f} − {p3['F']} = {net:.3f} -> {s2(net):g} N down the ramp")
-        report(boxed(q, "a") == [f"{s2(a):.1f} m/s^{{2}} down the ramp"],
-               f"{V} P3: a = {a:.4f} -> {s2(a):.1f} m/s² down the ramp")
-        report(same_2sf(net, s3(par3) - p3["F"], s2(par3) - p3["F"])
-               and same_2sf(a, (s3(par3) - p3["F"]) / p3["m"], s2(net) / p3["m"], (s2(par3) - p3["F"]) / p3["m"]),
-               f"{V} P3: 3-s.f. or 2-s.f. intermediates give the same 2-s.f. answers")
-        labs = [f["label"] for f in q["keyImage"]["panels"][0]["forces"]]
-        report(len(labs) == 3 and {"F_{N}", "F_{g}"} <= set(labs)
-               and any(x.startswith("F_{app}") and f"{p3['F']} N" in x for x in labs),
-               f"{V} P3: key FBD has F_app (labelled {p3['F']} N), F_N, F_g")
-        # printed intermediates: 3 s.f. half up, and each shown result follows from the shown inputs
-        par_sh = last_num(row_text(q, "F_{g,parallel}"))
-        net_row = row_text(q, "∑F"); net_sh = last_num(net_row)
-        a_row = row_text(q, "a ="); a_sh = last_num(a_row)
-        a_in = num(re.search(r"/ ([\d.]+) kg", a_row).group(1))
-        n_in = num(re.search(r"= ([\d.]+) N /", a_row).group(1))
-        report(par_sh == half_up3(par3) and net_sh == half_up3(par_sh - p3["F"]) and n_in == net_sh
-               and a_in == p3["m"] and a_sh == half_up3(n_in / a_in),
-               f"{V} P3: shown {par_sh} − {p3['F']} = {net_sh}; {n_in}/{a_in} = {a_sh} (half up, from shown values)")
+        m, F1, a1, F2, b = p3["m"], p3["F1"], p3["a1"], p3["F2"], p3["b"]
+        p3_givens[v] = (m, F1, a1, F2, b)
+        report(kg(m) in q["prompt"] and f"{F1} N at {a1}° north of east" in q["prompt"]
+               and f"{F2} N at {b}° north of west" in q["prompt"],
+               f"{V} P3: givens in prompt ({kg(m)}, {F1} N at {a1}° north of east, {F2} N at {b}° north of west)")
+        report("north is up the page" in q["prompt"] and "Ignore friction" in q["prompt"],
+               f"{V} P3: seen from above, north up the page, friction ignored")
+        report(a1 != b and F1 != F2, f"{V} P3: α {a1}° ≠ β {b}° and F1 {F1} N ≠ F2 {F2} N")
+        E = two_d(F1, a1, F2, b, m, None)
+        sx, sy, S, th, a = E
+        report(sy > 0 and sx != 0 and 20 <= th <= 75,
+               f"{V} P3: ∑F_x = {sx:.2f} N, ∑F_y = {sy:.2f} N > 0, resultant {th:.1f}° in 20-75°")
+        words = ("north" if sy > 0 else "south") + " of " + ("east" if sx > 0 else "west")
+        report(boxed(q, "∑F") == [f"{s2(S):g} N at {s2(th):g}° {words}"],
+               f"{V} P3: ∑F = {S:.3f} N at {th:.2f}° -> {s2(S):g} N at {s2(th):g}° {words}")
+        report(boxed(q, "a") == [f"{s2(a):.1f} m/s^{{2}} at {s2(th):g}° {words}"],
+               f"{V} P3: a = {a:.4f} -> {s2(a):.1f} m/s² at {s2(th):g}° {words}")
+        T, W = two_d(F1, a1, F2, b, m, 3), two_d(F1, a1, F2, b, m, 2)
+        report(all(same_2sf(E[i], T[i], W[i]) for i in range(5)),
+               f"{V} P3: exact, 3-s.f. and 2-s.f. paths agree at 2 s.f. (∑F_x, ∑F_y, ∑F, θ, a)")
+        # every shown value follows from the values shown before it, 3 s.f. half up
+        rows = [row_join(st["row"]) for st in q["steps"] if "row" in st]
+        fx = [re.search(r"F_\{x\} = (−?)(\d+) N cos (\d+)° = (−?[\d.]+) N", r) for r in rows]
+        fy = [re.search(r"F_\{y\} = (\d+) N sin (\d+)° = ([\d.]+) N", r) for r in rows]
+        fx, fy = [x for x in fx if x], [x for x in fy if x]
+        ok = (len(fx) == 2 and len(fy) == 2
+              and fx[0].group(1) == "" and (num(fx[0].group(2)), num(fx[0].group(3))) == (F1, a1)
+              and fx[1].group(1) == "−" and (num(fx[1].group(2)), num(fx[1].group(3))) == (F2, b)
+              and (num(fy[0].group(1)), num(fy[0].group(2))) == (F1, a1)
+              and (num(fy[1].group(1)), num(fy[1].group(2))) == (F2, b))
+        if ok:
+            x1, x2 = num(fx[0].group(4)), -num(fx[1].group(4))
+            y1, y2 = num(fy[0].group(3)), num(fy[1].group(3))
+            ok = (x1 == half_up3(F1 * math.cos(math.radians(a1))) and x2 == half_up3(F2 * math.cos(math.radians(b)))
+                  and y1 == half_up3(F1 * math.sin(math.radians(a1))) and y2 == half_up3(F2 * math.sin(math.radians(b))))
+        report(ok, f"{V} P3: each force's F_x and F_y shown, west part negative, 3 s.f. half up")
+        if ok:
+            mx = re.search(r"∑F_\{x\} = ([\d.]+) N − ([\d.]+) N = ([\d.]+) N", " | ".join(rows))
+            my = re.search(r"∑F_\{y\} = ([\d.]+) N \+ ([\d.]+) N = ([\d.]+) N", " | ".join(rows))
+            ms = re.search(r"∑F = \(([\d.]+) N\)\^\{2\} \+ \(([\d.]+) N\)\^\{2\} = ([\d.]+) N", " | ".join(rows))
+            mt = re.search(r"θ = tan\^\{-1\}\( ([\d.]+) N / ([\d.]+) N \) = ([\d.]+)°", " | ".join(rows))
+            ma = re.search(r"= ([\d.]+) N / ([\d.]+) kg = .* = ([\d.]+) m/s\^\{2\}", " | ".join(rows))
+            ok = all((mx, my, ms, mt, ma))
+            if ok:
+                SX, SY = num(mx.group(3)), num(my.group(3))
+                Ssh, THsh = num(ms.group(3)), num(mt.group(3))
+                ok = ((num(mx.group(1)), num(mx.group(2))) == (x1, x2) and SX == half_up3(x1 - x2)
+                      and (num(my.group(1)), num(my.group(2))) == (y1, y2) and SY == half_up3(y1 + y2)
+                      and (num(ms.group(1)), num(ms.group(2))) == (SX, SY) and Ssh == half_up3(math.hypot(SX, SY))
+                      and (num(mt.group(1)), num(mt.group(2))) == (SY, SX)
+                      and THsh == half_up3(math.degrees(math.atan2(SY, SX)))
+                      and (num(ma.group(1)), num(ma.group(2))) == (Ssh, m) and num(ma.group(3)) == half_up3(Ssh / m))
+            report(ok, f"{V} P3: ∑F_x, ∑F_y, √ form, tan⁻¹ fraction and a each follow from the shown values")
+        report(rows[0] == "east = +x, north = +y", f"{V} P3: key starts 'east = +x, north = +y'")
+        report(any("mistake" in st and "+" in st["mistake"][0] and st["mistake"][0].startswith("∑F_{x}")
+                   for st in q["steps"]) and any(st.get("say") == "a points the same way as ∑F." for st in q["steps"]),
+               f"{V} P3: one mistake row (adding both x parts) and the 'a points the same way' line")
+        pan = q["keyImage"]["panels"][0]; fs = pan["forces"]
+        report(len(fs) == 2 and sorted(f["dir"] for f in fs) == sorted([a1, 180 - b])
+               and "tiltDeg" not in pan and not pan.get("surface") and pan.get("object") == "dot"
+               and pan.get("caption") == "seen from above"
+               and sorted(f["label"] for f in fs) == sorted([f"{F1} N", f"{F2} N"]),
+               f"{V} P3: key FBD has 2 forces at {a1}° and {180 - b}°, magnitudes labelled, dot, no tilt, seen from above")
         report(len(q["parts"]) == 4 and [x[:3] for x in q["parts"]] == ["(a)", "(b)", "(c)", "(d)"]
-               and not any("normal force" in x for x in q["parts"]) and not q.get("sketch"),
-               f"{V} P3: parts (a)-(d), no F_N part, no scene sketch")
+               and not q.get("sketch"), f"{V} P3: parts (a)-(d), no scene sketch")
 
         for b in ("P1", "P2", "P3"):
             dec, tot = grading_total(by[b])
@@ -256,19 +314,20 @@ def check_specs():
         report("Round answers to two significant figures. Use g = 9.8 m/s²." in dirs,
                f"{V}: directions state the rounding and g")
         report("For multiple choice, circle one letter." in dirs, f"{V}: directions say to circle one letter")
-        report(dirs.count("Forward and east are positive. On the ramp, down the ramp is positive.") == 1
+        report(dirs.count("Forward, east and north are positive. On the ramp, down the ramp is positive.") == 1
                and "up and down" not in dirs and not re.search(r"positive", txt.replace(sec["directions"], "")),
                f"{V}: sign convention stated once, in the directions")
         report(not re.search(r"[Ee]xplain your answer", txt), f"{V}: no 'Explain your answer'")
         names = [n for n, _ in sec.get("equationNames", [])]
-        report(names == ["Newton's second law", "weight", "normal force on a ramp", "gravity along the ramp"],
-               f"{V}: the 4 named equations")
+        report(names == ["Newton's second law", "weight", "normal force on a ramp", "gravity along the ramp",
+                         "angled force", "size and direction"], f"{V}: the 6 named equation cells")
         report(all(s_ in " ".join(e for _, e in sec["equationNames"]) for s_ in sec["equations"]),
                f"{V}: every listed equation appears in the named block")
         report(not re.search(r"kayak|paddl|buoyan|float|rolling friction", txt, re.I),
                f"{V}: no floating object, no 'rolling friction'")
         report(not re.search(r"\bμ|coefficient", txt), f"{V}: friction only as a given force")
     report(shape["a"] == shape["b"] == shape["c"], "A/B/C: same blueprint, points, layouts, parts and box heights")
+    report(len(set(p3_givens.values())) == 3, f"A/B/C: P3 givens differ {p3_givens}")
     per_item = list(zip(*letters.values()))
     report(all(len(set(x)) == len(x) for x in per_item),
            f"A/B/C: each MC item has a different letter in every version {letters}")

@@ -5,7 +5,12 @@ re-solved independently by phys_u03_quiz.verify.py.
 Blueprint (Matt, 2026-12-03, from the Chemistry U2 Quiz A key): Part 1 is four multiple-choice
 items, one point each (M1 unit of force, M2 first law, M3 third law, M4 mass does not change the
 acceleration on a frictionless slope). Part 2 is three problems: P1 a level ∑F = ma problem (5),
-P2 a frictionless incline (8), P3 a push up a frictionless ramp, the two combined (9). 26 points.
+P2 a frictionless incline (8), P3 a two-dimensional net force (9). 26 points.
+
+P3 (Matt, 2026-12-03): two pulls seen from above, one at an angle north of east and one north of
+west, so the two north parts add and the two east-west parts subtract; resolve the components, find
+∑F with its angle, then the acceleration and its direction. Notation and key style follow
+phys_u03_s03.2_net_force.json problems 4-7.
 
 Multiple-choice fields, local to this document: "choices" (four, in printed order), "answer"
 (0-3, the printed position of the correct one), "why" (eight words or fewer, the key's reason),
@@ -55,14 +60,18 @@ def mstr(x):
     return f"{x:g}" if x >= 10 else f"{x:.1f}"
 
 
-EQUATIONS = ["∑F = ma", "F_{g} = mg", "g = 9.8 m/s^2", "F_{N} = mg cos θ", "F_{g,parallel} = mg sin θ"]
+EQUATIONS = ["∑F = ma", "F_{g} = mg", "g = 9.8 m/s^2", "F_{N} = mg cos θ", "F_{g,parallel} = mg sin θ",
+             "F_{x} = F cos θ", "F_{y} = F sin θ", "∑F = √((∑F_{x})^{2} + (∑F_{y})^{2})",
+             "θ = tan^{−1}(∑F_{y} / ∑F_{x})"]
 # Short names, drawn beside the equations. g = 9.8 m/s^2 shares the weight cell.
 EQUATION_NAMES = [["Newton's second law", "∑F = ma"], ["weight", "F_{g} = mg     g = 9.8 m/s^2"],
                   ["normal force on a ramp", "F_{N} = mg cos θ"],
-                  ["gravity along the ramp", "F_{g,parallel} = mg sin θ"]]
+                  ["gravity along the ramp", "F_{g,parallel} = mg sin θ"],
+                  ["angled force", "F_{x} = F cos θ     F_{y} = F sin θ"],
+                  ["size and direction", "∑F = √((∑F_{x})^{2} + (∑F_{y})^{2})     θ = tan^{−1}(∑F_{y} / ∑F_{x})"]]
 DIRECTIONS = ("For multiple choice, circle one letter. In problems 5–7, draw an FBD, show your setup in the "
-              "work box, and box your answer with its unit and direction. Forward and east are positive. On the "
-              "ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8\u00a0m/s².")
+              "work box, and box your answer with its unit and direction. Forward, east and north are positive. On "
+              "the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8\u00a0m/s².")
 
 # ------------------------------------------------------------------ multiple choice
 # The correct option is listed first here; MC_ORDER places it, so the letter moves between versions.
@@ -155,9 +164,10 @@ V = {
                 pos="east", neg="west", name="cart, 45 kg", find="Find the net force on the cart and its acceleration."),
         p2=dict(text="At the school library, Ethan lets a 5.5 kg box of books slide down a roller ramp tilted "
                 "30°. Treat the ramp as frictionless.", m=5.5, th=30, obj="box"),
-        p3=dict(text="Ruby tries to push an 8.5 kg toolbox up a smooth metal ramp into her truck. The ramp is tilted "
-                "35° above the horizontal, and she pushes on the toolbox with 19 N, parallel to the ramp and up it. "
-                "Treat the ramp as frictionless.", m=8.5, th=35, F=19, obj="toolbox"),
+        p3=dict(text="Owen and Grace pull a 28 kg sled of firewood across a frozen pond. Owen pulls 82 N at 20° "
+                "north of east, and Grace pulls 55 N at 25° north of west. You are looking down from above, so "
+                "north is up the page. Ignore friction.", m=28, F1=82, a1=20, F2=55, b=25,
+                n1="Owen", n2="Grace", obj="sled"),
     ),
     "b": dict(
         p1=dict(text="Ava and Liam pull a sled with their little brother on it east across a frozen pond. The sled "
@@ -167,9 +177,10 @@ V = {
                 pos="east", neg="west", name="sled, 32 kg", find="Find the net force on the sled and its acceleration."),
         p2=dict(text="Sophie's empty 7.5 kg sled slides down an icy hill tilted 20°. Treat the hill as a "
                 "frictionless ramp.", m=7.5, th=20, obj="sled"),
-        p3=dict(text="Diego tries to push his 7.2 kg cooler up a slick, wet boat ramp tilted 25° above the horizontal. "
-                "He pushes with 14 N, parallel to the ramp and up it. Treat the ramp as frictionless.",
-                m=7.2, th=25, F=14, obj="cooler"),
+        p3=dict(text="At the ice rink, Mateo and Jada drag a 15 kg bag of hockey gear across the ice with two "
+                "straps. Mateo pulls 71 N at 30° north of east, and Jada pulls 26 N at 45° north of west. You are "
+                "looking down from above, so north is up the page. Ignore friction.", m=15, F1=71, a1=30, F2=26,
+                b=45, n1="Mateo", n2="Jada", obj="bag"),
     ),
     "c": dict(
         p1=dict(text="Noah pushes a 34 kg shopping cart forward down a level store aisle with 42 N while his "
@@ -179,9 +190,10 @@ V = {
                 find="Find the net force on the cart and its acceleration."),
         p2=dict(text="Carlos sends his 6.5 kg backpack down a playground slide tilted 40°. Treat the slide as a "
                 "frictionless ramp.", m=6.5, th=40, obj="backpack"),
-        p3=dict(text="Hailey tries to push a 9.2 kg box of dishes up a roller ramp tilted 18° above the horizontal. She "
-                "pushes with 13 N, parallel to the ramp and up it. The rollers make the ramp frictionless.",
-                m=9.2, th=18, F=13, obj="box"),
+        p3=dict(text="Hannah and her dad, Mike, drag a 24 kg ice-fishing sled across a frozen lake. Hannah pulls "
+                "43 N at 25° north of east, and Mike pulls 38 N at 55° north of west. You are looking down from "
+                "above, so north is up the page. Ignore friction.", m=24, F1=43, a1=25, F2=38, b=55,
+                n1="Hannah", n2="Mike", obj="sled"),
     ),
 }
 
@@ -271,55 +283,71 @@ def p2(d):
 
 
 def p3(d):
-    m, th, F = d["m"], d["th"], d["F"]
-    mg = m * G
-    N = mg * math.cos(math.radians(th))
-    par = mg * math.sin(math.radians(th))
-    net = par - F
-    a = net / m
-    # Printed intermediates: each shown result is computed from the shown values before it, so the
-    # key's arithmetic checks on a calculator. Boxed answers stay 2 s.f. of the exact values.
-    net_sh = float(f3(par)) - F
-    a_sh = float(f3(net_sh)) / m
-    o = d["obj"]
+    """Two pulls seen from above: F1 at a1 north of east, F2 at b north of west. Every shown value
+    is 3 s.f. (half up) and computed from the shown values before it; boxed answers are 2 s.f. of
+    the exact values."""
+    m, F1, a1, F2, b = d["m"], d["F1"], d["a1"], d["F2"], d["b"]
+    r = math.radians
+    # exact
+    sx = F1 * math.cos(r(a1)) - F2 * math.cos(r(b))
+    sy = F1 * math.sin(r(a1)) + F2 * math.sin(r(b))
+    S = math.hypot(sx, sy)
+    th = math.degrees(math.atan2(sy, sx))
+    a = S / m
+    assert sx > 0 and sy > 0 and 20 <= th <= 75
+    # shown, each from the shown values before it
+    x1, y1 = f3(F1 * math.cos(r(a1))), f3(F1 * math.sin(r(a1)))
+    x2, y2 = f3(F2 * math.cos(r(b))), f3(F2 * math.sin(r(b)))
+    sx_sh = f3(float(x1) - float(x2))
+    sy_sh = f3(float(y1) + float(y2))
+    S_sh = f3(math.hypot(float(sx_sh), float(sy_sh)))
+    th_sh = f3(math.degrees(math.atan2(float(sy_sh), float(sx_sh))))
+    a_sh = f3(float(S_sh) / m)
+    dirw = "north of east"
+    Sb, thb, ab = f2(S), f"{s2(th):g}", f2(a)
+    o, n1, n2 = d["obj"], d["n1"], d["n2"]
     parts = [
-        f"(a)  Draw the free-body diagram of the {o}.",
-        "(b)  Find the force of gravity along the ramp.",
-        "(c)  Find the net force along the ramp, with its direction.",
+        "(a)  Draw the free-body diagram, seen from above.",
+        "(b)  Find ∑F_{x} and ∑F_{y}.",
+        "(c)  Find the net force: size and direction.",
         f"(d)  Find the {o}'s acceleration, with its direction.",
     ]
     steps = [
-        {"label": "(a) left: F_{g} down, F_{N} perpendicular to the ramp, F_{app} up the ramp"},
-        {"label": "(b) gravity along the ramp"},
-        {"row": [f"F_{{g,parallel}} = mg sin θ = ({mstr(m)} kg)(9.8 m/s^{{2}}) sin {th}° = {f3(par)} N"]},
-        {"answer": ["F_{g,parallel} ="], "value": f"{f2(par)} N down the ramp"},
-        {"label": "(c) down the ramp +"},
-        {"row": [f"∑F = F_{{g,parallel}} − F_{{app}} = {f3(par)} N − {F} N = {f3(net_sh)} N"]},
-        {"mistake": [f"∑F = {f3(par)} N + {F} N"], "note": "the push is up the ramp, so it is negative"},
-        {"answer": ["∑F ="], "value": f"{f2(net)} N down the ramp"},
-        {"label": "(d) acceleration"},
-        {"row": ["a =", {"frac": ["∑F", "m"]}, "=", {"frac": [f"{f3(net_sh)} N", f"{mstr(m)} kg"]}, "=",
-                 {"frac": [f"{f3(net_sh)} kg m/s^{{2}}", f"{mstr(m)} kg"]}, f"= {f3(a_sh)} m/s^{{2}}"],
+        {"row": ["east = +x, north = +y"]},
+        {"row": [f"{n1}:  F_{{x}} = {F1} N cos {a1}° = {x1} N"]},
+        {"row": [f"F_{{y}} = {F1} N sin {a1}° = {y1} N"]},
+        {"row": [f"{n2}:  F_{{x}} = −{F2} N cos {b}° = −{x2} N"]},
+        {"row": [f"F_{{y}} = {F2} N sin {b}° = {y2} N"]},
+        {"row": [f"∑F_{{x}} = {x1} N − {x2} N = {sx_sh} N"]},
+        {"mistake": [f"∑F_{{x}} = {x1} N + {x2} N"], "note": f"{n2} pulls west, so that x part is negative"},
+        {"row": [f"∑F_{{y}} = {y1} N + {y2} N = {sy_sh} N"]},
+        {"row": ["∑F =", {"sqrt": "(∑F_{x})^{2} + (∑F_{y})^{2}"}]},
+        {"row": ["∑F =", {"sqrt": f"({sx_sh} N)^{{2}} + ({sy_sh} N)^{{2}}"}, f"= {S_sh} N"]},
+        {"row": ["θ = tan^{-1}(", {"frac": ["∑F_{y}", "∑F_{x}"]}, ")"]},
+        {"row": ["θ = tan^{-1}(", {"frac": [f"{sy_sh} N", f"{sx_sh} N"]}, f") = {th_sh}°"]},
+        {"answer": ["∑F ="], "value": f"{Sb} N at {thb}° {dirw}"},
+        {"row": ["a =", {"frac": ["∑F", "m"]}, "=", {"frac": [f"{S_sh} N", f"{mstr(m)} kg"]}, "=",
+                 {"frac": [f"{S_sh} kg m/s^{{2}}", f"{mstr(m)} kg"]}, f"= {a_sh} m/s^{{2}}"],
          "note": "kg cancels"},
-        {"answer": ["a ="], "value": f"{f2(a)} m/s^{{2}} down the ramp"},
-        {"say": "The push is smaller than gravity along the ramp, so a points down the ramp.", "ink": "pen"},
-        {"label": "Grading (9): (a) FBD, 3 labeled forces 2"},
-        {"label": "    (b) F_{g,parallel} setup 1 · value and unit 1"},
-        {"label": "    (c) ∑F setup with signs 1 · value 1 · direction 1"},
-        {"label": "    (d) a setup 1 · value, unit and direction 1"},
+        {"answer": ["a ="], "value": f"{ab} m/s^{{2}} at {thb}° {dirw}"},
+        {"say": "a points the same way as ∑F.", "ink": "pen"},
+        {"label": "Grading (9): (a) FBD, 2 labeled forces with angles 1"},
+        {"label": "    (b) component setup 1 · ∑F_{x} with signs 1 · ∑F_{y} 1"},
+        {"label": "    (c) ∑F 1 · θ 1 · direction words 1"},
+        {"label": "    (d) a, value and unit 1 · direction 1"},
     ]
     key_image = {"scene": "fbd", "panels": [{"forces": [
-        {"label": f"F_{{app}} = {F} N", "dir": th, "mag": F},
-        {"label": "F_{N}", "dir": 90 + th, "mag": round(N, 2)},
-        {"label": "F_{g}", "dir": "down", "mag": round(mg, 2)}], "tiltDeg": th, "surface": True}],
+        {"label": f"{F1} N", "dir": a1, "mag": F1},
+        {"label": f"{F2} N", "dir": 180 - b, "mag": F2}], "object": "dot", "caption": "seen from above"}],
         "arrowPx": 150, "labelPad": 24}
-    sol = (f"(a) F_g down, F_N perpendicular to the ramp, F_app = {F} N up the ramp. "
-           f"(b) F_g,parallel = mg sin θ = {mstr(m)}(9.8) sin {th}° = {f3(par)} N, so {f2(par)} N down the ramp. "
-           f"(c) Down the ramp positive: ∑F = {f3(par)} − {F} = {f3(net_sh)} N, so {f2(net)} N down the ramp. "
-           f"(d) a = {f3(net_sh)} N / {mstr(m)} kg = {f3(a_sh)} m/s², so {f2(a)} m/s² down the ramp.")
+    sol = (f"East +x, north +y. {n1}: F_x = {F1} cos {a1}° = {x1} N, F_y = {F1} sin {a1}° = {y1} N. "
+           f"{n2}: F_x = −{F2} cos {b}° = −{x2} N, F_y = {F2} sin {b}° = {y2} N. "
+           f"∑F_x = {x1} − {x2} = {sx_sh} N; ∑F_y = {y1} + {y2} = {sy_sh} N. "
+           f"∑F = √({sx_sh}² + {sy_sh}²) = {S_sh} N; θ = tan⁻¹({sy_sh}/{sx_sh}) = {th_sh}°, so "
+           f"∑F = {Sb} N at {thb}° {dirw}. a = {S_sh} N / {mstr(m)} kg = {a_sh} m/s², so {ab} m/s² at "
+           f"{thb}° {dirw}.")
     return dict(points=9, prompt=d["text"], parts=parts, solution=sol,
-                finalAnswer=f"F_g,parallel = {f2(par)} N; ∑F = {f2(net)} N down the ramp; "
-                            f"a = {f2(a)} m/s² down the ramp",
+                finalAnswer=f"∑F = {Sb} N at {thb}° {dirw}; a = {ab} m/s² at {thb}° {dirw}",
                 steps=steps, keyImage=key_image, blueprint="P3")
 
 
