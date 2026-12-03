@@ -65,9 +65,9 @@
             "m/s²"
           ],
           "answer": 2,
-          "why": "F = ma, so kg × m/s²",
+          "why": "∑F = ma, so kg × m/s²",
           "layout": "row",
-          "solution": "C. kg·m/s²: F = ma, so kg × m/s².",
+          "solution": "C. kg·m/s²: ∑F = ma, so kg × m/s².",
           "finalAnswer": "C  kg·m/s²"
         },
         {
@@ -244,7 +244,7 @@
             "(b)  Find the normal force on the box.",
             "(c)  Find the force of gravity along the ramp."
           ],
-          "solution": "(a) F_g straight down; F_N perpendicular to the ramp, shorter than F_g. (b) F_N = mg cos θ = 5.5(9.8) cos 30° = 46.7 N, so 47 N perpendicular to the ramp. (c) F_g,parallel = mg sin θ = 5.5(9.8) sin 30° = 26.9 N, so 27 N down the ramp.",
+          "solution": "(a) F_g straight down; F_N perpendicular to the ramp, shorter than F_g. (b) F_N = mg cos θ = 5.5(9.8) cos 30° = 46.7 N, so 47 N perpendicular to the ramp. (c) F_g,parallel = mg sin θ = 5.5(9.8) sin 30° = 27.0 N, so 27 N down the ramp.",
           "finalAnswer": "F_N = 47 N perpendicular to the ramp; F_g,parallel = 27 N down the ramp",
           "steps": [
             {
@@ -275,7 +275,7 @@
             },
             {
               "row": [
-                "F_{g,parallel} = mg sin θ = (5.5 kg)(9.8 m/s^{2}) sin 30° = 26.9 N"
+                "F_{g,parallel} = mg sin θ = (5.5 kg)(9.8 m/s^{2}) sin 30° = 27.0 N"
               ]
             },
             {
@@ -434,7 +434,7 @@
               {
                 "forces": [
                   {
-                    "label": "F_{app}",
+                    "label": "F_{app} = 19 N",
                     "dir": 35,
                     "mag": 19
                   },

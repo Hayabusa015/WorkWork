@@ -65,9 +65,9 @@
             "kg·m/s²"
           ],
           "answer": 3,
-          "why": "F = ma, so kg × m/s²",
+          "why": "∑F = ma, so kg × m/s²",
           "layout": "row",
-          "solution": "D. kg·m/s²: F = ma, so kg × m/s².",
+          "solution": "D. kg·m/s²: ∑F = ma, so kg × m/s².",
           "finalAnswer": "D  kg·m/s²"
         },
         {
@@ -434,7 +434,7 @@
               {
                 "forces": [
                   {
-                    "label": "F_{app}",
+                    "label": "F_{app} = 13 N",
                     "dir": 18,
                     "mag": 13
                   },

@@ -65,9 +65,9 @@
             "m/s²"
           ],
           "answer": 0,
-          "why": "F = ma, so kg × m/s²",
+          "why": "∑F = ma, so kg × m/s²",
           "layout": "row",
-          "solution": "A. kg·m/s²: F = ma, so kg × m/s².",
+          "solution": "A. kg·m/s²: ∑F = ma, so kg × m/s².",
           "finalAnswer": "A  kg·m/s²"
         },
         {
@@ -335,7 +335,7 @@
             "(c)  Find the net force along the ramp, with its direction.",
             "(d)  Find the cooler's acceleration, with its direction."
           ],
-          "solution": "(a) F_g down, F_N perpendicular to the ramp, F_app = 14 N up the ramp. (b) F_g,parallel = mg sin θ = 7.2(9.8) sin 25° = 29.8 N, so 30 N down the ramp. (c) Down the ramp positive: ∑F = 29.8 − 14 = 15.8 N, so 16 N down the ramp. (d) a = 15.8 N / 7.2 kg = 2.20 m/s², so 2.2 m/s² down the ramp.",
+          "solution": "(a) F_g down, F_N perpendicular to the ramp, F_app = 14 N up the ramp. (b) F_g,parallel = mg sin θ = 7.2(9.8) sin 25° = 29.8 N, so 30 N down the ramp. (c) Down the ramp positive: ∑F = 29.8 − 14 = 15.8 N, so 16 N down the ramp. (d) a = 15.8 N / 7.2 kg = 2.19 m/s², so 2.2 m/s² down the ramp.",
           "finalAnswer": "F_g,parallel = 30 N; ∑F = 16 N down the ramp; a = 2.2 m/s² down the ramp",
           "steps": [
             {
@@ -401,7 +401,7 @@
                     "7.2 kg"
                   ]
                 },
-                "= 2.20 m/s^{2}"
+                "= 2.19 m/s^{2}"
               ],
               "note": "kg cancels"
             },
@@ -434,7 +434,7 @@
               {
                 "forces": [
                   {
-                    "label": "F_{app}",
+                    "label": "F_{app} = 14 N",
                     "dir": 25,
                     "mag": 14
                   },

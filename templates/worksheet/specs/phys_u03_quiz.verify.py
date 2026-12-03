@@ -23,6 +23,7 @@ Re-solves every number from the givens typed below (not read from the spec's own
     page 2
 """
 import json, math, os, re, subprocess, sys
+from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = 9.8
@@ -41,6 +42,26 @@ def s2(x):
 
 def s3(x):
     return float(f"{x:.3g}")
+
+
+def half_up3(x):
+    """3 s.f., half up, from the value cut to 9 decimals (so 26.949999999999996 counts as 26.95)."""
+    d = Decimal(f"{x:.9f}")
+    return float(d.quantize(Decimal(1).scaleb(d.copy_abs().adjusted() - 2), rounding=ROUND_HALF_UP))
+
+
+def row_text(q, start):
+    """The first worked row (plain string parts joined) that starts with `start`."""
+    for st in q["steps"]:
+        if "row" in st:
+            t = " ".join(x if isinstance(x, str) else " / ".join(x["frac"]) for x in st["row"])
+            if t.startswith(start):
+                return t
+    return ""
+
+
+def last_num(t):
+    return num(re.findall(r"[−-]?\d+(?:\.\d+)?", t.replace(" m/s^{2}", "").replace("^{2}", ""))[-1])
 
 
 def num(s):
@@ -139,6 +160,8 @@ def check_specs():
             right = M1_RIGHT if b == "M1" else c["mc"][b]
             report(ch[ans] == right, f"{V} {b}: keyed option is '{right}' (letter {'ABCD'[ans]})")
             report(len(q["why"].split()) <= 8, f"{V} {b}: reason '{q['why']}' is 8 words or fewer")
+            if b == "M1":
+                report("∑F = ma" in q["why"] and "Σ" not in q["why"], f"{V} M1: reason writes ∑F = ma")
             report(q["layout"] in ("row", "grid"), f"{V} {b}: layout {q['layout']}")
             letters[v].append("ABCD"[ans])
         report(set(by["M1"]["choices"]) == {M1_RIGHT} | M1_DISTRACTORS,
@@ -178,6 +201,9 @@ def check_specs():
         report(same_2sf(N, s3(N)) and same_2sf(par, s3(par)) and same_2sf(N, s3(mg) * math.cos(math.radians(p["th"])))
                and same_2sf(par, s3(mg) * math.sin(math.radians(p["th"]))),
                f"{V} P2: 3-s.f. intermediates (and rounding mg first) give the same answers")
+        report(last_num(row_text(q, "F_{N} = mg cos")) == half_up3(N)
+               and last_num(row_text(q, "F_{g,parallel}")) == half_up3(par),
+               f"{V} P2: shown F_N {half_up3(N)} N and F_g,parallel {half_up3(par)} N are 3 s.f. half up")
         fn = {f["label"]: f for f in q["keyImage"]["panels"][0]["forces"]}
         report(set(fn) == {"F_{N}", "F_{g}"} and fn["F_{N}"]["dir"] == 90 + p["th"]
                and q["keyImage"]["panels"][0]["tiltDeg"] == p["th"] and fn["F_{N}"]["mag"] < fn["F_{g}"]["mag"],
@@ -203,7 +229,18 @@ def check_specs():
                and same_2sf(a, (s3(par3) - p3["F"]) / p3["m"], s2(net) / p3["m"], (s2(par3) - p3["F"]) / p3["m"]),
                f"{V} P3: 3-s.f. or 2-s.f. intermediates give the same 2-s.f. answers")
         labs = [f["label"] for f in q["keyImage"]["panels"][0]["forces"]]
-        report(sorted(labs) == sorted(["F_{app}", "F_{N}", "F_{g}"]), f"{V} P3: key FBD has F_app, F_N, F_g")
+        report(len(labs) == 3 and {"F_{N}", "F_{g}"} <= set(labs)
+               and any(x.startswith("F_{app}") and f"{p3['F']} N" in x for x in labs),
+               f"{V} P3: key FBD has F_app (labelled {p3['F']} N), F_N, F_g")
+        # printed intermediates: 3 s.f. half up, and each shown result follows from the shown inputs
+        par_sh = last_num(row_text(q, "F_{g,parallel}"))
+        net_row = row_text(q, "∑F"); net_sh = last_num(net_row)
+        a_row = row_text(q, "a ="); a_sh = last_num(a_row)
+        a_in = num(re.search(r"/ ([\d.]+) kg", a_row).group(1))
+        n_in = num(re.search(r"= ([\d.]+) N /", a_row).group(1))
+        report(par_sh == half_up3(par3) and net_sh == half_up3(par_sh - p3["F"]) and n_in == net_sh
+               and a_in == p3["m"] and a_sh == half_up3(n_in / a_in),
+               f"{V} P3: shown {par_sh} − {p3['F']} = {net_sh}; {n_in}/{a_in} = {a_sh} (half up, from shown values)")
         report(len(q["parts"]) == 4 and [x[:3] for x in q["parts"]] == ["(a)", "(b)", "(c)", "(d)"]
                and not any("normal force" in x for x in q["parts"]) and not q.get("sketch"),
                f"{V} P3: parts (a)-(d), no F_N part, no scene sketch")

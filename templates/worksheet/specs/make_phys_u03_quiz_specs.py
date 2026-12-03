@@ -11,13 +11,24 @@ Multiple-choice fields, local to this document: "choices" (four, in printed orde
 (0-3, the printed position of the correct one), "why" (eight words or fewer, the key's reason),
 "layout" ("row" or "grid", the same per item in every version)."""
 import json, math, os, re
+from decimal import Decimal, ROUND_HALF_UP
 
 OUT = "/home/user/WorkWork/templates/worksheet/specs"
 G = 9.8
 
 
+def sig(x, n):
+    """Round to n significant figures, half up. The value is first cut to 9 decimals so a float
+    such as 26.949999999999996 (5.5 x 9.8 x sin 30 deg) rounds as the 26.95 it stands for."""
+    if x == 0:
+        return 0.0
+    d = Decimal(f"{x:.9f}")
+    q = Decimal(1).scaleb(d.copy_abs().adjusted() - n + 1)
+    return float(d.quantize(q, rounding=ROUND_HALF_UP))
+
+
 def s2(x):
-    return float(f"{x:.2g}")
+    return sig(x, 2)
 
 
 def f2(x):
@@ -27,7 +38,7 @@ def f2(x):
 
 
 def f3(x):
-    v = float(f"{x:.3g}")
+    v = sig(x, 3)
     if abs(v) < 10:
         return f"{v:.2f}"
     if abs(v) < 100:
@@ -58,7 +69,7 @@ DIRECTIONS = ("For multiple choice, circle one letter. In problems 5–7, draw a
 UNIT_CHOICES = ["kg·m/s²", "kg·m/s", "kg/s²", "m/s²"]
 MC = {
     "a": [
-        ("Which unit is the same as one newton?", UNIT_CHOICES, "F = ma, so kg × m/s²"),
+        ("Which unit is the same as one newton?", UNIT_CHOICES, "∑F = ma, so kg × m/s²"),
         ("Jordan drives his car at a steady 25 m/s in a straight line on a level road. What is the net "
          "force on the car?",
          ["∑F = 0", "∑F points forward", "∑F points backward", "∑F equals the car's weight"],
@@ -75,7 +86,7 @@ MC = {
          "mass cancels: a = g sin θ"),
     ],
     "b": [
-        ("A newton is a unit of force. Which unit equals 1 N?", UNIT_CHOICES, "F = ma, so kg × m/s²"),
+        ("A newton is a unit of force. Which unit equals 1 N?", UNIT_CHOICES, "∑F = ma, so kg × m/s²"),
         ("Tyler pulls his sister's sled across level snow at a steady 2 m/s in a straight line. What is the "
          "net force on the sled?",
          ["∑F = 0", "∑F points forward", "∑F points backward", "∑F equals the sled's weight"],
@@ -93,7 +104,7 @@ MC = {
     ],
     "c": [
         ("Force is measured in newtons. Which unit is the same as a newton?", UNIT_CHOICES,
-         "F = ma, so kg × m/s²"),
+         "∑F = ma, so kg × m/s²"),
         ("Lily pushes a box of books across the floor at a steady speed in a straight line. What is the net "
          "force on the box?",
          ["∑F = 0", "∑F points forward", "∑F points backward", "∑F equals the box's weight"],
@@ -266,6 +277,10 @@ def p3(d):
     par = mg * math.sin(math.radians(th))
     net = par - F
     a = net / m
+    # Printed intermediates: each shown result is computed from the shown values before it, so the
+    # key's arithmetic checks on a calculator. Boxed answers stay 2 s.f. of the exact values.
+    net_sh = float(f3(par)) - F
+    a_sh = float(f3(net_sh)) / m
     o = d["obj"]
     parts = [
         f"(a)  Draw the free-body diagram of the {o}.",
@@ -279,12 +294,12 @@ def p3(d):
         {"row": [f"F_{{g,parallel}} = mg sin θ = ({mstr(m)} kg)(9.8 m/s^{{2}}) sin {th}° = {f3(par)} N"]},
         {"answer": ["F_{g,parallel} ="], "value": f"{f2(par)} N down the ramp"},
         {"label": "(c) down the ramp +"},
-        {"row": [f"∑F = F_{{g,parallel}} − F_{{app}} = {f3(par)} N − {F} N = {f3(net)} N"]},
+        {"row": [f"∑F = F_{{g,parallel}} − F_{{app}} = {f3(par)} N − {F} N = {f3(net_sh)} N"]},
         {"mistake": [f"∑F = {f3(par)} N + {F} N"], "note": "the push is up the ramp, so it is negative"},
         {"answer": ["∑F ="], "value": f"{f2(net)} N down the ramp"},
         {"label": "(d) acceleration"},
-        {"row": ["a =", {"frac": ["∑F", "m"]}, "=", {"frac": [f"{f3(net)} N", f"{mstr(m)} kg"]}, "=",
-                 {"frac": [f"{f3(net)} kg m/s^{{2}}", f"{mstr(m)} kg"]}, f"= {f3(a)} m/s^{{2}}"],
+        {"row": ["a =", {"frac": ["∑F", "m"]}, "=", {"frac": [f"{f3(net_sh)} N", f"{mstr(m)} kg"]}, "=",
+                 {"frac": [f"{f3(net_sh)} kg m/s^{{2}}", f"{mstr(m)} kg"]}, f"= {f3(a_sh)} m/s^{{2}}"],
          "note": "kg cancels"},
         {"answer": ["a ="], "value": f"{f2(a)} m/s^{{2}} down the ramp"},
         {"say": "The push is smaller than gravity along the ramp, so a points down the ramp.", "ink": "pen"},
@@ -294,14 +309,14 @@ def p3(d):
         {"label": "    (d) a setup 1 · value, unit and direction 1"},
     ]
     key_image = {"scene": "fbd", "panels": [{"forces": [
-        {"label": "F_{app}", "dir": th, "mag": F},
+        {"label": f"F_{{app}} = {F} N", "dir": th, "mag": F},
         {"label": "F_{N}", "dir": 90 + th, "mag": round(N, 2)},
         {"label": "F_{g}", "dir": "down", "mag": round(mg, 2)}], "tiltDeg": th, "surface": True}],
         "arrowPx": 150, "labelPad": 24}
     sol = (f"(a) F_g down, F_N perpendicular to the ramp, F_app = {F} N up the ramp. "
            f"(b) F_g,parallel = mg sin θ = {mstr(m)}(9.8) sin {th}° = {f3(par)} N, so {f2(par)} N down the ramp. "
-           f"(c) Down the ramp positive: ∑F = {f3(par)} − {F} = {f3(net)} N, so {f2(net)} N down the ramp. "
-           f"(d) a = {f3(net)} N / {mstr(m)} kg = {f3(a)} m/s², so {f2(a)} m/s² down the ramp.")
+           f"(c) Down the ramp positive: ∑F = {f3(par)} − {F} = {f3(net_sh)} N, so {f2(net)} N down the ramp. "
+           f"(d) a = {f3(net_sh)} N / {mstr(m)} kg = {f3(a_sh)} m/s², so {f2(a)} m/s² down the ramp.")
     return dict(points=9, prompt=d["text"], parts=parts, solution=sol,
                 finalAnswer=f"F_g,parallel = {f2(par)} N; ∑F = {f2(net)} N down the ramp; "
                             f"a = {f2(a)} m/s² down the ramp",
