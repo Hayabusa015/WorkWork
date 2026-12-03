@@ -12,7 +12,7 @@
       "code": "3.2",
       "title": "Igneous Rocks: The Basics",
       "concept": {
-        "summary": "Texture shows how fast an igneous rock cooled and where. Color is a clue to what it is made of. Use your guided notes (slides 18–24) for every answer.",
+        "summary": "Texture shows how fast an igneous rock cooled and where. Use your guided notes (slides 18–24) for every answer.",
         "keyIdeas": [
           "Crystal size = cooling speed. Color is a clue to composition: light usually means felsic, dark usually means mafic."
         ]
@@ -229,7 +229,7 @@
         },
         {
           "kind": "figure",
-          "widthIn": 5.3,
+          "widthIn": 4.9,
           "image": "../notes/assets/geo_u03_bowens_ref.png",
           "label": "BOWEN'S REACTION SERIES · TOP = HOTTEST, FIRST TO FORM · RIGHT = ROCK TYPE",
           "gapBefore": 6
@@ -491,7 +491,7 @@
           ],
           [
             "7",
-            "Olivine and pyroxene (with calcium-rich plagioclase beside mafic). Accept amphibole and biotite as dark minerals too."
+            "Olivine and pyroxene. Also accept amphibole and biotite (dark, Fe + Mg-rich minerals)."
           ]
         ]
       }
