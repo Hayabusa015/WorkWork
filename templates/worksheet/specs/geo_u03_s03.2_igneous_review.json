@@ -4,7 +4,7 @@
   "sections": [
     "3.2"
   ],
-  "docType": "Worksheet",
+  "docType": "Practice Set",
   "timeTargetMin": "30",
   "pagesPerSection": 2,
   "sectionsContent": [
@@ -12,9 +12,9 @@
       "code": "3.2",
       "title": "Igneous Rocks: The Basics",
       "concept": {
-        "summary": "Every igneous rock tells two stories. Its texture tells you how fast it cooled and where. Its color tells you what it is made of. Use your guided notes (slides 18–24) for every answer.",
+        "summary": "Texture shows how fast an igneous rock cooled and where. Color is a clue to what it is made of. Use your guided notes (slides 18–24) for every answer.",
         "keyIdeas": [
-          "Crystal size = cooling speed. Color = composition (light = felsic, dark = mafic)."
+          "Crystal size = cooling speed. Color is a clue to composition: light usually means felsic, dark usually means mafic."
         ]
       },
       "blocks": [
@@ -26,29 +26,29 @@
             [
               [
                 "Intrusive · cools where:",
-                1
+                1.4
               ],
               [
                 "Cooling speed:",
-                0.8
+                0.55
               ],
               [
                 "Crystals look:",
-                1
+                1.4
               ]
             ],
             [
               [
                 "Extrusive · cools where:",
-                1
+                1.4
               ],
               [
                 "Cooling speed:",
-                0.8
+                0.55
               ],
               [
                 "Crystals look:",
-                1
+                1.4
               ]
             ]
           ]
@@ -77,7 +77,7 @@
         {
           "kind": "table",
           "label": "FELSIC TO ULTRAMAFIC · FILL IN THE CHART",
-          "points": 12,
+          "points": 16,
           "gapBefore": 8,
           "lead": "Use slide 22. Write what each group looks like and what it is made of.",
           "headers": [
@@ -124,17 +124,22 @@
               ""
             ]
           ],
-          "minRowHeightIn": 0.32
+          "minRowHeightIn": 0.42
         },
         {
           "kind": "plan",
           "label": "IGNEOUS DETECTIVE · WHAT DOES THE DESCRIPTION TELL YOU?",
           "points": 12,
-          "gapBefore": 8,
           "rows": [
             [
               [
-                "Example:&nbsp; dark, no crystals, full of holes → cooled very fast at the surface with gas bubbles; mafic (more Fe + Mg) → scoria",
+                "Example:&nbsp; dark, no crystals, full of holes",
+                0
+              ]
+            ],
+            [
+              [
+                "→ cooled very fast at the surface with gas bubbles · mafic (more Fe + Mg) · scoria",
                 0
               ]
             ],
@@ -147,11 +152,11 @@
             [
               [
                 "Cooling:",
-                1
+                1.5
               ],
               [
                 "Composition:",
-                1
+                1.1
               ],
               [
                 "Rock:",
@@ -160,18 +165,18 @@
             ],
             [
               [
-                "2.&nbsp; Dark gray to black. Crystals are too small to see.",
+                "2.&nbsp; Dark gray to black. Tiny crystals, too small to see easily.",
                 0
               ]
             ],
             [
               [
                 "Cooling:",
-                1
+                1.5
               ],
               [
                 "Composition:",
-                1
+                1.1
               ],
               [
                 "Rock:",
@@ -180,18 +185,18 @@
             ],
             [
               [
-                "3.&nbsp; Very light colored, full of holes, and light enough to float.",
+                "3.&nbsp; Very light colored and full of holes.",
                 0
               ]
             ],
             [
               [
                 "Cooling:",
-                1
+                1.5
               ],
               [
                 "Composition:",
-                1
+                1.1
               ],
               [
                 "Rock:",
@@ -207,26 +212,27 @@
             [
               [
                 "Cooling:",
-                1
+                1.5
               ],
               [
                 "Composition:",
-                1
+                1.1
               ],
               [
                 "Rock:",
                 0.6
               ]
             ]
-          ]
+          ],
+          "pageBreakBefore": true,
+          "heading": "Reading Igneous Rocks"
         },
         {
           "kind": "figure",
-          "pageBreakBefore": true,
-          "heading": "Bowen's Reaction Series",
-          "widthIn": 6.9,
+          "widthIn": 5.3,
           "image": "../notes/assets/geo_u03_bowens_ref.png",
-          "label": "READ THE CHART · TOP = FIRST TO FORM, HOTTEST · BOTTOM = LAST TO FORM, COOLEST"
+          "label": "BOWEN'S REACTION SERIES · TOP = HOTTEST, FIRST TO FORM · RIGHT = ROCK TYPE",
+          "gapBefore": 6
         },
         {
           "kind": "plan",
@@ -248,25 +254,13 @@
             ],
             [
               [
-                "3.&nbsp; Minerals you would find in a MAFIC rock like basalt or gabbro:",
+                "3.&nbsp; Minerals beside MAFIC on the chart (rocks like basalt or gabbro):",
                 1
               ]
             ],
             [
               [
-                "&nbsp;&nbsp;&nbsp;&nbsp;",
-                1
-              ]
-            ],
-            [
-              [
-                "4.&nbsp; Minerals you would find in a FELSIC rock like granite:",
-                1
-              ]
-            ],
-            [
-              [
-                "&nbsp;&nbsp;&nbsp;&nbsp;",
+                "4.&nbsp; Minerals beside FELSIC on the chart (rocks like granite):",
                 1
               ]
             ],
@@ -278,19 +272,13 @@
             ],
             [
               [
-                "6.&nbsp; A rock has lots of quartz. Did it form hot or cool?",
+                "6.&nbsp; A rock has lots of quartz. Did it form hotter or cooler?",
                 1
               ]
             ],
             [
               [
-                "7.&nbsp; Look at the composition column. Which minerals make a rock dark?",
-                1
-              ]
-            ],
-            [
-              [
-                "&nbsp;&nbsp;&nbsp;&nbsp;",
+                "7.&nbsp; Minerals beside MAFIC and ULTRAMAFIC (the dark minerals, rich in Fe + Mg):",
                 1
               ]
             ]
@@ -300,7 +288,7 @@
     }
   ],
   "key": {
-    "title": "Igneous Rocks: The Basics · Answer Key",
+    "title": "Igneous Rocks: The Basics",
     "blocks": [
       {
         "kind": "table",
@@ -348,27 +336,27 @@
         "rows": [
           [
             "Coarse",
-            "C",
+            "c",
             "Crystals easy to see"
           ],
           [
             "Fine",
-            "E",
+            "e",
             "Crystals too small to see easily"
           ],
           [
             "Glassy",
-            "D",
+            "d",
             "No visible crystals, cooled almost instantly"
           ],
           [
             "Vesicular",
-            "A",
+            "a",
             "Holes left by gas bubbles"
           ],
           [
             "Porphyritic",
-            "B",
+            "b",
             "Large crystals in a finer background"
           ]
         ]
@@ -400,23 +388,23 @@
           ],
           [
             "Silica",
-            "Most",
+            "More (most)",
             "In between",
             "Less",
             "Least"
           ],
           [
             "Iron + magnesium",
-            "Least",
+            "Less (least)",
             "In between",
             "More",
-            "Most"
+            "Most (rich in Fe + Mg)"
           ],
           [
             "Example rock",
-            "Granite (rhyolite)",
-            "Diorite (andesite)",
-            "Gabbro (basalt)",
+            "Granite (or rhyolite)",
+            "Diorite (or andesite)",
+            "Gabbro (or basalt)",
             "Peridotite"
           ]
         ]
@@ -479,7 +467,7 @@
         "rows": [
           [
             "1",
-            "Olivine (and calcium-rich plagioclase on the continuous side)"
+            "Olivine (calcium-rich plagioclase also starts early on the continuous side)"
           ],
           [
             "2",
@@ -487,11 +475,11 @@
           ],
           [
             "3",
-            "Olivine, pyroxene and calcium-rich plagioclase (the top of the chart)"
+            "Pyroxene and calcium-rich plagioclase. Also accept olivine."
           ],
           [
             "4",
-            "Quartz, potassium feldspar, muscovite, with biotite and sodium-rich plagioclase (the bottom of the chart)"
+            "Potassium feldspar, muscovite and quartz, with biotite and sodium-rich plagioclase. Accept any three."
           ],
           [
             "5",
@@ -499,11 +487,11 @@
           ],
           [
             "6",
-            "Cool: quartz is the last mineral to form"
+            "Cooler: quartz is the last mineral to form, at the lowest temperature (about 650 °C)"
           ],
           [
             "7",
-            "Olivine, pyroxene, amphibole and biotite (the iron- and magnesium-rich minerals at the top). That is why mafic rocks are dark."
+            "Olivine and pyroxene (with calcium-rich plagioclase beside mafic). Accept amphibole and biotite as dark minerals too."
           ]
         ]
       }

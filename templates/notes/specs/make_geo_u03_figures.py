@@ -113,16 +113,21 @@ def bowen(key):
     for i, (m, y) in enumerate(disc):
         g.box(1.75, y, 1.3, BH, m if key else "", key)
         if i: g.arrow((1.75, disc[i - 1][1] + BH / 2), (1.75, y - BH / 2))
-    g.box(3.75, 0.65, 1.6, 0.42, "Calcium-rich\nplagioclase" if key else "", key, pt=8.5)
-    g.box(3.75, 1.7, 1.6, 0.42, "Sodium-rich\nplagioclase" if key else "", key, pt=8.5)
-    g.arrow((3.75, 0.86), (3.75, 1.49))
+    g.box(3.75, 0.98, 1.6, 0.42, "Calcium-rich\nplagioclase" if key else "", key, pt=8.5)
+    g.box(3.75, 1.74, 1.6, 0.42, "Sodium-rich\nplagioclase" if key else "", key, pt=8.5)
+    g.arrow((3.75, 1.19), (3.75, 1.53))
     low = [("Potassium feldspar", 2.4), ("Muscovite", 2.78), ("Quartz", 3.16)]
-    g.arrow((1.75, 1.74 + BH / 2), (2.45, 2.4 - BH / 2)); g.arrow((3.75, 1.91), (3.05, 2.4 - BH / 2))
+    g.arrow((1.75, 1.74 + BH / 2), (2.45, 2.4 - BH / 2)); g.arrow((3.75, 1.95), (3.05, 2.4 - BH / 2))
     for i, (m, y) in enumerate(low):
         g.box(2.75, y, 1.7, BH, m if key else "", key)
         if i: g.arrow((2.75, low[i - 1][1] + BH / 2), (2.75, y - BH / 2))
-    comp = [("Ultramafic", 0.42, 0.95), ("Mafic", 0.95, 1.45), ("Intermediate", 1.45, 1.95),
-            ("Felsic", 1.95, 3.31)]
+    # Rock groups beside the minerals they hold (OpenText Physical Geology 3.3, cited on
+    # slide 23): ultramafic = olivine; mafic = pyroxene + Ca-plagioclase; intermediate =
+    # amphibole; felsic = biotite, Na-plagioclase, K-feldspar, muscovite, quartz.
+    g.text(5.55, 0.14, "ROCK TYPE", 7.5, True, LABEL)
+    g.text(5.55, 0.3, "minerals beside it", 7, False, LABEL)
+    comp = [("Ultramafic", 0.42, 0.79), ("Mafic", 0.79, 1.17), ("Intermediate", 1.17, 1.55),
+            ("Felsic", 1.55, 3.31)]
     for name, y0, y1 in comp:
         g.box(5.55, (y0 + y1) / 2, 1.15, y1 - y0, name if key else "", key, pt=8.5)
     wordbank(g, 3.58, W, [["olivine", "pyroxene", "amphibole", "biotite", "muscovite", "quartz",
@@ -290,6 +295,13 @@ for name, fn in (("geo_u03_rock_cycle", rock_cycle), ("geo_u03_bowens", bowen), 
                  ("geo_u03_sed_id_key", sed), ("geo_u03_met_id_key", met)):
     for k in (False, True):
         fn(k).save(os.path.join(OUT, f"{name}{'_key' if k else ''}.png"))
+# Reference copy of Bowen's for worksheets that READ the chart: filled, ink only, no bank.
+_kc, _wb = KEYC, wordbank
+KEYC, wordbank = INK, (lambda *a, **k: None)
+_g = bowen(True)
+_g.im.crop((0, 0, _g.im.width, int(3.38 * DPI))).save(os.path.join(OUT, "geo_u03_bowens_ref.png"), dpi=(DPI, DPI))
+KEYC, wordbank = _kc, _wb
+
 for k in (False, True):
     for name, args in FLOWS.items():
         branch2(*args, k).save(os.path.join(OUT, f"{name}{'_key' if k else ''}.png"))
