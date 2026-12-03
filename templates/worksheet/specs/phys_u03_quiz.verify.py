@@ -5,19 +5,24 @@
 
 Re-solves every number from the givens typed below (not read from the spec's own working) and exits
 1 on any mismatch:
+  - M1-M4: four distinct choices, the answer index in range, M1's correct option is kg·m/s², the
+    keyed option is the right one for its blueprint, the reason is eight words or fewer, each version
+    uses at least 3 different letters and no item keeps its letter across versions
   - each given appears in the student prompt
   - P1: sum of collinear forces and a = sum F / m, magnitude and direction
-  - P2: sum F = ma, then F_app = sum F + opposing force
-  - P3: F_N = mg cos theta, sum F = mg sin theta - F_app (down the ramp +), a = sum F / m
-  - C1: sum F = 0 and the backward force equals the forward force; C2: the mass ratio;
-    C3: the ramp angle and F_N < F_g; C4: the mass ratio and the same acceleration
-  - every answer is reported to 2 s.f., and rounding 3-s.f. intermediates gives the same answer
-  - each version: 26 points, the same blueprint, points and box heights, problems in order P1 P2 P3,
-    the short answers reordered between versions
+  - P2: F_N = mg cos theta, F_g,parallel = mg sin theta, with units and directions
+  - P3: F_g,parallel = mg sin theta, sum F = mg sin theta - F_app (down the ramp +), a = sum F / m;
+    the push is smaller than mg sin theta; P2 and P3 use different angles
+  - every answer is reported to 2 s.f., and rounding (3-s.f. intermediates, or 2-s.f. intermediates)
+    gives the same answer
+  - grading lines add up to each problem's points
+  - each version: items in order M1-M4 P1 P2 P3, 26 points, the same blueprint, points, layouts and
+    box heights
   - student text (specs, and the PDFs with --pages): no Σ, Fnet, +x, μ or underscore blanks, no tier
-    tag; with --pages every student PDF has the same page count, at most 2
+    tag; with --pages every student PDF is exactly 2 pages, problem 5 on page 1 and problems 6-7 on
+    page 2
 """
-import glob, json, math, os, re, subprocess, sys
+import json, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = 9.8
@@ -55,18 +60,26 @@ def first_num(s):
     return num(re.match(r"\s*([−-]?[\d.]+)", s).group(1))
 
 
-# Givens, typed here from the problem statements.
+def same_2sf(*vals):
+    return len({s2(v) for v in vals}) == 1
+
+
+# Givens, typed here from the problem statements. MC: the keyed option text, per blueprint.
 CASES = {
-    "a": dict(c1=1500, c2=(80, 40), c3=25, c4=(90, 30),
-              p1=dict(m=45, f=[(46, +1), (38, +1), (12, -1)], pos="east", neg="west"),
-              p2=dict(m=36, a=0.50, f=14), p3=dict(m=8.5, th=35, F=19)),
-    "b": dict(c1=45, c2=(45, 15), c3=40, c4=(54, 18),
-              p1=dict(m=32, f=[(55, +1), (27, +1), (18, -1)], pos="east", neg="west"),
-              p2=dict(m=48, a=0.75, f=21), p3=dict(m=7.2, th=25, F=14)),
-    "c": dict(c1=38, c2=(72, 36), c3=30, c4=(12, 4.0),
-              p1=dict(m=34, f=[(42, +1), (24, +1), (15, -1)], pos="forward", neg="backward"),
-              p2=dict(m=28, a=0.75, f=16), p3=dict(m=9.2, th=18, F=13)),
+    "a": dict(p1=dict(m=45, f=[(46, +1), (38, +1), (12, -1)], pos="east", neg="west"),
+              p2=dict(m=5.5, th=30), p3=dict(m=8.5, th=35, F=19),
+              mc={"M2": "∑F = 0", "M3": "Equal in size, opposite in direction", "M4": "The same for both"}),
+    "b": dict(p1=dict(m=32, f=[(55, +1), (27, +1), (18, -1)], pos="east", neg="west"),
+              p2=dict(m=7.5, th=20), p3=dict(m=7.2, th=25, F=14),
+              mc={"M2": "∑F = 0", "M3": "Equal in size, opposite in direction", "M4": "The same for both"}),
+    "c": dict(p1=dict(m=34, f=[(42, +1), (24, +1), (15, -1)], pos="forward", neg="backward"),
+              p2=dict(m=6.5, th=40), p3=dict(m=9.2, th=18, F=13),
+              mc={"M2": "∑F = 0", "M3": "Equal in size, opposite in direction", "M4": "The same for both"}),
 }
+M1_RIGHT = "kg·m/s²"
+M1_DISTRACTORS = {"kg·m/s", "kg/s²", "m/s²"}
+ORDER = ["M1", "M2", "M3", "M4", "P1", "P2", "P3"]
+POINTS = {"M1": 1, "M2": 1, "M3": 1, "M4": 1, "P1": 5, "P2": 8, "P3": 9}
 
 BAD_STUDENT = [("Σ (Greek sigma)", r"Σ"), ("Fnet", r"F\s?net"), ("+x", r"\+\s?x\b"), ("μ", r"μ"),
                ("underscore blank", r"_{3,}"), ("tier tag", r"\b(WARM-UP|PRACTICE|CHALLENGE|MULTI-TOPIC)\b")]
@@ -77,52 +90,69 @@ def student_text(spec):
     parts = [sec["directions"], sec["title"]]
     for q in sec["questions"]:
         parts.append(q["prompt"])
-        parts += q.get("parts", [])
+        parts += q.get("parts", []) + q.get("choices", [])
     return "\n".join(parts)
+
+
+def grading_total(q):
+    """Sum of the per-criterion points on the key's grading lines; and the total they declare."""
+    labels = [st["label"] for st in q["steps"] if "label" in st]
+    i = next(j for j, x in enumerate(labels) if x.startswith("Grading ("))
+    declared = int(re.match(r"Grading \((\d+)\)", labels[i]).group(1))
+    total = 0
+    for line in labels[i:]:
+        line = re.sub(r"^Grading \(\d+\):", "", line)
+        line = re.sub(r"\([a-d]\)", "", line)
+        total += sum(int(x) for x in re.findall(r"(\d+)\s*(?=·|$)", line.strip()))
+    return declared, total
 
 
 def check_specs():
     shape = {}
-    orders = {}
+    letters = {}
     for v, c in CASES.items():
         spec = json.load(open(os.path.join(HERE, f"phys_u03_quiz_{v}.json"), encoding="utf-8"))
         sec = spec["sectionsContent"][0]
         qs = sec["questions"]
         for q in qs:                     # the spec keeps a number and its unit together with a no-break space
-            q["prompt"] = q["prompt"].replace("\u00a0", " ")
+            q["prompt"] = q["prompt"].replace(" ", " ")
+            q["parts"] = [x.replace(" ", " ") for x in q.get("parts", [])]
         V = v.upper()
         by = {q["blueprint"]: q for q in qs}
-        report(sum(q["points"] for q in qs) == 26, f"{V}: points total 26")
-        report([q["blueprint"] for q in qs][4:] == ["P1", "P2", "P3"], f"{V}: problems in order P1 P2 P3")
-        orders[v] = [q["blueprint"] for q in qs][:4]
-        shape[v] = {q["blueprint"]: (q["points"], q["cardHeightIn"], q.get("answerLines", 0)) for q in qs}
+        report([q["blueprint"] for q in qs] == ORDER, f"{V}: items in order {' '.join(ORDER)} (numbered 1-7)")
+        report(all(by[b]["points"] == p for b, p in POINTS.items()) and sum(q["points"] for q in qs) == 26,
+               f"{V}: points 1/1/1/1/5/8/9, total 26")
+        shape[v] = {q["blueprint"]: (q["points"], q.get("boxHeightIn"), q.get("layout"), len(q.get("parts", [])))
+                    for q in qs}
         report(spec["sections"] == ["3.1", "3.2", "3.3", "3.4"], f"{V}: sections 3.1-3.4 only")
+        report(spec.get("tierTags") is False and spec.get("keyLayout") == "side", f"{V}: tierTags false, keyLayout side")
 
-        # C1
-        F = c["c1"]; q = by["C1"]
-        report(f"{F} N" in q["prompt"], f"{V} C1: given {F} N in prompt")
-        report(boxed(q, "∑F") == ["0 N"] and first_num(boxed(q, "backward")[0]) == F,
-               f"{V} C1: ∑F = 0, backward force = {F} N")
-        # C2
-        M, m = c["c2"]; q = by["C2"]
-        r = M / m
-        report(kg(M) in q["prompt"] and kg(m) in q["prompt"], f"{V} C2: masses {M:g}/{m:g} kg in prompt")
-        report(f"{r:g} times" in boxed(q, "larger a")[0], f"{V} C2: acceleration ratio {r:g}")
-        # C3
-        th = c["c3"]; q = by["C3"]
-        fn = q["keyImage"]["panels"][0]["forces"]
-        report(f"{th}°" in q["prompt"] and q["keyImage"]["panels"][0]["tiltDeg"] == th,
-               f"{V} C3: ramp {th}° in prompt and key FBD")
-        report(fn[0]["dir"] == 90 + th and abs(fn[0]["mag"] - math.cos(math.radians(th))) < 0.005
-               and fn[0]["mag"] < fn[1]["mag"], f"{V} C3: F_N perpendicular, scaled to cos {th}° < F_g")
-        report(q.get("answerLines", 0) == 0, f"{V} C3: open box to draw in")
-        # C4
-        M, m = c["c4"]; q = by["C4"]
-        report(kg(M) in q["prompt"] and kg(m) in q["prompt"], f"{V} C4: masses in prompt")
-        report(f"{M / m:g} times" in q["steps"][1]["say"] and "same" in boxed(q, "a:")[0],
-               f"{V} C4: net force ratio {M / m:g}, same acceleration")
+        # ---------------------------------------------------------- multiple choice
+        letters[v] = []
+        for b in ("M1", "M2", "M3", "M4"):
+            q = by[b]
+            ch, ans = q["choices"], q["answer"]
+            ok = len(ch) == 4 and len(set(ch)) == 4 and isinstance(ans, int) and 0 <= ans <= 3
+            report(ok, f"{V} {b}: 4 distinct choices, answer index {ans} in 0-3")
+            if not ok:
+                continue
+            right = M1_RIGHT if b == "M1" else c["mc"][b]
+            report(ch[ans] == right, f"{V} {b}: keyed option is '{right}' (letter {'ABCD'[ans]})")
+            report(len(q["why"].split()) <= 8, f"{V} {b}: reason '{q['why']}' is 8 words or fewer")
+            report(q["layout"] in ("row", "grid"), f"{V} {b}: layout {q['layout']}")
+            letters[v].append("ABCD"[ans])
+        report(set(by["M1"]["choices"]) == {M1_RIGHT} | M1_DISTRACTORS,
+               f"{V} M1: options are kg·m/s², kg·m/s, kg/s², m/s²")
+        report(len(set(letters[v])) >= 3, f"{V}: MC letters {''.join(letters[v])} use at least 3 letters")
+        # M3 and M4 masses appear in the prompt and the distractor ratio matches them
+        for b in ("M3", "M4"):
+            ms = [num(x) for x in re.findall(r"(\d+(?:\.\d+)?) kg", by[b]["prompt"])]
+            r = max(ms) / min(ms)
+            word = {2: "twice", 3: "3 times"}[round(r)]
+            report(len(ms) == 2 and abs(r - round(r)) < 1e-9 and any(word in o for o in by[b]["choices"]),
+                   f"{V} {b}: masses {ms}, distractor ratio '{word}'")
 
-        # P1
+        # ---------------------------------------------------------- P1: level ∑F = ma
         p = c["p1"]; q = by["P1"]
         net = sum(F * s for F, s in p["f"]); a = net / p["m"]
         d = p["pos"] if net > 0 else p["neg"]
@@ -131,74 +161,112 @@ def check_specs():
         report(boxed(q, "∑F") == [f"{abs(net):g} N {d}"], f"{V} P1: ∑F = {net:g} N -> {abs(net):g} N {d}")
         report(boxed(q, "a") == [f"{s2(abs(a)):.1f} m/s^{{2}} {d}"], f"{V} P1: a = {a:.4f} -> {s2(abs(a)):.1f} m/s² {d}")
         report(len(p["f"]) in (2, 3) and abs(net) == s2(abs(net)), f"{V} P1: {len(p['f'])} collinear forces, ∑F is 2 s.f.")
-        # P2
+        report(same_2sf(abs(a), s2(abs(net)) / p["m"]), f"{V} P1: rounding ∑F first gives the same a")
+        report(q.get("sketch") is not None, f"{V} P1: key has the pencil scene sketch")
+
+        # ---------------------------------------------------------- P2: frictionless incline
         p = c["p2"]; q = by["P2"]
-        sf = p["m"] * p["a"]; Fa = sf + p["f"]
-        report(f"{p['m']} kg" in q["prompt"] and f"{p['a']:.2f} m/s²" in q["prompt"] and f"{p['f']} N" in q["prompt"],
-               f"{V} P2: givens in prompt")
-        report(boxed(q, "F_{app}") == [f"{s2(Fa):g} N forward"] and abs(Fa - s2(Fa)) < 1e-9,
-               f"{V} P2: ∑F = {sf:g} N, F_app = {Fa:g} N forward")
-        # P3
-        p = c["p3"]; q = by["P3"]
         mg = p["m"] * G
         N = mg * math.cos(math.radians(p["th"]))
         par = mg * math.sin(math.radians(p["th"]))
-        net = par - p["F"]; a = net / p["m"]
-        report(kg(p["m"]) in q["prompt"] and f"{p['th']}°" in q["prompt"] and f"{p['F']} N" in q["prompt"],
-               f"{V} P3: givens in prompt")
-        report(first_num(boxed(q, "F_{N}")[0]) == s2(N), f"{V} P3: F_N = {N:.3f} -> {s2(N):g} N")
-        report(boxed(q, "∑F") == [f"{s2(net):g} N down the ramp"] and net > 0,
-               f"{V} P3: ∑F = {par:.3f} − {p['F']} = {net:.3f} -> {s2(net):g} N down the ramp")
-        report(boxed(q, "a") == [f"{s2(a):.1f} m/s^{{2}} down the ramp"], f"{V} P3: a = {a:.4f} -> {s2(a):.1f} m/s² down the ramp")
-        # rounding robustness: a student who carries 3 s.f. (or rounds sum F first) lands on the same answer
-        net3 = s3(par) - p["F"]
-        report(s2(net3) == s2(net) and s2(net3 / p["m"]) == s2(a) and s2(s2(net) / p["m"]) == s2(a)
-               and s2(s3(N)) == s2(N), f"{V} P3: 3-s.f. intermediates give the same 2-s.f. answers")
-        a1 = c["p1"]; n1 = sum(F * s for F, s in a1["f"])
-        report(s2(s2(abs(n1)) / a1["m"]) == s2(abs(n1) / a1["m"]), f"{V} P1: rounding ∑F first gives the same a")
-        fa = [f["label"] for f in q["keyImage"]["panels"][0]["forces"]]
-        report(not q.get("sketch") and by["P1"].get("sketch") and by["P2"].get("sketch"),
-               f"{V}: scene sketch on P1 and P2 only")
-        report(len(fa) == 3, f"{V} P3: key FBD has F_app, F_N, F_g")
+        report(kg(p["m"]) in q["prompt"] and f"{p['th']}°" in q["prompt"] and "frictionless" in q["prompt"],
+               f"{V} P2: givens in prompt, frictionless")
+        report(boxed(q, "F_{N}") == [f"{s2(N):g} N, perpendicular to the ramp"],
+               f"{V} P2: F_N = {N:.3f} -> {s2(N):g} N, perpendicular to the ramp")
+        report(boxed(q, "F_{g,parallel}") == [f"{s2(par):g} N down the ramp"],
+               f"{V} P2: F_g,parallel = {par:.3f} -> {s2(par):g} N down the ramp")
+        report(same_2sf(N, s3(N)) and same_2sf(par, s3(par)) and same_2sf(N, s3(mg) * math.cos(math.radians(p["th"])))
+               and same_2sf(par, s3(mg) * math.sin(math.radians(p["th"]))),
+               f"{V} P2: 3-s.f. intermediates (and rounding mg first) give the same answers")
+        fn = {f["label"]: f for f in q["keyImage"]["panels"][0]["forces"]}
+        report(set(fn) == {"F_{N}", "F_{g}"} and fn["F_{N}"]["dir"] == 90 + p["th"]
+               and q["keyImage"]["panels"][0]["tiltDeg"] == p["th"] and fn["F_{N}"]["mag"] < fn["F_{g}"]["mag"],
+               f"{V} P2: key FBD has F_N (perpendicular, shorter) and F_g on a {p['th']}° ramp")
+        report(len(q["parts"]) == 3 and not q.get("sketch"), f"{V} P2: parts (a)-(c), no scene sketch")
+
+        # ---------------------------------------------------------- P3: push up a frictionless ramp
+        p3 = c["p3"]; q = by["P3"]
+        mg = p3["m"] * G
+        par3 = mg * math.sin(math.radians(p3["th"]))
+        net = par3 - p3["F"]; a = net / p3["m"]
+        report(kg(p3["m"]) in q["prompt"] and f"{p3['th']}°" in q["prompt"] and f"{p3['F']} N" in q["prompt"]
+               and "frictionless" in q["prompt"], f"{V} P3: givens in prompt, frictionless")
+        report(0 < p3["F"] < par3, f"{V} P3: push {p3['F']} N is smaller than mg sin θ = {par3:.2f} N")
+        report(p3["th"] != p["th"], f"{V}: P2 angle {p['th']}° differs from P3 angle {p3['th']}°")
+        report(boxed(q, "F_{g,parallel}") == [f"{s2(par3):g} N down the ramp"],
+               f"{V} P3: F_g,parallel = {par3:.3f} -> {s2(par3):g} N down the ramp")
+        report(boxed(q, "∑F") == [f"{s2(net):g} N down the ramp"],
+               f"{V} P3: ∑F = {par3:.3f} − {p3['F']} = {net:.3f} -> {s2(net):g} N down the ramp")
+        report(boxed(q, "a") == [f"{s2(a):.1f} m/s^{{2}} down the ramp"],
+               f"{V} P3: a = {a:.4f} -> {s2(a):.1f} m/s² down the ramp")
+        report(same_2sf(net, s3(par3) - p3["F"], s2(par3) - p3["F"])
+               and same_2sf(a, (s3(par3) - p3["F"]) / p3["m"], s2(net) / p3["m"], (s2(par3) - p3["F"]) / p3["m"]),
+               f"{V} P3: 3-s.f. or 2-s.f. intermediates give the same 2-s.f. answers")
+        labs = [f["label"] for f in q["keyImage"]["panels"][0]["forces"]]
+        report(sorted(labs) == sorted(["F_{app}", "F_{N}", "F_{g}"]), f"{V} P3: key FBD has F_app, F_N, F_g")
+        report(len(q["parts"]) == 4 and [x[:3] for x in q["parts"]] == ["(a)", "(b)", "(c)", "(d)"]
+               and not any("normal force" in x for x in q["parts"]) and not q.get("sketch"),
+               f"{V} P3: parts (a)-(d), no F_N part, no scene sketch")
+
+        for b in ("P1", "P2", "P3"):
+            dec, tot = grading_total(by[b])
+            report(dec == tot == POINTS[b], f"{V} {b}: grading lines declare {dec}, add to {tot}, item is {POINTS[b]}")
 
         txt = student_text(spec)
         for name, pat in BAD_STUDENT:
             report(not re.search(pat, txt), f"{V}: student text free of {name}")
-        report("Round answers to two significant figures. Use g = 9.8 m/s²." in sec["directions"].replace("\u00a0", " "),
+        dirs = sec["directions"].replace(" ", " ")
+        report("Round answers to two significant figures. Use g = 9.8 m/s²." in dirs,
                f"{V}: directions state the rounding and g")
+        report("For multiple choice, circle one letter." in dirs, f"{V}: directions say to circle one letter")
+        report(dirs.count("Forward and east are positive. On the ramp, down the ramp is positive.") == 1
+               and "up and down" not in dirs and not re.search(r"positive", txt.replace(sec["directions"], "")),
+               f"{V}: sign convention stated once, in the directions")
         report(not re.search(r"[Ee]xplain your answer", txt), f"{V}: no 'Explain your answer'")
-        report("Forward and east are positive. On the ramp, down the ramp is positive." in sec["directions"]
-               and "up and down" not in sec["directions"], f"{V}: one sign convention per context")
         names = [n for n, _ in sec.get("equationNames", [])]
         report(names == ["Newton's second law", "weight", "normal force on a ramp", "gravity along the ramp"],
-               f"{V}: equations carry short names")
+               f"{V}: the 4 named equations")
         report(all(s_ in " ".join(e for _, e in sec["equationNames"]) for s_ in sec["equations"]),
                f"{V}: every listed equation appears in the named block")
-        report(all(p["f"][0][1] > 0 for p in [c["p1"]]), f"{V} P1: motion in the positive direction")
-        report(not re.search(r"kayak|paddl|buoyan|rolling friction", txt), f"{V}: no floating object, no 'rolling friction'")
-        c2m, c4m = c["c2"], c["c4"]
-        report(set(c2m) != set(c4m), f"{V}: C2 and C4 use different masses")
-    report(shape["a"] == shape["b"] == shape["c"], "A/B/C: same blueprint, points and box heights per item")
-    report(len({tuple(o) for o in orders.values()}) == 3 and all(sorted(o) == ["C1", "C2", "C3", "C4"]
-           for o in orders.values()), f"A/B/C: short answers reordered {orders}")
+        report(not re.search(r"kayak|paddl|buoyan|float|rolling friction", txt, re.I),
+               f"{V}: no floating object, no 'rolling friction'")
+        report(not re.search(r"\bμ|coefficient", txt), f"{V}: friction only as a given force")
+    report(shape["a"] == shape["b"] == shape["c"], "A/B/C: same blueprint, points, layouts, parts and box heights")
+    per_item = list(zip(*letters.values()))
+    report(all(len(set(x)) == len(x) for x in per_item),
+           f"A/B/C: each MC item has a different letter in every version {letters}")
+
+
+def page_text(pdf, page):
+    return subprocess.run(["pdftotext", "-layout", "-f", str(page), "-l", str(page), pdf, "-"],
+                          capture_output=True, text=True).stdout
 
 
 def check_pages(out):
     counts = {}
     for v in "ABC":
         pdf = os.path.join(out, f"P Unit 3 Quiz {v}.pdf")
+        spec = json.load(open(os.path.join(HERE, f"phys_u03_quiz_{v.lower()}.json"), encoding="utf-8"))
+        by = {q["blueprint"]: q for q in spec["sectionsContent"][0]["questions"]}
         txt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True).stdout
         info = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
         counts[v] = int(re.search(r"Pages:\s+(\d+)", info).group(1))
         for name, pat in BAD_STUDENT:
             report(not re.search(pat, txt), f"{v} PDF: free of {name}")
         report("/  26" in txt or "/ 26" in txt, f"{v} PDF: score line out of 26")
+        lead = lambda b: " ".join(by[b]["prompt"].replace(" ", " ").split()[:4])
+        flat = lambda t: " ".join(t.split())
+        p1, p2 = flat(page_text(pdf, 1)), flat(page_text(pdf, 2))
+        report("Part 1" in p1 and "Part 2" in p1 and lead("M4") in p1 and lead("P1") in p1,
+               f"{v} PDF: page 1 has Part 1, items 1-4, Part 2 and problem 5")
+        report(lead("P2") in p2 and lead("P3") in p2 and lead("P1") not in p2,
+               f"{v} PDF: page 2 has problems 6 and 7 only")
         keypdf = os.path.join(out, f"P Unit 3 Quiz {v} Key.pdf")
         report(os.path.exists(keypdf), f"{v}: separate key file exists")
         ktxt = subprocess.run(["pdftotext", "-layout", keypdf, "-"], capture_output=True, text=True).stdout
         report(f"U03 · QUIZ {v}" in txt and "S3." not in txt, f"{v} PDF: unit-level chip and footer, no span code")
         report(f"U03 · KEY {v}" in ktxt and "S3." not in ktxt, f"{v} key PDF: footer KEY {v}, no span code")
-    report(len(set(counts.values())) == 1 and max(counts.values()) <= 2, f"student page counts {counts}")
+    report(all(n == 2 for n in counts.values()), f"student page counts {counts}, each exactly 2")
 
 
 if "--pages" in sys.argv:
