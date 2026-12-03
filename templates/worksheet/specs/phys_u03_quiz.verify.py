@@ -98,7 +98,8 @@ def kg(x):
 
 
 def boxed(q, label):
-    return [st["value"] for st in q["steps"] if "answer" in st and st["answer"][0].startswith(label)]
+    """Boxed values whose label is `label` followed by " =" (so "∑F" does not catch "∑F_{x} =")."""
+    return [st["value"] for st in q["steps"] if "answer" in st and st["answer"][0] == label + " ="]
 
 
 def first_num(s):
@@ -252,6 +253,8 @@ def check_specs():
         words = ("north" if sy > 0 else "south") + " of " + ("east" if sx > 0 else "west")
         report(boxed(q, "∑F") == [f"{s2(S):g} N at {s2(th):g}° {words}"],
                f"{V} P3: ∑F = {S:.3f} N at {th:.2f}° -> {s2(S):g} N at {s2(th):g}° {words}")
+        report(boxed(q, "∑F_{x}") == [f"{s2(sx):g} N"] and boxed(q, "∑F_{y}") == [f"{s2(sy):g} N"],
+               f"{V} P3: (b) boxed ∑F_x = {s2(sx):g} N, ∑F_y = {s2(sy):g} N (2 s.f.)")
         report(boxed(q, "a") == [f"{s2(a):.1f} m/s^{{2}} at {s2(th):g}° {words}"],
                f"{V} P3: a = {a:.4f} -> {s2(a):.1f} m/s² at {s2(th):g}° {words}")
         T, W = two_d(F1, a1, F2, b, m, 3), two_d(F1, a1, F2, b, m, 2)
@@ -298,8 +301,8 @@ def check_specs():
         report(len(fs) == 2 and sorted(f["dir"] for f in fs) == sorted([a1, 180 - b])
                and "tiltDeg" not in pan and not pan.get("surface") and pan.get("object") == "dot"
                and pan.get("caption") == "seen from above"
-               and sorted(f["label"] for f in fs) == sorted([f"{F1} N", f"{F2} N"]),
-               f"{V} P3: key FBD has 2 forces at {a1}° and {180 - b}°, magnitudes labelled, dot, no tilt, seen from above")
+               and sorted(f["label"] for f in fs) == sorted([f"{F1} N, {a1}° N of E", f"{F2} N, {b}° N of W"]),
+               f"{V} P3: key FBD has 2 forces at {a1}° and {180 - b}°, size and angle labelled, dot, no tilt, seen from above")
         report(len(q["parts"]) == 4 and [x[:3] for x in q["parts"]] == ["(a)", "(b)", "(c)", "(d)"]
                and not q.get("sketch"), f"{V} P3: parts (a)-(d), no scene sketch")
 

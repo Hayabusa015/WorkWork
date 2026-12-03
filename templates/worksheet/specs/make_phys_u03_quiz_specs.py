@@ -179,7 +179,10 @@ V = {
         p3=dict(text="Mateo and Jada drag a 15 kg bag of hockey gear across the ice rink. "
                 "Mateo pulls 71 N at 30° north of east, and Jada pulls 26 N at 45° north of west. You are "
                 "looking down from above, so north is up the page. Ignore friction.", m=15, F1=71, a1=30, F2=26,
-                b=45, n1="Mateo", n2="Jada", obj="bag"),
+                b=45, n1="Mateo", n2="Jada", obj="bag",
+                # Teacher note, B only: a student who rounds the components to 2 s.f. (or cuts 35.5 to
+                # 35) lands on 68 N and 4.5 m/s².
+                accept=["Accept 68–69 N and 4.5–4.6 m/s² if components were rounded to 2 s.f."]),
     ),
     "c": dict(
         p1=dict(text="Noah pushes a 34 kg shopping cart forward down a level store aisle with 42 N while his "
@@ -318,8 +321,10 @@ def p3(d):
         {"row": [f"{n2}:  F_{{x}} = −{F2} N cos {b}° = −{x2} N"]},
         {"row": [f"F_{{y}} = {F2} N sin {b}° = {y2} N"]},
         {"row": [f"∑F_{{x}} = {x1} N − {x2} N = {sx_sh} N"]},
+        {"answer": ["∑F_{x} ="], "value": f"{f2(sx)} N"},
         {"mistake": [f"∑F_{{x}} = {x1} N + {x2} N"], "note": f"{n2} pulls west, so that x part is negative"},
         {"row": [f"∑F_{{y}} = {y1} N + {y2} N = {sy_sh} N"]},
+        {"answer": ["∑F_{y} ="], "value": f"{f2(sy)} N"},
         {"row": ["∑F =", {"sqrt": "(∑F_{x})^{2} + (∑F_{y})^{2}"}]},
         {"row": ["∑F =", {"sqrt": f"({sx_sh} N)^{{2}} + ({sy_sh} N)^{{2}}"}, f"= {S_sh} N"]},
         {"row": ["θ = tan^{-1}(", {"frac": ["∑F_{y}", "∑F_{x}"]}, ")"]},
@@ -334,10 +339,10 @@ def p3(d):
         {"label": "    (b) component setup 1 · ∑F_{x} with signs 1 · ∑F_{y} 1"},
         {"label": "    (c) ∑F 1 · θ 1 · direction words 1"},
         {"label": "    (d) a, value and unit 1 · direction 1"},
-    ]
+    ] + [{"label": x} for x in d.get("accept", [])]
     key_image = {"scene": "fbd", "panels": [{"forces": [
-        {"label": f"{F1} N", "dir": a1, "mag": F1},
-        {"label": f"{F2} N", "dir": 180 - b, "mag": F2}], "object": "dot", "caption": "seen from above"}],
+        {"label": f"{F1} N, {a1}° N of E", "dir": a1, "mag": F1},
+        {"label": f"{F2} N, {b}° N of W", "dir": 180 - b, "mag": F2}], "object": "dot", "caption": "seen from above"}],
         "arrowPx": 150, "labelPad": 24}
     sol = (f"East +x, north +y. {n1}: F_x = {F1} cos {a1}° = {x1} N, F_y = {F1} sin {a1}° = {y1} N. "
            f"{n2}: F_x = −{F2} cos {b}° = −{x2} N, F_y = {F2} sin {b}° = {y2} N. "

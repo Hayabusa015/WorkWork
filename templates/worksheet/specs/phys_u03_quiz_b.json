@@ -381,6 +381,12 @@
               ]
             },
             {
+              "answer": [
+                "∑F_{x} ="
+              ],
+              "value": "43 N"
+            },
+            {
               "mistake": [
                 "∑F_{x} = 61.5 N + 18.4 N"
               ],
@@ -390,6 +396,12 @@
               "row": [
                 "∑F_{y} = 35.5 N + 18.4 N = 53.9 N"
               ]
+            },
+            {
+              "answer": [
+                "∑F_{y} ="
+              ],
+              "value": "54 N"
             },
             {
               "row": [
@@ -486,6 +498,9 @@
             },
             {
               "label": "    (d) a, value and unit 1 · direction 1"
+            },
+            {
+              "label": "Accept 68–69 N and 4.5–4.6 m/s² if components were rounded to 2 s.f."
             }
           ],
           "keyImage": {
@@ -494,12 +509,12 @@
               {
                 "forces": [
                   {
-                    "label": "71 N",
+                    "label": "71 N, 30° N of E",
                     "dir": 30,
                     "mag": 71
                   },
                   {
-                    "label": "26 N",
+                    "label": "26 N, 45° N of W",
                     "dir": 135,
                     "mag": 26
                   }
