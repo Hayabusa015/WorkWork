@@ -711,6 +711,27 @@ def notes_block(doc, block, pal, width=TEXT_W_IN):
     return c
 
 
+def figure_block(doc, block, pal, base_dir):
+    """A figure across the page: a chart students read or fill in that is too wide for
+    `diagram`, which gives its figure 61% of the width beside numbered label lines.
+    `image` is relative to the worksheet folder, like `diagram`'s."""
+    c = one_cell(doc, protect=True)
+    cell_margins(c, top=0, bottom=0, left=0, right=0)
+    first = True
+    if block.get("label"):
+        label(c, block["label"], pal, first=True); first = False
+    if block.get("lead"):
+        p = c.paragraphs[0] if first else c.add_paragraph()
+        p.paragraph_format.space_after = Pt(3)
+        rich(p, block["lead"], 9.5, color=pal.ink); first = False
+    p = c.paragraphs[0] if first else c.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.add_run().add_picture(os.path.join(base_dir, block["image"]),
+                            width=Inches(float(block.get("widthIn", TEXT_W_IN - 0.4))))
+    unpad_cell(c)
+    return c
+
+
 def formats_block(doc, block, pal):
     """Two ways to do the same project, side by side, graded the same."""
     c = one_cell(doc, protect=True)
@@ -1697,6 +1718,8 @@ def main():
                 formats_block(doc, block, pal)
             elif kindb == "plan":
                 plan_block(doc, block, pal)
+            elif kindb == "figure":
+                figure_block(doc, block, pal, HERE)
             elif kindb == "rubric":
                 rubric_block(doc, block, pal, spec)
             elif kindb == "mc":
