@@ -1,0 +1,20 @@
+# SHULL-CHG-0159 — Chem U6 study guide key: B4 FeO missing from the reductions watch list
+
+| Field | Value |
+|---|---|
+| **Change ID** | SHULL-CHG-0159 |
+| **Date** | 2026-12-06 |
+| **Source** | Researcher, weekly sweep 2026-12-06 (`reports/2026-W49/researcher.md` N12, row 4) |
+| **Current Rule** | `templates/worksheet/specs/make_chem_u06_study_guide.py:99` (key filed 2026-12-01): "Reductions to watch: A24 MnO₂ and B18 SnO₂ (criss-cross gives Mn₂O₄, Sn₂O₄)." B4 FeO is also a reduction (Fe₂O₂ → FeO). |
+| **Proposed Rule** | "Reductions to watch: A24 MnO₂, B4 FeO and B18 SnO₂ (criss-cross gives Mn₂O₄, Fe₂O₂, Sn₂O₄)." Teacher-only note, next revision. Routes through the Overseer. |
+| **Supersedes** | The sentence quoted above. |
+| **Reason** | Incomplete teacher key note. |
+| **Affected Agents** | Overseer, Builder |
+| **Affected Skills** | None |
+| **Affected Courses** | Chemistry |
+| **Risk** | low |
+| **Recommendation** | Approve. 3 minutes. |
+| **Decision** | |
+| **Status** | **PENDING** |
+| **Implemented By** | |
+| **Verified** | |
