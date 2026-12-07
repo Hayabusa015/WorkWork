@@ -48,7 +48,7 @@ def snapshot(root):
         cached = json.loads(cache.read_text(encoding="utf-8"))
         if tips == cached["tips"] and "branchProposals" in cached["snapshot"]:
             return {**cached["snapshot"], "synced": datetime.now(timezone.utc).isoformat()}
-    notes = json.loads(git(root, "show", sha + ":reports/branch-ledger-notes.json"))
+    notes = json.loads(git(root, "show", sha + ":config/branch-ledger-notes.json"))
     branches = []
     for line in tips.splitlines():
         ref, tip, date, subject = line.split("\t", 3)

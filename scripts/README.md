@@ -23,7 +23,7 @@
 | `desktop_queue.py` | — read-only; lists the committed desktop implementation requests (approved records carrying the desktop marker) for the next Claude session |
 | `record_desktop_decision.py` | — records the owner's reviewed desktop decision on the exact proposal blob (SHULL-CHG-0124 states the recorder) |
 | `repository_desk.py` | — reads WorkWork from a fetched ref; run as a child of the loopback desktop server, not on its own |
-| `branch_ledger.py` | — read-only; exports every remote branch (merged into `origin/main` or not), every Change ID carried by more than one record, and each validator's result, as one JSON document for the WorkWork Ledger dashboard. Notes on what a branch holds live in `reports/branch-ledger-notes.json`. Git is authoritative; this only reads it. |
+| `branch_ledger.py` | — read-only; exports every remote branch (merged into `origin/main` or not), every Change ID carried by more than one record, and each validator's result, as one JSON document for the WorkWork Ledger dashboard. Notes on what a branch holds live in `config/branch-ledger-notes.json`. Git is authoritative; this only reads it. |
 
 | Generator | Writes | From |
 |---|---|---|
