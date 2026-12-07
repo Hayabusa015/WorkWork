@@ -14,7 +14,7 @@
 | **Affected Courses** | Physics |
 | **Risk** | medium |
 | **Recommendation** | Matt picks (a), (b) or (c). 10 minutes. Do before the lab is filed (see SHULL-CHG-0154). |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 3). Approved: option (a): percent difference between the graph-slope μk and one trial's μk. Verbatim: "Question 3. Replace it with the graph's kinetic friction against some trials. Yeah. I use A for number 3." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

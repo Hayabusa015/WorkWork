@@ -14,8 +14,8 @@
 | **Affected Courses** | None. |
 | **Risk** | low |
 | **Recommendation** | (b), unless Matt wants readings run from the app. A roster that is read from `.claude/agents/` at request time would avoid a second list, but that is a larger tooling change. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation, option (b). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

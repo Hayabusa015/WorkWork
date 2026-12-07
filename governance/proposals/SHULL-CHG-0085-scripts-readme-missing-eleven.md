@@ -16,8 +16,8 @@ Repeat of: SHULL-CHG-0048 (`SHULL-CHG-0048-scripts-readme-undocumented.md`)
 | **Affected Courses** | None. |
 | **Risk** | Low. |
 | **Recommendation** | Adopt. Read each script's docstring for its row; do not guess purpose from the filename. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

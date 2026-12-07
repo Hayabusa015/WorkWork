@@ -28,8 +28,8 @@
 | **Affected Courses** | **Chemistry only.** Physics ("Ohio standards" in `courses/physics/DECISIONS.md`) and Geology are untouched. The PS.M.5 and P.E.5 codes named in the notes belong to other courses. They are mentioned only to say where nuclear content lives, and they are not added to any table. |
 | **Risk** | **Low** for the decisions-file edit (one new section, one log entry; outside the curriculum-map region that `scripts/validate_codes.py` parses). **Medium** for what it reveals: once the rule is in force, 5 specs do not match it (§3). Fixing them, and rebuilding any affected roadmap in `output/chemistry/`, is follow-up work. It is **not bundled** here. A rebuild is a classroom deliverable and routes through the Overseer. |
 | **Recommendation** | Approve as written, after Matt answers the one open question in §5 (C.PM.4 key wording). The approval should cover the new section and the log entry only. Spec corrections and roadmap rebuilds are separate jobs. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 14). Approved: approve the new Chemistry Ohio standards section and log entry, with the short C.PM.4 key wording ("formula writing; nomenclature; models and shapes"). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

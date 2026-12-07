@@ -19,8 +19,8 @@ Repeat of: SHULL-CHG-0064 (second raise for SHULL-CHG-0034, -0035, -0038, -0039)
 | **Affected Courses** | Chemistry, Physics, Geology (per record). |
 | **Risk** | Medium. The record says "not committed" where commits exist, so it misstates the audit trail. |
 | **Recommendation** | Backfill the A and B rows in one Secretary pass. Ask Matt about C and D. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 26). Approved: backfill A and B; finish SHULL-CHG-0034 and SHULL-CHG-0038 now (D); C as recommended. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

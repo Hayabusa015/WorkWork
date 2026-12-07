@@ -17,8 +17,8 @@
 | **Affected Courses** | Items 1-2: every snow-day sheet. Items 3-5: every worksheet, all three courses. Item 6: Chemistry worksheets. No course `DECISIONS.md` is edited; the writer found no worksheet page budget stated in `courses/chemistry/DECISIONS.md`, by a keyword search only. |
 | **Risk** | Low for items 1-5. Medium for item 6: students get less room to write. |
 | **Recommendation** | Approve all six. Answer §4 first for item 6. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 15). Approved: all six items; item 6: boxes shrink evenly, and 3 pages is the rule for every eight-question Chemistry sheet. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

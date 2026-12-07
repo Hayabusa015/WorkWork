@@ -16,8 +16,8 @@
 | **Affected Courses** | None. |
 | **Risk** | Low. |
 | **Recommendation** | Record an exception if Matt wants the ledger, since it reads git for the ID-collision work in SHULL-CHG-0078. Move the notes file either way. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 22). Approved: the branch ledger dashboard is an exception to the freeze; move the notes file to config/ as recommended. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

@@ -18,7 +18,7 @@
 | **Affected Courses** | Physics; all three if the template changes |
 | **Risk** | medium |
 | **Recommendation** | Answer together with 0096. Nothing here is resolved. Related: SHULL-CHG-0154 (3.5 key exception list), SHULL-CHG-0133 (render mockups before a format rule). |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 6). Approved: Physics lab handouts may show a data-table layout to copy (headings, units, rows; nothing to write in). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

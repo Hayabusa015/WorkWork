@@ -19,7 +19,7 @@ Repeat of: SHULL-CHG-0070 (partial: the F1 scope recorded there is incomplete)
 | **Affected Courses** | Physics. |
 | **Risk** | Low. |
 | **Recommendation** | Adopt. Run F1 together with SHULL-CHG-0074 so the deck is rebuilt once. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

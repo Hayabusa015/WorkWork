@@ -14,7 +14,7 @@
 | **Affected Courses** | All three (Path B, standard) |
 | **Risk** | medium |
 | **Recommendation** | Matt answers the one question, then Secretary drafts the Path B text. 5 minutes ask, 15 minutes Path B. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 20). Approved: midterms go in a "Midterm" folder under each course, named the same way as unit tests (with the SHULL-CHG-0148 course letter). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

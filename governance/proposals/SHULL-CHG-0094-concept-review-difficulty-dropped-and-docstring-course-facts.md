@@ -20,8 +20,8 @@ Concept Review page and difficulty ratings
 | **Affected Courses** | All three (A). Geology (B). Chemistry (C). |
 | **Risk** | Low. Builders follow the skill and will keep adding a page Matt removes. |
 | **Recommendation** | Ask question 1. Draft B and C as Path A course records only if Matt confirms them. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 16 and 18). Approved: A: the Concept Review page and difficulty ratings are optional, default off; B: record the Geology U3 teaching order 3.1, 3.5, 3.2, 3.3, 3.4; C as recommended. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
