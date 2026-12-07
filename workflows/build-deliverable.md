@@ -43,6 +43,28 @@ The Overseer:
 > A "build me all of Unit 5" request is **a plan first.** Show the plan as a table — section,
 > document type, filename, status, dependency. Get a yes. Then build.
 
+## Short titles are approved once per course (SHULL-CHG-0134)
+
+When a name needs a short title that the course's `DECISIONS.md` "Short titles" table has no row
+for, do not ask unit by unit. The Overseer drafts **one complete unit short-title table for that
+course**: the unit title verbatim where it fits 20 characters, a proposed short form where it does
+not. The teacher approves it in **one Path A record per course**, and the Secretary adds the rows.
+Existing rows stay as approved. This is a process only. `standards/NAMING.md` §2 is unchanged:
+nothing is shortened automatically, and a unit with no approved row still gets no topic in its
+name.
+
+## Before a new document format becomes a rule (SHULL-CHG-0133)
+
+1. Before a new or changed document format is written down as a rule, render **two or three
+   mockups on real content** and show them to the teacher. His choice is recorded in the change
+   record.
+2. A builder default that changes output in more than one course lands **only with, or after,**
+   the record that authorizes it. The builder never moves ahead of the rule.
+3. Write the rule at the level the teacher decided (for example "layout A, as rendered by
+   `front.layout: opener`"). Rendering details stay in the builder, so a small tweak does not need
+   a new record.
+4. Run the full audit once the format is settled, not on every mockup.
+
 ## Build order within a section, and why
 
 1. **Slide deck** — sets the vocabulary, worked examples, and must-write items

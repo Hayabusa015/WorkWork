@@ -30,6 +30,10 @@ structure is the standard.
   `standards/ANSWER_KEYS.md` (SHULL-CHG-0043).
 - **The Alconox block** — disposal items 4–6 — is standing boilerplate. **Keep it verbatim.** Only
   items 1–3 change per lab.
+- **Safety section and Alconox/disposal block apply only when the lab uses chemicals or glassware**
+  (SHULL-CHG-0096). A lab that uses any chemical or any glassware carries both, as above. A lab with
+  neither (a track-and-cart lab, for example) does not print them, and no per-lab exception record
+  is needed for that.
 - **Margins come from `brand/tokens.json` (`print.margins`, `print.binding`).** Never adjust them
   to fix a page count; reduce body size or line-height. The binding side is in
   `brand/SHULL_DESIGN_SYSTEM.md` §8.

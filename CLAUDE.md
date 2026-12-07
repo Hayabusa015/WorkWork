@@ -4,14 +4,19 @@ The operating system for Matthew Shull's teaching workflow — Chemistry, Physic
 James A. Garfield Local Schools, Ohio.
 
 **Status: Phases 8–13 complete; Phase 14's acceptance test (T-7, T-10) passed 2026-09-08.**
-Governance, standards, the agent definitions (`.claude/agents/`), and all twelve skills
-(`.claude/skills/`) exist and are validated — do not reason about this repo as if they are unbuilt.
+Governance, standards, the agent definitions (`.claude/agents/`), and the skills
+(`.claude/skills/`; the list is `.claude/skills/README.md`) exist and are validated — do not reason
+about this repo as if they are unbuilt.
 Phase 13 (the weekly `researcher`/`janitor` sweep) was activated 2026-09-24: a Routine runs it
 Sundays and writes findings as `PENDING` proposals, surfaced in the Secretary's Desk dashboard (see
-`workflows/weekly-system-review.md`). Legacy skill retirement is the last step of Phase 14 and is
-deliberately withheld until the system has been exercised on real work; until that happens, the
-installed legacy SHULL skills remain the working system alongside this repository's agents and
-skills. Full record: `docs/SHULLOS_IMPLEMENTATION_PLAN.md`, Phase 10–14.
+`workflows/weekly-system-review.md`). **Legacy skills: Matt decided to retire them** ("Legacy
+skills, retire them", 2026-11-13), recorded on SHULL-CHG-0065 on 2026-12-07. Claude cannot uninstall
+an installed skill; only Matt can, in the Claude app. Until he confirms the uninstall, the installed
+legacy SHULL skills are still installed and remain the working system alongside this repository's
+agents and skills, and they are not reported as retired. The uninstall list is in
+`docs/PLAN_2026-11-13_consolidate-and-ship.md` §11. Full record:
+`docs/SHULLOS_IMPLEMENTATION_PLAN.md`, Phase 10–14. The current plan is
+`docs/PLAN_2026-11-13_consolidate-and-ship.md`.
 
 ---
 

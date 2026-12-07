@@ -31,9 +31,9 @@ the duplicate must point at the authoritative source.
 | `standards/` | Anti-slop, voice, naming, Drive architecture, QA gate |
 | `governance/` | The two-layer rule, precedence, authority matrix, change control |
 | `.claude/agents/` | Specialist agents, validated against the authority matrix |
-| `.claude/skills/` | All twelve skills and their enforcement hooks |
+| `.claude/skills/` | The skills and their enforcement hooks; the list is `.claude/skills/README.md` |
 | `.claude/settings.json` | SessionStart hook that builds the environment |
-| `workflows/` | The build-deliverable, weekly-system-review, and legacy-migration chains |
+| `workflows/` | The multi-step chains; the list is `workflows/README.md` |
 | `courses/*/DECISIONS.md` | Chemistry and Physics confirmed; Geology confirmed with two open items |
 | `legacy/` | Verbatim snapshot of the pre-migration system. Read only. |
 | `config/drive.json` | Verified folder IDs, folder grammar, known filing defects |

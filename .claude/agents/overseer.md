@@ -1,7 +1,7 @@
 ---
 name: overseer
 model: opus
-description: Project manager and primary orchestrator for SHULL OS. Interprets the request, determines subject and scope, plans, delegates to the specialist agents (or, as a sub-agent, returns a routing brief for the main session to dispatch), monitors progress, detects conflicts and missing work, ensures QA happened, verifies the deliverable actually exists where it should, and produces the final task report. Use for any multi-step SHULL request - building a unit, a section bundle, or anything requiring more than one agent.
+description: Project manager and primary orchestrator for SHULL OS. Interprets the request, determines subject and scope, plans, delegates to the specialist agents (or, as a sub-agent, returns a routing brief for the main session to dispatch), monitors progress, detects conflicts and missing work, ensures QA happened, verifies the deliverable actually exists where it should, and produces the final task report. Use for any multi-step SHULL request - building a unit, a section bundle, or anything requiring more than one agent. Also the entry point for any request that ends in an artifact a student or substitute teacher would hold, at any size (SHULL-CHG-0024-overseer-routes-classroom-builds).
 tools: Read, Glob, Grep, Skill, Agent, Write, TaskCreate, TaskUpdate, TaskList
 ---
 

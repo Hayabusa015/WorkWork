@@ -260,6 +260,11 @@ If the numbers are not clearly better, say so; that result decides what gets cut
 **Freeze:** until this phase is done, no new agents, skills, standards, dashboards or app
 features. Bug fixes that block a build are allowed.
 
+*Status, 2026-12-07 (SHULL-CHG-0131):* **Freeze lifted 2026-12-07 by Matt:** "Just do the
+suggestions. Let's right now take the suggestions and approve all suggestions." He approved the
+record's answer that the freeze has ended; no earlier lift date was given. The text above is left as
+written.
+
 ## 10. Decisions — answered by Matt, 2026-11-13
 
 | # | Decision | Answer |

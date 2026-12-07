@@ -1,7 +1,7 @@
 # PHYSICS — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-07
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -130,25 +130,31 @@ with velocity, heat with temperature.
 
 **Labs.** Physics labs produce a measured value with uncertainty. Require percent error against an
 accepted value where one exists, and require a **specific** named source of error. "Human error" is
-not an answer.
+not an answer. Every Physics lab asks for the uncertainty as its own step, e.g. the spread of the 3
+trials (SHULL-CHG-0156).
 
 ---
 
 ## Worksheets — CONFIRMED, and it differs from Chemistry
 
-> **No work areas on Physics worksheets.** Practice sets, homework worksheets, and study guides
+> **No work areas on Physics worksheets.** Practice sets and homework worksheets
 > carry problems and prompts only — no ruled lines, no work boxes.
 
 **Study guides are out of this rule (SHULL-CHG-0145).** They follow the all-course **Study guides**
-line in `standards/QA_GATE.md` (Deliverable-specific additions), which is not restated here. This
-overrides the mention of study guides in the rule above and in the Tests section below. Practice
-sets, homework worksheets, and pre-lab and post-lab prompts keep no work area.
+line in `standards/QA_GATE.md` (Deliverable-specific additions), which is not restated here. The
+earlier mentions of study guides in this rule and in the Tests section were removed under
+SHULL-CHG-0160. Practice sets, homework worksheets, and pre-lab and post-lab prompts keep no work
+area.
+
+**Unit readings are a different document class (SHULL-CHG-0135).** They are outside this rule: their
+On Your Own boxes keep work space.
 
 Students do all calculation and reasoning in their lab notebooks. Instead, include a
 **prior-knowledge and equations reminder block at the top** of the worksheet.
 
-Pre-lab and post-lab prompts follow the same rule: procedure and prompts only, no data tables or
-answer space. Students set up their own tables in the notebook as a pre-lab step.
+Pre-lab and post-lab prompts follow the same rule: procedure and prompts only, no answer space.
+Students set up their own tables in the notebook as a pre-lab step. A lab handout may show a
+data-table layout to copy (headings, units, rows) with nothing to write in (SHULL-CHG-0157).
 
 **Flag this any time a request tries to reuse the Chemistry practice-set template unmodified for
 Physics.**
@@ -161,8 +167,8 @@ Physics.**
 > maximum, across all parallel versions.**
 
 This is a different document class from the Worksheets rule above: problem-solving tests carry work
-boxes and are meant to be worked *on* the page, unlike homework worksheets, practice sets, and study
-guides, which carry no work area and stay under the no-work-area rule.
+boxes and are meant to be worked *on* the page, unlike homework worksheets and practice sets, which
+carry no work area and stay under the no-work-area rule (study guides: SHULL-CHG-0145, above).
 
 The rule applies specifically to the numeric/graph problem-solving test format confirmed by the Unit
 1 Day-2 test: multiple parallel versions (A/B/C), math problems plus a graph-sketch problem, a work
@@ -191,8 +197,8 @@ not listed in the cover's In This Unit box, and it gets no tear-off question.
    once with a tool from an earlier unit. Both solutions reach the same answer, and the text says
    so. Example (U4): a crate's final speed, found first from ∑F = ma plus a kinematic equation,
    then from W_net = KE_f − KE_i. Both solutions follow the build rules above: units cancel, the
-   sign convention is stated, net force is written ∑F, and g = 9.8 m/s² with its significant
-   figures.
+   sign convention is stated, net force is written ∑F, and g is used as the decision log sets it
+   (2026-12-07, SHULL-CHG-0092).
 2. **A small chain diagram.** For U1–U5 it shows the mechanics units: U1/U2 kinematics → U3
    forces → U4 energy → U5 momentum. From U6 onward it shows the relevant chain of earlier units
    this unit builds on. The Overseer names that chain at intake. Either way, the current unit is
@@ -269,9 +275,10 @@ numeric answer support · Modified/Challenge differentiation.
    (highest) and Geology (intentionally lower). The map's content gives some signal — Atwood
    machines, inclined-plane FBDs, and EM induction are not a credit-recovery scope — but it has not
    been stated. *Blocks: full unit planning, not individual documents.*
-2. **Algebra-only or algebra-plus-trig?** Projectile motion "all types" at `2.3` and inclined-plane
-   FBDs at `3.3` both imply at least sine and cosine components. Worth confirming whether that is
-   taught as trig or as resolved-component recipes.
+2. ~~**Algebra-only or algebra-plus-trig?**~~ **ANSWERED 2026-12-07** (SHULL-CHG-0095): algebra plus
+   trig. sin, cos and inverse tangent are used directly on components. Question as first asked:
+   projectile motion "all types" at `2.3` and inclined-plane FBDs at `3.3` both imply at least sine
+   and cosine components, so is that taught as trig or as resolved-component recipes?
 3. **Gradebook weights** for Physics specifically.
 4. **Notes-scaffolding index.** The guided-notes ladder is indexed to unit number — heavy U0–3,
    medium U4–8, light U9+. Physics has 11 units to Chemistry's 16, so the same unit number lands at
@@ -323,6 +330,128 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | 3.1 | Newton's Laws |
 
 ## Decision log
+
+### 2026-12-07 — No tier label on Physics student pages; default ramp 3/3/3/1
+Physics student pages carry no tier label (no "Basic" or "Challenge" tag, and no tag box). The
+default Physics worksheet ramp is 3 warm-up / 3 practice / 3 challenge / 1 multi-topic (10
+questions per section). This makes the one-off overrides in the 2026-09-14 entries the standing
+rule. Matt, 2026-11-08: "Yes, make it the rule". On 2026-12-07, asked for the exact counts, he
+answered "Question 1. Yes. Question 2. The suggestion is good. 3331." and "Just do the suggestions.
+Let's right now take the suggestions and approve all suggestions."
+**Builder change pending.** `templates/worksheet/build_worksheet_docx.py` (`RAMP["physics"]` and the
+tier-tag rendering) is not changed by this entry. That is a separate tooling batch. Until it lands,
+the builder still enforces 2/2/1/1 and draws the tag, so this entry is the rule and the builder is
+behind it. Filed worksheets are not retrofitted. The teacher key is not covered: this entry says
+nothing about tier labels on a key. The skill `build-document` points here for the ramp instead of
+stating counts.
+Supersedes: The 2/2/1/1 Physics ramp (SHULL-CHG-0019) and the tier tag on Physics student pages
+(SHULL-CHG-0055 recoloured it grey), as default rules. The 2026-09-14 one-off exception entries are
+left as history.
+Status: CONFIRMED · SHULL-CHG-0062, SHULL-CHG-0091 — Path A; builder follow-up open.
+
+### 2026-12-07 — g = 9.81 m/s²
+Physics uses **g = 9.81 m/s²**. Matt, 2026-12-07: "Let's use 9.81 rather than 9.8." and "Just do the
+suggestions. Let's right now take the suggestions and approve all suggestions." The two-significant-
+figure consequence in the 2026-10-21 entry came from 9.8 having two figures; it does not carry over
+to 9.81. Matt gave no other significant-figure instruction, and SHULL-CHG-0092's question about
+rounding the U3 finals is not answered separately. Material already built with 9.8 stays as built
+under the no-retrofit policy until it is revised or rebuilt.
+Supersedes: The 2026-10-21 entry "Value of g: 9.8 m/s² (two significant figures), Unit 2 onward".
+That text is left unedited.
+Status: CONFIRMED · SHULL-CHG-0092, SHULL-CHG-0153
+
+### 2026-12-07 — Open question 2 answered: algebra plus trig
+Physics is taught algebra plus trig: sin, cos and inverse tangent are used directly on components
+(for example Fx = F cos θ, Fy = F sin θ). Open question 2 is marked answered. Matt, 2026-12-07:
+"Just do the suggestions. Let's right now take the suggestions and approve all suggestions."
+Supersedes: Open question 2.
+Status: CONFIRMED · SHULL-CHG-0095
+
+### 2026-12-07 — Unit readings are outside the no-work-area rule
+Physics unit readings are a different document class from the three the Worksheets rule names. Their
+On Your Own boxes keep work space by default. The scope sentence is in "Worksheets". Matt,
+2026-12-07: "Just do the suggestions. Let's right now take the suggestions and approve all
+suggestions."
+Supersedes: The "Not a precedent" clause of the 2026-11-26 entry (SHULL-CHG-0122), for unit readings
+only. The Worksheets rule is otherwise unchanged, and the 2026-11-26 entry's text is left unedited.
+Status: CONFIRMED · SHULL-CHG-0135 — Path A (course-specific).
+
+### 2026-12-07 — Labs: an uncertainty step
+Every Physics lab asks students for an uncertainty as its own step, for example the spread of their
+3 trials. The Labs rule stands as written, and one sentence in it now names the step. Matt,
+2026-12-07: "4. Add it for number 4." and "Just do the suggestions. Let's right now take the
+suggestions and approve all suggestions." Material already built is not retrofitted under the no-retrofit policy.
+Supersedes: None.
+Status: CONFIRMED · SHULL-CHG-0156
+
+### 2026-12-07 — Lab handouts may show a data-table layout to copy
+A Physics lab handout may show the data-table layout students copy into their notebooks: headings,
+units and rows, with nothing to write in. The no-answer-space rule for pre-lab and post-lab prompts
+is unchanged. The scope sentence is in "Worksheets". **Physics only.** The shared lab template
+comment ("No write-lines, no answer spaces, no fillable data tables on the handout") is not changed
+by this entry; any change there is a separate Path B record. Matt, 2026-12-07: "Just do the
+suggestions. Let's right now take the suggestions and approve all suggestions."
+Supersedes: The "no data tables" wording in the Worksheets section, scoped to a copy-only layout.
+Status: CONFIRMED · SHULL-CHG-0157 — Path A (course-specific).
+
+### 2026-12-07 — 3.5 and notation: coefficients to 3 figures, f_k = μ_k F_N
+Two Unit 3 print rules, each applied at a file's next revision only (no retrofit):
+1. **Unsourced coefficients print to 3 figures** (for the 3.5 practice set, the coefficients that
+   have no source: Q1 to Q5, for example 0.300 rather than 0.30). Values taken from a published table
+   (OpenStax, Q6 and Q7) are not given extra digits.
+2. **Kinetic friction is written f_k = μ_k F_N**, with "=", not "≈", wherever it is printed.
+Matt, 2026-12-07: "Just do the suggestions. Let's right now take the suggestions and approve all
+suggestions." Parts (a) and (b) of the record (a 3.6 key step and a 3.5 Q2 wording fix) are
+deliverable edits and are not recorded here.
+Supersedes: None.
+Status: CONFIRMED · SHULL-CHG-0158 (parts c and d)
+
+### 2026-12-07 — One-time exceptions: Unit 3 section practice sets (3.2–3.6)
+Matt asked for a practice set on each Unit 3 section after 3.1, built like the 3.2 Net Force set.
+Departures from the standing Physics rules, for these five sets and their keys only:
+
+1. **No graph-reading item.** Matt: "Skip it this time (Recommended)" (3.2, 2026-11-18) and
+   "We don't need to graph item" (2026-11-29). A Unit 3 practice-set waiver of the graph-reading
+   rule under "Physics-specific build rules". The rule itself is unchanged.
+2. **Everyday scenarios, not characters.** Matt: "use something someone might use in an every day
+   scenario" (3.2, 2026-11-18). Departs from the 2026-09-14 character-scenario convention for these
+   sets only.
+3. **Descriptors in place of short titles, for 3.2 and 3.4 only.** "3.2 Practice Set - Net Force"
+   (Matt: "3.2 Practice Set - Net Force (Recommended)") and "3.4 Practice Set - Newton's Second Law"
+   (Matt: "Let's call it Newton's second law"). The descriptors for 3.3, 3.5 and 3.6 are **not
+   approved by this entry**. No short-title rows are added, and `standards/NAMING.md` is unchanged.
+4. **No tier tags on the student copies or the keys** (`"tierTags": false` in each spec). Matt:
+   "remove the note that says 'challenge: or practice'" (3.2), following his "remove this on the
+   text boxes" (FBD set). The student-page half matches the 2026-12-07 no-tier-label entry.
+5. **One-time in-memory ramp overrides** in each set's build script in `templates/worksheet/specs/`,
+   where the count differs from the default: 3.2 and 3.4 at 2 warm-up / 3 practice / 1 challenge /
+   1 multi-topic (7). 3.3 has 6 (Matt: "take off question 7, i do not want to use f=ma yet"). The
+   ramps of 3.5 and 3.6 are not recorded here.
+
+**Item 6 of the record (g = 9.8 m/s² treated as exact) is not adopted.** It was held. g is set by
+the 2026-12-07 g = 9.81 entry.
+
+**Scope, stated plainly:**
+1. Scoped to these five sets and their keys in `output/physics/u03/`: 3.2 Net Force, 3.3
+   Frictionless Inclines, 3.4 Newton's Second Law, 3.5 Friction, 3.6 Connected Objects.
+2. **Not a precedent outside Unit 3.** A set in another unit needing any of these exceptions needs
+   its own explicit request and its own record.
+3. `templates/worksheet/build_worksheet_docx.py`, `templates/worksheet/build_worksheet_key_docx.py`,
+   `standards/NAMING.md` and the worksheet skills are **not** modified by this entry.
+
+Matt, 2026-12-07, approving the record's Recommendation: "Just do the suggestions. Let's right now
+take the suggestions and approve all suggestions."
+Supersedes: None.
+Status: CONFIRMED · SHULL-CHG-0102 — Path A (course-specific; shared builders untouched, only used via documented one-time overrides). Item 3 covers 3.2 and 3.4 only.
+
+### 2026-12-07 — Duplicate study-guide wording removed
+"And study guides" is removed from the Worksheets no-work-area rule and from the Tests section, each
+now pointing at SHULL-CHG-0145. The 0145 override paragraph stays. One fact in one place: study
+guides follow `standards/QA_GATE.md`. Matt, 2026-12-07: "Just do the suggestions. Let's right now
+take the suggestions and approve all suggestions."
+Supersedes: The study-guide wording of the Worksheets rule and the Tests section (the older entries
+that cite it are left unedited).
+Status: CONFIRMED · SHULL-CHG-0160
 
 ### 2026-11-30 — Study guides carry answer space on the sheet
 Study guides leave the Worksheets no-work-area rule. They follow the all-course **Study guides**

@@ -67,9 +67,10 @@ python3 scripts/audit_fonts.py out.pdf
 Structure and the three course profiles: `templates/worksheet/README.md`. The profiles are
 enforced at build time, not described — a Physics spec carrying a work box is refused.
 
-**The ramp.** Difficulty never goes backwards, and the multi-topic problem is last. Physics holds
-his shipped shape exactly: **2 warm-up / 2 practice / 1 challenge / 1 multi-topic**, six per
-section. Chemistry has the order enforced and picks its own counts.
+**The ramp.** Difficulty never goes backwards, and the multi-topic problem is last. The Physics
+default ramp, and whether Physics student pages show a tier label, are set in
+`courses/physics/DECISIONS.md` (decision log, SHULL-CHG-0062 and SHULL-CHG-0091), not restated here.
+Chemistry has the order enforced and picks its own counts.
 
 > The earlier figure here — exactly 8 questions, 2/3/2/1, strictly two pages — was **INHERITED**
 > from the legacy studio skill and never confirmed. His own `SHULL_PHYS_Practice_Sets_U01.docx`
@@ -108,8 +109,9 @@ notes are provisional.
 
 **Write the notes from the deck, slide by slide** (SHULL-CHG-0054). Give the spec its `"deck"` and
 every block its `"slides"`; title each block with its slide's headline, word for word; keep slide
-order; keep one slide's blocks on one page; and make each fill-in the slide's own sentence with the
-key words blanked. The build enforces what it can see. The four rules and the spec fields:
+order; keep one slide's blocks on one page; and make each fill-in a cue naming what to record, with
+ruled writing lines sized to the expected answer. It is never an inline blank
+(`brand/SHULL_DESIGN_SYSTEM.md` §11, SHULL-CHG-0069, SHULL-CHG-0090). The build enforces what it can see. The four rules and the spec fields:
 `templates/notes/README.md`, "The notes and the deck are one object". Then mark the deck's
 must-write blocks with the block each one fills: `templates/slide/README.md`.
 
@@ -121,15 +123,16 @@ SHULL-CHG-0038). It opens with a cover carrying the SHULL-CHG-0014 packet openin
 course-colour school line, unit title and `GUIDED NOTES · PHASE nn · N SECTIONS` kicker over a
 course-accent rule, Name/Date/Period, unit learning targets ∥ key terms, how these notes work, and
 the sections-in-this-unit checklist, plus the cover image and the equation toolbox. Each section
-in the checklist carries a **1–10 difficulty rating**. It is a standard cover feature, and the
-values are course content supplied in the spec. Cover text the spec does not give is derived only
+in the checklist may carry a **1–10 difficulty rating**. It is optional, **default off**
+(SHULL-CHG-0094); when it is on, the values are course content supplied in the spec. Cover text the spec does not give is derived only
 from the spec itself, and the build lists what it derived. Nothing is invented. Each section
 starts on a new page, **opened by the section title bar** (title, `U01 / S01.2` code, course-accent
 rule) and its **`LEARNING TARGET` line**. Continuation pages carry no head. A section usually spans
 two pages of about three open two-column blocks. Each block has a course-colour cue label and, where it
 differs, a notes heading, and **no block number**. Colour is a thin accent only: rules in the course `primary`,
 label type in `primaryDeep`, never a fill. Every section ends with a **RECALL block** (summary prompt plus
-self-check). The packet closes on a **Concept Review** page. Cue questions carry no writing line.
+self-check). A **Concept Review** page closing the packet is optional, **default off**
+(SHULL-CHG-0094). Cue questions carry no writing line.
 Worked problems use `Given:` / `Find:` and an open bordered work box, at least 1.4 in tall — **never
 ruled lines.** Build with `--verify` so a spilled page fails the build. Layout, schema, and why:
 `templates/notes/README.md`. Write space and the no-inline-blanks rule: `brand/SHULL_DESIGN_SYSTEM.md`

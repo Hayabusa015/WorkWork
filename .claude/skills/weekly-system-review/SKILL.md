@@ -13,8 +13,9 @@ description: Run the recurring SHULL OS health and learning review - Researcher 
 1. **Never edit `brand/`, `standards/`, `governance/`, or `courses/`.** Not once, not for something
    small.
 2. **Every finding leaves as a PENDING proposal with a Change ID.** No finding is self-applied.
-3. **If the review finds nothing, say so in one line and commit nothing.** A weekly report that
-   manufactures work to look useful trains the reader to ignore it.
+3. **If the review finds nothing, say so in one line: write no proposals and commit nothing but
+   that one-line report (step 5).** A weekly report that manufactures work to look useful trains
+   the reader to ignore it.
 
 ## Procedure
 
@@ -41,7 +42,8 @@ twice is a pattern worth naming; that is the most valuable thing this review pro
 gets surfaced — but the answer is proposed, never adopted.
 
 **5. Write it up.** Findings to `reports/YYYY-WW/`. Proposals to `governance/proposals/`, status
-PENDING.
+PENDING. **Every sweep writes its `reports/YYYY-WW/` file, including a sweep that finds nothing:**
+that one-line report is how a later reader can tell the Routine fired (SHULL-CHG-0088).
 
 ## Report format
 

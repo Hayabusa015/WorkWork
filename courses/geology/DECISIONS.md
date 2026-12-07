@@ -1,7 +1,7 @@
 # GEOLOGY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-07
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -35,6 +35,9 @@ Dive · `2.4` Supercontinents Through Time · `2.5` Mass Extinction Events
 
 > The only genuine hands-on lab work in the course lives here. `3.2`–`3.4` run as a daily rock-type
 > lab or station, one rock type per day.
+>
+> **Teaching order:** 3.1, 3.5, 3.2, 3.3, 3.4 (the rock block as 3.5 comes straight after 3.1). The
+> codes and titles above do not change. Matt's direct instruction, 2026-11-09 (SHULL-CHG-0094).
 
 ### U4 · Plate Tectonics — 5 sections
 `4.1` Layers of the Earth · `4.2` Continental Drift · `4.3` Paleomagnetism · `4.4` Plate Boundaries
@@ -245,7 +248,7 @@ the standard grammar.
    CONFIRMED by the roadmap; the bullet-level content beneath them remains PROVISIONAL until
    reviewed.
 7. **Built U1 section codes (S1.2 Big Bang Theory, S1.3 Nebular Theory, S1.4 The Sun) do not
-   match the roadmap map (1.1-1.5). Which is correct?** (SHULL-CHG-0058)
+   match the roadmap map (1.1-1.6). Which is correct?** (SHULL-CHG-0058)
    - Red Shift Gizmo: a named exception, or replaced? (See open question 2.)
    - Whether phases exist in Geology at all.
 
@@ -264,6 +267,21 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | U2 | Geologic Time |
 
 ## Decision log
+
+### 2026-12-07 — U3 teaching order: 3.1, 3.5, 3.2, 3.3, 3.4
+U3 is taught in the order 3.1, 3.5, 3.2, 3.3, 3.4: the rock block opens with 3.5 The Rock Cycle, then
+the three rock types. The order is stated once, in the note under the U3 map. Section codes and
+titles are unchanged. It records what the U3 notes packet already followed, by Matt's direct
+instruction of 2026-11-09. Matt, 2026-12-07: "Just do the suggestions. Let's right now take the
+suggestions and approve all suggestions."
+Supersedes: None (the map listed 3.5 last and carried no sequencing note; the map is unchanged).
+Status: CONFIRMED · SHULL-CHG-0094 (part B)
+
+### 2026-12-07 — Open question 7: map range wording corrected
+Open question 7 now reads "(1.1-1.6)", matching the six-section U1 map. Wording only: the question
+stays open and is not answered here.
+Supersedes: Open question 7 wording, in part.
+Status: CONFIRMED · SHULL-CHG-0097
 
 ### 2026-11-30 — Study guides: answer space on the sheet
 Geology study guides follow the all-course **Study guides** line in `standards/QA_GATE.md`
