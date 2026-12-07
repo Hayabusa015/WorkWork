@@ -54,6 +54,46 @@
           ]
         },
         {
+          "kind": "table",
+          "label": "COOLING AND TEXTURE · FILL IN THE CHART",
+          "points": 8,
+          "gapBefore": 8,
+          "minRowHeightIn": 0.4,
+          "lead": "Use slide 19. What does each kind of cooling make, and why?",
+          "headers": [
+            "Cooling",
+            "What it makes",
+            "Why"
+          ],
+          "widths": [
+            0.24,
+            0.3,
+            0.46
+          ],
+          "rows": [
+            [
+              "Slow cooling",
+              "",
+              ""
+            ],
+            [
+              "Fast cooling",
+              "",
+              ""
+            ],
+            [
+              "Very rapid cooling",
+              "",
+              ""
+            ],
+            [
+              "Trapped gas",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
           "kind": "match",
           "label": "IGNEOUS TEXTURES",
           "points": 5,
@@ -317,6 +357,42 @@
             "At or near the surface",
             "Fast",
             "Small or none (fine, glassy)"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "COOLING AND TEXTURE",
+        "headers": [
+          "Cooling",
+          "What it makes",
+          "Why"
+        ],
+        "widths": [
+          0.24,
+          0.3,
+          0.46
+        ],
+        "rows": [
+          [
+            "Slow cooling",
+            "Large crystals",
+            "More time to grow"
+          ],
+          [
+            "Fast cooling",
+            "Small crystals",
+            "Less time to grow"
+          ],
+          [
+            "Very rapid cooling",
+            "Glass (no crystals)",
+            "Crystals may not have time to form"
+          ],
+          [
+            "Trapped gas",
+            "Holes (vesicles)",
+            "Gas bubbles leave spaces"
           ]
         ]
       },
