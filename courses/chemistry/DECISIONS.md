@@ -476,6 +476,10 @@ archived in `brand/palette-archive/base-parchment-bio-lime.md`.*
    Calorimetry in U9, Titration in U14) remain reasonable PROVISIONAL suggestions, not confirmed
    lab names or procedures. *Blocks: building any lab past Unit 0 as final rather than draft,
    except U1.1.*
+5. **Melting and boiling point has no section of its own — OPEN.** The U3 notes put slide 2 (why
+   trends change) and slides 8-9 (melting/boiling points, summary) under `3.6` Explaining Periodic
+   Trends, keeping the deck's order. That placement is a mapping for Matt to confirm, not a
+   confirmed decision. (SHULL-CHG-0094, part C)
 
 ---
 
