@@ -14,8 +14,8 @@
 | **Affected Courses** | Chemistry (four units missing from the app). Physics and Geology were not reported affected. |
 | **Risk** | medium |
 | **Recommendation** | Adopt as a tooling fix. Take the retired-code logic from the builder, not a second hand-written list, so the "one place" rule holds. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07. Answering the main session's question "Should I fix the WorkWork heading bug so Chemistry Unit 6 shows up in your course list?": "yes fix the WorkWork bug". |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
