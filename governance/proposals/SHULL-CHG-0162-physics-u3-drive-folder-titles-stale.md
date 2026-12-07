@@ -18,7 +18,7 @@
 | **Affected Courses** | Physics |
 | **Risk** | medium |
 | **Recommendation** | Approve the rename plan and answer the 03.7 question. 10 minutes for the record, 15 for the Drive operation. Verify against Drive once a connector is available. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 9-10). Approved: rename Physics Section 03.3-03.6 folders to the DECISIONS titles, keeping folder IDs; check the orphan 03.7 folder and trash it only if empty, under a logged trash manifest. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

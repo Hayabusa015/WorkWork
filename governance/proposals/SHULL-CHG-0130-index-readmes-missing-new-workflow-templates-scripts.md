@@ -16,7 +16,7 @@ Extends: SHULL-CHG-0085 (`SHULL-CHG-0085-scripts-readme-missing-eleven.md`)
 | **Affected Courses** | None. |
 | **Risk** | low |
 | **Recommendation** | Adopt. Take each row from the file's own docstring or header, not from its filename. Note that three of the five scripts belong to the desktop recorder, whose status depends on SHULL-CHG-0124. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

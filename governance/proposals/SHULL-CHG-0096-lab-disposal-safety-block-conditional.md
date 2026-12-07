@@ -22,8 +22,8 @@ Repeat of: the same one-off exception twice (Physics S1.3 lab, Physics 3.1 lab)
 | **Affected Courses** | All three (template is shared). Physics most affected. |
 | **Risk** | Medium. It removes safety text from labs. Any condition must be precise enough that a Chemistry or Geology lab with hazards never loses it. |
 | **Recommendation** | None. This changes a LOCKED template and the call is Matt's. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 5). Approved: the Safety section and the Alconox/disposal block apply only when a lab uses chemicals or glassware. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

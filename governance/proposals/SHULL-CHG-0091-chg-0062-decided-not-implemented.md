@@ -20,8 +20,8 @@ Repeat of: SHULL-CHG-0062 (REPEAT x4 of the Physics ramp correction)
 | **Affected Courses** | Physics. |
 | **Risk** | Medium. Changes how every new Physics worksheet builds. Filed worksheets are unaffected (no-retrofit). |
 | **Recommendation** | Ask the question below, then implement under SHULL-CHG-0062 plus this record. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 1-2). Approved: implement SHULL-CHG-0062 as answered: no tier label; default ramp 3/3/3/1. Verbatim: "Question 1. Yes. Question 2. The suggestion is good. 3331." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

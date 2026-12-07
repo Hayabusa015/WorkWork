@@ -16,8 +16,8 @@ Same class as: SHULL-CHG-0089 (`SHULL-CHG-0089-ledger-dashboard-during-freeze.md
 | **Affected Courses** | None. |
 | **Risk** | low |
 | **Recommendation** | Ask Matt the question below. Record the answer; do not infer it from the work that has landed. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 21). Approved: the 2026-11-13 freeze has ended (answered 2026-12-07; no start date given). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

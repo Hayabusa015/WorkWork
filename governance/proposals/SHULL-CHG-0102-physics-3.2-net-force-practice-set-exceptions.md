@@ -42,8 +42,8 @@
 | **Affected Courses** | Physics only, Unit 3 only. |
 | **Risk** | Low for items 1-5, provided the scope stays the five named file pairs. Medium for applying items 1-3 to 3.5 and 3.6 before they exist, since what is approved cannot yet be checked against a file (section 4). Low for item 6 as a Unit 3 note. If it is recorded as a standing convention, it affects every future Physics key that uses g. |
 | **Recommendation** | Approve items 1, 2, 4 and 5 for all five sets. Approve item 3 for 3.2 and 3.4 (each explicitly chosen). Approve item 3 for 3.3, 3.5 and 3.6 only if Matt's answer names those descriptors or plainly accepts them. Hold item 6 until Matt answers section 7 question 3. The Decision quote should make plain that it covers all five sets, since three of the five were not discussed one by one. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation, items as the record recommends. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

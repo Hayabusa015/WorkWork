@@ -14,7 +14,7 @@
 | **Affected Courses** | Physics |
 | **Risk** | medium |
 | **Recommendation** | Matt answers the g question once (0092 and this record). Open question: who authored the 8c102fa rewrite, and is that the text Matt saw? Same shape as SHULL-CHG-0133 (b), output landing ahead of its record. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (g question). Approved: g = 9.81 m/s². The record's second question (who authored the 8c102fa rewrite) is not answered by this decision. Verbatim: "Let's use 9.81 rather than 9.8." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

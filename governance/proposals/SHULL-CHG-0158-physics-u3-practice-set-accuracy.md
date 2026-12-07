@@ -14,7 +14,7 @@
 | **Affected Courses** | Physics |
 | **Risk** | low |
 | **Recommendation** | Approve (a) and (b) together; (c) waits on the g answer; Matt picks (d). Only the key changes for (a). |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 7-8). Approved: (a) and (b) as recommended; (c) print the unsourced coefficients to 3 figures; (d) write f_k = μ_k F_N (with '='), applied at each file's next revision. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

@@ -14,7 +14,7 @@
 | **Affected Courses** | Physics |
 | **Risk** | low |
 | **Recommendation** | One question for Matt. 5 minutes. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 4). Approved: add an uncertainty step to Physics labs (e.g. the spread of the 3 trials); the Labs rule stands. Verbatim: "4. Add it for number 4." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

@@ -19,8 +19,8 @@ Repeat of: SHULL-CHG-0063 (§1, still open)
 | **Affected Courses** | Physics. |
 | **Risk** | Low. |
 | **Recommendation** | Ask the question below. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 11). Approved: Physics open question 2 answered: algebra plus trig (sin, cos and inverse tangent used directly on components). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

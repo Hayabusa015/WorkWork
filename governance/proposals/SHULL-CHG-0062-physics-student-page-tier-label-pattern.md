@@ -18,7 +18,7 @@
 | **Affected Courses** | Physics. |
 | **Risk** | Low to medium. Changes how every Physics worksheet is built. |
 | **Recommendation** | Ask Matt; decide once rather than a fourth monkeypatch. |
-| **Decision** | Approved by the user via the Secretary's Desk, 2026-11-08T22:43:22.709Z. Still open — Question for Matt, not answered by the click: make "no tier label on the student page" and a larger default ramp (about 9-10 questions) the standing Physics rule, and retire the monkeypatch? Answered in chat 2026-11-08: "Yes, make it the rule" — option text: "Retires the one-off overrides" |
+| **Decision** | Approved by the user via the Secretary's Desk, 2026-11-08T22:43:22.709Z. Still open — Question for Matt, not answered by the click: make "no tier label on the student page" and a larger default ramp (about 9-10 questions) the standing Physics rule, and retire the monkeypatch? Answered in chat 2026-11-08: "Yes, make it the rule" — option text: "Retires the one-off overrides". Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 1-2). Approved: no tier label on Physics student pages; default Physics ramp 3/3/3/1 (warm-up/practice/challenge/multi-topic). Verbatim: "Question 1. Yes. Question 2. The suggestion is good. 3331." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |

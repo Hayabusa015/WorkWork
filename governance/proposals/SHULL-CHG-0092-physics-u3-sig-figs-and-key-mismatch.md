@@ -17,8 +17,8 @@
 | **Affected Courses** | Physics. |
 | **Risk** | Medium. A student checking notes against slides sees two different answers to the same problem. |
 | **Recommendation** | Ask the question, then fix in the SHULL-CHG-0074 remap pass. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (g question). Approved: g = 9.81 m/s². Verbatim: "Let's use 9.81 rather than 9.8." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

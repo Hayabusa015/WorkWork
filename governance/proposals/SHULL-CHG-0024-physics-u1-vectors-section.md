@@ -14,8 +14,8 @@
 | **Affected Courses** | Physics only |
 | **Risk** | Low — additive, no renumbering. Section `01.1` already has built materials filed in Drive (Presentations, Homework, Guided Notes per the Drive-status note in `DECISIONS.md`); this record is written specifically so that filing is never disturbed. |
 | **Recommendation** | Adopt |
-| **Decision** | *Pending Matt's explicit sign-off on this record. His in-session instruction is the reason for the change and is recorded above, but per `governance/CHANGE_CONTROL.md` and CLAUDE.md §4, only the Secretary may edit `courses/physics/DECISIONS.md`, and only against an APPROVED record — a separate, explicit approval of this proposal is required first.* |
-| **Status** | **PENDING** |
+| **Decision** | *Pending Matt's explicit sign-off on this record. His in-session instruction is the reason for the change and is recorded above, but per `governance/CHANGE_CONTROL.md` and CLAUDE.md §4, only the Secretary may edit `courses/physics/DECISIONS.md`, and only against an APPROVED record — a separate, explicit approval of this proposal is required first.*. Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — |
 

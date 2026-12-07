@@ -14,8 +14,8 @@
 | **Affected Courses** | None. |
 | **Risk** | Low. Without reports there is no record that a sweep ran. |
 | **Recommendation** | Enforce step 5 as written. Matt confirms the Routine is still firing. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 24). Approved: step 5 says explicitly that an empty sweep still writes a one-line report. Question 1 (did the Routine fire on 2026-11-15) is not answered by this decision. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

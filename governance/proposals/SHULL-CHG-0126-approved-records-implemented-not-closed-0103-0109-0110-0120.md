@@ -16,8 +16,8 @@ Same class as: SHULL-CHG-0079 (`SHULL-CHG-0079-approved-records-status-not-advan
 | **Affected Courses** | Chemistry (0109, 0110). All three courses (0103 binding, 0120 reading cover). |
 | **Risk** | medium |
 | **Recommendation** | Adopt. Check each SHA against `origin/main` before writing it (the local clone is shallow). Note where an implementing commit carried a different ID (0103's builders landed as "SHULL-CHG-0075"). |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

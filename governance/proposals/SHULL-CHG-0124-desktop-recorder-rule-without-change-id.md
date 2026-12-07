@@ -21,8 +21,8 @@
 | **Affected Courses** | None directly. Every course is affected indirectly, because the desktop path can authorize changes to any `courses/*/DECISIONS.md`. |
 | **Risk** | high |
 | **Recommendation** | Matt decides. Whichever option he picks, if the passages stay, move the desktop recorder into §4 next to the Desk-click path (SHULL-CHG-0053), so the recording path is stated in one place. That move would be a separate edit under this ID or a new record. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 28). Approved: option 1, ratify the three desktop-recorder passages; move the recorder into §4 as recommended. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 

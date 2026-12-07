@@ -20,8 +20,8 @@ that keeps returning because the rule is documentation, not mechanism)
 | **Affected Courses** | All three (A, C). Geology (B). |
 | **Risk** | Medium. Builders read the skill and the README and will keep producing inline blanks until both are fixed. |
 | **Recommendation** | Adopt A and C. For B, ask Matt. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 19). Approved: A and C as recommended; B: Geology U3 notes stay as built (no retrofit). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
