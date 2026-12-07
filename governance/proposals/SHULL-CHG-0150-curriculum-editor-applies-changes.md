@@ -21,9 +21,9 @@
 | **Risk** | **medium** (curriculum codes drive file names, folders and footers) |
 | **Recommendation** | Approve. Needed before Shull Desktop Suite playbook step E1. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. `governance/CHANGE_CONTROL.md` §1a added verbatim (:18-). Nothing else in that file was changed for it. The open pacing-only question in §4 of the record is unanswered and blocks nothing. Validators and npm test passed on aac9a4b (main session). |
 
 ---
 

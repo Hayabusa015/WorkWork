@@ -16,5 +16,5 @@
 | **Recommendation** | Matt answers the one question, then Secretary drafts the Path B text. 5 minutes ask, 15 minutes Path B. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 20). Approved: midterms go in a "Midterm" folder under each course, named the same way as unit tests (with the SHULL-CHG-0148 course letter). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (standards text only) |
+| **Verified** | 2026-12-07, Secretary. `standards/NAMING.md:5`, :57-62 and the examples at :86-87 (midterm form `[L] Midterm Test [Version] [Key] - [Units Covered]`); `standards/DRIVE_ARCHITECTURE.md:21-22`, :41 and :140-145 (`Midterm` course-level folder). Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** `templates/_shull_name.py` and `templates/shull_name.cjs` do not yet build the midterm name; `config/drive.json` has no `Midterm` folder entries and the folders are not confirmed to exist in Drive; the midterm files are still unfiled and unnamed to the new form. The exact name string was drafted by the Secretary and is for the teacher to confirm. |

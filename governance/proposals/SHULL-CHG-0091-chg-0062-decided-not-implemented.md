@@ -22,8 +22,8 @@ Repeat of: SHULL-CHG-0062 (REPEAT x4 of the Physics ramp correction)
 | **Recommendation** | Ask the question below, then implement under SHULL-CHG-0062 plus this record. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 1-2). Approved: implement SHULL-CHG-0062 as answered: no tier label; default ramp 3/3/3/1. Verbatim: "Question 1. Yes. Question 2. The suggestion is good. 3331." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (steps 1 and 3 only; step 2 builder pending) |
+| **Verified** | 2026-12-07, Secretary. Step 1: `courses/physics/DECISIONS.md:334` dated entry with the ramp 3/3/3/1 and "no tier label". Step 3: `.claude/skills/build-document/SKILL.md` ~line 70 now points at the decisions file instead of stating counts. **Remains, so Status stays APPROVED:** step 2, the builder default and tier-label rendering in `templates/worksheet/build_worksheet_docx.py` (tooling batch). |
 
 ## Open question
 

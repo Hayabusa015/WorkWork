@@ -21,9 +21,9 @@ Concept Review page and difficulty ratings
 | **Risk** | Low. Builders follow the skill and will keep adding a page Matt removes. |
 | **Recommendation** | Ask question 1. Draft B and C as Path A course records only if Matt confirms them. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 16 and 18). Approved: A: the Concept Review page and difficulty ratings are optional, default off; B: record the Geology U3 teaching order 3.1, 3.5, 3.2, 3.3, 3.4; C as recommended. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b, 8ee5499 |
+| **Verified** | 2026-12-07, Secretary. A: `.claude/skills/build-document/SKILL.md:126-127` and :134-135 (difficulty ratings and Concept Review optional, default off). B: `courses/geology/DECISIONS.md:39` teaching-order note and log entry at :271. C: `courses/chemistry/DECISIONS.md:479` open question 5 (3.6 melting/boiling-point mapping, OPEN). Parts A and B are in aac9a4b and part C is in 8ee5499; validators and npm test passed on both (main session). The notes builder still follows the old default (tooling, not part of this record). |
 
 ## Open question
 

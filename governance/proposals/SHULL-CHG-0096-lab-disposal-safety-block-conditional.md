@@ -24,8 +24,8 @@ Repeat of: the same one-off exception twice (Physics S1.3 lab, Physics 3.1 lab)
 | **Recommendation** | None. This changes a LOCKED template and the call is Matt's. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 5). Approved: the Safety section and the Alconox/disposal block apply only when a lab uses chemicals or glassware. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (skill only) |
+| **Verified** | 2026-12-07, Secretary. `.claude/skills/build-lab/SKILL.md:33-36` states that the Safety section and the Alconox/disposal block apply only when a lab uses chemicals or glassware. Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** `templates/lab/README.md` lines 102-103 still say "Keep them verbatim" with no condition, and `templates/lab/SHULL_Lab_TEMPLATE_MASTER.html` lines 25-27 still say "no fillable data tables" (also relevant to SHULL-CHG-0157). Both are under `templates/` and need a templates batch so the README and skill agree. |
 
 ## Open question
 

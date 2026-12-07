@@ -20,9 +20,9 @@
 | **Risk** | medium |
 | **Recommendation** | Adopt the batch process. Leave NAMING.md:40 unchanged unless Matt separately asks for an automatic rule. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. `workflows/build-deliverable.md:46` section (one short-title table per course, one Path A record per course); `standards/NAMING.md` unchanged as the record requires. The record names no home, so the workflow was chosen. No per-course tables have been drafted yet; that is the Overseer's next step per course. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

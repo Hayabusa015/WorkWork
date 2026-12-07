@@ -22,8 +22,8 @@ that keeps returning because the rule is documentation, not mechanism)
 | **Recommendation** | Adopt A and C. For B, ask Matt. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 19). Approved: A and C as recommended; B: Geology U3 notes stay as built (no retrofit). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (part A, skill lines only) |
+| **Verified** | 2026-12-07, Secretary. Part A, skill: `.claude/skills/build-document/SKILL.md:112-114` now describes a fill-in as a cue plus ruled lines and points at `brand/SHULL_DESIGN_SYSTEM.md` §11. Part B: Geology U3 notes stay as built (no retrofit), nothing to edit. Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** part A in `templates/notes/README.md` rule 4 (line 55, still "key words blanked"), which is under `templates/`; and part C, the underscore refusal in `templates/notes/recall.py`. |
 
 ## Open question
 

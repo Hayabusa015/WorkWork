@@ -19,9 +19,9 @@
 | **Risk** | low |
 | **Recommendation** | Ask the main question. Raise the U1 edge case at U1 intake, not now. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 17). Approved: yes: Chemistry and Geology readings close with a short "What's next" line and unit chain, without the two-ways problem. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. `workflows/unit-textbook.md:27` ("What's next" paragraph for Chemistry and Geology, no two-ways problem) and the audit bullet at :63; the Physics section is unchanged. The Physics U1 edge case is not decided here (the record says raise it at U1 intake). Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

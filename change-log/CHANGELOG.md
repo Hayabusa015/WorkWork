@@ -25,6 +25,98 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-07
+
+One batch: the user's decisions from the 2026-12-07 sweep (SHULL-CHG-0034 recording path), the
+closing pass (SHULL-CHG-0126, -0079, -0151, -0152) and the repository implementation. Date is the
+approval date. PARTIAL rows: the record's Verified field says what remains. Three commits naming
+SHULL-CHG-0071 (54a8df0, 38052ca, 8488f8e) are about table-cell centring, not that record: a probable
+ID collision, noted here and not cited by the record.
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0163 | 2026-12-07 | No naming grammar and no Drive home for | PARTIAL | `governance/proposals/SHULL-CHG-0163-midterm-naming-and-drive-home.md` |
+| SHULL-CHG-0162 | 2026-12-07 | Physics U3 Drive folders carry the old seven-section | PARTIAL | `governance/proposals/SHULL-CHG-0162-physics-u3-drive-folder-titles-stale.md` |
+| SHULL-CHG-0161 | 2026-12-07 | SHULL-CHG-0149 does not cite SHULL-CHG-0027, the filing gate | CONFIRMED | `governance/proposals/SHULL-CHG-0161-chg-0149-supersedes-omits-0027.md` |
+| SHULL-CHG-0160 | 2026-12-07 | Physics DECISIONS keeps superseded study-guide wording beside the | CONFIRMED | `governance/proposals/SHULL-CHG-0160-physics-decisions-duplicate-study-guide-wording.md` |
+| SHULL-CHG-0159 | 2026-12-07 | Chem U6 study guide key: B4 FeO missing | PARTIAL | `governance/proposals/SHULL-CHG-0159-chem-u6-study-guide-key-feo.md` |
+| SHULL-CHG-0158 | 2026-12-07 | Physics U3 practice sets: key arithmetic, wording, precision | PARTIAL | `governance/proposals/SHULL-CHG-0158-physics-u3-practice-set-accuracy.md` |
+| SHULL-CHG-0157 | 2026-12-07 | Physics lab handouts: data tables requested a second | CONFIRMED | `governance/proposals/SHULL-CHG-0157-physics-lab-data-tables-second-request.md` |
+| SHULL-CHG-0156 | 2026-12-07 | Physics Labs rule requires "uncertainty"; neither U3 lab | CONFIRMED | `governance/proposals/SHULL-CHG-0156-physics-lab-uncertainty-rule-vs-u3-labs.md` |
+| SHULL-CHG-0155 | 2026-12-07 | Physics 3.5 lab post-lab Q4 uses percent difference | PARTIAL | `governance/proposals/SHULL-CHG-0155-physics-3.5-postlab-percent-difference.md` |
+| SHULL-CHG-0153 | 2026-12-07 | SHULL-CHG-0102 record integrity (rewritten by merge, item 6 | CONFIRMED | `governance/proposals/SHULL-CHG-0153-chg-0102-record-integrity.md` |
+| SHULL-CHG-0152 | 2026-12-07 | SHULL-CHG-0145 carries three different statuses | PARTIAL | `governance/proposals/SHULL-CHG-0152-chg-0145-three-statuses.md` |
+| SHULL-CHG-0151 | 2026-12-07 | SHULL-CHG-0146 record is not closed (SHA, Verified, CHANGELOG | CONFIRMED | `governance/proposals/SHULL-CHG-0151-chg-0146-record-not-closed.md` |
+| SHULL-CHG-0150 | 2026-12-07 | How a curriculum-editor change is applied to DECISIONS.md | CONFIRMED | `governance/proposals/SHULL-CHG-0150-curriculum-editor-applies-changes.md` |
+| SHULL-CHG-0149 | 2026-12-07 | Content Factory jobs are filed by File Butler's | CONFIRMED | `governance/proposals/SHULL-CHG-0149-content-factory-jobs-filing.md` |
+| SHULL-CHG-0146 | 2026-11-30 | Cut sub-agent token use: per-agent models, audit absorbs | CONFIRMED | `governance/proposals/SHULL-CHG-0146-cut-agent-token-use.md` |
+| SHULL-CHG-0145 | 2026-11-30 | Study guides carry answer space on the sheet | PARTIAL | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
+| SHULL-CHG-0143 | 2026-12-07 | Chemistry DECISIONS "Last updated" date is stale | CONFIRMED | `governance/proposals/SHULL-CHG-0143-chem-decisions-header-date-stale.md` |
+| SHULL-CHG-0142 | 2026-12-07 | Reading builder checks for late figures and bad | PARTIAL | `governance/proposals/SHULL-CHG-0142-reading-builder-figure-and-break-checks.md` |
+| SHULL-CHG-0141 | 2026-12-07 | Should Chemistry and Geology readings close with a | CONFIRMED | `governance/proposals/SHULL-CHG-0141-putting-it-together-chem-geo.md` |
+| SHULL-CHG-0140 | 2026-12-07 | Chem U6 writes ion charges two ways | CONFIRMED | `governance/proposals/SHULL-CHG-0140-chem-u6-ion-charge-notation.md` |
+| SHULL-CHG-0139 | 2026-12-07 | Chem U6 practice row B9 (phosphorous acid) contradicts | PARTIAL | `governance/proposals/SHULL-CHG-0139-chem-u6-phosphorous-acid-practice-row.md` |
+| SHULL-CHG-0138 | 2026-12-07 | Record Matt's reading-plan decisions verbatim before the audit | CONFIRMED | `governance/proposals/SHULL-CHG-0138-record-reading-plan-decisions-verbatim.md` |
+| SHULL-CHG-0136 | 2026-12-07 | Readings filed with unreachable primary sources and no | CONFIRMED | `governance/proposals/SHULL-CHG-0136-unreachable-primary-sources-filed-without-acceptance.md` |
+| SHULL-CHG-0135 | 2026-12-07 | Physics: are unit readings inside or outside the | CONFIRMED | `governance/proposals/SHULL-CHG-0135-physics-reading-work-space-scope.md` |
+| SHULL-CHG-0134 | 2026-12-07 | Approve short titles once per course, not once | CONFIRMED | `governance/proposals/SHULL-CHG-0134-short-titles-batch-per-course.md` |
+| SHULL-CHG-0133 | 2026-12-07 | Render mockups before a document format becomes a | CONFIRMED | `governance/proposals/SHULL-CHG-0133-render-mockups-before-format-rule.md` |
+| SHULL-CHG-0132 | 2026-12-07 | The app's agent roster omits textbook-page-designer | PARTIAL | `governance/proposals/SHULL-CHG-0132-app-agent-roster-missing-textbook-page-designer.md` |
+| SHULL-CHG-0131 | 2026-12-07 | The consolidate-and-ship plan's freeze still reads as current | CONFIRMED | `governance/proposals/SHULL-CHG-0131-consolidate-plan-freeze-status.md` |
+| SHULL-CHG-0130 | 2026-12-07 | Index READMEs miss the textbook workflow, eight template | PARTIAL | `governance/proposals/SHULL-CHG-0130-index-readmes-missing-new-workflow-templates-scripts.md` |
+| SHULL-CHG-0129 | 2026-12-07 | Parallel sessions replayed identical commits onto main | PARTIAL | `governance/proposals/SHULL-CHG-0129-replayed-duplicate-commits-parallel-sessions.md` |
+| SHULL-CHG-0128 | 2026-12-07 | CHANGELOG has no PROPOSED rows for the W47 | PARTIAL | `governance/proposals/SHULL-CHG-0128-changelog-missing-proposed-rows-w47-batch.md` |
+| SHULL-CHG-0127 | 2026-12-07 | Desk export misreads records whose table field names | PARTIAL | `governance/proposals/SHULL-CHG-0127-desk-export-unbolded-table-fields.md` |
+| SHULL-CHG-0126 | 2026-12-07 | Records 0103, 0109, 0110 and 0120 are implemented | CONFIRMED | `governance/proposals/SHULL-CHG-0126-approved-records-implemented-not-closed-0103-0109-0110-0120.md` |
+| SHULL-CHG-0125 | 2026-12-07 | App curriculum parser drops Chemistry U1, U3, U6 | PARTIAL | `governance/proposals/SHULL-CHG-0125-app-curriculum-parser-drops-chem-units.md` |
+| SHULL-CHG-0124 | 2026-12-07 | Desktop recorder rule landed without a Change ID | CONFIRMED | `governance/proposals/SHULL-CHG-0124-desktop-recorder-rule-without-change-id.md` |
+| SHULL-CHG-0120 | 2026-11-26 | Unit reading cover: chapter-opener layout (A), with wrapping | CONFIRMED | `governance/proposals/SHULL-CHG-0120-reading-cover-chapter-opener.md` |
+| SHULL-CHG-0112 | 2026-12-07 | Chemistry: one verified Ohio standards code list in | CONFIRMED | `governance/proposals/SHULL-CHG-0112-chem-ohio-standards-list.md` |
+| SHULL-CHG-0110 | 2026-11-24 | Chemistry U7 to five sections; U11 and U12 | CONFIRMED | `governance/proposals/SHULL-CHG-0110-chem-u7-merge-u11-u12-swap.md` |
+| SHULL-CHG-0109 | 2026-11-23 | Chemistry roadmaps and outline: two colours and a | CONFIRMED | `governance/proposals/SHULL-CHG-0109-chem-roadmap-two-colour-big-headline.md` |
+| SHULL-CHG-0103 | 2026-11-20 | Print: mirror binding margin and three-hole guides, all | PARTIAL | `governance/proposals/SHULL-CHG-0103-print-binding-margin-and-hole-guides.md` |
+| SHULL-CHG-0102 | 2026-12-07 | Physics: one-time exceptions for the Unit 3 section | CONFIRMED | `governance/proposals/SHULL-CHG-0102-physics-3.2-net-force-practice-set-exceptions.md` |
+| SHULL-CHG-0097 | 2026-12-07 | Geology open question 7 misstates the U1 map | CONFIRMED | `governance/proposals/SHULL-CHG-0097-geology-oq7-map-range-wording.md` |
+| SHULL-CHG-0096 | 2026-12-07 | Make the lab Alconox/disposal block (and Safety section) | PARTIAL | `governance/proposals/SHULL-CHG-0096-lab-disposal-safety-block-conditional.md` |
+| SHULL-CHG-0095 | 2026-12-07 | New evidence on Physics open question 2: trig | CONFIRMED | `governance/proposals/SHULL-CHG-0095-physics-oq2-trig-evidence.md` |
+| SHULL-CHG-0094 | 2026-12-07 | Concept Review page and difficulty ratings keep being | CONFIRMED | `governance/proposals/SHULL-CHG-0094-concept-review-difficulty-dropped-and-docstring-course-facts.md` |
+| SHULL-CHG-0093 | 2026-12-07 | "Fnet" remains in Physics sources that SHULL-CHG-0070 F1 | PARTIAL | `governance/proposals/SHULL-CHG-0093-fnet-remaining-outside-0070-scope.md` |
+| SHULL-CHG-0092 | 2026-12-07 | Physics U3 answers break the two-sig-fig rule, and | CONFIRMED | `governance/proposals/SHULL-CHG-0092-physics-u3-sig-figs-and-key-mismatch.md` |
+| SHULL-CHG-0091 | 2026-12-07 | SHULL-CHG-0062 was decided but not carried through; a | PARTIAL | `governance/proposals/SHULL-CHG-0091-chg-0062-decided-not-implemented.md` |
+| SHULL-CHG-0090 | 2026-12-07 | "Rule 4" still tells builders to blank words | PARTIAL | `governance/proposals/SHULL-CHG-0090-notes-inline-blanks-rule4-contradiction.md` |
+| SHULL-CHG-0089 | 2026-12-07 | Ledger dashboard exporter was added during the dashboard | PARTIAL | `governance/proposals/SHULL-CHG-0089-ledger-dashboard-during-freeze.md` |
+| SHULL-CHG-0088 | 2026-12-07 | Weekly sweeps have not been writing their reports | CONFIRMED | `governance/proposals/SHULL-CHG-0088-missing-weekly-sweep-reports.md` |
+| SHULL-CHG-0087 | 2026-12-07 | Twenty Python wheel files committed at the repository | PARTIAL | `governance/proposals/SHULL-CHG-0087-wheel-files-at-repo-root.md` |
+| SHULL-CHG-0086 | 2026-12-07 | CHANGELOG has missing rows, an off-vocabulary status, and | PARTIAL | `governance/proposals/SHULL-CHG-0086-changelog-gaps-and-ordering.md` |
+| SHULL-CHG-0085 | 2026-12-07 | scripts/README.md is missing eleven scripts | CONFIRMED | `governance/proposals/SHULL-CHG-0085-scripts-readme-missing-eleven.md` |
+| SHULL-CHG-0084 | 2026-12-07 | SHULL-CHG-0068 follow-ups F6 and F7 not done | CONFIRMED | `governance/proposals/SHULL-CHG-0084-chg-0068-followups-f6-f7.md` |
+| SHULL-CHG-0083 | 2026-12-07 | Weekly Routine schedule text still says "revisit at | PARTIAL | `governance/proposals/SHULL-CHG-0083-dst-schedule-text.md` |
+| SHULL-CHG-0082 | 2026-12-07 | Status docs are stale: skill count, legacy retirement, | CONFIRMED | `governance/proposals/SHULL-CHG-0082-status-docs-stale-skill-count-legacy-consolidation.md` |
+| SHULL-CHG-0081 | 2026-12-07 | Three PENDING records over a month old are | PARTIAL | `governance/proposals/SHULL-CHG-0081-stale-pending-records-over-a-month.md` |
+| SHULL-CHG-0080 | 2026-12-07 | Overseer description lacks the classroom-deliverable trigger | CONFIRMED | `governance/proposals/SHULL-CHG-0080-overseer-description-trigger.md` |
+| SHULL-CHG-0079 | 2026-12-07 | Approved records whose status has not moved | PARTIAL | `governance/proposals/SHULL-CHG-0079-approved-records-status-not-advanced.md` |
+| SHULL-CHG-0073 | 2026-11-12 | Physics: short title for 3.1, one-time lab-template exceptions | CONFIRMED | `governance/proposals/SHULL-CHG-0073-physics-3.1-short-title-and-lab-exceptions.md` |
+| SHULL-CHG-0072 | 2026-11-11 | Physics: one named fallback face for Greek letters | PARTIAL | `governance/proposals/SHULL-CHG-0072-physics-math-symbol-fallback-face.md` |
+| SHULL-CHG-0071 | 2026-11-11 | Key-image support in the worksheet key builder, plus | CONFIRMED | `governance/proposals/SHULL-CHG-0071-physics-u3-fbd-set-and-key-images.md` |
+| SHULL-CHG-0070 | 2026-11-11 | Physics notation: write net force as ∑F, not | PARTIAL | `governance/proposals/SHULL-CHG-0070-physics-sum-of-forces-notation.md` |
+| SHULL-CHG-0069 | 2026-11-11 | Guided notes: no inline fill-in blanks (prompt + | CONFIRMED | `governance/proposals/SHULL-CHG-0069-notes-no-inline-blanks.md` |
+| SHULL-CHG-0068 | 2026-11-11 | Physics U3 section list: adopt the deck's six | CONFIRMED | `governance/proposals/SHULL-CHG-0068-physics-u3-six-sections.md` |
+| SHULL-CHG-0068 | 2026-12-07 | Print documents: six format fixes found by building | PARTIAL | `governance/proposals/SHULL-CHG-0068-print-document-format-fixes.md` |
+| SHULL-CHG-0066 | 2026-11-09 | One worksheet entry may cover a span of | PARTIAL | `governance/proposals/SHULL-CHG-0066-study-guide-unit-span.md` |
+| SHULL-CHG-0065 | 2026-11-08 | Weekly Routine fire time after DST, and the | CONFIRMED | `governance/proposals/SHULL-CHG-0065-dst-cron-recheck-and-legacy-retirement.md` |
+| SHULL-CHG-0064 | 2026-11-08 | Four APPROVED records have not reached IMPLEMENTED | PARTIAL | `governance/proposals/SHULL-CHG-0064-approved-records-still-open.md` |
+| SHULL-CHG-0063 | 2026-11-08 | Open questions: evidence found, questions unanswerable from the | PARTIAL | `governance/proposals/SHULL-CHG-0063-open-question-evidence-and-pacing-checks.md` |
+| SHULL-CHG-0062 | 2026-11-08 | Physics student pages: a corrected pattern on question | PARTIAL | `governance/proposals/SHULL-CHG-0062-physics-student-page-tier-label-pattern.md` |
+| SHULL-CHG-0061 | 2026-11-08 | Retired Chemistry section 1.4 is still listed as | PARTIAL | `governance/proposals/SHULL-CHG-0061-chem-retired-1.4-still-listed.md` |
+| SHULL-CHG-0060 | 2026-11-08 | Drive-state and status prose in decisions files restates | PARTIAL | `governance/proposals/SHULL-CHG-0060-stale-drive-state-prose-in-decisions.md` |
+| SHULL-CHG-0059 | 2026-11-08 | Physics S1.1 student copy prints an answer beside | CONFIRMED | `governance/proposals/SHULL-CHG-0059-physics-s1.1-answer-leak.md` |
+| SHULL-CHG-0058 | 2026-11-08 | Built Geology U1 section codes are offset from | CONFIRMED | `governance/proposals/SHULL-CHG-0058-geology-u1-numbering-offset.md` |
+| SHULL-CHG-0039 | 2026-09-28 | Worksheets: the self-check bracket prints inside the work | PARTIAL | `governance/proposals/SHULL-CHG-0039-selfcheck-in-work-box.md` |
+| SHULL-CHG-0038 | 2026-09-23 | Guided notes: the SHULL-CHG-0014 headers on the SHULL-CHG-0033 | PARTIAL | `governance/proposals/SHULL-CHG-0038-notes-old-headers.md` |
+| SHULL-CHG-0035 | 2026-10-15 | Drive: the system creates no folders; file into | PARTIAL | `governance/proposals/SHULL-CHG-0035-drive-unit-folders.md` |
+| SHULL-CHG-0034 | 2026-09-23 | Approval recording: the main session writes the user's | PARTIAL | `governance/proposals/SHULL-CHG-0034-approval-recording.md` |
+| SHULL-CHG-0024 | 2026-12-07 | Physics U1 gains a new §1.0, Vectors & | PARTIAL | `governance/proposals/SHULL-CHG-0024-physics-u1-vectors-section.md` |
+
 ## 2026-12-02
 
 | ID | Date | Change | Status | Record |

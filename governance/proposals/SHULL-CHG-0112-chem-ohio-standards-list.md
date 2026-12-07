@@ -29,9 +29,9 @@
 | **Risk** | **Low** for the decisions-file edit (one new section, one log entry; outside the curriculum-map region that `scripts/validate_codes.py` parses). **Medium** for what it reveals: once the rule is in force, 5 specs do not match it (§3). Fixing them, and rebuilding any affected roadmap in `output/chemistry/`, is follow-up work. It is **not bundled** here. A rebuild is a classroom deliverable and routes through the Overseer. |
 | **Recommendation** | Approve as written, after Matt answers the one open question in §5 (C.PM.4 key wording). The approval should cover the new section and the log entry only. Spec corrections and roadmap rebuilds are separate jobs. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 14). Approved: approve the new Chemistry Ohio standards section and log entry, with the short C.PM.4 key wording ("formula writing; nomenclature; models and shapes"). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. Section "Ohio standards — verified code list" at `courses/chemistry/DECISIONS.md:367`, 9 rows (C.PM.1-6, C.IM.1-3), C.PM.4 key wording the short form per the decision; log entry at :529. The spec corrections and roadmap rebuilds the record lists in §3 are separate jobs and were not done. Validators and npm test passed on aac9a4b (main session). |
 
 ---
 

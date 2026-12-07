@@ -21,9 +21,9 @@
 | **Risk** | **medium** (a second path into SHULL Science) |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. `standards/DRIVE_ARCHITECTURE.md` §8 item 8 added verbatim (:274-). Items 2, 4, 6 and the Overseer's Filing gate are unchanged, as §6 of the record says. The Content Factory test job in §5 was not run (it needs the desktop suite). The `LIBRARIAN — not required` line is consistent with `workflows/build-deliverable.md`. Validators and npm test passed on aac9a4b (main session). |
 
 ---
 

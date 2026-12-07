@@ -20,9 +20,9 @@ Repeat of: SHULL-CHG-0063 (§1, still open)
 | **Risk** | Low. |
 | **Recommendation** | Ask the question below. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 11). Approved: Physics open question 2 answered: algebra plus trig (sin, cos and inverse tangent used directly on components). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. Open question 2 marked ANSWERED at `courses/physics/DECISIONS.md:278`; log entry at :363. Nothing beyond the decision was added. Validators and npm test passed on aac9a4b (main session). |
 
 The 13-file count is the Researcher's; the Secretary did not recount it.
 

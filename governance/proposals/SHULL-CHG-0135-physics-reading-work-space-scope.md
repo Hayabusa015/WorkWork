@@ -19,9 +19,9 @@
 | **Risk** | medium |
 | **Recommendation** | Ask the question before the U5 reading's intake. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 12). Approved: yes: Physics unit readings are outside the Worksheets no-work-area rule; On Your Own boxes keep work space. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. Scope sentence at `courses/physics/DECISIONS.md:149`; log entry at :370. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 
