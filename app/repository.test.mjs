@@ -19,6 +19,11 @@ test('a reviewed record is committed independently of records sharing its number
       fs.mkdirSync(path.dirname(path.join(root,file)), {recursive:true});
       fs.copyFileSync(path.join(repo,file),path.join(root,file));
     }
+    // The live record may since have been decided; the fixture needs an undecided copy.
+    const fixture = path.join(root,a);
+    fs.writeFileSync(fixture, fs.readFileSync(fixture,'utf8')
+      .replace(/^\| \*\*Decision\*\* \|.*\|$/m,'| **Decision** | |')
+      .replace(/^\| \*\*Status\*\* \|.*\|$/m,'| **Status** | **PENDING** |'));
     git('init','-q'); git('add','.'); git('-c','user.name=Test','-c','user.email=test@example.org','commit','-qm','fixture');
     const inputs = {record:a, decision:'approve', note:'Adopt this Physics section.', blob:git('rev-parse','HEAD:' + a)};
     const run = () => execFileSync(python,['-c',
