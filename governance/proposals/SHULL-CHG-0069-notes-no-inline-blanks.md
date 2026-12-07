@@ -20,9 +20,9 @@
 | **Risk** | Medium. Rule text is a few lines, but it changes the layout of every guided-notes packet, adds page length (open lines take more room than an inline blank), and puts the three existing U1 packets out of compliance (section 5). Interacts with the "reduce length of notes" instruction in SHULL-CHG-0032. |
 | **Recommendation** | Approve, after Matt answers the two questions in section 6. Answer 1 decides whether this is Path B (standard, all three courses) or a Physics-only course decision. Answer 2 decides how much of the renderer changes. |
 | **Decision** | Approved by the user in chat, 2026-11-11, answering the two open questions: "all three courses, only underscores count". Recorded by the main session (§4.1). |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | `18d3d46` (2026-11-11, "guided notes use no inline underscore blanks (docs)"). The documentation-only scope is the one §4 and §7 describe. |
+| **Verified** | 2026-12-07, Secretary (closing pass), by reading each file. The §3 rule is present in: `brand/SHULL_DESIGN_SYSTEM.md` §11 (bullet "Guided notes use no inline fill-in blanks (SHULL-CHG-0069, all three courses)"); `standards/QA_GATE.md` (Guided notes line, pointing at §11); `.claude/skills/build-document/SKILL.md` (pointer to §11, no restated rule); `templates/notes/README.md` (capture-side prose, and the header `fields` example marked "not SHULL-CHG-0069 blanks"). **Judgment call to confirm:** §8 code enforcement (an underscore refusal in `templates/notes/recall.py`, `ruled_lines()` cleanup, the `Answer:` ruled line in `build_notes_docx.py`) is not done: `recall.py` has no underscore check. The record labels §8 "not approved as code yet" and §4 marks code as "No. Follow-up", so this status covers the rule and its documentation only. If Matt wants §8 built, it needs the Designer after the Physics U3 build; a new record is not needed if it does only what §8 says. |
 
 ---
 
