@@ -20,9 +20,9 @@
 | **Risk** | **low**. It makes the agent and skill files agree with a standard already in force. Behaviour changes only when the prompt says it is a Content Factory job. |
 | **Recommendation** | Approve section 2. The stale line in `reconcile-session-files` (section 4) is kept out. |
 | **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0165, 0166 and 0167 with the recommendations above?". Verbatim: "yes approve them, 50 questions, A version only, edulastic scrabmles the questions and order for me, written tests need to have 2 versions though." The recommendations he approved, as shown to him: Q1: Option A, the Overseer passes the job folder to `reconcile-session-files` (the Secretary's recommendation). Q2: the stale line 49 becomes its own record (the Secretary's recommendation). Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | Secretary, 2026-12-08: `.claude/agents/overseer.md` (Verification, Filing gate, task report; items 2.1 to 2.3) and `.claude/skills/reconcile-session-files/SKILL.md` (step 1 paragraph and step 6 results; item 2.4), with Q1 = Option A (the Overseer names the job folder to the skill). One departure from the 2.2 wording, needed for Option A: the Filing gate line says a Content Factory job skips steps 1, 2, 3 and 5, and that step 4 (reconcile) still applies with the job folder passed in; 2.2 as written said steps 1 to 5. Line 49 of the skill is untouched (SHULL-CHG-0168). Commit: this commit. |
+| **Verified** | — Not yet. `scripts/validate_agents.py` result is in the Secretary's report. Remaining: section 6, which needs a real Content Factory job on Matt's PC. |
 
 ---
 
