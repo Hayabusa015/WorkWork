@@ -20,8 +20,8 @@
 | **Affected Courses** | Physics only for option 1 and option 4. Option 2 changes the name of the multiple-choice test for all three courses unless it is limited to Physics. Option 3 changes the Types list for all three courses. |
 | **Risk** | **low** for option 1 (one sentence, existing mechanism, no new Type). **medium** for options 2 and 3 (they change a grammar the helpers pin). **medium** for option 4 (it contradicts the decided "separate sheet" and the Edulastic import). |
 | **Recommendation** | Option 1, in the form `P Midterm Test A - Units 1-4 Written.docx` (descriptor after the units, section 3). Answer Q1 to Q3. |
-| **Decision** | — |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0170 with option 1, the word \"Written\" and separate key files, and push the record and your decision to WorkWork main?". Verbatim: "approve 0170 option 1, Written, separate keys". Q1: option 1 (descriptor after the units). Q2: the word is `Written`. Q3: the written sheet's answer keys are separate files, e.g. `P Midterm Test A Key - Units 1-4 Written.docx`. |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — Not yet. Nothing is implemented. Section 5 lists the checks. |
 
