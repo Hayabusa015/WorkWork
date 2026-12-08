@@ -19,8 +19,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | **low**. It makes the agent and skill files agree with a standard already in force. Behaviour changes only when the prompt says it is a Content Factory job. |
 | **Recommendation** | Approve section 2. The stale line in `reconcile-session-files` (section 4) is kept out. |
-| **Decision** | — |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0165, 0166 and 0167 with the recommendations above?". Verbatim: "yes approve them, 50 questions, A version only, edulastic scrabmles the questions and order for me, written tests need to have 2 versions though." The recommendations he approved, as shown to him: Q1: Option A, the Overseer passes the job folder to `reconcile-session-files` (the Secretary's recommendation). Q2: the stale line 49 becomes its own record (the Secretary's recommendation). Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — |
 

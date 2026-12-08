@@ -20,8 +20,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | **low**. New and opt-in; no existing builder or spec changes. The risk is a fourth study-guide path beside the worksheet one if Q1 is not settled. |
 | **Recommendation** | Answer Q1 first. If Matt wants the new family as asked, approve section 3 with Q2 to Q5 answered or left open and marked in the README. |
-| **Decision** | — |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0165, 0166 and 0167 with the recommendations above?". Verbatim: "yes approve them, 50 questions, A version only, edulastic scrabmles the questions and order for me, written tests need to have 2 versions though." The recommendations he approved, as shown to him: Q1: a new `templates/study-guide/` family matching his three guides (Option 1), not an extension of the worksheet family. Q2: chip codes unpadded with an en dash, `U1 / S1.1–S1.5`. Q3: `build-document` builds it (the Secretary's suggestion). Q4: table cells centred, the current rule. Q5: parts numbered `1`, `2`, `3`, as in the Chemistry guide. Also: one standard header, and "page X of Y" in every footer. Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — |
 
