@@ -74,19 +74,44 @@ class NamingExamples(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "two or more units"):
             document_name("Test", [], None, scope="final", units=[3], course="geology")
 
+    def test_exam_written_descriptor(self):
+        # SHULL-CHG-0170: descriptor "Written" after the units; version and Key keep their place.
+        for course, L in (("chemistry", "C"), ("physics", "P"), ("geology", "G")):
+            for v in "ABC":
+                self.assertEqual(document_name("Test", [], None, scope="midterm", units=[1, 2, 3, 4], version=v,
+                                               descriptor="Written", course=course),
+                                 f"{L} Midterm Test {v} - Units 1-4 Written.docx")
+                self.assertEqual(document_name("Test", [], None, scope="final", units=[1, 2, 3, 4], version=v, key=True,
+                                               descriptor="Written", course=course),
+                                 f"{L} Final Test {v} Key - Units 1-4 Written.docx")
+        # The multiple-choice names are unchanged.
+        self.assertEqual(document_name("Test", [], None, scope="midterm", units=[1, 2, 3, 4], version="A", course="physics"),
+                         "P Midterm Test A - Units 1-4.docx")
+        self.assertEqual(document_name("Test", [], None, scope="midterm", units=[1, 2, 4], version="A", descriptor="Written",
+                                       course="physics"), "P Midterm Test A - Units 1, 2 and 4 Written.docx")
+        self.assertEqual(document_name("Test", [], None, scope="midterm", units=[1, 2], descriptor="", course="physics"),
+                         "P Midterm Test - Units 1-2.docx")
+        for bad in ("Longhand", "written", "Problems"):
+            with self.assertRaisesRegex(ValueError, "no descriptor except"):
+                document_name("Test", [], None, scope="midterm", units=[1, 2], descriptor=bad, course="physics")
+        with self.assertRaisesRegex(ValueError, "for Test only"):
+            document_name("Study_Guide", [], None, scope="midterm", units=[1, 2], descriptor="Written", course="physics")
+
     def test_exam_names_match_js_helper(self):
         node = shutil.which("node")
         if not node:
             self.skipTest("node is not installed")
         cases = [("Study_Guide", "midterm", [1, 2, 3, 4], None, False), ("Test", "final", [4, 1, 2], "B", True),
-                 ("Test", "midterm", [0, 1, 2, 3], "A", False)]
+                 ("Test", "midterm", [0, 1, 2, 3], "A", False), ("Test", "midterm", [1, 2, 3, 4], "B", True, "Written"),
+                 ("Test", "final", [1, 2, 4], "C", False, "Written")]
         js = ("const n=require(process.argv[1]);const c=JSON.parse(process.argv[2]);"
-              "process.stdout.write(JSON.stringify(c.map(([type,scope,units,version,key])=>"
-              "n.documentName({course:'physics',type,scope,units,version,key}))))")
+              "process.stdout.write(JSON.stringify(c.map(([type,scope,units,version,key,descriptor])=>"
+              "n.documentName({course:'physics',type,scope,units,version,key,descriptor}))))")
         out = subprocess.run([node, "-e", js, os.path.join(HERE, "shull_name.cjs"), json.dumps(cases)],
                              capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(out.stdout),
-                         [document_name(t, [], None, scope=s, units=u, version=v, key=k, course="physics") for t, s, u, v, k in cases])
+                         [document_name(t, [], None, scope=s, units=u, version=v, key=k, descriptor=(c[5] if len(c) > 5 else None),
+                                        course="physics") for c in cases for t, s, u, v, k in [c[:5]]])
 
     def test_course_letter_and_short_forms(self):
         for forms, letter in ((("chemistry", "chem", "CHEM", "Chemistry"), "C"),

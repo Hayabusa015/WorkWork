@@ -254,3 +254,20 @@ test('a midterm or final is named at exam level: Midterm or Final, then the unit
   assert.throws(() => documentName({course: 'physics', type: 'Study_Guide', scope: 'final', units: [1, 2], version: 'A'}), /no version letter/);
   assert.throws(() => documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [2]}), /two or more units/);
 });
+
+test('an exam Test takes the descriptor Written after the units, for any course, and no other (SHULL-CHG-0170)', () => {
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'A', descriptor: 'Written'}), 'P Midterm Test A - Units 1-4 Written.docx');
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'B', descriptor: 'Written'}), 'P Midterm Test B - Units 1-4 Written.docx');
+  for (const [course, L] of [['chemistry', 'C'], ['physics', 'P'], ['geology', 'G']]) {
+    for (const version of ['A', 'B', 'C']) {
+      assert.equal(documentName({course, type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version, descriptor: 'Written'}), `${L} Midterm Test ${version} - Units 1-4 Written.docx`);
+      assert.equal(documentName({course, type: 'Test', scope: 'final', units: [1, 2, 3, 4], version, key: true, descriptor: 'Written'}), `${L} Final Test ${version} Key - Units 1-4 Written.docx`);
+    }
+  }
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'A'}), 'P Midterm Test A - Units 1-4.docx');
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 4], version: 'A', descriptor: 'Written'}), 'P Midterm Test A - Units 1, 2 and 4 Written.docx');
+  for (const descriptor of ['Longhand', 'written', 'Problems']) {
+    assert.throws(() => documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2], descriptor}), /no descriptor except/);
+  }
+  assert.throws(() => documentName({course: 'physics', type: 'Study_Guide', scope: 'midterm', units: [1, 2], descriptor: 'Written'}), /for Test only/);
+});

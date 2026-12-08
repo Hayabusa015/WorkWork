@@ -1,6 +1,6 @@
 /* The SHULL filename grammar, in one place for the JS builders and the app.
  * Rule and worked examples: standards/NAMING.md §2 (SHULL-CHG-0024, short topics SHULL-CHG-0041,
- * course-level SHULL-CHG-0069, course letter SHULL-CHG-0148, exam-level SHULL-CHG-0166). The Python builders use
+ * course-level SHULL-CHG-0069, course letter SHULL-CHG-0148, exam-level SHULL-CHG-0166, exam descriptor SHULL-CHG-0170). The Python builders use
  * templates/_shull_name.py, which implements the same grammar; both are pinned to the
  * same examples by their tests, and both pin the same COURSE_LETTER map.
  */
@@ -57,6 +57,7 @@ function examUnits(units) {
 }
 
 const EXAM = { midterm: "Midterm", final: "Final" };
+const EXAM_DESCRIPTOR = "Written"; // SHULL-CHG-0170
 
 function documentName({ course, type, sections, unit, topic, unitTitle, version, key = false, extension = "docx", descriptor, scope, units }) {
   const letter = courseLetter(course); // required (SHULL-CHG-0148)
@@ -64,10 +65,14 @@ function documentName({ course, type, sections, unit, topic, unitTitle, version,
     // Exam-level (SHULL-CHG-0166): Study_Guide or Test; a study guide never has a version.
     if (!["Study_Guide", "Test"].includes(String(type))) throw new Error(`an exam name is for Study_Guide or Test only, not "${type}"`);
     if (version && String(type) === "Study_Guide") throw new Error("an exam study guide takes no version letter");
+    // The one exam descriptor (SHULL-CHG-0170): "Written" follows the units, Test only, any course.
+    const desc = descriptor === undefined || descriptor === null || descriptor === "" ? "" : String(descriptor);
+    if (desc && desc !== EXAM_DESCRIPTOR) throw new Error(`an exam name takes no descriptor except "${EXAM_DESCRIPTOR}", not "${desc}"`);
+    if (desc && String(type) !== "Test") throw new Error(`the exam descriptor "${EXAM_DESCRIPTOR}" is for Test only, not "${type}"`);
     let label = String(type).replace(/_/g, " ");
     if (version) label += ` ${version}`;
     if (key) label += " Key";
-    return `${letter} ${EXAM[scope]} ${label} - ${examUnits(units)}.${extension}`;
+    return `${letter} ${EXAM[scope]} ${label} - ${examUnits(units)}${desc ? ` ${desc}` : ""}.${extension}`;
   }
   if (scope === "course") {
     // Course-level: a whole-year document. Reference only, PDF, no version or key, no code (SHULL-CHG-0069).

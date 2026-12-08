@@ -72,6 +72,7 @@ def reference_titles(course):
 
 
 EXAM = {"midterm": "Midterm", "final": "Final"}
+EXAM_DESCRIPTOR = "Written"  # SHULL-CHG-0170
 
 
 def exam_units(units):
@@ -101,12 +102,18 @@ def document_name(type_, sections, unit, topic=None, unit_title=None,
             raise ValueError(f"an exam name is for Study_Guide or Test only, not {type_!r}")
         if version and str(type_) == "Study_Guide":
             raise ValueError("an exam study guide takes no version letter")
+        # The one exam descriptor (SHULL-CHG-0170): "Written" follows the units, Test only, any course.
+        desc = "" if descriptor is None else str(descriptor)
+        if desc and desc != EXAM_DESCRIPTOR:
+            raise ValueError(f'an exam name takes no descriptor except "{EXAM_DESCRIPTOR}", not "{desc}"')
+        if desc and str(type_) != "Test":
+            raise ValueError(f'the exam descriptor "{EXAM_DESCRIPTOR}" is for Test only, not "{type_}"')
         label = str(type_).replace("_", " ")
         if version:
             label += f" {version}"
         if key:
             label += " Key"
-        return f"{letter} {EXAM[scope]} {label} - {exam_units(units)}.{ext}"
+        return f"{letter} {EXAM[scope]} {label} - {exam_units(units)}{' ' + desc if desc else ''}.{ext}"
     if scope == "course":
         if str(type_) != "Reference":
             raise ValueError(f"course-level names are for Reference only, not {type_!r}")
