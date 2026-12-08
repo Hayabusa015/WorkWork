@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0171 | 2026-12-08 | Midterm and final options chosen per exam | APPROVED | `governance/proposals/SHULL-CHG-0171-exam-options-chosen-per-exam.md` |
+| SHULL-CHG-0171 | 2026-12-08 | Midterm and final options chosen per exam | IMPLEMENTED | `governance/proposals/SHULL-CHG-0171-exam-options-chosen-per-exam.md` |
 | SHULL-CHG-0170 | 2026-12-08 | Name for the Physics midterm and final written sheet | IMPLEMENTED | `governance/proposals/SHULL-CHG-0170-physics-written-sheet-name.md` |
 | SHULL-CHG-0169 | 2026-12-08 | Midterm and final test format, all three courses | IMPLEMENTED | `governance/proposals/SHULL-CHG-0169-midterm-final-test-format.md` |
 | SHULL-CHG-0168 | 2026-12-08 | reconcile-session-files still says names carry no course | IMPLEMENTED | `governance/proposals/SHULL-CHG-0168-reconcile-skill-stale-course-sentence.md` |

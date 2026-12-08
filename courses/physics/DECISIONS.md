@@ -175,16 +175,27 @@ matching two-day architecture for Physics — "Day 2" here describes the one tes
 confirmed course-wide structure. Do not assume the Chemistry split applies; ask Matt if a Physics
 test architecture question comes up.
 
-**Midterm and final test (not a unit test).** The midterm and the final are each the same
-**50-question multiple-choice test, one version (A)**, imported into Edulastic, which scrambles the
-question order and the answer order. It covers the broad, overarching ideas and the important major
-topics of the units named in the file name (`standards/NAMING.md` §2, SHULL-CHG-0166), not small
-details, and still targets those topics so students have to know them. In addition there is a
-**separate sheet of written problems, about 3 (2 to 4 is fine), in two versions (A and B)**, within
-the 2-page limit above. The multiple-choice test stays version A only. The midterm and the final use
-this same format. It is not a unit test and not the two-day structure. Multiple-choice construction
-follows `build-assessment`. Exam names and folder: `standards/NAMING.md` §2 and
-`standards/DRIVE_ARCHITECTURE.md`.
+**Midterm and final test (not a unit test).** Matt builds each midterm and each final in Content
+Factory and chooses the options every time (SHULL-CHG-0171); the midterm and the final use the same
+options. Each covers the units and sections he selects (two or more units; `standards/NAMING.md` §2,
+SHULL-CHG-0166), the broad, overarching ideas and the important major topics of them, not small
+details, and it still targets those topics so students have to know them.
+
+- **Question count:** a slider per exam. Multiple choice 10 to 100, default 50. Written problems 1
+  to 20, default 3 (**PROVISIONAL**).
+- **Format:** two check boxes, Multiple choice and Written; either or both, both produce both tests.
+  Default for Physics: **both** (the multiple-choice test plus a separate written sheet).
+- **Versions:** multiple choice is version A only (Matt imports it into Edulastic, which scrambles
+  question and answer order). The written sheet has 1 to 3 versions (A, B, C), default 2 (A and B).
+  Every version has its own separate key.
+- **Difficulty:** one slider per test, 1 to 5 (1 recall, 5 the hardest multi-step questions). There
+  is no per-level mix.
+- **Written sheet length:** the 2-page limit above stays. The builder warns when the chosen problem
+  count may not fit.
+
+It is not a unit test and not the two-day structure. Multiple-choice construction follows
+`build-assessment`. Exam names (including the `Written` descriptor) and folder:
+`standards/NAMING.md` §2 and `standards/DRIVE_ARCHITECTURE.md`.
 
 ---
 
@@ -334,6 +345,25 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | 3.1 | Newton's Laws |
 
 ## Decision log
+
+### 2026-12-08 — Midterm and final test: count, format and difficulty chosen per exam
+Question count, format (Multiple choice and/or Written), written versions and difficulty are chosen
+per exam in Content Factory. Count sliders: multiple choice 10 to 100, default 50; written problems
+1 to 20, default 3 (the written default is PROVISIONAL). Both boxes ticked produce both tests; a
+written test is allowed in every course. Default format: both. Multiple choice is version A only
+(Edulastic import); a written test has 1 to 3 versions (A, B, C), default 2, each with its own
+separate key. Difficulty is one 1 to 5 slider per test; there is no per-level mix. The written test
+takes the `Written` descriptor after the units (SHULL-CHG-0170), e.g.
+`P Midterm Test A - Units 1-4 Written.docx`, key `P Midterm Test A Key - Units 1-4 Written.docx`.
+The 2-page limit on the written sheet stays; the builder warns when the chosen problem count may not
+fit. Decided by Matt in chat, 2026-12-08: "Okay, yeah, the question count can change. Can I just put
+a range on there?" and "So for multiple choice versions, I just put them in Edulastic, so I only
+need an A for multiple choice. However, for written tests, I like 2 to 3 versions. How about we
+check how many versions we want of each?" and "approve 0171, keep the 2-page limit with a warning".
+Supersedes: the 2026-12-08 entry "Midterm and final test: 50 multiple choice plus a written-problems
+sheet" and the "Midterm and final test (not a unit test)" paragraph, in the parts that fixed the
+count, format, versions and written sheet.
+Status: PROVISIONAL (written-problem default of 3) · SHULL-CHG-0171
 
 ### 2026-12-08 — Midterm and final test: 50 multiple choice plus a written-problems sheet
 The midterm and the final are one 50-question multiple-choice test, version A only, imported into

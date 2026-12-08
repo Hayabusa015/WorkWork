@@ -161,13 +161,24 @@ Simpler and lower-stakes than Chemistry's two-day structure.
 - **Completed graphic organizers, foldables, and cut/colour/glue projects are legitimate, valued
   demonstrations of understanding** — not "extra" engagement layered on top of a real test.
 
-**Midterm and final test.** The midterm and the final are each one test of **50 multiple-choice
-questions, one version (A)**, imported into Edulastic, which scrambles the question order and the
-answer order. Both use this format and cover the units named in the file name
-(`standards/NAMING.md` §2, SHULL-CHG-0166). It covers the broad, overarching ideas and the important
-major topics of those units, not small details, and it still targets those topics so students have
-to know them. Multiple-choice construction follows `build-assessment`. Exam names and folder:
-`standards/NAMING.md` §2 and `standards/DRIVE_ARCHITECTURE.md`.
+**Midterm and final test.** Matt builds each midterm and each final in Content Factory and chooses
+the options every time (SHULL-CHG-0171); the midterm and the final use the same options. Each covers
+the units and sections he selects (two or more units; `standards/NAMING.md` §2, SHULL-CHG-0166), the
+broad, overarching ideas and the important major topics of them, not small details, and it still
+targets those topics so students have to know them.
+
+- **Question count:** a slider per exam. Multiple choice 10 to 100, default 50. Written problems 1
+  to 20, default 3 (**PROVISIONAL**).
+- **Format:** two check boxes, Multiple choice and Written; either or both, both produce both tests.
+  A written test is allowed. Default for Geology: **Multiple choice only**.
+- **Versions:** multiple choice is version A only (Matt imports it into Edulastic, which scrambles
+  question and answer order). A written test has 1 to 3 versions (A, B, C), default 2. Every version
+  has its own separate key.
+- **Difficulty:** one slider per test, 1 to 5 (1 recall, 5 the hardest multi-step questions). There
+  is no per-level mix.
+
+Multiple-choice construction follows `build-assessment`. Exam names (including the `Written`
+descriptor) and folder: `standards/NAMING.md` §2 and `standards/DRIVE_ARCHITECTURE.md`.
 
 ### PROVISIONAL — carried over from Chemistry, not confirmed for Geology
 
@@ -272,6 +283,25 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | U2 | Geologic Time |
 
 ## Decision log
+
+### 2026-12-08 — Midterm and final test: count, format and difficulty chosen per exam
+Question count, format (Multiple choice and/or Written), written versions and difficulty are chosen
+per exam in Content Factory. Count sliders: multiple choice 10 to 100, default 50; written problems
+1 to 20, default 3 (the written default is PROVISIONAL). Both boxes ticked produce both tests; a
+written test is allowed in every course. Default format: Multiple choice only. Multiple choice is
+version A only (Edulastic import); a written test has 1 to 3 versions (A, B, C), default 2, each with
+its own separate key. Difficulty is one 1 to 5 slider per test; there is no per-level mix. The
+written test takes the `Written` descriptor after the units (SHULL-CHG-0170), e.g.
+`C Midterm Test A - Units 1-4 Written.docx`, key `C Midterm Test A Key - Units 1-4 Written.docx`.
+Decided by Matt in chat, 2026-12-08: "Okay, yeah, the question count can change. Can I just put a
+range on there? And then chemistry and geology, they can have written tests, but I just only want to
+select multiple choice." and "So for multiple choice versions, I just put them in Edulastic, so I
+only need an A for multiple choice. However, for written tests, I like 2 to 3 versions. How about we
+check how many versions we want of each?" and "approve 0171, keep the 2-page limit with a warning".
+Supersedes: the 2026-12-08 entry "Midterm and final test: 50 multiple choice, one version" and the
+"Midterm and final test" paragraph, in the parts that fixed the count, format, versions and written
+sheet.
+Status: PROVISIONAL (written-problem default of 3) · SHULL-CHG-0171
 
 ### 2026-12-08 — Midterm and final test: 50 multiple choice, one version
 The midterm and the final are one 50-question multiple-choice test, version A only, imported into

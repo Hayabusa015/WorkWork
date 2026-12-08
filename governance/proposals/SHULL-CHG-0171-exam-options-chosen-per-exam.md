@@ -25,9 +25,9 @@
 | **Risk** | **medium.** Three course files change together, the written test becomes allowed in two courses that had none, and the written default is PROVISIONAL. Content Factory and the two name helpers must agree with the final text. |
 | **Recommendation** | Approve the rule as written in section 3 (the written default of 3 stays PROVISIONAL) and answer the one open question, Q1 (Physics 2-page limit). |
 | **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Do you approve 0171? You could reply with \"approve 0171\", plus your answer on the 2-page limit." Verbatim: "approve 0171, keep the 2-page limit with a warning". Q1: the Physics written sheet keeps its 2-page limit; the builder warns when the chosen count may not fit. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — Not yet. Nothing is implemented. Section 5 lists the checks. |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | Secretary: `courses/chemistry/DECISIONS.md`, `courses/geology/DECISIONS.md`, `courses/physics/DECISIONS.md` and `standards/NAMING.md` §2 (commit SHA to be added by the main session's commit). Designer: naming helpers, commit 8695485. Content Factory exam builder in Shull-Desktop-Suite: in progress. |
+| **Verified** | — Not yet. Left for the independent check. Section 5 lists the checks. |
 
 ---
 
