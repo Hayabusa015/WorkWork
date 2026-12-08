@@ -17,8 +17,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | **low** |
 | **Recommendation** | Approve. 5 minutes. |
-| **Decision** | — |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0168, and SHULL-CHG-0169 with the recommendations above, and push all five commits to WorkWork main?". Verbatim: "yes approve both and push". Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — |
 

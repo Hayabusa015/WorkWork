@@ -18,8 +18,8 @@
 | **Affected Courses** | Chemistry, Geology, Physics. |
 | **Risk** | **low**. Adds course facts; changes none. |
 | **Recommendation** | Approve, and answer Q1. |
-| **Decision** | — |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0168, and SHULL-CHG-0169 with the recommendations above, and push all five commits to WorkWork main?". Verbatim: "yes approve both and push". The recommendations he approved, as shown to him: Q1: "about 3" written problems (2 to 4 is fine), and the written sheet stays within the usual Physics 2-page limit. Q2: only the Physics written sheet has two versions; Chemistry and Geology have no written sheet. Q3: the midterm and the final use the same format, and cover the units named in the file name (SHULL-CHG-0166). Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — |
 
