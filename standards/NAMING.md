@@ -63,6 +63,19 @@ do not are listed (`Units 1, 2 and 4`); a unit covered only in part counts by it
 letter must match the course folder. The sentence above, "A document that spans several units but
 not the year is still unit-level", does not apply to an exam.
 
+A Physics exam `Test` name may carry the descriptor `Written` after the units, to tell the written
+sheet from the multiple-choice test (SHULL-CHG-0170). `Version` and `Key` keep their place after the
+Type; the descriptor follows `Units X-Y`. The multiple-choice test carries no descriptor. The written
+sheet's keys are separate files, like every key.
+
+```
+P Midterm Test A - Units 1-4.docx                  (multiple choice)
+P Midterm Test A - Units 1-4 Written.docx          (written sheet, version A)
+P Midterm Test B - Units 1-4 Written.docx          (written sheet, version B)
+P Midterm Test A Key - Units 1-4 Written.docx      (written key, version A)
+P Midterm Test B Key - Units 1-4 Written.docx      (written key, version B)
+```
+
 **Types:** `Slides` · `Guided_Notes` · `Practice_Set` · `Quiz` · `Test` · `Lab` · `Study_Guide` ·
 `Reference` · `Key` · `Rubric` · `Activity` · `Organizer` · `Roadmap` · `Reading`
 
