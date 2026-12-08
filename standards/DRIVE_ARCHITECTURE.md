@@ -263,3 +263,10 @@ Projects can read them. **One direction only.** Projects never write back, and n
 7. **A revision after filing needs a new approval.** The Librarian never overwrites a filed file.
    The revision is filed as `Version N` (`standards/NAMING.md`) unless the user asks to replace
    the old one. Trashing the old one needs the user's approval.
+8. **Content Factory jobs (SHULL-CHG-0149).** When the prompt says it is a Content Factory job, the chain runs as usual (Overseer, Researcher where it matters, Designer, independent Auditor), except for these differences:
+   - **Where files are saved.** The build saves the finished files, under the names the job lists, into the job folder the prompt gives.
+   - **The queue.** No row is added to `reports/filing-queue.md`. The final spec is still committed, so the job can be rebuilt.
+   - **Approval and filing.** The approval is Matt pressing **File** in Content Factory. File Butler then files the set, on the PC and in `SHULL Science/`. It follows §1–§2, verifies both copies by fingerprint, and records the result in the job's `receipt.json` and in its own History. That record stands in for `reports/drive-operations/` for these files. File Butler never deletes, moves or renames anything in `SHULL Science/`, and replaces a file only with a newer revision of the same document it filed itself.
+   - **The Librarian.** The Librarian does not shelve a Content Factory job. In the task report its line reads `LIBRARIAN — not required: filed by File Butler when Matt presses File (job <jobId>)`.
+   - **Location and status.** `LOCATION` is the verified job folder, and `STATUS: WORK COMPLETE` means built, QA'd and in the job folder. Filing is reported by File Butler, not by the session.
+   - **Reconcile.** `reconcile-session-files` lists Content Factory job folders separately, as "filed by File Butler", and does not offer to shelve them.
