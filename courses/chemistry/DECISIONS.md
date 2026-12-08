@@ -1,7 +1,7 @@
 # CHEMISTRY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-08
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -163,6 +163,16 @@ unchanged. Every other unit keeps the two-day test. See the 2026-12-01 decision-
 Brief durable-skill recall may appear on quizzes and the conceptual test; the computational
 test stays focused on the current unit. No curve. No retakes. Study guides align to concepts
 and skills but never duplicate test questions.
+
+### Midterm and final test
+The midterm and the final are each one test of **50 multiple-choice questions, one version (A)**.
+Matt imports it into Edulastic, which scrambles the question order and the answer order, so no
+further versions are built. The midterm and the final use this same format. Each covers the units
+named in its file name (`standards/NAMING.md` §2, SHULL-CHG-0166). It covers the broad, overarching
+ideas and the important major topics of those units, not small details, and it still targets those
+topics so students have to know them. Multiple-choice construction follows `build-assessment`. This
+is not a unit test: the two-day unit-test shape above does not apply. Exam names and folder:
+`standards/NAMING.md` §2 and `standards/DRIVE_ARCHITECTURE.md`.
 
 ---
 
@@ -446,6 +456,19 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-08 — Midterm and final test: 50 multiple choice, one version
+The midterm and the final are one 50-question multiple-choice test, version A only, imported into
+Edulastic, which scrambles question and answer order. Both use this format and cover the units named
+in the file name (SHULL-CHG-0166). It covers the broad, overarching ideas and the important major
+topics of those units, not small details, while still targeting those topics so students have to
+know them. Decided by Matt in chat, 2026-12-08: "Mid terms and finals / Multiple choice question
+tests for Geoloigy and chemistry, broad overacrching ideas, important large topics and importantr
+ideas, not small little details, borad ideas, but i still want it to target those important topics,
+i want the students to know things." and "50 questions, A version only, edulastic scrabmles the
+questions and order for me".
+Supersedes: None (no Chemistry midterm or final format existed).
+Status: CONFIRMED · SHULL-CHG-0169
 
 ### 2026-12-01 — U6: Day 2 of the unit test is a naming test
 U6 Chemical Nomenclature keeps the two-day unit test. Day 1 is unchanged: ~25 conceptual multiple

@@ -19,9 +19,9 @@
 | **Risk** | **low**. Adds course facts; changes none. |
 | **Recommendation** | Approve, and answer Q1. |
 | **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0168, and SHULL-CHG-0169 with the recommendations above, and push all five commits to WorkWork main?". Verbatim: "yes approve both and push". The recommendations he approved, as shown to him: Q1: "about 3" written problems (2 to 4 is fine), and the written sheet stays within the usual Physics 2-page limit. Q2: only the Physics written sheet has two versions; Chemistry and Geology have no written sheet. Q3: the midterm and the final use the same format, and cover the units named in the file name (SHULL-CHG-0166). Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | Secretary, 2026-12-08: a "Midterm and final test" paragraph and a dated decision-log entry (with Matt's words verbatim) in each of `courses/chemistry/DECISIONS.md` ("Assessment shape"), `courses/geology/DECISIONS.md` ("Assessment shape — CONFIRMED") and `courses/physics/DECISIONS.md` ("Tests — CONFIRMED"), and each file's "Last updated" date. The Decision's answers are folded in: about 3 written problems (2 to 4 is fine) within the Physics 2-page limit (Q1); two versions only for the Physics written sheet (Q2); midterm and final share the format and cover the units named in the file name per SHULL-CHG-0166 (Q3). Commit: this commit. |
+| **Verified** | — Not yet. Remaining: the next midterm or final build follows the entries; the Physics 2026 midterm bank (45 items) is not rebuilt to 50 here. |
 
 ---
 

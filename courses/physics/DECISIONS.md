@@ -1,7 +1,7 @@
 # PHYSICS — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-08
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -175,6 +175,17 @@ matching two-day architecture for Physics — "Day 2" here describes the one tes
 confirmed course-wide structure. Do not assume the Chemistry split applies; ask Matt if a Physics
 test architecture question comes up.
 
+**Midterm and final test (not a unit test).** The midterm and the final are each the same
+**50-question multiple-choice test, one version (A)**, imported into Edulastic, which scrambles the
+question order and the answer order. It covers the broad, overarching ideas and the important major
+topics of the units named in the file name (`standards/NAMING.md` §2, SHULL-CHG-0166), not small
+details, and still targets those topics so students have to know them. In addition there is a
+**separate sheet of written problems, about 3 (2 to 4 is fine), in two versions (A and B)**, within
+the 2-page limit above. The multiple-choice test stays version A only. The midterm and the final use
+this same format. It is not a unit test and not the two-day structure. Multiple-choice construction
+follows `build-assessment`. Exam names and folder: `standards/NAMING.md` §2 and
+`standards/DRIVE_ARCHITECTURE.md`.
+
 ---
 
 ## Unit readings: Putting It Together — CONFIRMED
@@ -323,6 +334,22 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | 3.1 | Newton's Laws |
 
 ## Decision log
+
+### 2026-12-08 — Midterm and final test: 50 multiple choice plus a written-problems sheet
+The midterm and the final are one 50-question multiple-choice test, version A only, imported into
+Edulastic, which scrambles question and answer order, covering the broad, overarching ideas and the
+important major topics of the units named in the file name (SHULL-CHG-0166), not small details,
+while still targeting those topics. A separate sheet of about 3 written problems (2 to 4 is fine)
+goes with it, in two versions (A and B), within the 2-page limit in "Tests — CONFIRMED". Both exams
+use this format. This is the midterm and final test, not a unit test. Decided by Matt in chat,
+2026-12-08: "Mid terms and finals / Multiple choice question tests for Geoloigy and chemistry, broad
+overacrching ideas, important large topics and importantr ideas, not small little details, borad
+ideas, but i still want it to target those important topics, i want the students to know things. /
+physics is the same but i add like 3 written problems on another sheet also. / I will typoically
+import these into edulastic as multiple choice questions." and "50 questions, A version only,
+edulastic scrabmles the questions and order for me, written tests need to have 2 versions though."
+Supersedes: None (no Physics midterm or final format was recorded).
+Status: CONFIRMED · SHULL-CHG-0169
 
 ### 2026-11-30 — Study guides carry answer space on the sheet
 Study guides leave the Worksheets no-work-area rule. They follow the all-course **Study guides**

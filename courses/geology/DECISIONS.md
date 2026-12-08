@@ -1,7 +1,7 @@
 # GEOLOGY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-08
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -161,6 +161,14 @@ Simpler and lower-stakes than Chemistry's two-day structure.
 - **Completed graphic organizers, foldables, and cut/colour/glue projects are legitimate, valued
   demonstrations of understanding** — not "extra" engagement layered on top of a real test.
 
+**Midterm and final test.** The midterm and the final are each one test of **50 multiple-choice
+questions, one version (A)**, imported into Edulastic, which scrambles the question order and the
+answer order. Both use this format and cover the units named in the file name
+(`standards/NAMING.md` §2, SHULL-CHG-0166). It covers the broad, overarching ideas and the important
+major topics of those units, not small details, and it still targets those topics so students have
+to know them. Multiple-choice construction follows `build-assessment`. Exam names and folder:
+`standards/NAMING.md` §2 and `standards/DRIVE_ARCHITECTURE.md`.
+
 ### PROVISIONAL — carried over from Chemistry, not confirmed for Geology
 
 Daily-practice rubric and weighting · the late-work penalty scale · no curve, no retakes.
@@ -264,6 +272,19 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | U2 | Geologic Time |
 
 ## Decision log
+
+### 2026-12-08 — Midterm and final test: 50 multiple choice, one version
+The midterm and the final are one 50-question multiple-choice test, version A only, imported into
+Edulastic, which scrambles question and answer order. Both use this format and cover the units named
+in the file name (SHULL-CHG-0166). It covers the broad, overarching ideas and the important major
+topics of those units, not small details, while still targeting those topics so students have to
+know them. Decided by Matt in chat, 2026-12-08: "Mid terms and finals / Multiple choice question
+tests for Geoloigy and chemistry, broad overacrching ideas, important large topics and importantr
+ideas, not small little details, borad ideas, but i still want it to target those important topics,
+i want the students to know things." and "50 questions, A version only, edulastic scrabmles the
+questions and order for me".
+Supersedes: None (no Geology midterm or final format existed).
+Status: CONFIRMED · SHULL-CHG-0169
 
 ### 2026-11-30 — Study guides: answer space on the sheet
 Geology study guides follow the all-course **Study guides** line in `standards/QA_GATE.md`
