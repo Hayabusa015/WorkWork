@@ -17,7 +17,7 @@
 | **Decision** | Approved by the user in chat, 2026-12-07, twice: answering the main session's question "Should I fix the WorkWork heading bug so Chemistry Unit 6 shows up in your course list?": "yes fix the WorkWork bug"; and in the sweep (group A, approve as recommended), verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. Merge to main approved 2026-12-08: "yes merge it". |
 | **Status** | **APPROVED** |
 | **Implemented By** | Commit a44a4ee (`app/curriculum.mjs`, `app/design.test.mjs`), merged to main 2026-12-08. |
-| **Verified** | |
+| **Verified** | 2026-12-08: after Content Factory updated WorkWork to main, Matt confirmed all Chemistry units show ("updated, chemistry units all show now"). The main-branch parser returns 16 Chemistry units. |
 
 Verification idea: after the fix, `/api/curriculum?course=chemistry` lists units 0–15, and none of
 1.4, 3.5, 6.5, 6.6, 7.6 or 7.7 appears in any unit's sections.
