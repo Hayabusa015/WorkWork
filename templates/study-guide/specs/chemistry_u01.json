@@ -1,0 +1,923 @@
+{
+ "course": "chemistry",
+ "unit": 1,
+ "sections": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.5"
+ ],
+ "directions": [
+  "Fill in every blank. Use a periodic table for the atomic structure chart. Write the charge in the symbol when there is one.",
+  "Show your work for each calculation in its box, and write the unit.",
+  "Keep the decimal column exactly as calculated and round only your final answer to two decimal places.",
+  "Use each isotope's mass number as its mass and keep every isotope in the sum."
+ ],
+ "parts": [
+  {
+   "title": "Matter & the Matter Flowchart",
+   "sections": [
+    "1.1"
+   ],
+   "blocks": [
+    {
+     "kind": "row",
+     "widths": [
+      0.57,
+      0.43
+     ],
+     "blocks": [
+      {
+       "kind": "flowchart",
+       "root": "MATTER",
+       "heightIn": 1.75,
+       "branches": [
+        {
+         "answer": "Pure substance",
+         "branches": [
+          {
+           "answer": "Element"
+          },
+          {
+           "answer": "Compound"
+          }
+         ]
+        },
+        {
+         "answer": "Mixture",
+         "branches": [
+          {
+           "answer": "Homogeneous"
+          },
+          {
+           "answer": "Heterogeneous"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "blanks",
+       "label": "QUICK CHECKS",
+       "items": [
+        "Matter that can be separated by physical means is a {{mixture}}. Matter that cannot is a {{pure substance}}.",
+        "A mixture that looks the same everywhere is called {{homogeneous}}. One with visibly different parts is called {{heterogeneous}}."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "CLASSIFY EACH SAMPLE  ·  WRITE THE FLOWCHART BOX IT LANDS IN",
+     "layout": "inline",
+     "numbering": "letters",
+     "start": 3,
+     "promptShare": 0.64,
+     "items": [
+      {
+       "prompt": "MgO",
+       "answer": "Compound"
+      },
+      {
+       "prompt": "A sample whose particles are H₂ molecules and He atoms, spread evenly through the sample",
+       "answer": "Homogeneous mixture",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Writing Chemical Formulas",
+   "sections": [
+    "1.1"
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "label": "YOU SHOULD BE ABLE TO",
+     "bullets": [
+      "Write a symbol with a capital first letter and a lowercase second letter (Na, not NA).",
+      "Read a subscript as how many atoms are bonded together in one unit. A subscript of 1 is never written.",
+      "Read a coefficient as how many of each unit there are."
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "REWRITE EACH FORMULA CORRECTLY",
+     "layout": "inline",
+     "columns": 2,
+     "arrow": true,
+     "promptBold": true,
+     "promptShare": 0.34,
+     "items": [
+      {
+       "prompt": "MG",
+       "answer": "Mg"
+      },
+      {
+       "prompt": "ZN",
+       "answer": "Zn"
+      },
+      {
+       "prompt": "NaCL",
+       "answer": "NaCl"
+      },
+      {
+       "prompt": "HCL",
+       "answer": "HCl"
+      },
+      {
+       "prompt": "N₂O₁",
+       "answer": "N₂O"
+      },
+      {
+       "prompt": "CaO₁",
+       "answer": "CaO"
+      }
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "rowLabels": true,
+     "widths": [
+      0.2,
+      0.18,
+      0.44,
+      0.18
+     ],
+     "headers": [
+      "FORMULA",
+      "MOLECULES",
+      "ATOMS OF EACH ELEMENT",
+      "TOTAL ATOMS"
+     ],
+     "rows": [
+      [
+       "2 CH₄",
+       {
+        "a": "2"
+       },
+       "C = {{2}}      H = {{8}}",
+       {
+        "a": "10"
+       }
+      ],
+      [
+       "5 O₂",
+       {
+        "a": "5"
+       },
+       "O = {{10}}",
+       {
+        "a": "10"
+       }
+      ],
+      [
+       "3 C₂H₆",
+       {
+        "a": "3"
+       },
+       "C = {{6}}      H = {{18}}",
+       {
+        "a": "24"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Element, Molecule, or Compound",
+   "sections": [
+    "1.1"
+   ],
+   "blocks": [
+    {
+     "kind": "sort_table",
+     "label": "FORMULAS TO SORT",
+     "items": [
+      "O₂",
+      "Cu",
+      "H₂O",
+      "N₂",
+      "He",
+      "H₂",
+      "Na"
+     ],
+     "prompt": "Write each formula in one column, with a short reason.",
+     "why": true,
+     "columns": [
+      "ELEMENT",
+      "MOLECULE OF ONE ELEMENT",
+      "COMPOUND"
+     ],
+     "answers": [
+      {
+       "items": [
+        "Cu",
+        "He",
+        "Na"
+       ],
+       "why": "One kind of atom, not bonded to another atom."
+      },
+      {
+       "items": [
+        "O₂",
+        "N₂",
+        "H₂"
+       ],
+       "why": "Two atoms of the same element, bonded together."
+      },
+      {
+       "items": [
+        "H₂O"
+       ],
+       "why": "Atoms of different elements, bonded together."
+      }
+     ]
+    },
+    {
+     "kind": "particles",
+     "label": "NOW NAME EACH SAMPLE FROM ITS PARTICLE PICTURE",
+     "intro": "Open and shaded circles are different elements; touching circles are bonded. Write element, compound, or mixture.",
+     "panels": [
+      {
+       "id": "A",
+       "units": [
+        "o",
+        "o",
+        "o",
+        "o",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "id": "B",
+       "units": [
+        "oo",
+        "oo",
+        "oo"
+       ]
+      },
+      {
+       "id": "C",
+       "units": [
+        "os",
+        "os",
+        "os"
+       ]
+      },
+      {
+       "id": "D",
+       "units": [
+        "o",
+        "s",
+        "o",
+        "s",
+        "o",
+        "s",
+        "o"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Atomic Structure",
+   "sections": [
+    "1.3"
+   ],
+   "blocks": [
+    {
+     "kind": "row",
+     "widths": [
+      0.54,
+      0.46
+     ],
+     "blocks": [
+      [
+       {
+        "kind": "fill_table",
+        "label": "THE THREE PARTICLES",
+        "rowLabels": true,
+        "widths": [
+         0.22,
+         0.17,
+         0.31,
+         0.3
+        ],
+        "headers": [
+         "PARTICLE",
+         "CHARGE",
+         "LOCATION",
+         "RELATIVE MASS (amu)"
+        ],
+        "rows": [
+         [
+          "Proton",
+          {
+           "a": "+1"
+          },
+          {
+           "a": "in the nucleus"
+          },
+          {
+           "a": "1"
+          }
+         ],
+         [
+          "Neutron",
+          {
+           "a": "0"
+          },
+          {
+           "a": "in the nucleus"
+          },
+          {
+           "a": "1"
+          }
+         ],
+         [
+          "Electron",
+          {
+           "a": "−1"
+          },
+          {
+           "a": "outside the nucleus"
+          },
+          {
+           "a": "about 0"
+          }
+         ]
+        ]
+       },
+       {
+        "kind": "blanks",
+        "numbering": "none",
+        "items": [
+         "An atom has 42 protons and 54 neutrons. Its atomic number is {{42}} and its mass number is {{96}}."
+        ]
+       }
+      ],
+      [
+       {
+        "kind": "blanks",
+        "label": "ISOTOPES",
+        "numbering": "none",
+        "items": [
+         "Neutrons in hydrogen-1 {{0}} and hydrogen-2 {{1}}",
+         "Isotopes of one element have the same number of {{protons}} and different numbers of {{neutrons}}.",
+         "Two isotopes of one element have the same atomic number but different {{mass}} numbers, because they have different numbers of {{neutrons}}."
+        ]
+       },
+       {
+        "kind": "blanks",
+        "label": "ELEMENT BUILDER GIZMO",
+        "numbering": "none",
+        "items": [
+         "An atom with too many or too few {{neutrons}} is radioactive."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "widths": [
+      0.15,
+      0.17,
+      0.13,
+      0.12,
+      0.14,
+      0.14,
+      0.15
+     ],
+     "rowHeightIn": 0.4,
+     "headers": [
+      "NUCLEAR SYMBOL",
+      "HYPHEN NOTATION",
+      "ATOMIC NUMBER",
+      "MASS NUMBER",
+      "PROTONS",
+      "NEUTRONS",
+      "ELECTRONS"
+     ],
+     "rows": [
+      [
+       {
+        "a": {
+         "nuc": [
+          181,
+          73,
+          "Ta"
+         ]
+        }
+       },
+       "Tantalum-181",
+       {
+        "a": "73"
+       },
+       {
+        "a": "181"
+       },
+       {
+        "a": "73"
+       },
+       {
+        "a": "108"
+       },
+       "73"
+      ],
+      [
+       {
+        "nuc": [
+         202,
+         80,
+         "Hg^{2+}"
+        ]
+       },
+       {
+        "a": "Mercury-202"
+       },
+       {
+        "a": "80"
+       },
+       {
+        "a": "202"
+       },
+       {
+        "a": "80"
+       },
+       {
+        "a": "122"
+       },
+       {
+        "a": "78"
+       }
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          81,
+          35,
+          "Br^{−}"
+         ]
+        }
+       },
+       {
+        "a": "Bromine-81"
+       },
+       {
+        "a": "35"
+       },
+       "81",
+       "35",
+       {
+        "a": "46"
+       },
+       "36"
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          132,
+          54,
+          "Xe"
+         ]
+        }
+       },
+       {
+        "a": "Xenon-132"
+       },
+       "54",
+       {
+        "a": "132"
+       },
+       {
+        "a": "54"
+       },
+       "78",
+       "54"
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          102,
+          44,
+          "Ru^{3+}"
+         ]
+        }
+       },
+       {
+        "a": "Ruthenium-102"
+       },
+       "44",
+       "102",
+       {
+        "a": "44"
+       },
+       {
+        "a": "58"
+       },
+       "41"
+      ],
+      [
+       {
+        "nuc": [
+         184,
+         74,
+         "W"
+        ]
+       },
+       {
+        "a": "Tungsten-184"
+       },
+       {
+        "a": "74"
+       },
+       {
+        "a": "184"
+       },
+       {
+        "a": "74"
+       },
+       {
+        "a": "110"
+       },
+       {
+        "a": "74"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Average Atomic Mass",
+   "sections": [
+    "1.5"
+   ],
+   "blocks": [
+    {
+     "kind": "reference",
+     "bands": [
+      {
+       "widths": [
+        0.62,
+        0.38
+       ],
+       "columns": [
+        {
+         "title": "AVERAGE ATOMIC MASS",
+         "lines": [
+          "(mass_{1} × abundance_{1}) + (mass_{2} × abundance_{2}) + …"
+         ]
+        },
+        {
+         "title": "PERCENT TO DECIMAL",
+         "lines": [
+          {
+           "lhs": "decimal abundance",
+           "num": "percent",
+           "den": "100"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 1,
+     "workHeight": 1.5,
+     "prompt": "In nature, carbon is a mixture of two isotopes. Change each percent to a decimal, then calculate the average atomic mass of carbon.",
+     "table": {
+      "headers": [
+       "ISOTOPE",
+       "PERCENT",
+       "DECIMAL"
+      ],
+      "rowLabels": false,
+      "widths": [
+       0.38,
+       0.31,
+       0.31
+      ],
+      "rows": [
+       [
+        "Carbon-12",
+        "98.93%",
+        {
+         "a": "0.9893"
+        }
+       ],
+       [
+        "Carbon-13",
+        "1.07%",
+        {
+         "a": "0.0107"
+        }
+       ]
+      ]
+     },
+     "fields": [
+      {
+       "label": "Average atomic mass =",
+       "unit": "amu",
+       "answer": "12.01",
+       "widthIn": 0.8
+      }
+     ],
+     "solution": "(12 × 0.9893) + (13 × 0.0107) = 11.8716 + 0.1391 = 12.0107, so 12.01 amu",
+     "steps": [
+      {
+       "row": [
+        "(12 × 0.9893) + (13 × 0.0107)"
+       ]
+      },
+      {
+       "row": [
+        "11.8716 + 0.1391"
+       ]
+      },
+      {
+       "answer": [
+        "average ="
+       ],
+       "value": "12.01 amu"
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 2,
+     "workHeight": 1.7,
+     "prompt": "In nature, oxygen is a mixture of three isotopes. Change each percent to a decimal, then calculate the average atomic mass of oxygen.",
+     "table": {
+      "headers": [
+       "ISOTOPE",
+       "PERCENT",
+       "DECIMAL"
+      ],
+      "widths": [
+       0.38,
+       0.31,
+       0.31
+      ],
+      "rows": [
+       [
+        "Oxygen-16",
+        "99.757%",
+        {
+         "a": "0.99757"
+        }
+       ],
+       [
+        "Oxygen-17",
+        "0.038%",
+        {
+         "a": "0.00038"
+        }
+       ],
+       [
+        "Oxygen-18",
+        "0.205%",
+        {
+         "a": "0.00205"
+        }
+       ]
+      ]
+     },
+     "fields": [
+      {
+       "label": "Average atomic mass =",
+       "unit": "amu",
+       "answer": "15.99",
+       "widthIn": 0.8
+      }
+     ],
+     "solution": "(16 × 0.99757) + (17 × 0.00038) + (18 × 0.00205) = 15.96112 + 0.00646 + 0.0369 = 15.99448, so 15.99 amu",
+     "steps": [
+      {
+       "row": [
+        "(16 × 0.99757) + (17 × 0.00038) + (18 × 0.00205)"
+       ]
+      },
+      {
+       "row": [
+        "15.96112 + 0.00646 + 0.0369"
+       ]
+      },
+      {
+       "answer": [
+        "average ="
+       ],
+       "value": "15.99 amu"
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 3,
+     "workHeight": 2.0,
+     "prompt": "A sample of iron contains the atoms counted below. Add the counts for the total, divide each count by the total to get its decimal, then calculate the average atomic mass of iron for this sample.",
+     "table": {
+      "headers": [
+       "ISOTOPE",
+       "ATOMS",
+       "DECIMAL"
+      ],
+      "rowLabels": false,
+      "widths": [
+       0.38,
+       0.31,
+       0.31
+      ],
+      "rows": [
+       [
+        "Iron-54",
+        "29",
+        {
+         "a": "0.058"
+        }
+       ],
+       [
+        "Iron-56",
+        "459",
+        {
+         "a": "0.918"
+        }
+       ],
+       [
+        "Iron-57",
+        "11",
+        {
+         "a": "0.022"
+        }
+       ],
+       [
+        "Iron-58",
+        "1",
+        {
+         "a": "0.002"
+        }
+       ],
+       [
+        "TOTAL",
+        {
+         "a": "500"
+        },
+        {
+         "a": "1.000"
+        }
+       ]
+      ]
+     },
+     "fields": [
+      {
+       "label": "Average atomic mass =",
+       "unit": "amu",
+       "answer": "55.91",
+       "widthIn": 0.8
+      }
+     ],
+     "solution": "Total 500 atoms. (54 × 0.058) + (56 × 0.918) + (57 × 0.022) + (58 × 0.002) = 3.132 + 51.408 + 1.254 + 0.116 = 55.91 amu",
+     "steps": [
+      {
+       "row": [
+        "29 + 459 + 11 + 1 = 500"
+       ]
+      },
+      {
+       "row": [
+        "(54 × 0.058) + (56 × 0.918)"
+       ]
+      },
+      {
+       "row": [
+        "+ (57 × 0.022) + (58 × 0.002)"
+       ]
+      },
+      {
+       "row": [
+        "3.132 + 51.408 + 1.254 + 0.116"
+       ]
+      },
+      {
+       "answer": [
+        "average ="
+       ],
+       "value": "55.91 amu"
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 4,
+     "workHeight": 0,
+     "prompt": "Element M has two isotopes, M-44 and M-46. Its average atomic mass is 45.6 amu. Which isotope is more abundant?",
+     "fields": [
+      {
+       "label": "More abundant isotope: M-",
+       "answer": "46",
+       "widthIn": 0.6
+      },
+      {
+       "label": "Short reason:",
+       "answer": "45.6 is closer to 46 than to 44.",
+       "widthIn": 3.6
+      }
+     ],
+     "solution": "M-46. The average, 45.6, is closer to 46 than to 44."
+    }
+   ]
+  },
+  {
+   "title": "History of the Atomic Model",
+   "sections": [
+    "1.2"
+   ],
+   "blocks": [
+    {
+     "kind": "fill_table",
+     "rowLabels": true,
+     "widths": [
+      0.2,
+      0.14,
+      0.66
+     ],
+     "rowHeightIn": 0.42,
+     "headers": [
+      "SCIENTIST",
+      "YEAR",
+      "CONTRIBUTION"
+     ],
+     "rows": [
+      [
+       "Democritus",
+       {
+        "a": "about 400 BCE"
+       },
+       {
+        "a": "Matter is made of tiny particles that cannot be divided (atomos)."
+       }
+      ],
+      [
+       "Dalton",
+       {
+        "a": "1803"
+       },
+       {
+        "a": "Atoms of an element are alike; atoms combine in whole-number ratios."
+       }
+      ],
+      [
+       "Thomson",
+       {
+        "a": "1897"
+       },
+       {
+        "a": "Found the electron; plum pudding model."
+       }
+      ],
+      [
+       "Rutherford",
+       {
+        "a": "1911"
+       },
+       {
+        "a": "Gold foil experiment: a small, dense, positive nucleus."
+       }
+      ],
+      [
+       "Bohr",
+       {
+        "a": "1913"
+       },
+       {
+        "a": "Electrons orbit the nucleus at set energy levels."
+       }
+      ],
+      [
+       "Schrödinger",
+       {
+        "a": "1926"
+       },
+       {
+        "a": "Electrons are found in clouds of probability (orbitals)."
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

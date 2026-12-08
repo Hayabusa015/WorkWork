@@ -222,6 +222,54 @@
       "status": "built"
     },
     {
+      "id": "study-guide",
+      "name": "Study guide",
+      "course": "all",
+      "app": false,
+      "blurb": "One spec builds the student guide and a separate handwritten-style key. Fill-in and sort tables, blanks, an equation box, problems with a work box, a flowchart slot and a period grid; unit codes are checked against the course map. Midterm and final scopes use the same builder.",
+      "detail": "templates/study-guide/README.md",
+      "pages": 2,
+      "items": [
+        {
+          "id": "study-guide-chemistry_u01",
+          "title": "Chemistry Unit 1 study guide",
+          "course": "chemistry",
+          "spec": "chemistry_u01.json",
+          "source": "templates/study-guide/specs/chemistry_u01.json",
+          "images": [
+            "study-guide-chemistry_u01-1.png",
+            "study-guide-chemistry_u01-2.png"
+          ],
+          "total": 4
+        },
+        {
+          "id": "study-guide-geology_u02",
+          "title": "Geology Unit 2 study guide",
+          "course": "geology",
+          "spec": "geology_u02.json",
+          "source": "templates/study-guide/specs/geology_u02.json",
+          "images": [
+            "study-guide-geology_u02-1.png",
+            "study-guide-geology_u02-2.png"
+          ],
+          "total": 2
+        },
+        {
+          "id": "study-guide-physics_u02",
+          "title": "Physics Unit 2 study guide",
+          "course": "physics",
+          "spec": "physics_u02.json",
+          "source": "templates/study-guide/specs/physics_u02.json",
+          "images": [
+            "study-guide-physics_u02-1.png",
+            "study-guide-physics_u02-2.png"
+          ],
+          "total": 3
+        }
+      ],
+      "status": "built"
+    },
+    {
       "id": "slide",
       "name": "Section slide deck",
       "course": "all",

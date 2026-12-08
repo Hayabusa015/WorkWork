@@ -32,7 +32,7 @@ OUT = os.path.join(REPO, "app", "public", "previews")
 # lightbox size, not the card size.
 WIDTH = 900
 
-# The five document families, in the order the gallery shows them. `app` marks
+# The document families, in the order the gallery shows them. `app` marks
 # the ones the SHULL OS build button can produce today: only the worksheet
 # builder is wired into app/server.mjs. The rest build from the repository.
 FAMILIES = [
@@ -78,6 +78,18 @@ FAMILIES = [
                  "until the rendered layouts are accepted — treat what you see here as a proposal.",
         "detail": "templates/practice/build_practice.py",
         "pages": 1,
+    },
+    {
+        "id": "study-guide",
+        "name": "Study guide",
+        "course": "all",
+        "app": False,
+        "blurb": "One spec builds the student guide and a separate handwritten-style key. Fill-in "
+                 "and sort tables, blanks, an equation box, problems with a work box, a flowchart "
+                 "slot and a period grid; unit codes are checked against the course map. Midterm "
+                 "and final scopes use the same builder.",
+        "detail": "templates/study-guide/README.md",
+        "pages": 2,
     },
     {
         "id": "slide",
@@ -276,6 +288,29 @@ def build_practice(workdir):
     return items
 
 
+def build_study_guide(workdir):
+    """Every study guide spec builds its student file; the key is the same spec."""
+    spec_dir = os.path.join(REPO, "templates/study-guide/specs")
+    items = []
+    for spec in sorted(f for f in os.listdir(spec_dir) if f.endswith(".json")):
+        spec_path = os.path.join(spec_dir, spec)
+        out = os.path.join(workdir, "sg_" + os.path.splitext(spec)[0])
+        os.makedirs(out, exist_ok=True)
+        run([python_exe(), os.path.join(REPO, "templates/study-guide/build_study_guide.py"),
+             spec_path, "--out", out, "--only", "student"])
+        produced = sorted(f for f in os.listdir(out) if f.endswith(".docx"))
+        data = json.load(open(spec_path, encoding="utf-8"))
+        items.append({
+            "id": "study-guide-" + os.path.splitext(spec)[0],
+            "title": f"{data['course'].capitalize()} Unit {data.get('unit', '')} study guide".replace("  ", " "),
+            "course": data["course"],
+            "spec": spec,
+            "source": "templates/study-guide/specs/" + spec,
+            "pdf": to_pdf(os.path.join(out, produced[0]), out),
+        })
+    return items
+
+
 def build_slide(workdir):
     slide_dir = os.path.join(REPO, "templates/slide")
     if not os.path.isdir(os.path.join(slide_dir, "node_modules")):
@@ -299,7 +334,7 @@ def build_slide(workdir):
 SKIPPED = []
 
 BUILDERS = {"worksheet": build_worksheet, "notes": build_notes, "lab": build_lab,
-            "practice": build_practice, "slide": build_slide}
+            "practice": build_practice, "study-guide": build_study_guide, "slide": build_slide}
 
 
 def main(argv):

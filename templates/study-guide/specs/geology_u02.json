@@ -1,0 +1,399 @@
+{
+ "course": "geology",
+ "unit": 2,
+ "sections": [
+  "2.1",
+  "2.2",
+  "2.3",
+  "2.4",
+  "2.5"
+ ],
+ "score": 60,
+ "directions": [
+  "Answer each prompt in a few words or a short sentence. Use your guided notes if you get stuck."
+ ],
+ "parts": [
+  {
+   "title": "Big Ideas",
+   "sections": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5"
+   ],
+   "blocks": [
+    {
+     "kind": "lines",
+     "layout": "inline",
+     "numbering": "numbers",
+     "promptShare": 0.56,
+     "items": [
+      {
+       "prompt": "Its four units, largest to smallest:",
+       "answer": "Eon, era, period, epoch",
+       "lines": 1,
+       "lead": "Time scale"
+      },
+      {
+       "prompt": "What kind of rock holds most of them?",
+       "answer": "Sedimentary rock",
+       "lines": 1,
+       "lead": "Fossils"
+      },
+      {
+       "prompt": "What method finds the age of very old rock?",
+       "answer": "Radiometric dating (radioactive decay)",
+       "lines": 1,
+       "lead": "Dating"
+      },
+      {
+       "prompt": "When volcanoes release them, what happens to global temperatures?",
+       "answer": "They rise.",
+       "lines": 2,
+       "lead": "Greenhouse gases"
+      },
+      {
+       "prompt": "When ice sheets grow, what happens to sea level?",
+       "answer": "It falls.",
+       "lines": 1,
+       "lead": "Ice"
+      },
+      {
+       "prompt": "What kind of event ends the Paleozoic and the Mesozoic?",
+       "answer": "A mass extinction",
+       "lines": 1,
+       "lead": "Era endings"
+      },
+      {
+       "prompt": "How has Earth's climate changed since the dinosaurs?",
+       "answer": "It cooled, into ice ages.",
+       "lines": 2,
+       "lead": "Climate trend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Precambrian",
+   "sections": [
+    "2.2",
+    "2.4"
+   ],
+   "blocks": [
+    {
+     "kind": "lines",
+     "layout": "inline",
+     "promptShare": 0.56,
+     "items": [
+      {
+       "prompt": "Name the three, oldest to youngest:",
+       "answer": "Hadean, Archean, Proterozoic",
+       "lines": 2,
+       "lead": "Eons"
+      },
+      {
+       "prompt": "About what share of Earth's history is the Precambrian?",
+       "answer": "About 88% (almost 9 tenths)",
+       "lines": 2,
+       "lead": "Time"
+      },
+      {
+       "prompt": "What sank to form Earth's core?",
+       "answer": "Iron (and nickel)",
+       "lines": 1,
+       "lead": "Oldest eon"
+      },
+      {
+       "prompt": "What formed on the surface? What lived there?",
+       "answer": "Oceans and the first continents. Single-celled microbes.",
+       "lines": 2,
+       "lead": "Middle eon"
+      },
+      {
+       "prompt": "How did the air change? What caused it?",
+       "answer": "Oxygen built up, from photosynthesis by cyanobacteria.",
+       "lines": 2,
+       "lead": "Youngest eon"
+      },
+      {
+       "prompt": "Why did that change matter for life?",
+       "answer": "Oxygen-using life and the ozone layer became possible.",
+       "lines": 2,
+       "lead": "Oxygen"
+      },
+      {
+       "prompt": "What supercontinent formed in the Proterozoic? About when?",
+       "answer": "Rodinia, about 1 billion years ago",
+       "lines": 2,
+       "lead": "Supercontinent"
+      },
+      {
+       "prompt": "Snowball Earth: what were its two glaciations? About when?",
+       "answer": "Sturtian and Marinoan, 720 to 635 million years ago",
+       "lines": 2,
+       "lead": "BIG FOCUS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Period by Period",
+   "sections": [
+    "2.3"
+   ],
+   "blocks": [
+    {
+     "kind": "grid",
+     "columns": [
+      "PERIOD",
+      "EARTH",
+      "LIFE",
+      "CLIMATE",
+      "BIG FOCUS"
+     ],
+     "groups": [
+      {
+       "title": "THE PALEOZOIC ERA  (ABOUT 539 TO 252 MILLION YEARS AGO)",
+       "rows": [
+        [
+         "Cambrian",
+         {
+          "q": "What covered the edges of the continents?",
+          "a": "Shallow seas"
+         },
+         {
+          "q": "Where did all life live?",
+          "a": "In the ocean"
+         },
+         {
+          "q": "What were temperatures and sea level like?",
+          "a": "Warm, with high sea level"
+         },
+         {
+          "q": "What was the Cambrian Explosion?",
+          "a": "A fast burst of new animal body plans"
+         }
+        ],
+        [
+         "Ordovician",
+         {
+          "q": "What did plate collisions begin to build?",
+          "a": "Mountain ranges"
+         },
+         {
+          "q": "What thrived in the sea? What first reached land?",
+          "a": "Trilobites and corals. Plants."
+         },
+         {
+          "q": "How did it change late in the period?",
+          "a": "It cooled and glaciers formed."
+         },
+         {
+          "q": "What happened to life at the end of the period?",
+          "a": "A mass extinction"
+         }
+        ],
+        [
+         "Silurian",
+         {
+          "q": "Which two landmasses collided?",
+          "a": "Laurentia and Baltica"
+         },
+         {
+          "q": "What new kind of fish appeared?",
+          "a": "Jawed fish"
+         },
+         {
+          "q": "How did temperature and sea level change?",
+          "a": "Both rose."
+         },
+         "—"
+        ],
+        [
+         "Devonian",
+         {
+          "q": "What kept happening between the continents?",
+          "a": "Plate collisions"
+         },
+         {
+          "q": "What spread across the land?",
+          "a": "Forests"
+         },
+         {
+          "q": "What were the seas like?",
+          "a": "Warm and shallow, with reefs"
+         },
+         {
+          "q": "Why is it called the \"Age of Fishes\"?",
+          "a": "Fish of many kinds filled the seas."
+         }
+        ],
+        [
+         "Carboniferous",
+         {
+          "q": "Which supercontinent was forming?",
+          "a": "Pangaea"
+         },
+         {
+          "q": "What giant animals lived on land?",
+          "a": "Giant insects and amphibians"
+         },
+         {
+          "q": "What happened to oxygen and CO₂?",
+          "a": "Oxygen rose; CO₂ fell."
+         },
+         {
+          "q": "What is the Carboniferous famous for?",
+          "a": "Coal, from swamp forests"
+         }
+        ],
+        [
+         "Permian",
+         {
+          "q": "What supercontinent was complete? What ocean surrounded it?",
+          "a": "Pangaea; Panthalassa"
+         },
+         {
+          "q": "What kind of animal was Dimetrodon?",
+          "a": "A synapsid, not a dinosaur"
+         },
+         {
+          "q": "What happened to the oceans by the end?",
+          "a": "They warmed and lost oxygen."
+         },
+         {
+          "q": "What ended the Permian?",
+          "a": "The largest mass extinction"
+         }
+        ]
+       ]
+      },
+      {
+       "title": "THE MESOZOIC ERA  (ABOUT 252 TO 66 MILLION YEARS AGO)",
+       "rows": [
+        [
+         "Triassic",
+         {
+          "q": "What began to happen to Pangaea?",
+          "a": "It began to break apart."
+         },
+         {
+          "q": "What did ecosystems have to do early in the period?",
+          "a": "Recover from the extinction"
+         },
+         {
+          "q": "What were the inland areas like?",
+          "a": "Hot and dry"
+         },
+         {
+          "q": "What new animal group appeared?",
+          "a": "Dinosaurs"
+         }
+        ],
+        [
+         "Jurassic",
+         {
+          "q": "What new ocean opened?",
+          "a": "The Atlantic Ocean"
+         },
+         {
+          "q": "Which dinosaurs ruled the land?",
+          "a": "Giant sauropods and big predators"
+         },
+         {
+          "q": "What was the world's climate like?",
+          "a": "Warm and humid, no polar ice"
+         },
+         {
+          "q": "Why is Archaeopteryx important?",
+          "a": "It links dinosaurs and birds."
+         }
+        ],
+        [
+         "Cretaceous",
+         {
+          "q": "What grew even in Antarctica?",
+          "a": "Forests"
+         },
+         {
+          "q": "What new kind of plant spread?",
+          "a": "Flowering plants"
+         },
+         {
+          "q": "What were sea levels like?",
+          "a": "Very high"
+         },
+         {
+          "q": "What ended the Cretaceous?",
+          "a": "An asteroid impact"
+         }
+        ]
+       ]
+      },
+      {
+       "title": "THE CENOZOIC ERA  (ABOUT 66 MILLION YEARS AGO TO TODAY)",
+       "rows": [
+        [
+         "Paleogene",
+         {
+          "q": "What landmass crashed into Asia?",
+          "a": "India"
+         },
+         {
+          "q": "Which animal group diversified rapidly?",
+          "a": "Mammals"
+         },
+         {
+          "q": "Which way did temperatures go?",
+          "a": "They fell."
+         },
+         "—"
+        ],
+        [
+         "Neogene",
+         {
+          "q": "Which mountains kept growing?",
+          "a": "The Himalayas"
+         },
+         {
+          "q": "What spread across the land?",
+          "a": "Grasses"
+         },
+         {
+          "q": "What happened to rainfall in many regions?",
+          "a": "It decreased."
+         },
+         "—"
+        ],
+        [
+         "Quaternary",
+         {
+          "q": "What advanced and retreated over the land?",
+          "a": "Ice sheets"
+         },
+         {
+          "q": "What does the Quaternary have to do with us?",
+          "a": "Humans evolved."
+         },
+         {
+          "q": "What paces its cycles of cold and warm?",
+          "a": "Changes in Earth's orbit"
+         },
+         {
+          "q": "What is the Holocene?",
+          "a": "The warm epoch we live in now"
+         }
+        ]
+       ]
+      }
+     ],
+     "rowHeightIn": 0.6
+    }
+   ],
+   "newPage": true
+  }
+ ]
+}

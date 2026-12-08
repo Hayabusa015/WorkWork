@@ -9,6 +9,7 @@ detail lives there, not here.
 | `worksheet/` | Worksheets and practice sets (`.docx`) with a separate key | `worksheet/README.md` |
 | `notes/` | Guided / Cornell notes, student copy and key from one spec | `notes/README.md` |
 | `lab/` | Lab handout and teacher prep-and-key (HTML to PDF) | `lab/README.md` |
+| `study-guide/` | Unit and exam study guides (`.docx`), student file and a separate key from one spec | `study-guide/README.md` |
 | `practice/` | Course activity prototypes | `practice/build_practice.py` |
 | `snow_day/` | Snow-day packets | `snow_day/build_snow_day_docx.py` |
 | `unit-roadmap/` | One-page Unit Roadmap at the front of each unit's binder section (PDF) | `unit-roadmap/README.md` |
