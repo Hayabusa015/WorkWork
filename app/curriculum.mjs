@@ -184,6 +184,6 @@ export const COURSE_CODE = {chemistry: 'CHEM', physics: 'PHYS', geology: 'GEO'};
 export const COURSE_LETTER = LETTERS;
 export const courseLetter = (course) => buildCourseLetter(course);
 
-export function documentName({course, type, unit, sections: codes = [], topic, unitTitle, version, key, extension = 'docx', descriptor, scope}) {
-  return buildName({course, type, sections: codes, unit, topic, unitTitle, version, key, extension, descriptor, scope});
+export function documentName({course, type, unit, sections: codes = [], topic, unitTitle, version, key, extension = 'docx', descriptor, scope, units}) {
+  return buildName({course, type, sections: codes, unit, topic, unitTitle, version, key, extension, descriptor, scope, units});
 }

@@ -71,12 +71,42 @@ def reference_titles(course):
     return [t for t in (clean(r.group(2)) for r in rows if r.group(1).strip().upper() == "REF") if t]
 
 
+EXAM = {"midterm": "Midterm", "final": "Final"}
+
+
+def exam_units(units):
+    """The units an exam covers, as NAMING §2 writes them (SHULL-CHG-0166): a run is a range
+    ("Units 1-4"), anything else is listed ("Units 1, 2 and 4"). An exam covers two or more units."""
+    try:
+        lst = sorted({int(u) for u in (units or [])})
+    except (TypeError, ValueError):
+        lst = []
+    if len(lst) < 2 or any(u < 0 for u in lst):
+        raise ValueError("an exam covers two or more units, given as unit numbers")
+    if all(b == a + 1 for a, b in zip(lst, lst[1:])):
+        return f"Units {lst[0]}-{lst[-1]}"
+    return "Units " + ", ".join(str(u) for u in lst[:-1]) + f" and {lst[-1]}"
+
+
 def document_name(type_, sections, unit, topic=None, unit_title=None,
-                  version=None, key=False, ext="docx", descriptor=None, scope=None, *, course):
+                  version=None, key=False, ext="docx", descriptor=None, scope=None, *, course, units=None):
     """`course` is required (keyword-only) and gives the one-letter prefix (SHULL-CHG-0148).
     `type_` may use underscores ("Practice_Set"); the name uses spaces.
-    scope="course" is a whole-year document: Reference only, no code (SHULL-CHG-0069)."""
+    scope="course" is a whole-year document: Reference only, no code (SHULL-CHG-0069).
+    scope="midterm" or "final" is an exam: Study_Guide or Test, with `units` (SHULL-CHG-0166)."""
     letter = course_letter(course)
+    if scope in EXAM:
+        # Exam-level (SHULL-CHG-0166): Study_Guide or Test; a study guide never has a version.
+        if str(type_) not in ("Study_Guide", "Test"):
+            raise ValueError(f"an exam name is for Study_Guide or Test only, not {type_!r}")
+        if version and str(type_) == "Study_Guide":
+            raise ValueError("an exam study guide takes no version letter")
+        label = str(type_).replace("_", " ")
+        if version:
+            label += f" {version}"
+        if key:
+            label += " Key"
+        return f"{letter} {EXAM[scope]} {label} - {exam_units(units)}.{ext}"
     if scope == "course":
         if str(type_) != "Reference":
             raise ValueError(f"course-level names are for Reference only, not {type_!r}")

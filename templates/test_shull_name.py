@@ -4,7 +4,7 @@ Run: python3 -m unittest templates/test_shull_name.py"""
 import json, os, shutil, subprocess, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from _shull_name import document_name, reference_titles, course_letter, COURSE_LETTER
+from _shull_name import document_name, reference_titles, course_letter, COURSE_LETTER, exam_units
 
 
 class NamingExamples(unittest.TestCase):
@@ -53,6 +53,40 @@ class NamingExamples(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "limit is 20"):
             document_name("Reference", [], None, topic="Metals with Multiple Charges", scope="course",
                           course="chemistry")
+
+    def test_exam_level(self):
+        # The worked examples in standards/NAMING.md §2 (SHULL-CHG-0166).
+        self.assertEqual(document_name("Study_Guide", [], None, scope="midterm", units=[1, 2, 3, 4], course="chemistry"),
+                         "C Midterm Study Guide - Units 1-4.docx")
+        self.assertEqual(document_name("Test", [], None, scope="midterm", units=[1, 2, 3, 4], version="A", course="chemistry"),
+                         "C Midterm Test A - Units 1-4.docx")
+        self.assertEqual(document_name("Test", [], None, scope="final", units=range(1, 9), key=True, course="chemistry"),
+                         "C Final Test Key - Units 1-8.docx")
+        self.assertEqual(document_name("Test", [], None, scope="midterm", units=[1, 2, 3, 4], version="A", key=True,
+                                       course="chemistry"), "C Midterm Test A Key - Units 1-4.docx")
+        self.assertEqual(exam_units([4, 1, 2]), "Units 1, 2 and 4")
+        self.assertEqual(exam_units([1, 3]), "Units 1 and 3")
+        self.assertEqual(exam_units([0, 1, 2, 3]), "Units 0-3")
+        with self.assertRaisesRegex(ValueError, "Study_Guide or Test only"):
+            document_name("Lab", [], None, scope="final", units=[1, 2], course="physics")
+        with self.assertRaisesRegex(ValueError, "no version letter"):
+            document_name("Study_Guide", [], None, scope="final", units=[1, 2], version="A", course="geology")
+        with self.assertRaisesRegex(ValueError, "two or more units"):
+            document_name("Test", [], None, scope="final", units=[3], course="geology")
+
+    def test_exam_names_match_js_helper(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        cases = [("Study_Guide", "midterm", [1, 2, 3, 4], None, False), ("Test", "final", [4, 1, 2], "B", True),
+                 ("Test", "midterm", [0, 1, 2, 3], "A", False)]
+        js = ("const n=require(process.argv[1]);const c=JSON.parse(process.argv[2]);"
+              "process.stdout.write(JSON.stringify(c.map(([type,scope,units,version,key])=>"
+              "n.documentName({course:'physics',type,scope,units,version,key}))))")
+        out = subprocess.run([node, "-e", js, os.path.join(HERE, "shull_name.cjs"), json.dumps(cases)],
+                             capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(out.stdout),
+                         [document_name(t, [], None, scope=s, units=u, version=v, key=k, course="physics") for t, s, u, v, k in cases])
 
     def test_course_letter_and_short_forms(self):
         for forms, letter in ((("chemistry", "chem", "CHEM", "Chemistry"), "C"),

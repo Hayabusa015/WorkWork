@@ -244,3 +244,13 @@ test('a design request is checked against the course decisions before anything i
     assert.match((await ok.json()).error, /Connect your Anthropic key/);
   });
 });
+
+test('a midterm or final is named at exam level: Midterm or Final, then the units (SHULL-CHG-0166)', () => {
+  assert.equal(documentName({course: 'chemistry', type: 'Study_Guide', scope: 'midterm', units: [1, 2, 3, 4]}), 'C Midterm Study Guide - Units 1-4.docx');
+  assert.equal(documentName({course: 'chemistry', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'A'}), 'C Midterm Test A - Units 1-4.docx');
+  assert.equal(documentName({course: 'chemistry', type: 'Test', scope: 'final', units: [1, 2, 3, 4, 5, 6, 7, 8], key: true}), 'C Final Test Key - Units 1-8.docx');
+  assert.equal(documentName({course: 'geology', type: 'Study_Guide', scope: 'final', units: [4, 1, 2]}), 'G Final Study Guide - Units 1, 2 and 4.docx');
+  assert.throws(() => documentName({course: 'physics', type: 'Lab', scope: 'final', units: [1, 2]}), /Study_Guide or Test only/);
+  assert.throws(() => documentName({course: 'physics', type: 'Study_Guide', scope: 'final', units: [1, 2], version: 'A'}), /no version letter/);
+  assert.throws(() => documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [2]}), /two or more units/);
+});
