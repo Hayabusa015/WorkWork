@@ -30,7 +30,7 @@ supersedes it, exactly as the decision logs work.
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
 | SHULL-CHG-0169 | 2026-12-08 | Midterm and final test format, all three courses | APPROVED | `governance/proposals/SHULL-CHG-0169-midterm-final-test-format.md` |
-| SHULL-CHG-0168 | 2026-12-08 | reconcile-session-files still says names carry no course | APPROVED | `governance/proposals/SHULL-CHG-0168-reconcile-skill-stale-course-sentence.md` |
+| SHULL-CHG-0168 | 2026-12-08 | reconcile-session-files still says names carry no course | IMPLEMENTED | `governance/proposals/SHULL-CHG-0168-reconcile-skill-stale-course-sentence.md` |
 | SHULL-CHG-0167 | 2026-12-08 | Overseer and reconcile-session-files follow-up to SHULL-CHG-0149 | APPROVED | `governance/proposals/SHULL-CHG-0167-overseer-reconcile-follow-up-to-0149.md` |
 | SHULL-CHG-0166 | 2026-12-08 | Names and a Drive folder for midterm and final exams | APPROVED | `governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md` |
 | SHULL-CHG-0165 | 2026-12-08 | A study guide template family, spec-driven, with a separate key and a catalog preview | APPROVED | `governance/proposals/SHULL-CHG-0165-study-guide-template-family.md` |

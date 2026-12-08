@@ -18,9 +18,9 @@
 | **Risk** | **low** |
 | **Recommendation** | Approve. 5 minutes. |
 | **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0168, and SHULL-CHG-0169 with the recommendations above, and push all five commits to WorkWork main?". Verbatim: "yes approve both and push". Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | Secretary, 2026-12-08: replaced the stale sentence in `.claude/skills/reconcile-session-files/SKILL.md` (step 3, now line 53 after SHULL-CHG-0167's additions; it was line 49 when this record was written) with the Proposed Rule text. No other line changed. Commit: this commit. |
+| **Verified** | — Not yet. Remaining: the section "To check after implementing" (a grep of `.claude/` for "carry no course" returns nothing) is for the main session or the next sweep. |
 
 ---
 

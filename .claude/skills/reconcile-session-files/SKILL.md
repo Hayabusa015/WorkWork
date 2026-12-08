@@ -50,7 +50,7 @@ Classify:
 
 ## 3. Work out each destination
 
-The new names carry no course. Take Course, Unit, Section and content type from, in this order:
+The name starts with the course letter (`standards/NAMING.md` §2). Take Unit, Section and content type from the name, then confirm with, in this order:
 
 1. a row in `reports/filing-queue.md`
 2. the spec the file was built from (`templates/*/specs/`, `templates/slide/decks/`)
