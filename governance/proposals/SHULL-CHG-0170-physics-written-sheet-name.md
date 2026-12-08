@@ -22,7 +22,7 @@
 | **Recommendation** | Option 1, in the form `P Midterm Test A - Units 1-4 Written.docx` (descriptor after the units, section 3). Answer Q1 to Q3. |
 | **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0170 with option 1, the word \"Written\" and separate key files, and push the record and your decision to WorkWork main?". Verbatim: "approve 0170 option 1, Written, separate keys". Q1: option 1 (descriptor after the units). Q2: the word is `Written`. Q3: the written sheet's answer keys are separate files, e.g. `P Midterm Test A Key - Units 1-4 Written.docx`. |
 | **Status** | **IMPLEMENTED** |
-| **Implemented By** | Secretary, `standards/NAMING.md` §2 (exam paragraph and examples): commit SHA to be added once committed (the Secretary had no shell). Designer, naming helpers `templates/shull_name.cjs` and `templates/_shull_name.py` with tests: commit 8695485. |
+| **Implemented By** | Secretary, `standards/NAMING.md` §2 (exam paragraph and examples): commit 7d758f6. Designer, naming helpers `templates/shull_name.cjs` and `templates/_shull_name.py` with tests: commit 8695485. |
 | **Verified** | — Not yet. Nothing is implemented. Section 5 lists the checks. |
 
 ---
