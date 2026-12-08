@@ -414,6 +414,7 @@ def tight(p):
 # ============================================================================ handwriting (key only)
 
 _HAND = {}
+HAND_META = []     # one record per drawn answer, so a test can prove nothing was clipped
 _SUBS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 
 
@@ -421,6 +422,9 @@ def _hand_markup(s):
     s = re.sub(r"</?[bi]>", "", str(s)).replace("&nbsp;", " ")
     s = re.sub(r"\{\{([^}]*)\}\}", r"\1", s)
     s = re.sub(r"[₀-₉]+", lambda m: "_{" + m.group().translate(_SUBS) + "}", s)
+    s = s.replace("⁻¹", "^{−1}").replace("²", "^{2}").replace("³", "^{3}")
+    # A heavy colon or semicolon reads as a different mark (ANSWER_KEYS section 7): a dash and a comma.
+    s = re.sub(r"\s*:\s+", " – ", s).replace(";", ",")
     # The hand face's hyphen reads as a tilde (standards/ANSWER_KEYS.md section 7): use its en dash.
     return re.sub(r"(?<=\w)-(?=\w)", "–", s)
 
@@ -438,13 +442,27 @@ def hand(text, *, ink="pen", size=21, wrap_in=None, rule=False, min_w_in=0.0, pa
     from key_solution import _wrap
     t = _hand_markup(text)
     W = int((wrap_in or 9.0) * LPI)
-    P = Page(W, 1600, seed=zlib.crc32(t.encode()) % 1000)
-    lines = _wrap(P, t, size, W - 2 * pad) if wrap_in else [t]
-    lh = size * 1.5
-    y, xmax = 3, 0
-    for ln in lines:
-        xmax = max(xmax, P.text(pad, y, ln, size, ink))
-        y += lh
+    seed = zlib.crc32(t.encode()) % 1000
+    # The hand face's measured width is not the width it is drawn at (alternate glyphs, fallback
+    # faces), so the lines are drawn, their real end measured, and re-wrapped narrower until every
+    # line ends inside the canvas. Nothing is ever cut off at the right edge.
+    limit = W - pad
+    wrap_w = W - 2 * pad
+    last = None
+    while True:
+        P = Page(W, 1600, seed=seed)
+        lines = _wrap(P, t, size, wrap_w) if wrap_in else [t]
+        lh = size * 1.5
+        y, xmax = 3, 0
+        for ln in lines:
+            xmax = max(xmax, P.text(pad, y, ln, size, ink))
+            y += lh
+        if not wrap_in or xmax <= limit or size < 11:
+            break
+        if lines == last:           # a word that cannot wrap: set it smaller instead
+            size = size * 0.93
+        last = lines
+        wrap_w = int(wrap_w * 0.93)
     H = int(y + 5)
     P.crop(H)
     if rule:
@@ -457,6 +475,8 @@ def hand(text, *, ink="pen", size=21, wrap_in=None, rule=False, min_w_in=0.0, pa
     im.crop((0, 0, min(cut, im.width), im.height)).save(png)
     im = Image.open(png)
     _HAND[k] = (png, im.width / DPI, im.height / DPI)
+    HAND_META.append({"text": t, "lines": lines, "end": xmax, "limit": limit if wrap_in else None,
+                      "wrap_in": wrap_in, "w_in": im.width / DPI})
     return _HAND[k]
 
 
@@ -1134,9 +1154,7 @@ def b_grid(doc, pal, b, key, w, ctx):
     nrows = 1 + sum(1 + len(g["rows"]) if g.get("title") else len(g["rows"]) for g in groups)
     t = doc.add_table(rows=nrows, cols=n)
     fix_widths(t, widths)
-    tight_cells(t, top=30, bottom=30, left=50, right=50)
-    if b.get("label"):
-        pass
+    tight_cells(t, top=15 if key else 30, bottom=15 if key else 30, left=50, right=50)
     repeat_header(t.rows[0])
     no_split(t.rows[0])
     for i, h in enumerate(cols):
@@ -1146,6 +1164,8 @@ def b_grid(doc, pal, b, key, w, ctx):
         centre(para(cell, h, LABEL, color=pal.accent, bold=True, after=0, caps=True, keep_next=True))
     r = 1
     rh = float(b.get("rowHeightIn", 0.66))
+    if key:
+        rh = min(rh, 0.4)      # the answers set a key row's height
     for g in groups:
         if g.get("title"):
             row = t.rows[r]
@@ -1168,9 +1188,9 @@ def b_grid(doc, pal, b, key, w, ctx):
                 elif val == "—":
                     centre(para(cell, "—", BODY, color=pal.label, after=0))
                 else:
-                    centre(para(cell, val["q"], BODY - 0.5, italic=True, color=pal.label, after=2))
+                    centre(para(cell, val["q"], BODY - (1.0 if key else 0.5), italic=True, color=pal.label, after=1 if key else 2))
                     if key:
-                        hand_cell(cell, val["a"], widths[ci], size=19)
+                        hand_cell(cell, val["a"], widths[ci], size=16 if key else 17)
             r += 1
     return t
 

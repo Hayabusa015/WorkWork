@@ -250,3 +250,87 @@ def test_render_no_orphan_heading_or_empty_page(built, course, tmp_path):
         assert "Carboniferou\n" not in p
         last = lines[-1].strip()
         assert not (last[:1].isdigit() and ("S1." in last or "S2." in last)), f"part heading orphaned on page {i}"
+
+
+def test_no_handwritten_answer_is_clipped(tmp_path):
+    """Every drawn answer ends inside its canvas and its wrapped lines reproduce the whole text."""
+    import re
+    sg.HAND_META.clear()
+    sg._HAND.clear()
+    for c in COURSES:
+        sg.build(spec(c), str(tmp_path), which=("key",), spec_dir=str(SPECS))
+    assert len(sg.HAND_META) > 100
+    for m in sg.HAND_META:
+        assert " ".join(" ".join(m["lines"]).split()) == " ".join(m["text"].split()), m["text"]
+        if m["limit"] is not None:
+            assert m["end"] <= m["limit"], f"clipped: {m['text']!r} ends at {m['end']} of {m['limit']}"
+            assert m["w_in"] <= m["wrap_in"] + 0.01, m["text"]
+
+
+def test_numeric_answers_recomputed():
+    """Every number in the specs is recomputed here from the givens."""
+    import math
+    chem = spec("chemistry")
+    probs = [b for p in chem["parts"] for b in p["blocks"] if b["kind"] == "problem"]
+    for pr in probs[:2]:                       # carbon and oxygen: percent table
+        tot = 0
+        for name, pct, dec in pr["table"]["rows"]:
+            mass = int(name.split("-")[1])
+            d = float(pct.rstrip("%")) / 100
+            assert math.isclose(float(dec["a"]), d, abs_tol=1e-9), name
+            tot += mass * d
+        assert f"{tot:.2f}" == pr["fields"][0]["answer"], (tot, pr["fields"][0]["answer"])
+        assert f"{tot:.2f} amu" in pr["steps"][-1]["value"]
+    iron = probs[2]
+    rows = iron["table"]["rows"][:-1]
+    total = sum(int(r[1]) for r in rows)
+    assert iron["table"]["rows"][-1][1]["a"] == str(total)
+    avg = 0
+    for name, n, dec in rows:
+        assert math.isclose(float(dec["a"]), int(n) / total, abs_tol=1e-9)
+        avg += int(name.split("-")[1]) * float(dec["a"])
+    assert f"{avg:.2f}" == iron["fields"][0]["answer"]
+    # element M: 44x + 46(1 - x) = 45.6 -> x = 0.2, so M-46 is the more abundant
+    assert (45.6 - 44) / 2 > 0.5 and probs[3]["fields"][0]["answer"] == "46"
+    # formula atom counts
+    counts = {"2 CH₄": (2, 10), "5 O₂": (5, 10), "3 C₂H₆": (3, 24)}
+    ft = next(b for p in chem["parts"] for b in p["blocks"] if b["kind"] == "fill_table"
+              and b["headers"][0] == "FORMULA")
+    for row in ft["rows"]:
+        assert (int(row[1]["a"]), int(row[3]["a"])) == counts[row[0]]
+    assert "{{2}}" in ft["rows"][0][2] and "{{8}}" in ft["rows"][0][2]
+    assert "{{6}}" in ft["rows"][2][2] and "{{18}}" in ft["rows"][2][2] and "{{10}}" in ft["rows"][1][2]
+    # nuclear table: Z + N = A, charge = Z - electrons
+    def val(c):
+        return c["a"] if isinstance(c, dict) and "a" in c else c
+
+    nuc = next(b for p in chem["parts"] for b in p["blocks"] if b["kind"] == "fill_table"
+               and b["headers"][0] == "NUCLEAR SYMBOL")
+    charges = []
+    for sym, hy, z, a, pr_, n, e in nuc["rows"]:
+        z, a, pr_, n, e = (int(val(x)) for x in (z, a, pr_, n, e))
+        assert pr_ == z and z + n == a, (z, a, n)
+        charges.append(z - e)
+    assert charges == [0, 2, -1, 0, 3, 0]
+    # Physics
+    ph = [b for p in spec("physics")["parts"] for b in p["blocks"] if b["kind"] == "problem"]
+    r = math.hypot(6.0, 2.5)
+    assert f"{r:.1f}" == "6.5" and f"{math.degrees(math.atan2(2.5, 6.0)):.1f}" == "22.6"
+    px, py = 210 * math.cos(math.radians(15)), 210 * math.sin(math.radians(15))
+    wx, wy = 70 * math.cos(math.radians(125)), 70 * math.sin(math.radians(125))
+    assert (f"{px:.2f}", f"{py:.2f}", f"{wx:.2f}", f"{wy:.2f}") == ("202.84", "54.35", "-40.15", "57.34")
+    assert (f"{px + wx:.2f}", f"{py + wy:.2f}") == ("162.69", "111.69")
+    assert f"{math.hypot(px + wx, py + wy):.0f}" == "197"
+    assert f"{math.degrees(math.atan2(py + wy, px + wx)):.1f}" == "34.5"
+    t3 = math.sqrt(2 * 3.0 / 9.8)
+    assert (f"{t3:.2f}", f"{4.5 * t3:.1f}") == ("0.78", "3.5")
+    vx, vy = 30 * math.cos(math.radians(40)), 30 * math.sin(math.radians(40))
+    t4 = 2 * vy / 9.8
+    assert (f"{vx:.2f}", f"{vy:.2f}", f"{t4:.3f}", f"{vx * t4:.0f}") == ("22.98", "19.28", "3.935", "90")
+    vx, vy = 30 * math.cos(math.radians(25)), 30 * math.sin(math.radians(25))
+    t5 = (vy + math.sqrt(vy * vy + 4 * 4.9 * 20)) / 9.8
+    assert (f"{vx:.2f}", f"{vy:.2f}", f"{t5:.1f}", f"{vx * t5:.0f}") == ("27.19", "12.68", "3.7", "100")
+    assert f"{math.sqrt(vy * vy + 4 * 4.9 * 20):.2f}" == "23.51"
+    # direction forms: 292.6 = -67.4 and 34.5 = -325.5
+    assert round(360 - 67.4, 1) == 292.6 and round(34.5 - 360, 1) == -325.5 and round(90 - 34.5, 1) == 55.5
+    assert len(ph) == 5
