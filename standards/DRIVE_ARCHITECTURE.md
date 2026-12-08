@@ -18,6 +18,9 @@ documents. See `governance/proposals/SHULL-CHG-0069-course-wide-reference-filena
 **Amended by SHULL-CHG-0104** (2026-11-05): four unit-level content folders for new-layout units,
 created on demand. Supersedes in part 0029, 0030 and 0035, for new-layout units only. See
 `governance/proposals/SHULL-CHG-0104-unit-content-folders.md`.
+**Amended by SHULL-CHG-0166** (2026-12-08): a third course-level folder, `Exams`, for midterm and
+final exams, created by File Butler. See
+`governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md`.
 **Folder IDs and operational notes:** `config/drive.json`. This file does not repeat them.
 **Google Drive is the canonical location for finished teaching documents.** The repository is
 canonical for the system. Claude Projects are working context, never storage.
@@ -36,6 +39,8 @@ SHULL Science/
 └── [Course]/                        Chemistry · Physics · Geology
     ├── Reference/                   course level; whole-year Reference documents (SHULL-CHG-0069)
     ├── Snow Day/                    course level; snow-day assignments and keys (SHULL-CHG-0057)
+    ├── Exams/                       course level; midterm and final exams (SHULL-CHG-0166)
+    │   └── <YYYY-YY> Midterm/   <YYYY-YY> Final/
     └── Unit ## - Unit Name/         new-layout or legacy-layout (below)
 ```
 
@@ -124,7 +129,7 @@ section-level `Labs-Case Studies-Projects` folder is recognised when present in 
   worksheets, take-home work, keys — are filed as loose files directly inside the Section folder
   itself in **legacy-layout units** (**SHULL-CHG-0030**), and in the unit's `Worksheets` folder in
   **new-layout units** (**SHULL-CHG-0104**).
-- **Two course-level folders are recognised: `Snow Day` and `Reference`.**
+- **Three course-level folders are recognised: `Snow Day`, `Reference` and `Exams`.**
   - `Snow Day` (SHULL-CHG-0057). A snow-day assignment belongs to no unit or section, so it is
     filed in `[Course]/Snow Day/`, a sibling of the Unit folders. The user created it in all three
     courses on 2026-11-05. Match it case-insensitively; if a course lacks one, ask before creating
@@ -134,8 +139,18 @@ section-level `Labs-Case Studies-Projects` folder is recognised when present in 
     `[Course]/Reference/`, a sibling of the Unit folders. Match it case-insensitively. The system
     does not create it (SHULL-CHG-0035): before filing, the Librarian confirms it exists in that
     course, and if it does not, asks the user.
+  - `Exams` (SHULL-CHG-0166). A midterm or final exam (exam-level name, `standards/NAMING.md` §2)
+    belongs to no single unit, so it is filed in `[Course]/Exams/<YYYY-YY> Midterm/` or
+    `[Course]/Exams/<YYYY-YY> Final/`, siblings of the Unit folders. `<YYYY-YY>` is the school year,
+    four digits, a hyphen, two digits (`2026-27`). The student file, its separate key and the print
+    PDF go in the same folder. **File Butler creates `Exams/` and the year folder the first time it
+    files an exam**; this is an exception to the rule that the system never creates a content folder
+    (SHULL-CHG-0035), and it creates no other folder. Match names case-insensitively and reuse an
+    existing folder. An exam is not subject to "a file spanning two units is filed once, in the first
+    unit's folder".
 - **The system never creates a content folder** (SHULL-CHG-0035), **except the four unit-level
-  folders in a new-layout unit (SHULL-CHG-0104)**. Otherwise the user adds content folders himself,
+  folders in a new-layout unit (SHULL-CHG-0104), and `Exams` with its year folder, which File Butler
+  creates the first time it files an exam (SHULL-CHG-0166)**. Otherwise the user adds content folders himself,
   and a legacy-layout unit that lacks one stays without it. If the matching folder is not there and
   may not be created, the file goes **loose in its parent**. This covers content subfolders only: a
   missing `Section ##.#` folder may still be created (§2 rule 3).
@@ -183,7 +198,7 @@ parent given in the Level column. Nothing is created.
    unit-level quiz folder (**SHULL-CHG-0030**). If the layout test says stop, report and ask.
 3. Create missing Unit and Section folders using the grammar above. Together with rule 2's four unit
    folders, this is the only folder creation the system does (SHULL-CHG-0035, decision D;
-   SHULL-CHG-0104).
+   SHULL-CHG-0104), apart from File Butler's `Exams` folders (SHULL-CHG-0166, Grammar above).
 4. **If the unit or section is unclear, ask.** Never default to a misc folder.
 5. The code on the document, in the filename, and in the folder path must all agree.
 6. **Never copy a template into a course folder.** Course decks reference `_Brand/Templates/`. One

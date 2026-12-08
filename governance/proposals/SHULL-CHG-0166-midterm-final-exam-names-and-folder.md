@@ -20,9 +20,9 @@
 | **Risk** | **medium**. A new name form and a new Drive folder. `scripts/validate_codes.py` and the two naming helpers pin the grammar, so they must change together or the exam names fail validation. |
 | **Recommendation** | Answer Q1 (what happens to SHULL-CHG-0163) and Q2 to Q5, then approve section 3. Until then nothing is implemented and the Physics midterm keeps its one-off names. |
 | **Decision** | Approved by the user in chat, 2026-12-08, answering the main session's question "Approve SHULL-CHG-0165, 0166 and 0167 with the recommendations above?". Verbatim: "yes approve them, 50 questions, A version only, edulastic scrabmles the questions and order for me, written tests need to have 2 versions though." The recommendations he approved, as shown to him: Q1: yes, this record replaces SHULL-CHG-0163's destination and naming. Q2: non-contiguous units are listed, `Units 1, 2 and 4`; a partly covered unit still counts by its unit number. Q3: the school year, `YYYY-YY` (the Secretary's suggestion, as in the approved example `2026-27 Midterm`). Q4: File Butler creates `Exams/` and the `<YYYY-YY> Midterm` or `Final` folder the first time it files an exam, an exception to the rule that the system never creates content folders. Q5: the naming helpers and their tests gain the exam form under this approval (the Secretary's suggestion). Q6: a `Study_Guide` never carries a version letter (the Secretary's suggestion). Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** (standards text; the naming-helper work follows) |
+| **Implemented By** | Secretary, 2026-12-08, standards text only: `standards/NAMING.md` §2 (exam-level grammar line, exam paragraph, three worked examples, Authority line) and `standards/DRIVE_ARCHITECTURE.md` (Amended-by line, §1 tree, Grammar: "Three course-level folders" and the `Exams` bullet, the folder-creation exception, §2 rule 3 pointer), with the Decision's answers folded in (Q2, Q3, Q4, Q6). SHULL-CHG-0163 marked superseded (note appended to that record). Commit: this commit. Not in this commit: `templates/_shull_name.py`, `templates/shull_name.cjs`, their pinned tests and `scripts/validate_codes.py` (Q5, Designer work); the main session commits them separately. |
+| **Verified** | — Not yet. Remaining: the naming helpers and tests produce the three approved examples, `validate_codes.py` accepts the exam form, and a test filing puts a midterm set in `Exams/<YYYY-YY> Midterm/` (section 5). |
 
 ---
 

@@ -18,3 +18,11 @@
 | **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
+
+**Superseded in part (appended 2026-12-08).** The destination and naming in this record's Decision (a
+`Midterm` folder directly under each course, named the same way as unit tests) are superseded by
+SHULL-CHG-0166 (`governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md`), whose
+Q1 the user approved on 2026-12-08: the exam names `[L] Midterm [Type] ... - Units X-Y` and the folder
+`[Course]/Exams/<YYYY-YY> Midterm/` replace them. This record's finding (no grammar, no destination)
+is answered by 0166; nothing in it is implemented separately. Status and Decision above are left as
+the main session recorded them.
