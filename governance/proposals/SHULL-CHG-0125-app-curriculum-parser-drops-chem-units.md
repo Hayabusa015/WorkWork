@@ -14,9 +14,9 @@
 | **Affected Courses** | Chemistry (four units missing from the app). Physics and Geology were not reported affected. |
 | **Risk** | medium |
 | **Recommendation** | Adopt as a tooling fix. Take the retired-code logic from the builder, not a second hand-written list, so the "one place" rule holds. |
-| **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
+| **Decision** | Approved by the user in chat, 2026-12-07, twice: answering the main session's question "Should I fix the WorkWork heading bug so Chemistry Unit 6 shows up in your course list?": "yes fix the WorkWork bug"; and in the sweep (group A, approve as recommended), verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. Merge to main approved 2026-12-08: "yes merge it". |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
+| **Implemented By** | Commit a44a4ee (`app/curriculum.mjs`, `app/design.test.mjs`), merged to main 2026-12-08. |
 | **Verified** | |
 
 Verification idea: after the fix, `/api/curriculum?course=chemistry` lists units 0–15, and none of

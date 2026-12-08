@@ -41,6 +41,28 @@ test('every unit parses the number of sections its own decisions file declares',
   }
 });
 
+test('every unit heading in each course map becomes a unit, and retired codes are never offered (SHULL-CHG-0125)', () => {
+  for (const course of COURSES) {
+    const text = decisions(course);
+    const start = text.search(/^##\s+Curriculum map/m);
+    const rest = start < 0 ? text : text.slice(start + 3);
+    const end = start < 0 ? -1 : rest.search(/^##\s(?!#)/m);
+    const region = end < 0 ? rest : rest.slice(0, end);
+    const headed = [...region.matchAll(/^(?:###\s+|\*\*)U(\d{1,2})\b/gm)].map(m => Number(m[1]));
+    const parsed = parseCurriculum(text, course).units.map(u => u.unit);
+    assert.deepEqual(parsed, [...new Set(headed)].sort((a, b) => a - b),
+      `${course}: a unit heading in the curriculum map did not parse into a unit`);
+    const offered = curriculum(text, course).units.flatMap(u => u.sections.map(s => s.code));
+    const retired = [...text.matchAll(/(\d{1,2}\.\d)[^·\n]*?[—–-]\s*(?:RETIRED|FOLDED|DROPPED)\b/gi)].map(m => m[1]);
+    for (const code of retired) assert.ok(!offered.includes(code), `${course} ${code} is retired but is offered`);
+  }
+  // The newer Chemistry heading form, with its taught count, in its own right.
+  const u = parseCurriculum('## Curriculum map\n**U6 Chemical Nomenclature** (6 section codes, 4 taught) — *note*\n6.1 A · 6.2 B · 6.3 C · 6.4 D · 6.5 — RETIRED, never reused · 6.6 — RETIRED, never reused\n', 'chemistry').units[0];
+  assert.equal(u.unit, 6);
+  assert.deepEqual(u.sections.map(s => s.code), ['6.1', '6.2', '6.3', '6.4']);
+  assert.equal(u.warning, undefined);
+});
+
 test('a section the picker offers is a section the agent workflow accepts', () => {
   // The picker and checkScope read the same file. If they can ever disagree, a
   // teacher picks a section and the run dies after the money is spent.

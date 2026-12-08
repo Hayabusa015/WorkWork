@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-07
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0125 | 2026-12-07 | App curriculum parser reads all Chemistry units | APPROVED | `governance/proposals/SHULL-CHG-0125-app-curriculum-parser-drops-chem-units.md` |
+
 ## 2026-12-02
 
 | ID | Date | Change | Status | Record |
