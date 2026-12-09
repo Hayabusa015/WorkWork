@@ -15,6 +15,6 @@
 | **Risk** | low |
 | **Recommendation** | Approve. 5 minutes. Related: SHULL-CHG-0126 (status drift). |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | `e1a58e9` (SHULL-CHG-0146 record corrected: SHA `8ab0188`, status, Verified; 2026-12-07) |
+| **Verified** | **Closed 2026-12-07 after `e1a58e9` (committed; `validate_schemas` and `validate_change_ids` pass, per the main session). The 0146 record fix is complete. CHANGELOG row: main session, same batch.** Earlier text, kept: 2026-12-07, Secretary (closing pass). Done in `governance/proposals/SHULL-CHG-0146-cut-agent-token-use.md`: Status reads IMPLEMENTED with no "SHA pending"; Implemented By is `8ab0188`; Verified is rewritten from the files on disk (eight `model:` lines match the table; the routing and cosmetic-fix text is present). The `validate_agents` pass is the Janitor's report in this record, not re-run by the Secretary (no shell). **Not done, outside the Secretary's record fields:** the new `change-log/CHANGELOG.md` row for SHULL-CHG-0146 as IMPLEMENTED (line 39 still reads APPROVED), which the main session adds, since shipped rows are not edited. |

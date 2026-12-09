@@ -24,9 +24,9 @@ SHULL-CHG-0023-status-docs-stale-and-undocumented-app (status drift, 5th occurre
 | **Risk** | Medium. The status block is the first thing every session reads. Part B tells agents legacy skills are still the working system. |
 | **Recommendation** | Adopt A, C and D. For B, record the decision on SHULL-CHG-0065 first. Prefer pointers over counts in A so this does not drift a sixth time. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 25). Approved: A, C and D as recommended; B: confirms "Legacy skills, retire them" (2026-11-13) as the decision on SHULL-CHG-0065. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. A: `CLAUDE.md:7-8` and `README.md:34` point at `.claude/skills/README.md` instead of a count. B: `CLAUDE.md` Status block states Matt's retirement decision (recorded on SHULL-CHG-0065) and points at `docs/PLAN_2026-11-13_consolidate-and-ship.md` §11 for the uninstall list; the skills are not reported retired until he confirms. C: `docs/SHULLOS_IMPLEMENTATION_PLAN.md` lines 1031 and ~1152 corrected. D: pointer to the consolidation plan in `CLAUDE.md`. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

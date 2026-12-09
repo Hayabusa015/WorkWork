@@ -18,7 +18,12 @@
 | `find_session_files.py` | — read-only; lists documents created this session, for `reconcile-session-files` |
 | `publish_standards.py` | — publishes `standards/` and `brand/` to Drive `_Brand/Standards/`, one direction only |
 | `desk_export.py` | — read-only; exports `governance/proposals/*.md` as a JSON batch for the Secretary's Desk dashboard's `proposals` collection. The records are authoritative; this only reads them. |
-| `branch_ledger.py` | — read-only; exports every remote branch (merged into `origin/main` or not), every Change ID carried by more than one record, and each validator's result, as one JSON document for the WorkWork Ledger dashboard. Notes on what a branch holds live in `reports/branch-ledger-notes.json`. Git is authoritative; this only reads it. |
+| `audit_binding.py` | A printed page has content ink in the hole zone, a hole guide missing or on the wrong edge for the page's parity, or a guide drawn with a fill or a stroke darker than the `ruleHairline` token (SHULL-CHG-0103) |
+| `test_key_solution.py` | — run by hand; checks for the key-image scenes in `key_solution.py` (SHULL-CHG-0071) |
+| `desktop_queue.py` | — read-only; lists the committed desktop implementation requests (approved records carrying the desktop marker) for the next Claude session |
+| `record_desktop_decision.py` | — records the owner's reviewed desktop decision on the exact proposal blob (SHULL-CHG-0124 states the recorder) |
+| `repository_desk.py` | — reads WorkWork from a fetched ref; run as a child of the loopback desktop server, not on its own |
+| `branch_ledger.py` | — read-only; exports every remote branch (merged into `origin/main` or not), every Change ID carried by more than one record, and each validator's result, as one JSON document for the WorkWork Ledger dashboard. Notes on what a branch holds live in `config/branch-ledger-notes.json`. Git is authoritative; this only reads it. |
 
 | Generator | Writes | From |
 |---|---|---|
@@ -33,6 +38,17 @@
 | `image_prompts.py` | Lists every unfilled image slot in a deck spec, with a prompt for each | a deck spec |
 | `key_solution.py` | One question's worked solution in the key-handwriting face (SHULL-CHG-0043 Stage 2) | a solution spec; used by key builders, never run on its own |
 | `build_app_icon.py` | `build/icon.ico` — the Windows app and installer icon | `build/icon-source.png` |
+| `add_click_builds.py` | A `.pptx` with native click-by-click orbital-diagram builds (a `p:timing` tree); `--preview K` writes a static copy after K clicks, `--static` the print and handout variant | a deck `.pptx` and its companion `deck.builds.json` spec |
+| `add_slide_builds.py` | Click-to-reveal builds (a 0.3 s fade, the only effect) in a deck written by `templates/slide/build_deck.js` | the deck `.pptx`, its spec in `templates/slide/decks/`, and the `PH_MAP.json` that `build_deck.js` writes |
+| `add_named_click_builds.py` | Click-by-click entrance builds, rewriting the `.pptx` in place and repacking: every object named `c<N>_…` fades in on click N, and anything else is always visible | a deck `.pptx` and an optional `builds.json` for placeholder builds |
+| `build_diagram_phys_u03.py` | Every science figure for the PHYS U03 (Forces and Motion) section decks, in `templates/slide/assets/phys_u03/` | the `VALUES` defined in the script, so deck, figure and key share one number; colours from `brand/tokens.json` |
+| `build_diagram_trends.py` | The CHEM U03 periodic-trend arrows figure (S3.6), and the drawing primitives that `build_diagram_u03_slides.py` imports | `brand/tokens.json` |
+| `build_diagram_u03_slides.py` | The figures for the CHEM U03 periodic-trends deck (3.3 radius, 3.4 IE and EN, 3.6 why) | data in the script (NIST first IE, radii, successive IE), primitives from `build_diagram_trends.py` |
+| `build_diagram_u02_s02.1_bohr_figures.py` | The hand-built figures for CHEM U02 S2.1 The Bohr Model; no energy value is printed | `brand/tokens.json`; level spacing computed from 1/n² |
+| `build_diagram_u02_s02.2_orbitals.py` | The five science figures for CHEM U02 S2.2 (Energy Levels, Sublevels & Orbitals) | numbers checked in the script; `brand/tokens.json` |
+| `build_diagram_u02_s02.3_configurations.py` | The hand-built figures for CHEM U02 S2.3 Electron Configurations, and a checker that tests every configuration against Aufbau, Hund and Pauli before drawing | the configurations declared once in the script, which must match the deck spec verbatim |
+| `build_diagram_u02_s02.4_stability_valence_ions.py` | The seven hand-built figures for CHEM U02 S2.4 (Electron Stability & Valence Electrons); stops and writes nothing if a configuration does not sum to Z minus the charge | data declared in the script; `brand/tokens.json` |
+| `build_diagram_u02_s02.5_spectra.py` | The S2.5 "Atomic & Electron Spectra" figures for CHEM U02, to `templates/slide/assets/chem_u02_s2.5_*.png` | wavelengths computed from the Rydberg relation, never typed; `brand/tokens.json` |
 
 All of these write build artifacts. Never hand-edit one; re-run the script. `build_app_css.py --check`
 fails when the generated theme has drifted from the tokens, and is the reason

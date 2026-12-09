@@ -18,9 +18,9 @@
 | **Risk** | Low. |
 | **Recommendation** | Adopt as F7 itself recommended: point, do not restate 47. Should the Chemistry row ("16 units, 90 sections") follow the same pattern? That is open question 1. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 27). Approved: adopt; the Chemistry row in courses/README.md also points at its DECISIONS file instead of stating counts. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. `courses/README.md` Chemistry and Physics rows (lines 17-18) point at their DECISIONS files and state no counts. The stale "pending" docstring in the notes builder spec is under `templates/` and was not touched (the record assigns it to the next edit of that file). Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

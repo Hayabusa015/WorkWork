@@ -15,6 +15,6 @@
 | **Risk** | low |
 | **Recommendation** | Approve with the decision on 0149. 5 minutes. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. `governance/proposals/SHULL-CHG-0149-content-factory-jobs-filing.md` Current Rule (:14) and Supersedes (:16) now cite SHULL-CHG-0027 (filing gate, CONFIRMED), and say whether it is a conflict is Matt's call. Validators and npm test passed on aac9a4b (main session). |

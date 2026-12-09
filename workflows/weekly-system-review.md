@@ -27,8 +27,8 @@ verification  a change is not done until it has been checked
 
 ## Schedule
 
-**Scheduled 2026-09-24 (Phase 13 activated).** A Routine fires a fresh session weekly, Sunday
-21:56 UTC, running this workflow end to end and stopping at PENDING proposals for user sign-off.
+**Scheduled 2026-09-24 (Phase 13 activated).** A Routine fires a fresh session weekly, on Sundays
+(fire time below), running this workflow end to end and stopping at PENDING proposals for user sign-off.
 Push and email notification is on, so a sweep with findings reaches the user even outside a session.
 The sweep's researcher runs on `sonnet` (SHULL-CHG-0146, 1b), while the agent's frontmatter default
 stays `opus`. A frontmatter line cannot vary per invocation, so the model is set where the sweep is
@@ -37,17 +37,19 @@ Activated once the system had real exercise behind it — see the 2026-09-24 CLA
 stale-status correction, found and fixed by hand, as the case in point for why this needed to be
 routine rather than incidental.
 
-Cron is evaluated in UTC. Ohio is UTC−4 until 2026-11-01, UTC−5 after — **the schedule needs
-revisiting at the DST change** (21:56 UTC will drift an hour relative to Ohio local time), and that
-is a known gap rather than something the cron expression solves on its own. Whoever is running the
-system after 2026-11-01 should re-check the fire time against local expectations.
+The Routine fires Sundays at **4:56 PM Ohio time**. Matt confirmed "Keep 4:56 PM" on 2026-11-08
+(SHULL-CHG-0065). Cron is evaluated in UTC, so the cron value differs by season: **21:56 UTC in EST
+(November to March), 20:56 UTC in EDT.** The Routine's cron lives outside this repository: **Matt
+moves it at each DST change**, not an agent. The next change is 2027-03-14. The cron expression
+cannot follow the clock change by itself, so the fire time is wrong by an hour between the DST
+date and the day Matt moves it.
 
 ## What the review must not do
 
 - Edit `brand/`, `standards/`, `governance/`, or `courses/`. Not once.
 - Apply its own findings.
 - Flag `legacy/`, or flag materials listed in `brand/palette-archive/` as brand defects.
-- Manufacture findings to look useful. **Nothing found → one line, no commit.**
+- Manufacture findings to look useful. **Nothing found → one line.** An empty sweep still writes that one line as its `reports/YYYY-WW/` report, so a later reader can tell the Routine fired (SHULL-CHG-0088; procedure step 5). No proposals, and nothing else is committed.
 
 ## Sign-off dashboard
 

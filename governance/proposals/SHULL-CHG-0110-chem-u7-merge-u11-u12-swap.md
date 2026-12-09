@@ -21,8 +21,8 @@
 | **Recommendation** | Approve. Apply the follow-ups below before anything new is built for U7, U11 or U12. |
 | **Decision** | Approved by the user, 2026-11-24: "I want to combine 7.2 and 7.3 into one section and 7.5 and 7.6 into one section Also, id like to swap.unit 11 and 12. I want solution chemistru before gases. I thi k that makes more sense." Then, answering the main session's questions: "Renumber 7.1–7.5 (Recommended)", "Use these names (Recommended)", "Keep ranges (Recommended)" |
 | **Status** | **IMPLEMENTED** |
-| **Implemented By** | SHA pending (Secretary applied the `courses/chemistry/DECISIONS.md` edits exactly as drafted below; the main session commits). |
-| **Verified** | Pending: `scripts/validate_codes.py` (expected Chemistry 88 → 86 valid codes) to be run by the main session at commit. |
+| **Implemented By** | `bcd756b` (2026-11-24, "courses(chemistry): U7 to five sections; U11 Solution Chemistry and U12 Gases swap"); follow-up 1 landed in `a38678a` (2026-11-24, roadmaps rebuilt for U7, U11, U12). Earlier note, kept: SHA pending (Secretary applied the `courses/chemistry/DECISIONS.md` edits exactly as drafted below; the main session commits). |
+| **Verified** | **2026-12-07, Secretary (closing pass), by reading `courses/chemistry/DECISIONS.md`; `validate_codes.py` was not run by the Secretary (no shell).** The U7 entry (five taught, 7.6 and 7.7 "RETIRED, never reused"), the U11 Solution Chemistry entry (11.1-11.7, "was U12 until 2026-11-24") and the U12 Gases entry (12.1-12.6, "was U11 until 2026-11-24") are present as drafted, and the log entry "2026-11-24 — U7 to five sections; U11 and U12 swap" is present. SHULL-CHG-0126 reports `validate_codes.py` at 86 Chemistry codes (Janitor W48 validator table), which is the expected count. The follow-ups 2-6 below the record (unit test spec remap, the U7 worksheet spec, the two Drive folder renames, filed-material check) are outside this record and not done by it. Earlier note, kept: Pending: `scripts/validate_codes.py` (expected Chemistry 88 → 86 valid codes) to be run by the main session at commit. |
 
 ## Exact edits to `courses/chemistry/DECISIONS.md`
 

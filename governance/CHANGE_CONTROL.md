@@ -15,6 +15,35 @@ applied by the Secretary.
 
 If a change touches both layers, it is split into two edits and each is labelled.
 
+### 1a. Curriculum-editor changes (SHULL-CHG-0150)
+
+Content Factory's curriculum editor never writes to `courses/` itself. When Matt presses **Apply** on
+a board edit:
+
+1. **Content Factory writes the record.** It runs Claude Code in the WorkWork clone, and the
+   Secretary writes one change record:
+   - Source: User. Course: the course edited.
+   - Current Rule: the exact `DECISIONS.md` lines being replaced.
+   - Proposed Rule: the exact new lines. Matt saw this same diff on the board before pressing Apply.
+   - The knock-on report: section codes that change, old → new; documents already filed under a
+     changed code (from File Butler's library index); lesson plans that refer to it.
+
+   The ID is allocated as §2 says, from a freshly fetched `origin/main`, and the record is pushed. A
+   record that can't be pushed isn't allocated, and the board says so.
+2. **Matt approves in the app.** Content Factory shows the record's ID and diff, and Matt approves
+   or rejects it there. His words and the date are recorded verbatim in `Decision:` under the §4
+   recording path. A board edit is never approved on its own: the record has to exist first.
+3. **The Secretary implements it.** Once the record is APPROVED, the Secretary edits `DECISIONS.md`,
+   adds the dated decision-log entry Path A requires, and commits with the Change ID. It pushes and
+   fills in `Implemented By:`.
+4. **Verified.** The Secretary checks the result: WorkWork's `app/curriculum.mjs` parses the new
+   file with no unit warnings, and every section code in the Proposed Rule is offered by the
+   picker. It records this under `Verified:`.
+5. **Codes that changed.** The record lists the changed codes. File Butler then offers Matt a
+   rename-and-refile preview for the affected documents, and nothing is renamed until he approves
+   it (`standards/NAMING.md` §5). Renaming in `SHULL Science/` is not part of this rule; it needs
+   its own approval through the Librarian.
+
 ## 2. The change record
 
 Lives in `governance/proposals/`, one file per record, named `SHULL-CHG-NNNN-short-slug.md`.
@@ -118,6 +147,17 @@ that allow-list is a governance change and needs its own APPROVED record.
 
      A click on an options-record (CONFLICT, e.g. choosing between options) is not a decision: a
      click cannot choose an option. It needs the user's answer, in chat, naming the option.
+
+     **Desktop decision recorder (SHULL-CHG-0124).** The Repository tab can submit a decision
+     through the desktop recorder using the repository owner’s GitHub CLI credentials. It is an
+     additional recorder for the two fields and the change-log entry described in this section. It
+     checks the full record filename and reviewed Git blob before committing. A changed record
+     requires a fresh review. The recorded wording includes Matt's selected option or condition.
+
+     Approve & request implementation also gives the Secretary the implementation request. Request
+     implementation on an already approved record retains the original decision. Reject and Defer
+     never request implementation. The desktop records a decision only. The Secretary owns
+     implementation and verification.
   2. **The recording is its own commit.** The message is `governance: record user decision on
      SHULL-CHG-NNNN`. The commit touches only those two fields, plus the record's row in
      `change-log/CHANGELOG.md` (status and date).
@@ -146,6 +186,9 @@ Status: CONFIRMED · SHULL-CHG-0004
 One change, one commit, and the Change ID in the message. Git history is the audit log;
 `change-log/CHANGELOG.md` is the human-readable index into it.
 
+Before a parallel-session branch is merged, rebase it on current `main` and drop any commit whose
+patch is already applied, so each change appears in history once (SHULL-CHG-0129).
+
 ## 7. Rollback
 
 Every rule change is one revertible commit. Drive mutations are logged to
@@ -154,16 +197,3 @@ mutation that was not logged cannot be rolled back.
 
 A Drive move done by copy-and-trash changes the file ID, so its rollback is imperfect. That is why
 `standards/DRIVE_ARCHITECTURE.md` blocks moves until test T-3 passes.
-
-### Desktop decision recorder
-
-The Repository tab can submit a decision through the desktop recorder using the repository
-owner’s GitHub CLI credentials. It is an additional
-recorder for the two fields and change-log entry in §4. It checks the full record
-filename and reviewed Git blob before committing. A changed record requires a
-fresh review. The recorded wording includes Matt's selected option or condition.
-
-Approve & request implementation also gives the Secretary the implementation
-request. Request implementation on an already approved record retains the
-original decision. Reject and Defer never request implementation. The desktop
-records a decision only. The Secretary owns implementation and verification.

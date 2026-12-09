@@ -18,9 +18,9 @@
 | **Risk** | Low. |
 | **Recommendation** | Approve; designer fixes the spec and rebuilds. Confirm no filed Drive copy carries the leak. |
 | **Decision** | Approved by the user via the Secretary's Desk, 2026-11-08T22:43:30.674Z. Still open — Question for Matt, not answered by the click: if a filed Drive copy has the leak, rebuild and refile it, or leave the filed copy? |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | `38de3fe` (2026-11-08, "move the free-fall answer from the student copy into the key solution") |
+| **Verified** | 2026-12-07, Secretary (closing pass), by reading the spec; nothing rebuilt. `templates/notes/specs/phys_u01_s01.1-s01.4.json`: the cliff-drop problem's student `answer` is now "Answers: t = __________ and v = _______________ ." (line 321), and "meaning 29.7 m/s downward." sits only in that problem's `solution` array (lines 322-324), the only occurrence of "29.7" in `templates/notes/specs`. `templates/notes/build_notes_docx.py` lines 645-648 print `solution` on the key path. **Not done, and outside this record's repo change:** the question the Desk click left open, whether any filed Physics U01 Guided Notes copy on Drive still carries the leak (no Drive access). Until the Auditor or Librarian checks Drive, a filed copy may still show the answer. |
 
 Drive verification is deferred: no Drive access this run. Whether any filed S1.1 Guided Notes copy in
 the Physics U01 folder carries "meaning 29.7 m/s downward" has not been checked. The Auditor checks it

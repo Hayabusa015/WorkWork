@@ -16,5 +16,5 @@
 | **Recommendation** | Approve (a) and (b) together; (c) waits on the g answer; Matt picks (d). Only the key changes for (a). |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (questions 7-8). Approved: (a) and (b) as recommended; (c) print the unsourced coefficients to 3 figures; (d) write f_k = μ_k F_N (with '='), applied at each file's next revision. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (parts c and d only) |
+| **Verified** | 2026-12-07, Secretary. Parts c and d recorded at `courses/physics/DECISIONS.md:397` (coefficients to 3 figures; f_k = μ_k F_N, each at a file's next revision). Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** parts a (3.6 Q5 key step) and b (3.5 Q2 wording), which are classroom deliverable edits through the Overseer, and the c and d changes themselves at each file's next revision. |

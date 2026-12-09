@@ -19,6 +19,6 @@
 | **Risk** | medium |
 | **Recommendation** | Answer together with 0096. Nothing here is resolved. Related: SHULL-CHG-0154 (3.5 key exception list), SHULL-CHG-0133 (render mockups before a format rule). |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 6). Approved: Physics lab handouts may show a data-table layout to copy (headings, units, rows; nothing to write in). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. Physics scope sentence at `courses/physics/DECISIONS.md:155-157`; log entry at :387. The approval covered Physics only. The shared lab template comment (`templates/lab/SHULL_Lab_TEMPLATE_MASTER.html:25-27`, "no fillable data tables") is unchanged and still contradicts it for Physics until its own record (see SHULL-CHG-0096). Validators and npm test passed on aac9a4b (main session). |

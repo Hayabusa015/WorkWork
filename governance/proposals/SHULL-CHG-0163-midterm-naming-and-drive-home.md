@@ -26,3 +26,5 @@ Q1 the user approved on 2026-12-08: the exam names `[L] Midterm [Type] ... - Uni
 `[Course]/Exams/<YYYY-YY> Midterm/` replace them. This record's finding (no grammar, no destination)
 is answered by 0166; nothing in it is implemented separately. Status and Decision above are left as
 the main session recorded them.
+
+**Merge note (2026-12-09, main session).** The Secretary's 2026-12-07 standards text for this record (aac9a4b: a `Midterm` folder and the form `[L] Midterm Test ... - [Units Covered]`) conflicted with SHULL-CHG-0166, decided 2026-12-08 and merged to main first. On the merge the 0166 text was kept in `standards/NAMING.md` and `standards/DRIVE_ARCHITECTURE.md`, and the 0163 text was dropped, so each fact stays in one place. Nothing of this record remains in force; see 0166.

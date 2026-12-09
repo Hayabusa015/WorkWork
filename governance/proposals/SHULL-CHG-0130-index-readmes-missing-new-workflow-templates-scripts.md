@@ -18,5 +18,5 @@ Extends: SHULL-CHG-0085 (`SHULL-CHG-0085-scripts-readme-missing-eleven.md`)
 | **Recommendation** | Adopt. Take each row from the file's own docstring or header, not from its filename. Note that three of the five scripts belong to the desktop recorder, whose status depends on SHULL-CHG-0124. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (items 1, 2, 5) |
+| **Verified** | 2026-12-07, Secretary. Item 1: `workflows/README.md` row for `unit-textbook.md` and the count-free status line. Item 2: `README.md:36` points at `workflows/README.md`. Item 5: `scripts/README.md` rows for `add_named_click_builds.py`, `audit_binding.py`, `desktop_queue.py`, `record_desktop_decision.py`, `repository_desk.py`, each from its docstring. Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** items 3 and 4, `templates/README.md` rows for eight template folders and the new `templates/reading/README.md`, both under `templates/`. |

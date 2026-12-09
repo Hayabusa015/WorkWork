@@ -19,6 +19,6 @@
 | **Risk** | Low. |
 | **Recommendation** | Adopt. Confirm `validate_agents.py` still passes after the edit. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. The classroom-deliverable trigger is the last sentence of the `description` in `.claude/agents/overseer.md:4`. `validate_agents.py` passed on aac9a4b (main session). I did not change SHULL-CHG-0024-overseer-routes-classroom-builds, which the record says to verify afterwards. |

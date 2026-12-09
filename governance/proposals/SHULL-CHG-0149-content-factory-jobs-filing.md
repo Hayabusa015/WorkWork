@@ -11,9 +11,9 @@
 | **Change ID** | SHULL-CHG-0149 |
 | **Date** | 2026-12-03 |
 | **Source** | User. Matt's decision of 2026-11-29 recorded in the Shull Desktop Suite (ADR-0023), submitted at his request on 2026-12-03 with the words: "Yes, send the work proposals to the secretary as pending, and then submit them to main. Push them. Pull request to main." |
-| **Current Rule** | `standards/DRIVE_ARCHITECTURE.md` §8, verbatim, see section 2. `.claude/agents/overseer.md` "Filing gate" item 3, verbatim, see section 2. |
+| **Current Rule** | `standards/DRIVE_ARCHITECTURE.md` §8, verbatim, see section 2. `.claude/agents/overseer.md` "Filing gate" item 3, verbatim, see section 2. Also SHULL-CHG-0027 (filing gate, CONFIRMED), which created §8 and the Overseer's "Filing gate"; this record amends it (SHULL-CHG-0161). |
 | **Proposed Rule** | Add as `standards/DRIVE_ARCHITECTURE.md` §8 item 8, verbatim, see section 3. |
-| **Supersedes** | Nothing is replaced. Adds an exception to `standards/DRIVE_ARCHITECTURE.md` §8 items 2, 4 and 6 and to `.claude/agents/overseer.md` "Filing gate", for Content Factory jobs only. |
+| **Supersedes** | Nothing is replaced. Adds an exception to `standards/DRIVE_ARCHITECTURE.md` §8 items 2, 4 and 6 and to `.claude/agents/overseer.md` "Filing gate", for Content Factory jobs only. Both amend SHULL-CHG-0027 (filing gate, CONFIRMED) (SHULL-CHG-0161). Whether that is a conflict with 0027 is for Matt to decide; this correction does not resolve it. |
 | **Reason** | Matt's decision, 2026-11-29 (Shull Desktop Suite ADR-0023): one press of File in Content Factory files a finished document on his PC and in SHULL Science. If the Librarian also shelved the same job, SHULL Science would get a second copy. |
 | **Affected Agents** | overseer, librarian, auditor (unchanged duties; told where the job's files are) |
 | **Affected Skills** | reconcile-session-files, shelve-drive-file |

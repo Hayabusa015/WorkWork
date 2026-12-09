@@ -7,7 +7,7 @@ Read-only. Git is the source of truth; this only reads it. Writes three lists:
 
   branches    every remote branch: merged into origin/main or not, commits ahead and
               behind, last commit date and subject. What a branch holds and how it was
-              handled come from reports/branch-ledger-notes.json; a branch with no
+              handled come from config/branch-ledger-notes.json; a branch with no
               note there shows its last commit subject.
   collisions  every Change ID carried by more than one file in governance/proposals/.
   checks      each validator's exit state and how many findings it printed.
@@ -17,7 +17,7 @@ Run `git fetch origin` first, or the answer describes a stale view.
 import argparse, collections, datetime, json, os, re, subprocess, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOTES = os.path.join(REPO, "reports", "branch-ledger-notes.json")
+NOTES = os.path.join(REPO, "config", "branch-ledger-notes.json")
 VALIDATORS = ["validate_layers", "validate_codes", "validate_tokens", "validate_agents",
               "validate_schemas", "validate_references", "validate_profiles", "validate_notes"]
 

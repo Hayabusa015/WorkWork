@@ -22,9 +22,9 @@
 | **Risk** | high |
 | **Recommendation** | Matt decides. Whichever option he picks, if the passages stay, move the desktop recorder into §4 next to the Desk-click path (SHULL-CHG-0053), so the recording path is stated in one place. That move would be a separate edit under this ID or a new record. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 28). Approved: option 1, ratify the three desktop-recorder passages; move the recorder into §4 as recommended. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b (ratifies the text added in 62365fd) |
+| **Verified** | 2026-12-07, Secretary. Option 1: the three passages stay. The desktop recorder is now stated once, in `governance/CHANGE_CONTROL.md` §4 at :151-159 beside the Desk-click path, and the §7 copy is removed. `CLAUDE.md` §6 and `.claude/agents/secretary.md` still point at "the desktop recorder in `governance/CHANGE_CONTROL.md`" and are unchanged. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

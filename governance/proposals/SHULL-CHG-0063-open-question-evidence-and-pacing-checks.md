@@ -19,8 +19,8 @@
 | **Recommendation** | Ask Matt the questions in order of section. |
 | **Decision** | Approved by the user via the Secretary's Desk, 2026-11-08T22:43:20.684Z. Still open — Questions for Matt, not answered by the click, in sections 1-3. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | None, and none is due. This record is a list of questions for Matt (§1-§3) and a visibility list (§4); it proposes no file edit. The only commit naming it (`beb2d88`) records the decision. |
+| **Verified** | 2026-12-07, Secretary (closing pass). **Status stays APPROVED: the questions are unanswered.** Checked in `courses/physics/DECISIONS.md` Open questions: item 2 (algebra only or algebra plus trig), item 5 (where is `SHULL_Physics_Unit_Map_1.pdf`) and item 6 (the pacing PDF) are all still open, with no answer logged. Chemistry's PROVISIONAL pacing (§3) was not re-checked. When Matt answers, each answer is logged in the relevant decisions file as its own edit, and this record can then be closed. |
 
 Drive verification is deferred: no Drive access this run. Section 2 depends on a file named in
 `config/drive.json` that was not looked for on Drive.

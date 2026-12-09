@@ -385,6 +385,71 @@ PROVISIONAL until validated against real classroom pace.
 
 ---
 
+## Ohio standards — verified code list
+
+**Source line:** `Ohio's Learning Standards for Science (adopted 2018) · Chemistry`.
+Standards adopted February 2018; model curriculum adopted May 2019. **Verified 2026-11-23** against
+the official PDF Matt uploaded (`SciFinalStandardsMC060719.pdf`). Whether a later revision has
+replaced it is **UNVERIFIED**. Page-by-page evidence: `reports/chem-ohio-standards-verification.md`.
+
+This is the only authoritative list of Ohio Chemistry codes, titles and key wording. Two strands:
+C.PM Structure and Properties of Matter, and C.IM Interactions of Matter. Ohio sets no order: "The
+following information may be taught in any order; there is no ODE-recommended sequence" (p. 259).
+
+| Code | Official title | Official sub-points | Key wording (roadmap standards key) |
+|---|---|---|---|
+| C.PM.1 | Atomic structure | • Evolution of atomic models/theory • Electrons • Electron configurations | evolution of atomic models/theory; electrons; electron configurations |
+| C.PM.2 | Periodic table | • Properties • Trends | properties and trends |
+| C.PM.3 | Chemical bonding | • Ionic • Polar/covalent | ionic and polar/covalent bonds; metallic bonding also introduced |
+| C.PM.4 | Representing compounds | • Formula writing • Nomenclature • Models and shapes (Lewis structures, ball and stick, molecular geometries) | formula writing; nomenclature; models and shapes |
+| C.PM.5 | Quantifying matter | None. Ohio lists no sub-points for C.PM.5 (pp. 259, 272) | SI units, significant figures, dimensional analysis, the mole, molar mass |
+| C.PM.6 | Intermolecular forces of attraction | • Types and strengths • Implications for properties of substances (sub-bullets: Melting and boiling point; Solubility; Vapor pressure) | types and strengths; effects on melting/boiling point, solubility, vapor pressure |
+| C.IM.1 | Chemical reactions | • Types of reactions • Kinetics • Energy • Equilibrium • Acids/bases | types of reactions; kinetics; energy; equilibrium; acids/bases |
+| C.IM.2 | Gas laws | • Pressure, volume and temperature • Ideal gas law | pressure, volume and temperature; ideal gas law |
+| C.IM.3 | Stoichiometry | • Molar calculations • Solutions • Limiting reagents | molar calculations; solutions; limiting reagents |
+
+Wording notes. C.PM.2 is written "Periodic Table" on p. 259 and "Periodic table" elsewhere.
+C.IM.3: p. 259 says "Molecular calculations"; the content statement (p. 284) and its classroom
+examples (p. 285) say "Molar", which is used here. C.PM.3's "metallic bonding" comes from the
+elaboration (p. 266), not the sub-points. Polyatomic ions are C.PM.4 (p. 270), not C.PM.3. C.PM.5's
+key wording comes from the elaboration (p. 272), because it has no sub-points.
+
+### Notes
+
+- **Inquiry has no code.** At high school, "Scientific Inquiry, Practice and Applications" is an
+  uncoded Nature of Science category (pp. 11, 260). Never print an inquiry code. If inquiry must be
+  cited, cite it in words: "Nature of Science: Scientific Inquiry, Practice and Applications".
+- **U15 Nuclear Chemistry has no Chemistry content statement.** Ohio puts nuclear content in
+  Physical Science PS.M.5 and Physics P.E.5. Those are other courses' codes and are not in this
+  table. U15 sections show "—" or "Course extension (beyond the Ohio Chemistry statements)".
+- **Mole definition.** Ohio's text defines the mole as "the number of atoms in exactly 12 grams of
+  the isotope carbon-12" (C.PM.5, p. 272). That is the pre-2019 SI wording. Do not use it as the
+  current definition. The mole has been defined by the fixed Avogadro constant since the SI
+  redefinition of 20 May 2019.
+- **Ohio scope limits (informational).** These describe Ohio's course. They do not override any
+  decision in this file; where this file goes further (for example, the 15 memorized polyatomic
+  ions), this file wins. Electron configurations for elements in the first three periods (p. 261).
+  Lewis structures and VSEPR for H, C, N, O, P, S and the halogens (p. 270). Polyatomic ions "given
+  the formula and charge" (p. 270). Limiting reagents "treated conceptually" (p. 284). No
+  mathematical treatment of reaction rates or equilibrium (pp. 277–278). Entropy reserved for
+  advanced study (p. 278). Brønsted-Lowry and Lewis acids "not the focus" (p. 278). Students are not
+  asked to classify dissolving as a chemical or physical change (p. 274).
+
+### Rule
+
+- Roadmap specs (`templates/unit-roadmap/specs/chem_u*.json`) and all other Chemistry materials
+  cite Ohio codes **only** from this table. No other code is printed on a Chemistry document.
+- A spec's `standards_source` and each `standards_key` entry copy the source line, official title
+  and key wording above **verbatim** (a closing full stop is allowed). They are copies, not sources.
+  A unit-specific note may follow the key wording, kept visibly separate so it is not read as part
+  of the standard. If a copy differs from this table, the table wins and the spec is reported stale.
+- The section-to-code mapping (main and support codes per section) is per-page content. It lives in
+  the roadmap specs, not here, and uses only codes in this table. The evidence for it is §5 of
+  `reports/chem-ohio-standards-verification.md`, which also marks which mappings rest only on
+  Ohio's non-mandatory classroom examples or on inference (for example 8.5, which was 7.5 until the 2026-12-09 U7/U8 swap, and 14.2).
+
+---
+
 ## Course brand exceptions
 
 **Print pairings and header.** Chemistry's identity colours are `courses.chemistry` in
@@ -432,6 +497,10 @@ archived in `brand/palette-archive/base-parchment-bio-lime.md`.*
    Calorimetry in U9, Titration in U14) remain reasonable PROVISIONAL suggestions, not confirmed
    lab names or procedures. *Blocks: building any lab past Unit 0 as final rather than draft,
    except U1.1.*
+5. **Melting and boiling point has no section of its own — OPEN.** The U3 notes put slide 2 (why
+   trends change) and slides 8-9 (melting/boiling points, summary) under `3.6` Explaining Periodic
+   Trends, keeping the deck's order. That placement is a mapping for Matt to confirm, not a
+   confirmed decision. (SHULL-CHG-0094, part C)
 
 ---
 
@@ -516,6 +585,31 @@ i want the students to know things." and "50 questions, A version only, edulasti
 questions and order for me".
 Supersedes: None (no Chemistry midterm or final format existed).
 Status: CONFIRMED · SHULL-CHG-0169
+
+### 2026-12-07 — U6: ion charges are written "1+, 2+, 3+"
+In the U6 materials, ion charges are written "1+, 2+, 3+" and "1−, 2−, 3−", the ion-charge
+convention the U6 practice sets and reading refreshers already use. "+1, +2, +3" is the
+oxidation-number convention and is not used for ion charges. Applied at each document's next
+revision only: nothing is retrofitted or reprinted for this alone (the U6 notes' group-charge table
+key row is the known case). Matt, 2026-12-07: "Just do the suggestions. Let's right now take the
+suggestions and approve all suggestions."
+Supersedes: None (no prior rule on ion-charge notation).
+Status: CONFIRMED · SHULL-CHG-0140
+
+### 2026-12-07 — Ohio standards: one verified code list
+The Ohio Chemistry code list (C.PM.1–C.PM.6, C.IM.1–C.IM.3), with official titles, sub-points and
+the key wording roadmaps print, now lives once, in "Ohio standards — verified code list". It was
+verified 2026-11-23 against the official PDF Matt uploaded; evidence is in
+`reports/chem-ohio-standards-verification.md`. Specs and other materials cite codes from that table
+and copy its wording rather than restating their own. The C.PM.4 key wording is the short form,
+"formula writing; nomenclature; models and shapes". The section-to-code mapping stays in the
+roadmap specs and uses only those codes. Inquiry has no code, and U15 has no Chemistry content
+statement. The approval covers the section and this entry only; correcting the roadmap specs that
+differ from the table, and rebuilding any roadmap, are separate jobs. Matt, 2026-12-07: "Just do
+the suggestions. Let's right now take the suggestions and approve all suggestions."
+Supersedes: None (first record of Ohio codes in this file; the specs' standards keys become copies
+of it).
+Status: CONFIRMED · SHULL-CHG-0112
 
 ### 2026-12-01 — U6: Day 2 of the unit test is a naming test
 U6 Chemical Nomenclature keeps the two-day unit test. Day 1 is unchanged: ~25 conceptual multiple

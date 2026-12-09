@@ -19,8 +19,8 @@
 | **Recommendation** | Close all three. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | None. Nothing was changed for this record. |
+| **Verified** | 2026-12-07, Secretary. Not applied. Closing the three records (`SHULL-CHG-0023-status-docs-stale-and-undocumented-app.md`, `SHULL-CHG-0024-validate-tokens-app-exclusion.md`, `SHULL-CHG-0024-physics-u1-vectors-section.md`) changes their Status and Decision, which only the main session records. It also needs a decision on the closing term: REJECTED, or "superseded", which CHANGE_CONTROL §3 does not define (open question 1). The main session will put that to Matt. Status stays APPROVED. |
 
 | Record | PENDING since | Why moot |
 |---|---|---|

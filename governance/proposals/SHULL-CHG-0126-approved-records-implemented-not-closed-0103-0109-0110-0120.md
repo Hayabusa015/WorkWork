@@ -17,9 +17,9 @@ Same class as: SHULL-CHG-0079 (`SHULL-CHG-0079-approved-records-status-not-advan
 | **Risk** | medium |
 | **Recommendation** | Adopt. Check each SHA against `origin/main` before writing it (the local clone is shallow). Note where an implementing commit carried a different ID (0103's builders landed as "SHULL-CHG-0075"). |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | `e1a58e9` (closing-pass backfill of 0103, 0109, 0110 and 0120, 2026-12-07) |
+| **Verified** | **Closed 2026-12-07 after `e1a58e9` (committed; `validate_schemas` and `validate_change_ids` pass, per the main session). This record's scope, the backfill of the four records, is complete. CHANGELOG rows: main session, same batch.** 0103 stays APPROVED in its own record because the hole-zone check and test punch remain. Earlier text, kept: 2026-12-07, Secretary (closing pass). The four records are backfilled, each checked against files on disk (details in each record's own Verified): SHULL-CHG-0120 IMPLEMENTED with `aa60728` and `d11bf4f`; SHULL-CHG-0109 IMPLEMENTED with `603431e`; SHULL-CHG-0110 IMPLEMENTED with `bcd756b` and `a38678a`; SHULL-CHG-0103 stays APPROVED (the record's own "PARTIALLY IMPLEMENTED" is not a status in `governance/CHANGE_CONTROL.md` §3) with `2c3747c`, and lists what remains: the hole-zone check in `standards/QA_GATE.md` and `audit-deliverable`, and Matt's test punch. The 0103 SHAs `a69c6f4` and `d365dc2` are quoted from this record's table and could not be checked against git. **Not done, outside the Secretary's record fields:** `change-log/CHANGELOG.md` rows for 0120, 0109, 0110 (now IMPLEMENTED) and 0103 (PARTIAL) are the main session's to sync, and the status words APPROVED and IMPLEMENTED are outside that file's own legend (SHULL-CHG-0128). |
 
 ## The four records
 

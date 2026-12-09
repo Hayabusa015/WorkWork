@@ -15,9 +15,9 @@
 | **Risk** | low |
 | **Recommendation** | "1+, 2+, 3+" for ion charges, matching the reading and practice sets. This is a recommendation, not a decision. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 13). Approved: ion charges written "1+, 2+, 3+" in the U6 materials, applied at each document's next revision. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. Log entry at `courses/chemistry/DECISIONS.md:519`. By the decision it applies at each U6 document's next revision only; no document was changed. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

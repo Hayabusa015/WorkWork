@@ -20,8 +20,8 @@
 | **Recommendation** | Run the follow-ups in the table. |
 | **Decision** | Approved by the user via the Secretary's Desk, 2026-11-08T22:43:17.128Z. Still open — Questions for Matt, not answered by the click: (1) Finish CHG-0034 and CHG-0038, or defer? (2) For CHG-0035, drop the unpassable Tests-Quizizz check? |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | None. This is a tracking record: it implements nothing itself. The only commit naming it (`4ed5c26`) records the decision. |
+| **Verified** | 2026-12-07, Secretary (closing pass, under SHULL-CHG-0079). **Status stays APPROVED because three of its four records are still open.** State of the four: SHULL-CHG-0034 APPROVED (one edit left, the pointer in `.claude/agents/overseer.md`); SHULL-CHG-0035 APPROVED (per-unit Drive IDs need Drive access; the Tests-Quizizz check wording); SHULL-CHG-0038 APPROVED (code and docs present; §7 checks and SHA outstanding); SHULL-CHG-0039 APPROVED (code present; SHA and §5 checks outstanding). Each record states its own remainder under Verified. Question 1 (finish 0034 and 0038, or defer) was answered on 2026-12-07 under SHULL-CHG-0079 item D: finish now. Question 2 (drop the unpassable Tests-Quizizz check for 0035) has no recorded answer. This record closes when those four reach IMPLEMENTED, or Matt defers them. |
 
 Drive verification is deferred: no Drive access this run. CHG-0035 item (a) needs Drive.
 

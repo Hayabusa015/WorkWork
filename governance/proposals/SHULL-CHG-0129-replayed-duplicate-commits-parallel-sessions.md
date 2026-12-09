@@ -18,5 +18,5 @@ Same class as: SHULL-CHG-0078 (`SHULL-CHG-0078-change-id-collisions-after-alloca
 | **Recommendation** | Adopt both parts. Part (1) is record hygiene. Part (2) is a governance edit and needs this record APPROVED. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation, both parts. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Implemented By** | aac9a4b (part 2 only) |
+| **Verified** | 2026-12-07, Secretary. Part 2: `governance/CHANGE_CONTROL.md:189-190` (rebase before merging a parallel-session branch). Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** part 1, the "Twin commit" note in the `Implemented By` field of the five records the record names (0114, 0116, 0117, 0118, 0119). |

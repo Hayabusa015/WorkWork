@@ -20,8 +20,8 @@
 | **Recommendation** | Approve §2 as written. Answer §4 item 1 first, because it decides what happens to code that already cites this ID. |
 | **Decision** | **Approved by the user, 2026-09-28**, in the main session. Verbatim: *"Ok I lied dont remove the answer. Just put it in the work.box, I dont know why you are putting it outside the box and wasting so much space just to put a small answer in the corner"*. Recorded under SHULL-CHG-0034. On §4 flag 1: the code was written in the working tree by the main session before this record existed, and was not committed until after this recording. |
 | **Status** | **APPROVED** |
-| **Implemented By** | *(blank. Not implemented.)* |
-| **Verified** | No. The required checks are in §5. |
+| **Implemented By** | Code is on disk, but the SHA is not established. No commit on main names SHULL-CHG-0039 (evidence file), so none is entered. The ID is cited in the code at `templates/_shull_docx.py` line 580. The main session can resolve the commit with `git log -S "corner=q.get" -- templates/worksheet/build_worksheet_docx.py`. Not guessed here. |
+| **Verified** | **Checked 2026-12-07 by the Secretary (closing pass). Status stays APPROVED: the change is present, but there is no SHA and no §5 check has a recorded result.** Present on disk: `templates/_shull_docx.py` `work_box(... corner=None)` (lines 564-612) prints the bracket at 8 pt in `pal.label` in the box's bottom-right corner; `templates/worksheet/build_worksheet_docx.py` lines 1012-1017 pass `corner=q.get("selfCheck")`; lines 1021-1025 keep the below-card paragraph only for a `selfCheck` question without `math` (the Physics case in §3); the two SHULL-CHG-0021 refusals remain at lines 1389 and 1393. **What remains:** the §5 checks, none of which the Secretary can run (no shell): locate and commit the Chemistry S1.5 spec (§4 item 2); rebuild the specs and confirm only the Chemistry placement differs; `scripts/audit_worksheet.py`; `scripts/validate_profiles.py`; `audit_fonts.py`; `audit_print_ink.py`; key builder unchanged. Then the SHA above. Earlier note, kept: No. The required checks are in §5. |
 
 ---
 

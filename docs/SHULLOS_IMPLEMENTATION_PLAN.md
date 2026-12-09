@@ -1028,7 +1028,10 @@ background (measured). Blocks Phase 8, not Phase 7.
 
 ## 23. Exact implementation sequence
 
-**Status as of 2026-09-08: Phases 1–12 complete. Phases 13–14 not started.**
+**Status as of 2026-12-07: Phases 1–13 complete (Phase 13 activated 2026-09-24). Phase 14 is partly
+done: T-7 and T-10 passed 2026-09-08, and legacy skill retirement is decided but not confirmed
+(`CLAUDE.md`).** Corrected under SHULL-CHG-0082; the earlier line read "Status as of 2026-09-08:
+Phases 1–12 complete. Phases 13–14 not started."
 
 Below, ✅ means built and validated, 🟡 means partially built with the gap named, ⬜ means not
 started. Where execution deviated from the plan as written, an **Actual** line says how — the plan
@@ -1147,8 +1150,9 @@ recorded by `secretary` as PENDING proposals and mirrored into the Secretary's D
 (a Claude Artifact) for sign-off. Still report-only: the sweep records findings and syncs decisions,
 it does not implement anything on its own initiative.
 
-**Not started, deliberately.** The Routine is scheduled only after the system has been exercised on
-real work — a weekly review of a system nobody has used yet reports on nothing.
+**Was not started, deliberately; now done (SHULL-CHG-0082).** The Routine was scheduled only after
+the system had been exercised on real work — a weekly review of a system nobody has used yet
+reports on nothing. It was activated 2026-09-24 (the **Actual** line above).
 
 ### 🟡 Phase 14 — Test the complete system
 1. Run T-7 end-to-end on one real Chemistry section.

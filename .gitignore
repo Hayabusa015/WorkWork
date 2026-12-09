@@ -20,3 +20,6 @@ templates/worksheet/*.pdf
 
 # Local build output. Finished documents are filed to Drive, not committed.
 build/
+
+# Python wheels are not tracked (SHULL-CHG-0087)
+*.whl

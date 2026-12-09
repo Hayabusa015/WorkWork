@@ -15,9 +15,9 @@
 | **Risk** | medium |
 | **Recommendation** | (a) if Matt is willing to change the environment, because it fixes the cause. Otherwise (b). Either way, adopt the interim step now. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 29). Approved: option (a), allow the primary-source hosts in the session environment (an environment setting); adopt the interim step now. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b (interim step) |
+| **Verified** | 2026-12-07, Secretary. The interim step is in `workflows/unit-textbook.md:63` (each filing report states whether the teacher accepted any open source item). Option (a) is an environment setting Matt changes; it is not a repository edit, and I cannot confirm it has been made. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

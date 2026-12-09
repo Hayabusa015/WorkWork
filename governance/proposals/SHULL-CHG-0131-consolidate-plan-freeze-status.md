@@ -17,9 +17,9 @@ Same class as: SHULL-CHG-0089 (`SHULL-CHG-0089-ledger-dashboard-during-freeze.md
 | **Risk** | low |
 | **Recommendation** | Ask Matt the question below. Record the answer; do not infer it from the work that has landed. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 21). Approved: the 2026-11-13 freeze has ended (answered 2026-12-07; no start date given). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. Dated status line added under §9 of `docs/PLAN_2026-11-13_consolidate-and-ship.md` (after line 261), quoting the Decision's verbatim words; the plan's original text is unchanged. No earlier lift date was given. Validators and npm test passed on aac9a4b (main session). |
 
 ## Open question
 

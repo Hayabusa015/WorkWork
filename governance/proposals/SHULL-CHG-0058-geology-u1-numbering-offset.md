@@ -19,9 +19,9 @@
 | **Risk** | High if left. Packets can print with the wrong footer. Low for the record itself (it adds an open question only). |
 | **Recommendation** | Approve adding Geology open question 7. Do not build further Geology U1 material until Matt answers. |
 | **Decision** | Approved by the user via the Secretary's Desk, 2026-11-08T22:43:33.854Z. Still open — Questions for Matt, not answered by the click: (1) Renumber the built U1 material to the roadmap codes, or is the roadmap map wrong? (2) Is the Red Shift Gizmo a named exception to the no-Gizmo-in-new-material rule (open Q2), or should it be replaced? (3) Does Geology use phases at all? |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | `84d4eb1` (2026-11-08, "add Geology open question 7 (U1 section-code offset); block further U1 builds until answered") |
+| **Verified** | 2026-12-07, Secretary (closing pass). `courses/geology/DECISIONS.md`, Open questions, item 7 is present and reads as §2 proposes: built U1 codes S1.2 Big Bang Theory, S1.3 Nebular Theory and S1.4 The Sun against the roadmap map, with the sub-items on the Red Shift Gizmo and on whether phases exist, and the line "Blocks: all further Geology U1 builds until answered (CLAUDE.md §3)". A dated decision-log entry "2026-11-08 — U1 section-code offset raised as open question 7" is present. This record only adds the question; the question itself is still open by design and the build block stands until Matt answers. Not checked: Drive (no access), and the validators (no shell). |
 
 Drive verification is deferred: no Drive access this run. The filed worksheet's footer and Drive folder
 were read from repo reports, not from Drive. Re-verify on Drive before any rename or move.

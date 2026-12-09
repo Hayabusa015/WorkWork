@@ -15,6 +15,6 @@
 | **Risk** | low |
 | **Recommendation** | Approve. 5 minutes. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. "And study guides" removed from the Worksheets rule (`courses/physics/DECISIONS.md` ~line 142) and the Tests section, each pointing at SHULL-CHG-0145; the 0145 override paragraph kept (:144-147); log entry at :447. Validators and npm test passed on aac9a4b (main session). |

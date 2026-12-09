@@ -18,9 +18,9 @@
 | **Risk** | Medium. A student checking notes against slides sees two different answers to the same problem. |
 | **Recommendation** | Ask the question, then fix in the SHULL-CHG-0074 remap pass. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (g question). Approved: g = 9.81 m/s². Verbatim: "Let's use 9.81 rather than 9.8." and "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | aac9a4b |
+| **Verified** | 2026-12-07, Secretary. g = 9.81 recorded at `courses/physics/DECISIONS.md:352`; the Putting It Together line that restated 9.8 now points at the log. Validators and npm test passed on aac9a4b (main session). Built U3 material that used 9.8 is not retrofitted (stated in the entry); the rounding question in the record was not answered separately. |
 
 The values are as the Researcher reported them; the Secretary did not re-solve them.
 Files: `templates/notes/specs/make_phys_u03_s03.1-s03.6_notes.py`,
