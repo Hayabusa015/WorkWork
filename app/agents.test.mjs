@@ -1,6 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createAgentRunner,draftWithAgents,checkScope,parseAgentResult} from './agents.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {agentRoster,createAgentRunner,draftWithAgents,checkScope,parseAgentResult} from './agents.mjs';
 const example={course:'chemistry',unit:7,sections:['7.4'],sectionsContent:[{title:'Moles'}]};
 test('scope fails closed for Class, absent codes and partial matches',()=>{
   assert.throws(()=>checkScope(example,'7.4 Mole','class'));
@@ -39,4 +43,21 @@ test('API failure is recorded without retry or a completed step',async()=>{
   const run={},agent=createAgentRunner({read:()=>'',save(){},report(){assert.fail('should not persist successful report');},request:async()=>{throw Error('offline');}});
   await assert.rejects(agent(run,'overseer','plan',{}),/offline/);
   assert.equal(run.agents.length,1);assert.equal(run.agents[0].status,'failed');
+});
+test('the roster is read from .claude/agents/ and lists every agent file (SHULL-CHG-0132)',()=>{
+  const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  const files=fs.readdirSync(path.join(root,'.claude','agents')).filter(f=>f.endsWith('.md')&&f!=='README.md').map(f=>f.slice(0,-3));
+  const roster=agentRoster(root);
+  for(const f of files)assert.ok(roster.includes(f),`${f} is missing from the roster`);
+  assert.equal(roster.length,files.length);
+  assert.ok(roster.includes('textbook-page-designer'));
+  // Long-standing order is kept; newcomers follow.
+  assert.deepEqual(roster.slice(0,7),['overseer','researcher','designer','auditor','librarian','janitor','secretary']);
+  // A new agent file appears with no code edit.
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'roster-'));
+  fs.mkdirSync(path.join(tmp,'.claude','agents'),{recursive:true});
+  for(const n of ['secretary','zeta','overseer','README'])fs.writeFileSync(path.join(tmp,'.claude','agents',n+'.md'),'x');
+  assert.deepEqual(agentRoster(tmp),['overseer','secretary','zeta']);
+  // The runner accepts a roster agent that has no hand-written references.
+  assert.doesNotThrow(()=>createAgentRunner({read:()=>'',save(){},report(){},request:async()=>({}),roster:()=>roster}));
 });

@@ -799,7 +799,8 @@ function render() {
           overseer: 'Plans and coordinates', researcher: 'Checks content and calculations',
           designer: 'Creates worksheet specifications', auditor: 'Reviews independently',
           librarian: 'Plans filing · Drive pending', janitor: 'Reviews repository health',
-          secretary: 'Drafts pending proposals'})[name] || '')}</p></div>`).join('')}</div>
+          secretary: 'Drafts pending proposals',
+          'textbook-page-designer': 'Lays out unit textbooks and readings'})[name] || '')}</p></div>`).join('')}</div>
       <p class="hint">Agents can read the context supplied by the app. Web research, Drive operations
       and visual inspection are not connected. Reports identify these gaps.</p>
       <div class="actions">
