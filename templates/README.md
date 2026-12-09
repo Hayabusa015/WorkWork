@@ -13,6 +13,12 @@ detail lives there, not here.
 | `practice/` | Course activity prototypes | `practice/build_practice.py` |
 | `snow_day/` | Snow-day packets | `snow_day/build_snow_day_docx.py` |
 | `unit-roadmap/` | One-page Unit Roadmap at the front of each unit's binder section (PDF) | `unit-roadmap/README.md` |
+| `reading/` | Unit Reading (textbook-style chapter with a tear-off sheet) and its key (`.docx` and PDF) | `reading/README.md` |
+
+**Starting a new roadmap or reading** for any course and unit:
+`python3 templates/new_unit_spec.py roadmap|reading <course> <unit>` writes a starter spec with the
+unit's sections already in it and every line to write marked TODO. The builders refuse a spec that
+still has a TODO.
 
 `_shull_docx.py`, `_shull_name.py` and `shull_name.cjs` are shared helpers: document furniture and
 the filename rule from `standards/NAMING.md` (the naming helpers take the course and derive the

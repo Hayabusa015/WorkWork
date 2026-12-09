@@ -2228,6 +2228,22 @@ def main():
         print(__doc__.strip(), file=sys.stderr); return 2
     spec_path, out_dir = args
     spec = json.load(open(spec_path))
+    todo = []
+    def walk(v, key=""):
+        if key.startswith(("_comment", "$comment")):
+            return
+        if isinstance(v, str) and "TODO" in v:
+            todo.append(v[:60])
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, key)
+    walk(spec)
+    if todo:
+        # A starter spec from templates/new_unit_spec.py: never printed until it is filled in.
+        raise SystemExit(f"the spec still has {len(todo)} TODO line(s) to fill in, first: {todo[0]!r}")
     titles = section_titles(spec["course"], spec["unit"])
     check_spec(spec, titles)
     check_worked(spec)
