@@ -790,8 +790,10 @@ function render() {
   if (tab === 'Agents') html = `
     <section class="panel">
       <span class="eyebrow">Repository team</span>
-      <h2>${icon('team')} Your agent team</h2>
-      <p>Each role runs separately using its repository instructions. Drafting uses Overseer →
+      <h2>${icon('team')} Agent roles the app runs</h2>
+      <p>These are the roles the app's workflows use, not the whole repository team: more agents live
+      in <code>.claude/agents/</code> (for example the textbook page designer) and are run from Claude
+      Code. Each role runs separately using its repository instructions. Drafting uses Overseer →
       Researcher → Designer → Auditor. Building adds artifact review, the Librarian's filing
       recommendation, and the Overseer's task report.</p>
       <div class="agent-grid">${(state.agentNames || []).map(name => `
@@ -799,8 +801,7 @@ function render() {
           overseer: 'Plans and coordinates', researcher: 'Checks content and calculations',
           designer: 'Creates worksheet specifications', auditor: 'Reviews independently',
           librarian: 'Plans filing · Drive pending', janitor: 'Reviews repository health',
-          secretary: 'Drafts pending proposals',
-          'textbook-page-designer': 'Lays out unit textbooks and readings'})[name] || '')}</p></div>`).join('')}</div>
+          secretary: 'Drafts pending proposals'})[name] || '')}</p></div>`).join('')}</div>
       <p class="hint">Agents can read the context supplied by the app. Web research, Drive operations
       and visual inspection are not connected. Reports identify these gaps.</p>
       <div class="actions">
