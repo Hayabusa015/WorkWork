@@ -33,6 +33,8 @@ first, then the rows from the Chemistry U7/U8 swap.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0159 | 2026-12-07 | Chem U6 study guide key: B4 FeO missing | CONFIRMED | `governance/proposals/SHULL-CHG-0159-chem-u6-study-guide-key-feo.md` |
+| SHULL-CHG-0158 | 2026-12-07 | Physics U3 practice sets: key arithmetic, wording, precision | CONFIRMED | `governance/proposals/SHULL-CHG-0158-physics-u3-practice-set-accuracy.md` |
 | SHULL-CHG-0157 | 2026-12-07 | Physics lab handouts: data tables requested a second | CONFIRMED | `governance/proposals/SHULL-CHG-0157-physics-lab-data-tables-second-request.md` |
 | SHULL-CHG-0142 | 2026-12-07 | Reading builder checks for late figures and bad | CONFIRMED | `governance/proposals/SHULL-CHG-0142-reading-builder-figure-and-break-checks.md` |
 | SHULL-CHG-0132 | 2026-12-07 | The app's agent roster omits textbook-page-designer | CONFIRMED | `governance/proposals/SHULL-CHG-0132-app-agent-roster-missing-textbook-page-designer.md` |

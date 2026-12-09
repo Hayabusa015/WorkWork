@@ -407,7 +407,7 @@
      "calculation": true,
      "selfCheck": "[  3.68 m/s²  ·  7.35 N  ]",
      "prompt": "In lab, Mateo ties a 2.00 kg cart on a level track to a string that runs over a pulley to a 1.20 kg hanging mass. Ignore friction. Find the cart's acceleration and the tension in the string.",
-     "solution": "Take each object's direction of motion as positive: the cart moves toward the pulley, the mass moves down. Only the hanging weight drives the system: ∑F = 1.20 × 9.8 = 11.76 N. a = 11.76/3.20 = 3.68 m/s². Cart: T = 2.00 × 3.68 = 7.35 N.\nCart 3.68 m/s² toward the pulley; T = 7.35 N.",
+     "solution": "Take each object's direction of motion as positive: the cart moves toward the pulley, the mass moves down. Only the hanging weight drives the system: ∑F = 1.20 × 9.8 = 11.76 N. a = 11.76/3.20 = 3.68 m/s². Cart: T = (2.00 kg)(3.675 m/s²) = 7.35 N (use the unrounded a).\nCart 3.68 m/s² toward the pulley; T = 7.35 N. 7.36 N from a = 3.68 is also correct.",
      "finalAnswer": "a = 3.68 m/s² (cart toward the pulley, mass down); T = 7.35 N toward the pulley on the cart",
      "keyImage": {
       "scene": "fbd",
@@ -486,7 +486,7 @@
       },
       {
        "row": [
-        "T = (2.00 kg)(3.68 m/s^{2})"
+        "T = (2.00 kg)(3.675 m/s^{2})"
        ]
       },
       {
@@ -494,6 +494,10 @@
         "T ="
        ],
        "value": "7.35 N toward the pulley"
+      },
+      {
+       "say": "Use the unrounded a. 7.36 N from a = 3.68 is also correct.",
+       "ink": "arrow"
       },
       {
        "say": "The cart's F_{N} and F_{g} cancel.",

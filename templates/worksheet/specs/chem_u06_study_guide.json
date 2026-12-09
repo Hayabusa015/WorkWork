@@ -331,7 +331,7 @@
     "Part A types · M: 2, 6, 11, 16, 20, 25 · A: 3, 9, 15, 23 · I: 1, 7, 13, 18, 22 · V: 4, 10, 14, 19, 24 · P: 5, 8, 12, 17, 21",
     "Part B types · M: 2, 6, 10, 15, 19, 24 · A: 3, 9, 14, 23 · I: 1, 7, 12, 17, 21 · V: 4, 8, 13, 18, 22 · P: 5, 11, 16, 20, 25",
     "M molecular · A acid · I fixed-charge ionic · V variable-charge metal · P polyatomic ion.",
-    "Reductions to watch: A24 MnO₂ and B18 SnO₂ (criss-cross gives Mn₂O₄, Sn₂O₄).",
+    "Reductions to watch: A24 MnO₂, B4 FeO and B18 SnO₂ (criss-cross gives Mn₂O₄, Fe₂O₂, Sn₂O₄).",
     "Fixed-charge exceptions, no Roman numeral: A18 ZnO, A22 AgCl, B21 Ag₂S."
    ]
   }

@@ -96,7 +96,7 @@ spec = {
         "keyNotes": ["Part A types · " + " · ".join(f"{t}: {numbers(NAME_IT, t)}" for t, _ in TYPES),
                      "Part B types · " + " · ".join(f"{t}: {numbers(WRITE_IT, t)}" for t, _ in TYPES),
                      "M molecular · A acid · I fixed-charge ionic · V variable-charge metal · P polyatomic ion."]
-                    + ["Reductions to watch: A24 MnO₂ and B18 SnO₂ (criss-cross gives Mn₂O₄, Sn₂O₄).",
+                    + ["Reductions to watch: A24 MnO₂, B4 FeO and B18 SnO₂ (criss-cross gives Mn₂O₄, Fe₂O₂, Sn₂O₄).",
                        "Fixed-charge exceptions, no Roman numeral: A18 ZnO, A22 AgCl, B21 Ag₂S."],
     }],
 }
