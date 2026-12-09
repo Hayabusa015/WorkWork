@@ -24,14 +24,14 @@
           "total": 2
         },
         {
-          "id": "worksheet-chem_u07_s07.4",
+          "id": "worksheet-chem_u08_s08.3",
           "title": "Mole Conversions",
           "course": "chemistry",
-          "spec": "chem_u07_s07.4.json",
-          "source": "templates/worksheet/specs/chem_u07_s07.4.json",
+          "spec": "chem_u08_s08.3.json",
+          "source": "templates/worksheet/specs/chem_u08_s08.3.json",
           "images": [
-            "worksheet-chem_u07_s07.4-1.png",
-            "worksheet-chem_u07_s07.4-2.png"
+            "worksheet-chem_u08_s08.3-1.png",
+            "worksheet-chem_u08_s08.3-2.png"
           ],
           "total": 4
         },

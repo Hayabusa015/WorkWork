@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Figures 7.1-7.7 for the Chemistry U7 unit reading.
+"""Figures 8.1-8.7 for the Chemistry U8 unit reading.
 
-    python3 templates/reading/specs/make_chem_u07_figures.py OUT_DIR
+    python3 templates/reading/specs/make_chem_u08_figures.py OUT_DIR
 
-Formulas, molar masses and percentages on the molecule figures (7.3, 7.5, 7.7) are
+Formulas, molar masses and percentages on the molecule figures (8.3, 8.5, 8.7) are
 computed, not typed: element counts come from the RDKit molecule (or, for graphite and
 sodium chloride, from the formula), and atomic masses from the student periodic table,
 templates/reference/chem_data.py (2 decimals). Each computed value is checked against
 the source dossier, reports/chem_u07_reading_dossier.md section B, and a
 mismatch stops the build.
 
-Molecules (Figures 7.5 and 7.7) are drawn by the shared builder,
+Molecules (Figures 8.5 and 8.7) are drawn by the shared builder,
 scripts/build_diagram_molecule.py, with --explicit-h --label-carbons --no-caption
 (SHULL-CHG-0042, SHULL-CHG-0115), and placed at one common scale. Its 2D layout draws
-water near 120 degrees; Figure 7.5 is about atom count versus mass, so no angle is
+water near 120 degrees; Figure 8.5 is about atom count versus mass, so no angle is
 labelled or claimed. RDKit is also used, without drawing, to count atoms from SMILES.
 
 Print discipline (brand/SHULL_DESIGN_SYSTEM.md section 8): outlines and hatching only,
@@ -203,7 +203,7 @@ def molecule(smiles, expect):
 
 # ---------------------------------------------------------------------------------
 def fig_rulers(out):
-    """7.1: one pencil tip, two rulers. Tip at 4.63 cm: 4.6 on the cm ruler, 4.63 on the mm ruler."""
+    """8.1: one pencil tip, two rulers. Tip at 4.63 cm: 4.6 on the cm ruler, 4.63 on the mm ruler."""
     im, d = canvas(1.68)
     x0, x1 = 60, W - 60
     cm = (x1 - x0) / 6.0
@@ -241,7 +241,7 @@ def fig_rulers(out):
 
 
 def fig_ladder(out):
-    """7.2: pair, dozen, mole as a staircase of counting words. (No ream: the dossier
+    """8.2: pair, dozen, mole as a staircase of counting words. (No ream: the dossier
     lists "ream = 500 sheets" as unsourced, section F.)"""
     rows = [("pair", "2", "shoes", 2), ("dozen", "12", "eggs", 12),
             ("mole", "6.022 × 10^{23}", "particles", "mole")]
@@ -278,7 +278,7 @@ def fig_ladder(out):
 
 
 def fig_one_mole(out):
-    """7.3: one mole of carbon, water, sodium chloride. Values from the student table."""
+    """8.3: one mole of carbon, water, sodium chloride. Values from the student table."""
     im, d = canvas(1.62)
     mc = check("C", molar_mass(counts_of(formula="C")))
     mw = check("H2O", molar_mass(counts_of(smiles="O")))
@@ -330,7 +330,7 @@ def fig_one_mole(out):
 
 
 def fig_map(out):
-    """7.4: GRAMS - MOLES - PARTICLES, labels and arrows only (the factors are the
+    """8.4: GRAMS - MOLES - PARTICLES, labels and arrows only (the factors are the
     worksheet's fill-in; the text supplies them)."""
     im, d = canvas(1.02)
     bw, bh, y = 276, 120, 150
@@ -363,7 +363,7 @@ def fig_map(out):
 
 
 def fig_water_percent(out):
-    """7.5: water by atom count (2 of 3 = 67 % H) vs by mass (11.2 % H, 88.8 % O)."""
+    """8.5: water by atom count (2 of 3 = 67 % H) vs by mass (11.2 % H, 88.8 % O)."""
     mol = molecule("O", "H2O")
     im, d = canvas(round((mol.height + 30) / DPI + 1.42, 2))
     im.paste(mol, (int((W - mol.width) / 2), 0))
@@ -407,7 +407,7 @@ def fig_water_percent(out):
 
 
 def fig_reduce(out):
-    """7.6: C6H12O6 reduces to CH2O; glucose, acetic acid and formaldehyde share it."""
+    """8.6: C6H12O6 reduces to CH2O; glucose, acetic acid and formaldehyde share it."""
     im, d = canvas(2.02)
     y = 20
     draw_text(d, (W * 0.22, y), "C_{6}H_{12}O_{6}", 15, "Bold", INK, "m")
@@ -433,7 +433,7 @@ def fig_reduce(out):
 
 
 def fig_ch(out):
-    """7.7: acetylene and benzene share empirical formula CH (13.02 g/mol). Stacked, so
+    """8.7: acetylene and benzene share empirical formula CH (13.02 g/mol). Stacked, so
     acetylene, which the builder lays out long and flat, can use the full column at the
     common molecule scale."""
     import math
@@ -447,11 +447,11 @@ def fig_ch(out):
         pics[name] = molecule(smi, f)
     (ca, ma, ea, mea, ga), (cb, mb, eb, meb, gb) = data["Acetylene"], data["Benzene"]
     if ea != eb:
-        sys.exit("figure 7.7: the two molecules do not share an empirical formula")
+        sys.exit("figure 8.7: the two molecules do not share an empirical formula")
     check("C2H2", ma); check("C6H6", mb); check("CH", mea)
     a, b = pics["Acetylene"], pics["Benzene"]
     if a.width > W - 20:
-        sys.exit(f"figure 7.7: acetylene is {a.width} px, wider than the column")
+        sys.exit(f"figure 8.7: acetylene is {a.width} px, wider than the column")
     h = 100 + 26 + a.height + pt(30) + 24 + b.height + 10
     im, d = canvas(h / DPI)
     d.rectangle([20, 6, W - 20, 96], outline=DISPLAY, width=6)
@@ -477,14 +477,14 @@ def fig_ch(out):
     im.save(out, dpi=(DPI, DPI))
 
 
-FIGS = {"fig7_1_rulers.png": fig_rulers, "fig7_2_ladder.png": fig_ladder,
-        "fig7_3_one_mole.png": fig_one_mole, "fig7_4_map.png": fig_map,
-        "fig7_5_water_percent.png": fig_water_percent, "fig7_6_reduce.png": fig_reduce,
-        "fig7_7_ch.png": fig_ch}
+FIGS = {"fig8_1_rulers.png": fig_rulers, "fig8_2_ladder.png": fig_ladder,
+        "fig8_3_one_mole.png": fig_one_mole, "fig8_4_map.png": fig_map,
+        "fig8_5_water_percent.png": fig_water_percent, "fig8_6_reduce.png": fig_reduce,
+        "fig8_7_ch.png": fig_ch}
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "build", "chem_u07_reading", "fig")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "build", "chem_u08_reading", "fig")
     os.makedirs(out, exist_ok=True)
     for name, fn in FIGS.items():
         fn(os.path.join(out, name))

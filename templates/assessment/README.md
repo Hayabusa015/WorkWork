@@ -69,7 +69,7 @@ skill's own rule, and the demo spec re-solves each version independently with di
 
 ## The demo
 
-`specs/chem_u07_unit_test.json` — Chemistry U7 S7.1–S7.4 (the unit's name is read from
+`specs/chem_u08_unit_test.json` — Chemistry U8 S8.1–S8.3 (the unit's name is read from
 `courses/chemistry/DECISIONS.md` at build time, never typed into the spec), the same sections and
 equations the worksheet demo (`SHULL-CHG-0019`) already covers. Day 1: 8
 conceptual items, 2 versions (the real test runs ~25 per `DECISIONS.md`; 2 items' worth of scaling

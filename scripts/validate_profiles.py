@@ -40,7 +40,7 @@ def geo():
 
 
 def chem():
-    return copy.deepcopy(load("chem_u07_s07.4.json"))
+    return copy.deepcopy(load("chem_u08_s08.3.json"))
 
 
 def _work_box(s):
@@ -192,7 +192,7 @@ def main():
     # And the three real specs must still build, or the profiles are refusing
     # everything and the cases above prove nothing.
     for f in ("phys_u01_s01.1-s01.4.json", "geo_u01_s01.4.json", "geo_u04_s04.1.json",
-              "chem_u07_s07.4.json"):
+              "chem_u08_s08.3.json"):
         rc, out = build(load(f))
         if rc:
             fails.append((f, f"a good spec was refused: {out.strip()[:120]}"))

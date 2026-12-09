@@ -3,81 +3,69 @@
   "course": "chemistry",
   "unit": 7,
   "grades": "Grades 10–12",
-  "big_idea": "Atoms are too small to count one by one, so chemists count them in moles. Students use **molar mass** to move between grams, moles, and particles, and use mass data to find a **formula**.",
+  "big_idea": "A chemical equation is a sentence about a reaction: what goes in, what comes out, and in what ratio. Students write and **balance** equations so mass is conserved, sort reactions into five types, and use those types to **predict products**.",
   "builds_on": [
-    "U1 · S1.5 Average Atomic Mass",
-    "U6 · Writing chemical formulas",
-    "Reference packet: periodic table, equations"
+    "U6 · Names and formulas of compounds",
+    "U1 · S1.1 Matter & Changes",
+    "Reference packet: activity series, solubility grid"
   ],
   "sections": {
     "7.1": {
-      "focus": "Notation & conversions",
+      "focus": "Symbols & evidence",
       "ican": [
-        "I can **write** and **calculate** with numbers in scientific notation.",
-        "I can **set up** a unit conversion so the units cancel."
+        "I can **translate** between word and chemical equations.",
+        "I can **use** the state symbols (s), (l), (g), and (aq).",
+        "I can **recognize** evidence that a reaction happened."
       ],
       "standards": {
         "main": [
-          "C.PM.5"
+          "C.IM.1"
         ],
-        "support": []
+        "support": [
+          "C.PM.4"
+        ]
       }
     },
     "7.2": {
-      "focus": "Counting particles; g/mol",
+      "focus": "Conservation of mass",
       "ican": [
-        "I can **explain** that one mole is 6.02 × 10^{23} particles.",
-        "I can **convert** between moles and numbers of particles.",
-        "I can **calculate** the molar mass of an element or compound."
+        "I can **balance** equations without changing subscripts.",
+        "I can **explain** how balancing conserves mass.",
+        "I can **check** a balanced equation by counting atoms of each element on both sides."
       ],
       "standards": {
         "main": [
-          "C.PM.5"
+          "C.IM.1"
         ],
         "support": []
       }
     },
     "7.3": {
-      "focus": "Grams, moles, particles",
+      "focus": "Five common reaction types",
       "ican": [
-        "I can **convert** between mass, moles, and particles.",
-        "I can **check** whether an answer is reasonable."
+        "I can **classify** a reaction as synthesis, decomposition, single replacement, double replacement, or combustion.",
+        "I can **recognize** each type from its reactants and products.",
+        "I can **write** a balanced equation for hydrocarbon combustion."
       ],
       "standards": {
         "main": [
-          "C.PM.5"
+          "C.IM.1"
         ],
         "support": []
       }
     },
     "7.4": {
-      "focus": "Percent by mass; simplest ratio",
+      "focus": "Activity & solubility",
       "ican": [
-        "I can **calculate** percent by mass from a formula.",
-        "I can **find** an empirical formula from mass or percent data.",
-        "I can **explain** what an empirical formula does not show."
+        "I can **predict** products from the reaction type.",
+        "I can **use** the activity series to decide whether a single-replacement reaction happens.",
+        "I can **use** the solubility grid to decide whether a double-replacement reaction forms a precipitate."
       ],
       "standards": {
         "main": [
-          "C.PM.5"
+          "C.IM.1"
         ],
-        "support": [
-          "C.PM.4"
-        ]
-      }
-    },
-    "7.5": {
-      "focus": "Empirical to molecular",
-      "ican": [
-        "I can **find** a molecular formula from molar mass.",
-        "I can **tell** whether a formula is empirical, molecular, or both."
-      ],
-      "standards": {
-        "main": [],
-        "support": [
-          "C.PM.5",
-          "C.PM.4"
-        ]
+        "support": []
       }
     }
   },
@@ -90,15 +78,16 @@
       "formula writing; nomenclature; models and shapes."
     ],
     [
-      "C.PM.5",
-      "Quantifying matter",
-      "SI units, significant figures, dimensional analysis, the mole, molar mass."
+      "C.IM.1",
+      "Chemical reactions",
+      "types of reactions; kinetics; energy; equilibrium; acids/bases."
     ]
   ],
   "measured": [
     "Daily practice that builds from basic to multi-step problems",
     "Friday quizzes (versions A–D)",
     "Unit test, Day 1: about 25 conceptual multiple-choice questions",
-    "Unit test, Day 2: free-response problems, work shown"
+    "Unit test, Day 2: free-response problems, work shown",
+    "Quizzes may include a short naming or formula review"
   ]
 }

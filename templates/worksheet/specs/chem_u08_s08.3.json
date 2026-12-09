@@ -1,8 +1,8 @@
 {
   "course": "chemistry",
-  "unit": 7,
+  "unit": 8,
   "sections": [
-    "7.4"
+    "8.3"
   ],
   "docType": "Practice_Set",
   "timeTargetMin": "30",
@@ -33,7 +33,7 @@
   ],
   "sectionsContent": [
     {
-      "code": "7.4",
+      "code": "8.3",
       "title": "Mole Conversions",
       "concept": {
         "summary": "A mole is a counting number, the way a dozen is: one mole is 6.022 × 10²³ of whatever you are counting. Molar mass is the bridge between a number you can count and a mass you can weigh — how many grams one mole weighs, read off the periodic table in g/mol.",
@@ -48,7 +48,7 @@
         "items": [
           "Reading a formula: a subscript counts the atom just before it, and a subscript outside parentheses multiplies everything inside (U6).",
           "Finding atomic mass on the periodic table — the decimal number, not the atomic number (U1 S1.5).",
-          "Scientific notation and significant figures (U7 S7.1)."
+          "Scientific notation and significant figures (U8 S8.1)."
         ]
       },
       "directions": "Show every step in the box provided. Carry units the whole way through. Round only at the end, to the correct number of significant figures.",
