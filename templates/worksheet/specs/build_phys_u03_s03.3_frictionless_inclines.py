@@ -1,7 +1,7 @@
 """Build: Physics 3.3 practice set, Frictionless Inclines (6 problems).
 
-Standard Physics ramp (2/2/1/1), so no override. Tier tags are hidden by the spec's
-"tierTags": false (builder opt-in, default unchanged). Binding margin and hole guides come
+The spec sets its own ramp (2/2/1/1, 6 problems) with a top-level "ramp" key, because the
+standing Physics default is 3/3/3/1 (SHULL-CHG-0062). Physics student pages carry no tier tag. Binding margin and hole guides come
 from the builders by default (SHULL-CHG-0103).
 Name: document_name(..., descriptor="Frictionless Inclines") - pending Matt's OK (3.3 has no
 short-title row)."""

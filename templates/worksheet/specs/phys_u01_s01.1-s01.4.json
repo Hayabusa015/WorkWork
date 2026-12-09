@@ -8,6 +8,7 @@
     "1.4"
   ],
   "docType": "Practice_Set",
+  "ramp": {"warm-up": 2, "practice": 2, "challenge": 1, "multi-topic": 1},
   "timeTargetMin": "20–30",
   "equationLabel": "EQUATIONS YOU MAY USE",
   "sectionsContent": [

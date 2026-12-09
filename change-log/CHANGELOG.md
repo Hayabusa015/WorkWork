@@ -26,9 +26,23 @@ supersedes it, exactly as the decision logs work.
 ---
 
 ## 2026-12-09
+Batch 2 of the 2026-12-07 decisions (tooling), closed against commits 0225205, 0f9a8ec, bb51b46 and
+4f73834; approval date 2026-12-07; open items are in each record's Verified field. Those ten rows come
+first, then the rows from the Chemistry U7/U8 swap.
+
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0157 | 2026-12-07 | Physics lab handouts: data tables requested a second | CONFIRMED | `governance/proposals/SHULL-CHG-0157-physics-lab-data-tables-second-request.md` |
+| SHULL-CHG-0142 | 2026-12-07 | Reading builder checks for late figures and bad | CONFIRMED | `governance/proposals/SHULL-CHG-0142-reading-builder-figure-and-break-checks.md` |
+| SHULL-CHG-0132 | 2026-12-07 | The app's agent roster omits textbook-page-designer | CONFIRMED | `governance/proposals/SHULL-CHG-0132-app-agent-roster-missing-textbook-page-designer.md` |
+| SHULL-CHG-0130 | 2026-12-07 | Index READMEs miss the textbook workflow, eight template | CONFIRMED | `governance/proposals/SHULL-CHG-0130-index-readmes-missing-new-workflow-templates-scripts.md` |
+| SHULL-CHG-0127 | 2026-12-07 | Desk export misreads records whose table field names | CONFIRMED | `governance/proposals/SHULL-CHG-0127-desk-export-unbolded-table-fields.md` |
+| SHULL-CHG-0125 | 2026-12-07 | App curriculum parser drops Chemistry U1, U3, U6 | CONFIRMED | `governance/proposals/SHULL-CHG-0125-app-curriculum-parser-drops-chem-units.md` |
+| SHULL-CHG-0096 | 2026-12-07 | Make the lab Alconox/disposal block (and Safety section) | CONFIRMED | `governance/proposals/SHULL-CHG-0096-lab-disposal-safety-block-conditional.md` |
+| SHULL-CHG-0091 | 2026-12-07 | SHULL-CHG-0062 was decided but not carried through; a | CONFIRMED | `governance/proposals/SHULL-CHG-0091-chg-0062-decided-not-implemented.md` |
+| SHULL-CHG-0090 | 2026-12-07 | "Rule 4" still tells builders to blank words | CONFIRMED | `governance/proposals/SHULL-CHG-0090-notes-inline-blanks-rule4-contradiction.md` |
+| SHULL-CHG-0062 | 2026-12-07 | Physics student pages: a corrected pattern on question | CONFIRMED | `governance/proposals/SHULL-CHG-0062-physics-student-page-tier-label-pattern.md` |
 | SHULL-CHG-0172 | 2026-12-09 | Chemistry U7 and U8 swap: Reactions before the Mole | CONFIRMED | `governance/proposals/SHULL-CHG-0172-chem-u7-u8-swap.md` |
 
 ## 2026-12-08

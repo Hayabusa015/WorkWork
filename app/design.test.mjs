@@ -63,6 +63,25 @@ test('every unit heading in each course map becomes a unit, and retired codes ar
   assert.equal(u.warning, undefined);
 });
 
+test('Chemistry parses every unit and the section counts its headings state (SHULL-CHG-0125)', () => {
+  const text = decisions('chemistry');
+  // Each heading states its count: "(5 sections)" or "(7 section codes, 4 taught)".
+  // The taught count is what the app lists; retired and folded codes are not offered.
+  const stated = [...text.matchAll(/^\*\*U(\d{1,2})\b.*?\((\d+)\s+sections?(?:\s+codes?,\s*(\d+)\s+taught)?\)/gm)]
+    .map(m => [Number(m[1]), Number(m[3] ?? m[2])]);
+  assert.ok(stated.length >= 15, 'the Chemistry map should state at least 15 units');
+  const units = curriculum(text, 'chemistry').units;
+  assert.deepEqual(units.map(u => u.unit), stated.map(([n]) => n));
+  assert.deepEqual(units.map(u => u.sections.length), stated.map(([, n]) => n));
+  assert.ok(units.every(u => !u.warning), 'a Chemistry unit carries a parse warning');
+  const raw = parseCurriculum(text, 'chemistry').units;
+  assert.deepEqual(raw.map(u => u.sections.length), stated.map(([, n]) => n));
+  // The units 0125 reported missing, and the 2026-12-09 renumbering (SHULL-CHG-0172).
+  for (const n of [1, 3, 6, 7, 8]) assert.ok(units.some(u => u.unit === n), `U${n} missing`);
+  assert.match(units.find(u => u.unit === 7).title, /Chemical Reactions/);
+  assert.match(units.find(u => u.unit === 8).title, /Mole/);
+});
+
 test('a section the picker offers is a section the agent workflow accepts', () => {
   // The picker and checkScope read the same file. If they can ever disagree, a
   // teacher picks a section and the run dies after the money is spent.

@@ -32,10 +32,25 @@ def frontmatter(text):
     return fm, text[m.end():]
 
 
+# A field name written without bold (`| Status | IMPLEMENTED |`) is read only if it is one of
+# these, so an ordinary body table (`| Date | ... |` in a calendar) is not read as a record
+# field (SHULL-CHG-0127). Bold field names are read whatever they say, as before.
+FIELD_NAMES = {
+    "change id", "date", "source", "current rule", "proposed rule", "new rule", "supersedes",
+    "resolves", "amends", "reason", "affected agents", "affected skills", "affected courses",
+    "affected standards", "risk", "recommendation", "decision", "status", "implemented by",
+    "verified", "title",
+}
+
+
 def table(body):
     rows = {}
     for line in body.splitlines():
         m = re.match(r"\|\s*\*\*(.+?)\*\*\s*\|\s*(.*?)\s*\|\s*$", line)
+        if not m:
+            m = re.match(r"\|\s*([A-Za-z][A-Za-z ]*?)\s*\|\s*(.*?)\s*\|\s*$", line)
+            if m and m.group(1).lower() not in FIELD_NAMES:
+                m = None
         if m and m.group(1).lower() not in rows:
             rows[m.group(1).lower()] = m.group(2)
     return rows

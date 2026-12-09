@@ -52,15 +52,14 @@ from a deck says so with a top-level `"deck"`, and from then on the build holds 
 3. **The deck's must-write blocks say which notes block they fill**, and appear only on slides that
    have something to write. A slide with nothing new to write (a solution slide) says *check your
    work* instead. That half lives in the slide template: `templates/slide/README.md`.
-4. **A fill-in is the slide's own sentence with its key words blanked.** In a generator,
-   `F("Matter: anything that has {mass} and takes up {space}.")` writes
-   `{"prompt": "…has _______ and takes up ________.", "answer": "…has mass and takes up space.",
-   "lines": 0, "fill": true}`: the student copy shows the blanks, sized to the word, and the key
-   prints the finished sentence in the same place. A must-write line (`*…`) copies the slide's
-   block word for word.
+4. **A fill-in is a cue plus ruled lines.** The cue names what to record; ruled writing lines
+   sized to the expected answer sit beside it, and the key prints the finished statement in the same
+   lines. No run of underscores stands in for a word inside a sentence (SHULL-CHG-0069): the build
+   refuses one (`recall.py`). The rule is `brand/SHULL_DESIGN_SYSTEM.md` section 11. A must-write
+   line (`*…`) copies the slide's block word for word.
 
 The headline match in rule 2 is checked by eye against the deck: the build has the slide numbers
-but not the slide text. The Chemistry U1 generator is the worked example of all four.
+but not the slide text. The Chemistry U1 generator is the worked example of rules 1 to 3.
 
 **Option B is the old layout and reads only the old flat schema** (rows directly under each section).
 It has no work box, equation toolbox, cover, or concept review page. It refuses a spec that uses

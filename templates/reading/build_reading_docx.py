@@ -2,7 +2,7 @@
 """Build a unit reading (textbook-style chapter) and its answer key as .docx, then PDF.
 
     python3 templates/reading/build_reading_docx.py templates/reading/specs/<spec>.json OUT_DIR
-        [--no-pdf] [--no-figures]
+        [--no-pdf] [--no-figures] [--no-figure-check]
 
 Document type `Reading`, `standards/NAMING.md` section 2 (SHULL-CHG-0114). Filenames come
 from templates/_shull_name.py with the unit's full section list, so the name is unit-level.
@@ -60,6 +60,11 @@ the block's sigFigs. A Physics spec may set "constants": {"g": ...}; the default
 Glyphs (SHULL-CHG-0072): for a course named in typography.mathFallback.scope (Physics), a
 character in its ranges that the run's face lacks (θ, η, Σ, ω, ⁻; Δ in Archivo Narrow) is
 drawn from the fallback face as an inline picture, as the quiz builder does.
+
+Break control and figure check (SHULL-CHG-0142): running text carries a no-break hyphen in
+suffix tokens ("-ide") and a no-break space after "="; after the PDF build, check_figures
+warns when a figure lands a page turn or more after its first reference (--no-figure-check
+turns the warning off).
 
 Colour comes from brand/tokens.json through _shull_docx.Palette; no hex is typed here.
 Course colour is a thin accent only: rules and box edges in the course `primary`, label
@@ -318,9 +323,46 @@ def math_glyph(p, ch, size, color, *, bold=False, italic=False, vert=None):
     return r
 
 
+# SHULL-CHG-0142: line-break control in running text.
+#   * A suffix token ("-ide", "-ate", "-ic", "-ous": a hyphen after a space or an opening
+#     bracket, then two or more lowercase letters) gets a Word no-break hyphen, so a line
+#     never ends on a lone "-" with the suffix on the next line. python-docx reads the
+#     element back as "-", so the document text is unchanged.
+#   * The space after "=" becomes a no-break space, so a line never ends on "=" with the
+#     right-hand side on the next one.
+# A hyphen inside a word ("non-metal", "re-solved") is left alone: it may break there.
+SUFFIX_HYPHEN = re.compile(r"(?<![\w\-])-(?=[a-z]{2,}\b)")
+EQ_SPACE = re.compile(r"=[ ](?=\S)")
+NBSP = "\u00a0"
+
+
+def break_control(chunk, prev=""):
+    """-> list of pieces: str, or None where a no-break hyphen goes. `prev` is the text
+    already in the paragraph, so a chunk that starts on a hyphen is judged by what it follows."""
+    chunk = EQ_SPACE.sub("=" + NBSP, chunk)
+    out, pos = [], 0
+    for m in SUFFIX_HYPHEN.finditer(chunk):
+        if m.start() == 0 and prev and not (prev[-1].isspace() or prev[-1] in "([\u201c\"'"):
+            continue
+        out.append(chunk[pos:m.start()])
+        out.append(None)
+        pos = m.end()
+    out.append(chunk[pos:])
+    return [x for x in out if x is None or x != ""]
+
+
 def _text_run(p, chunk, size, color, bold, italic, face, track, vert):
     """One run of brand-face text, no markup parsing."""
-    r = p.add_run(chunk)
+    pieces = break_control(chunk, p.text)
+    if None in pieces:
+        r = p.add_run()
+        for piece in pieces:
+            if piece is None:
+                r._element.append(OxmlElement("w:noBreakHyphen"))
+            else:
+                r.add_text(piece)
+    else:
+        r = p.add_run("".join(pieces))
     _font(r, face or FONT)
     r.font.size = Pt(size)
     r.bold = bold
@@ -2134,6 +2176,45 @@ def check_margins(pdf_path):
     return bad
 
 
+def figure_numbers(spec):
+    """Every figure number the reading prints, body and closer, in order."""
+    blocks = list(spec["body"]) + list((spec.get("closer") or {}).get("blocks", []))
+    return [str(b["n"]) for b in blocks if b.get("type") == "figure"]
+
+
+def figure_pages(page_texts, n):
+    """-> (page of the figure's caption, page of its first reference in the prose), 1-based,
+    from the PDF's per-page text. The caption reads "Figure N —"; any other "Figure N" is a
+    reference. Either is None when not found."""
+    cap = re.compile(r"Figure %s\s+\u2014" % re.escape(n))
+    ref = re.compile(r"Figure %s(?![\d])(?!\s+\u2014)" % re.escape(n))
+    cap_p = ref_p = None
+    for i, txt in enumerate(page_texts, 1):
+        txt = " ".join(txt.split())
+        if cap_p is None and cap.search(txt):
+            cap_p = i
+        if ref_p is None and ref.search(txt):
+            ref_p = i
+    return cap_p, ref_p
+
+
+def check_figures(page_texts, spec):
+    """SHULL-CHG-0142: a figure belongs beside its first substantive reference
+    (workflows/unit-textbook.md, Page decisions). Returns a warning for each figure whose
+    caption lands one or more page turns after the page that first mentions it. A warning
+    only: the build still succeeds, because moving the figure is the author's call. A figure
+    with no reference in the prose is not judged here."""
+    out = []
+    for n in figure_numbers(spec):
+        cap_p, ref_p = figure_pages(page_texts, n)
+        if cap_p and ref_p and cap_p > ref_p:
+            turns = cap_p - ref_p
+            out.append(f"Figure {n} is on page {cap_p}, {turns} page turn{'s' if turns > 1 else ''} "
+                       f"after its first reference on page {ref_p}; move the figure or its "
+                       "reference so they share a page")
+    return out
+
+
 def to_pdf(docx_path, out_dir):
     soffice = shutil.which("soffice")
     if not soffice:
@@ -2286,6 +2367,12 @@ def main():
         print("  REVERSE:", b); ok = False
     for b in check_margins(pdf):
         print("  MARGIN:", b); ok = False
+    if "--no-figure-check" not in flags:
+        import fitz
+        with fitz.open(pdf) as d:
+            texts = [pg.get_text() for pg in d]
+        for b in check_figures(texts, spec):
+            print("  FIGURE (warning):", b)
     if n > budget.get("max", 99):
         print(f"  OVER BUDGET: {n} pages, cap {budget['max']}"); ok = False
     build_key(spec, key, fp or 0)

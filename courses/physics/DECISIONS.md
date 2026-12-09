@@ -395,16 +395,16 @@ questions per section). This makes the one-off overrides in the 2026-09-14 entri
 rule. Matt, 2026-11-08: "Yes, make it the rule". On 2026-12-07, asked for the exact counts, he
 answered "Question 1. Yes. Question 2. The suggestion is good. 3331." and "Just do the suggestions.
 Let's right now take the suggestions and approve all suggestions."
-**Builder change pending.** `templates/worksheet/build_worksheet_docx.py` (`RAMP["physics"]` and the
-tier-tag rendering) is not changed by this entry. That is a separate tooling batch. Until it lands,
-the builder still enforces 2/2/1/1 and draws the tag, so this entry is the rule and the builder is
-behind it. Filed worksheets are not retrofitted. The teacher key is not covered: this entry says
-nothing about tier labels on a key. The skill `build-document` points here for the ramp instead of
-stating counts.
+The builder now matches this entry (commit 0225205): `templates/worksheet/build_worksheet_docx.py`
+`RAMP["physics"]` is 3/3/3/1 and Physics student pages print no tier tag. A spec may set its own
+counts with a top-level `"ramp"` key, and the specs that relied on the old default were given an
+explicit ramp (`phys_u01_s01.1-s01.4`, `phys_u03_s03.3_frictionless_inclines`). Filed worksheets are
+not retrofitted. The teacher key is not covered: this entry says nothing about tier labels on a key.
+The skill `build-document` points here for the ramp instead of stating counts.
 Supersedes: The 2/2/1/1 Physics ramp (SHULL-CHG-0019) and the tier tag on Physics student pages
 (SHULL-CHG-0055 recoloured it grey), as default rules. The 2026-09-14 one-off exception entries are
 left as history.
-Status: CONFIRMED · SHULL-CHG-0062, SHULL-CHG-0091 — Path A; builder follow-up open.
+Status: CONFIRMED · SHULL-CHG-0062, SHULL-CHG-0091 — Path A; builder follow-up done (commit 0225205).
 
 ### 2026-12-07 — g = 9.81 m/s²
 Physics uses **g = 9.81 m/s²**. Matt, 2026-12-07: "Let's use 9.81 rather than 9.8." and "Just do the
