@@ -69,3 +69,9 @@ Text accepts `**bold**`, `*italic*`, `_{sub}` and `^{sup}`. Examples and On Your
 7. The page budget (`pageBudget`), and the tear-off sheet starting on an odd page (a blank back is
    added when needed).
 8. Any `banned` pattern in student text (for terms a course or a source rules out).
+9. A figure on a later page than its first reference in the prose prints a `FIGURE (warning)` line
+   after the PDF build (SHULL-CHG-0142). It is a warning only: the build still succeeds, and
+   `--no-figure-check` turns it off. A figure the prose never mentions is not judged.
+10. Line breaks (SHULL-CHG-0142, applied as the text is written, nothing to run): a suffix token such
+   as `-ide`, `-ate` or `-ous` gets a no-break hyphen, and the space after `=` is a no-break space, so
+   a line never ends on a lone hyphen or on `=`. A hyphen inside a word (`non-metal`) can still break.
