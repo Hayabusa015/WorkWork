@@ -1,7 +1,7 @@
 # CHEMISTRY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -51,16 +51,16 @@ Polarity · 5.5 Intermolecular Forces · 5.6 Structure & Physical Properties
 6.1 Covalent Names & Formulas · 6.2 Polyatomic Ions · 6.3 Ionic Names & Formulas with Transition
 Metals · 6.4 Naming Acids & Formulas · 6.5 — RETIRED, never reused · 6.6 — RETIRED, never reused
 
-**U7 The Mole & Chemical Quantities** (7 section codes, 5 taught) — *reworked 2026-11-24; see the log*
-7.1 Mathematical Tools · 7.2 The Mole & Molar Mass · 7.3 Mole Conversions · 7.4 Percent
-Composition & Empirical Formulas · 7.5 Molecular Formulas · 7.6 — RETIRED, never reused · 7.7 —
-RETIRED, never reused
+**U7 Chemical Reactions** (7 section codes, 4 taught) — *was U8 until 2026-12-09; codes changed meaning, see the log*
+7.1 Reading & Writing Chemical Equations · 7.2 Balancing Equations · 7.3 Reaction Types · 7.4
+Predicting Products · 7.5 — RETIRED, never reused · 7.6 — RETIRED, never reused · 7.7 — RETIRED,
+never reused
 
 ### Phase 3 — Reaction Math (U8–U11)
 
-**U8 Chemical Reactions** (4 sections)
-8.1 Reading & Writing Chemical Equations · 8.2 Balancing Equations · 8.3 Reaction Types · 8.4
-Predicting Products
+**U8 The Mole & Chemical Quantities** (5 sections) — *was U7 until 2026-12-09; codes changed meaning, see the log*
+8.1 Mathematical Tools · 8.2 The Mole & Molar Mass · 8.3 Mole Conversions · 8.4 Percent
+Composition & Empirical Formulas · 8.5 Molecular Formulas
 
 **U9 Thermochemistry** (5 sections) — *the 9.6 question is closed; see the log*
 9.1 Energy & Heat · 9.2 Endothermic & Exothermic Processes · 9.3 Enthalpy · 9.4 Calorimetry
@@ -445,7 +445,7 @@ filename. Never shorten a title automatically; add a row when the user approves 
 |---|---|
 | U1 | Matter & Atoms |
 | U6 | Nomenclature |
-| U7 | The Mole |
+| U8 | The Mole |
 | 0.4 | Observations |
 | 1.1 | Matter & Changes |
 | 1.4 | Isotopes |
@@ -467,6 +467,23 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-09 — U7 and U8 swap: Chemical Reactions before The Mole
+Chemical Reactions is now U7, the end of Phase 2, taught as 7.1 Reading & Writing Chemical
+Equations, 7.2 Balancing Equations, 7.3 Reaction Types, 7.4 Predicting Products. Codes 7.5, 7.6 and
+7.7 are retired and never reused (7.5 meant Molecular Formulas until this change; 7.6 and 7.7 were
+already retired). The Mole & Chemical Quantities is now U8, the start of Phase 3, taught as 8.1
+Mathematical Tools, 8.2 The Mole & Molar Mass, 8.3 Mole Conversions, 8.4 Percent Composition &
+Empirical Formulas, 8.5 Molecular Formulas. Old 7.n is now 8.n for n = 1 to 5, and old 8.n is now
+7.n for n = 1 to 4. The phase ranges and the section titles are unchanged. The short title "The
+Mole" now belongs to U8. Every 7.x and 8.x code changes meaning, so never read a document numbered
+under the old order as if it used the new one. Chemistry still has 84 taught sections. Decided by
+Matt 2026-12-09 ("What if I I did chemical reaction unit first before the mole. ... Essentially
+swapping unit 7 and  8"). Offered renumbering or teaching U8 first with the numbers kept, he chose
+to renumber ("Na swap the numbers").
+Supersedes: Curriculum map, U7 and U8 lines; Short titles, the U7 row (2026-11-24 "U7 short title",
+SHULL-CHG-0114, in the part that named U7).
+Status: CONFIRMED · SHULL-CHG-0172
 
 ### 2026-12-08 — Midterm and final test: count, format and difficulty chosen per exam
 Question count, format (Multiple choice and/or Written), written versions and difficulty are chosen
