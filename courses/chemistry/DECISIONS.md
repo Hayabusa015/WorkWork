@@ -1,7 +1,7 @@
 # CHEMISTRY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-09
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -51,16 +51,16 @@ Polarity · 5.5 Intermolecular Forces · 5.6 Structure & Physical Properties
 6.1 Covalent Names & Formulas · 6.2 Polyatomic Ions · 6.3 Ionic Names & Formulas with Transition
 Metals · 6.4 Naming Acids & Formulas · 6.5 — RETIRED, never reused · 6.6 — RETIRED, never reused
 
-**U7 The Mole & Chemical Quantities** (7 section codes, 5 taught) — *reworked 2026-11-24; see the log*
-7.1 Mathematical Tools · 7.2 The Mole & Molar Mass · 7.3 Mole Conversions · 7.4 Percent
-Composition & Empirical Formulas · 7.5 Molecular Formulas · 7.6 — RETIRED, never reused · 7.7 —
-RETIRED, never reused
+**U7 Chemical Reactions** (7 section codes, 4 taught) — *was U8 until 2026-12-09; codes changed meaning, see the log*
+7.1 Reading & Writing Chemical Equations · 7.2 Balancing Equations · 7.3 Reaction Types · 7.4
+Predicting Products · 7.5 — RETIRED, never reused · 7.6 — RETIRED, never reused · 7.7 — RETIRED,
+never reused
 
 ### Phase 3 — Reaction Math (U8–U11)
 
-**U8 Chemical Reactions** (4 sections)
-8.1 Reading & Writing Chemical Equations · 8.2 Balancing Equations · 8.3 Reaction Types · 8.4
-Predicting Products
+**U8 The Mole & Chemical Quantities** (5 sections) — *was U7 until 2026-12-09; codes changed meaning, see the log*
+8.1 Mathematical Tools · 8.2 The Mole & Molar Mass · 8.3 Mole Conversions · 8.4 Percent
+Composition & Empirical Formulas · 8.5 Molecular Formulas
 
 **U9 Thermochemistry** (5 sections) — *the 9.6 question is closed; see the log*
 9.1 Energy & Heat · 9.2 Endothermic & Exothermic Processes · 9.3 Enthalpy · 9.4 Calorimetry
@@ -163,6 +163,27 @@ unchanged. Every other unit keeps the two-day test. See the 2026-12-01 decision-
 Brief durable-skill recall may appear on quizzes and the conceptual test; the computational
 test stays focused on the current unit. No curve. No retakes. Study guides align to concepts
 and skills but never duplicate test questions.
+
+### Midterm and final test
+Matt builds each midterm and each final in Content Factory and chooses the options every time
+(SHULL-CHG-0171); the midterm and the final use the same options. Each covers the units and sections
+he selects (two or more units; `standards/NAMING.md` §2, SHULL-CHG-0166), the broad, overarching
+ideas and the important major topics of them, not small details, and it still targets those topics
+so students have to know them.
+
+- **Question count:** a slider per exam. Multiple choice 10 to 100, default 50. Written problems 1
+  to 20, default 3 (**PROVISIONAL**).
+- **Format:** two check boxes, Multiple choice and Written; either or both, both produce both tests.
+  A written test is allowed. Default for Chemistry: **Multiple choice only**.
+- **Versions:** multiple choice is version A only (Matt imports it into Edulastic, which scrambles
+  question and answer order). A written test has 1 to 3 versions (A, B, C), default 2. Every version
+  has its own separate key.
+- **Difficulty:** one slider per test, 1 to 5 (1 recall, 5 the hardest multi-step questions). There
+  is no per-level mix.
+
+Multiple-choice construction follows `build-assessment`. This is not a unit test: the two-day
+unit-test shape above does not apply. Exam names (including the `Written` descriptor) and folder:
+`standards/NAMING.md` §2 and `standards/DRIVE_ARCHITECTURE.md`.
 
 ---
 
@@ -425,7 +446,7 @@ key wording comes from the elaboration (p. 272), because it has no sub-points.
 - The section-to-code mapping (main and support codes per section) is per-page content. It lives in
   the roadmap specs, not here, and uses only codes in this table. The evidence for it is §5 of
   `reports/chem-ohio-standards-verification.md`, which also marks which mappings rest only on
-  Ohio's non-mandatory classroom examples or on inference (for example 7.5–7.7 and 14.2).
+  Ohio's non-mandatory classroom examples or on inference (for example 8.5, which was 7.5 until the 2026-12-09 U7/U8 swap, and 14.2).
 
 ---
 
@@ -493,7 +514,7 @@ filename. Never shorten a title automatically; add a row when the user approves 
 |---|---|
 | U1 | Matter & Atoms |
 | U6 | Nomenclature |
-| U7 | The Mole |
+| U8 | The Mole |
 | 0.4 | Observations |
 | 1.1 | Matter & Changes |
 | 1.4 | Isotopes |
@@ -515,6 +536,55 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-09 — U7 and U8 swap: Chemical Reactions before The Mole
+Chemical Reactions is now U7, the end of Phase 2, taught as 7.1 Reading & Writing Chemical
+Equations, 7.2 Balancing Equations, 7.3 Reaction Types, 7.4 Predicting Products. Codes 7.5, 7.6 and
+7.7 are retired and never reused (7.5 meant Molecular Formulas until this change; 7.6 and 7.7 were
+already retired). The Mole & Chemical Quantities is now U8, the start of Phase 3, taught as 8.1
+Mathematical Tools, 8.2 The Mole & Molar Mass, 8.3 Mole Conversions, 8.4 Percent Composition &
+Empirical Formulas, 8.5 Molecular Formulas. Old 7.n is now 8.n for n = 1 to 5, and old 8.n is now
+7.n for n = 1 to 4. The phase ranges and the section titles are unchanged. The short title "The
+Mole" now belongs to U8. Every 7.x and 8.x code changes meaning, so never read a document numbered
+under the old order as if it used the new one. Chemistry still has 84 taught sections. Decided by
+Matt 2026-12-09 ("What if I I did chemical reaction unit first before the mole. ... Essentially
+swapping unit 7 and  8"). Offered renumbering or teaching U8 first with the numbers kept, he chose
+to renumber ("Na swap the numbers").
+Supersedes: Curriculum map, U7 and U8 lines; Short titles, the U7 row (2026-11-24 "U7 short title",
+SHULL-CHG-0114, in the part that named U7).
+Status: CONFIRMED · SHULL-CHG-0172
+
+### 2026-12-08 — Midterm and final test: count, format and difficulty chosen per exam
+Question count, format (Multiple choice and/or Written), written versions and difficulty are chosen
+per exam in Content Factory. Count sliders: multiple choice 10 to 100, default 50; written problems
+1 to 20, default 3 (the written default is PROVISIONAL). Both boxes ticked produce both tests; a
+written test is allowed in every course. Default format: Multiple choice only. Multiple choice is
+version A only (Edulastic import); a written test has 1 to 3 versions (A, B, C), default 2, each with
+its own separate key. Difficulty is one 1 to 5 slider per test; there is no per-level mix. The
+written test takes the `Written` descriptor after the units (SHULL-CHG-0170), e.g.
+`C Midterm Test A - Units 1-4 Written.docx`, key `C Midterm Test A Key - Units 1-4 Written.docx`.
+Decided by Matt in chat, 2026-12-08: "Okay, yeah, the question count can change. Can I just put a
+range on there? And then chemistry and geology, they can have written tests, but I just only want to
+select multiple choice." and "So for multiple choice versions, I just put them in Edulastic, so I
+only need an A for multiple choice. However, for written tests, I like 2 to 3 versions. How about we
+check how many versions we want of each?" and "approve 0171, keep the 2-page limit with a warning".
+Supersedes: the 2026-12-08 entry "Midterm and final test: 50 multiple choice, one version" and the
+"Midterm and final test" paragraph, in the parts that fixed the count, format, versions and written
+sheet.
+Status: PROVISIONAL (written-problem default of 3) · SHULL-CHG-0171
+
+### 2026-12-08 — Midterm and final test: 50 multiple choice, one version
+The midterm and the final are one 50-question multiple-choice test, version A only, imported into
+Edulastic, which scrambles question and answer order. Both use this format and cover the units named
+in the file name (SHULL-CHG-0166). It covers the broad, overarching ideas and the important major
+topics of those units, not small details, while still targeting those topics so students have to
+know them. Decided by Matt in chat, 2026-12-08: "Mid terms and finals / Multiple choice question
+tests for Geoloigy and chemistry, broad overacrching ideas, important large topics and importantr
+ideas, not small little details, borad ideas, but i still want it to target those important topics,
+i want the students to know things." and "50 questions, A version only, edulastic scrabmles the
+questions and order for me".
+Supersedes: None (no Chemistry midterm or final format existed).
+Status: CONFIRMED · SHULL-CHG-0169
 
 ### 2026-12-07 — U6: ion charges are written "1+, 2+, 3+"
 In the U6 materials, ion charges are written "1+, 2+, 3+" and "1−, 2−, 3−", the ion-charge

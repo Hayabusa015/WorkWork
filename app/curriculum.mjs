@@ -11,6 +11,7 @@
  *   ### U1 · The Universe & Solar System — 6 sections    (geology)
  *   **U0 · Physics Math Review** — 4 sections            (physics)
  *   **U0 Foundations of Chemistry** (4 sections)         (chemistry)
+ *   **U6 Chemical Nomenclature** (6 section codes, 4 taught) — *note*   (chemistry)
  *
  * All three shapes are read rather than one being imposed on files that were
  * correct already — the same choice templates/_shull_docx.py made.
@@ -23,11 +24,14 @@
    module against CRLF text so this cannot come back quietly. */
 const lf = text => String(text).replace(/\r\n?/g, '\n');
 
-// The unit heading, in all three shapes. Group 1 is the unit number, group 2
-// the title, groups 3/4 the declared section count in either notation.
+// The unit heading, in all its shapes. Group 1 is the unit number, group 2
+// the title, groups 3/4 the declared section count in either notation. The
+// newer Chemistry form, "(6 section codes, 4 taught)" (SHULL-CHG-0125), puts
+// its taught count in group 5: a unit's retired and folded codes are listed
+// with the unit but are not taught, so the taught count is the one to check.
 const UNIT_HEADINGS = [
   /^###\s+U(\d{1,2})\s*[·.:]\s*(.+?)\s*—\s*(\d+)\s+sections?\b/,
-  /^\*\*U(\d{1,2})\s*[·.:]?\s*([^*]+?)\*\*\s*(?:—\s*(\d+)\s+sections?\b|\((\d+)\s+sections?\))/,
+  /^\*\*U(\d{1,2})\s*[·.:]?\s*([^*]+?)\*\*\s*(?:—\s*(\d+)\s+sections?\b|\((\d+)\s+sections?(?:\s+codes?,\s*(\d+)\s+taught)?\))/,
 ];
 
 // A phase heading ends the unit above it without starting a new one.
@@ -47,10 +51,13 @@ function unitHeading(line) {
   for (const pattern of UNIT_HEADINGS) {
     const m = line.match(pattern);
     if (m) return {unit: Number(m[1]), title: m[2].trim().replace(/[\s·—-]+$/, ''),
-                   declared: Number(m[3] ?? m[4]) || null};
+                   declared: Number(m[5] ?? m[3] ?? m[4]) || null};
   }
   return null;
 }
+
+// "6.5 — RETIRED", "1.4 Isotopes — FOLDED into 1.3, code retired", "3.5 … — DROPPED, code retired".
+const RETIRED_PIECE = /(?:^\s*[—–-]\s*retired\b|[—–-]\s*(?:retired|folded|dropped)\b)/i;
 
 /** The sections listed under one unit heading, backticked or plain. */
 function sections(body, unit) {
@@ -59,6 +66,8 @@ function sections(body, unit) {
     // `4.1` Plate Boundaries   |   4.1 Plate Boundaries   |   9.5 Spontaneity `EXT`
     const m = piece.match(/^\s*`?(\d{1,2})\.(\d)`?\s+(.+?)\s*$/);
     if (!m || Number(m[1]) !== unit) continue;
+    // "6.5 — RETIRED, never reused" is a retired code, not a section (SHULL-CHG-0125).
+    if (RETIRED_PIECE.test(m[3])) continue;
     let title = m[3].replace(/`EXT`/g, '').replace(/\s{2,}/g, ' ').trim();
     const ext = /`EXT`/.test(m[3]);
     if (!title) continue;
@@ -117,7 +126,12 @@ export function knownSections(rawText) {
   const text = lf(rawText);
   const end = text.indexOf('## Course sequencing rules');
   const scope = end > 0 ? text.slice(0, end) : text;
-  return new Set(scope.match(/(?<![\d.])\d{1,2}\.\d(?![\d])/g) || []);
+  const known = new Set(scope.match(/(?<![\d.])\d{1,2}\.\d(?![\d])/g) || []);
+  // A retired, folded or dropped code ("6.5 — RETIRED, never reused") is never
+  // offered or accepted by the app (SHULL-CHG-0125). If the same code is also listed live
+  // elsewhere, it stays known.
+  const live = new Set(scope.replace(/(?<![\d.])\d{1,2}\.\d[^·\n]*?[—–-]\s*(?:RETIRED|FOLDED|DROPPED)\b/gi, m => m.replace(/(?<![\d.])\d{1,2}\.\d/, '')).match(/(?<![\d.])\d{1,2}\.\d(?![\d])/g) || []);
+  return new Set([...known].filter(code => live.has(code)));
 }
 
 /** Drop anything the builders would not accept, and say what was dropped. */
@@ -170,6 +184,6 @@ export const COURSE_CODE = {chemistry: 'CHEM', physics: 'PHYS', geology: 'GEO'};
 export const COURSE_LETTER = LETTERS;
 export const courseLetter = (course) => buildCourseLetter(course);
 
-export function documentName({course, type, unit, sections: codes = [], topic, unitTitle, version, key, extension = 'docx', descriptor, scope}) {
-  return buildName({course, type, sections: codes, unit, topic, unitTitle, version, key, extension, descriptor, scope});
+export function documentName({course, type, unit, sections: codes = [], topic, unitTitle, version, key, extension = 'docx', descriptor, scope, units}) {
+  return buildName({course, type, sections: codes, unit, topic, unitTitle, version, key, extension, descriptor, scope, units});
 }

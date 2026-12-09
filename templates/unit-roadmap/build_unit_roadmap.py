@@ -44,30 +44,42 @@ def tag_html(tags):
 
 
 def unit_from_decisions(course, unit):
-    """("Phase N: Name", unit title, [(code, title, tags)] of taught sections) from the curriculum map.
-    tags is a list such as ['EXT']; the title never carries the backticks."""
+    """("Phase N: Name" or None, unit title, [(code, title, tags)] of taught sections) from the
+    curriculum map. tags is a list such as ['EXT']; the title never carries the backticks.
+
+    The three maps are written differently and all three are read as they stand:
+        Chemistry  **U6 Chemical Nomenclature** (6 section codes, 4 taught)   6.1 Covalent ... · 6.2 ...
+        Physics    **U4 · Work, Energy & Power** — 4 sections                 `4.1` Work & Power · ...
+        Geology    ### U4 · Plate Tectonics — 5 sections (no phases)          `4.1` Layers of the Earth · ...
+    The phase is the nearest "### Phase N — Name (" above the unit; Geology has none, so no phase
+    prints. The section list is the lines under the unit heading, up to a blank line, a heading or
+    a note line (one opening with a single `*` or `>`)."""
     text = (REPO / "courses" / course / "DECISIONS.md").read_text()
     phase = None
     lines = text.splitlines()
+    head = re.compile(rf"^(?:#+\s*)?\*{{0,2}}U0*{unit}\b(?:\s*·)?\s*(.+?)\s*(?:\*\*|\s—|\s\(|$)")
     for i, line in enumerate(lines):
         m = re.match(r"^### (Phase \d+) — (.+?) \(", line)
         if m:
             phase = f"{m.group(1)}: {m.group(2)}"
-        m = re.match(rf"^\*\*U{unit} (.+?)\*\*", line)
+        m = head.match(line)
         if not m:
             continue
-        title = m.group(1)
+        title = m.group(1).strip()
         body = []
         for nxt in lines[i + 1:]:
-            if not nxt.strip() or nxt.startswith(("**U", "#", "*")):
+            if not nxt.strip() or nxt.startswith(("**U", "#")) or re.match(r"\s*(?:\*(?!\*)|>)", nxt):
                 break
             body.append(nxt.strip())
+        block = re.sub(r"`(\d+\.\d+)`", r"\1", " ".join(body))
         sections = []
-        for part in " ".join(body).split(" · "):
+        for part in block.split(" · "):
             m2 = re.match(rf"^({unit}\.\d+)\s+(.+)$", part.strip())
             if m2 and not SKIP.search(part):
                 stitle, tags = split_tags(m2.group(2))
                 sections.append((m2.group(1), stitle, tags))
+        if not sections:
+            raise SystemExit(f"No taught sections read under U{unit} in courses/{course}/DECISIONS.md. Stop and ask.")
         return phase, title, sections
     raise SystemExit(f"U{unit} is not in courses/{course}/DECISIONS.md. Never build against a code "
                      "that is not there (CLAUDE.md §3).")
@@ -82,8 +94,31 @@ def md(s):
     return re.sub(r"\^\{([^}]*)\}", r"<sup>\1</sup>", s)
 
 
+def unfinished(spec):
+    """Spec text still marked TODO (a starter spec from templates/new_unit_spec.py), as short
+    quotes. Comments are not checked."""
+    found = []
+
+    def walk(v, key=""):
+        if key.startswith(("_comment", "$comment")):
+            return
+        if isinstance(v, str) and "TODO" in v:
+            found.append(v if len(v) <= 60 else v[:57] + "...")
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, key)
+    walk(spec)
+    return found
+
+
 def render(spec):
     course, unit = spec["course"], int(spec["unit"])
+    todo = unfinished(spec)
+    if todo:
+        raise SystemExit(f"U{unit}: the spec still has {len(todo)} TODO line(s) to fill in, first: {todo[0]!r}")
     phase, title, sections = unit_from_decisions(course, unit)
 
     have, want = set(spec["sections"]), {c for c, _, _ in sections}

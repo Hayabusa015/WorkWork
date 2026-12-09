@@ -105,7 +105,7 @@ jobs:
           $py = "desktop/vendor/python/python.exe"
           $out = "$env:RUNNER_TEMP/verify.docx"
           & $py templates/worksheet/build_worksheet_docx.py `
-              templates/worksheet/specs/chem_u07_s07.4.json $out
+              templates/worksheet/specs/chem_u08_s08.3.json $out
           if (-not (Test-Path $out)) { throw "the bundled Python produced no document" }
           # The repository validators run through the same interpreter when the
           # app runs a health review, so check one of them too.

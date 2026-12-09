@@ -25,6 +25,31 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-09
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0172 | 2026-12-09 | Chemistry U7 and U8 swap: Reactions before the Mole | CONFIRMED | `governance/proposals/SHULL-CHG-0172-chem-u7-u8-swap.md` |
+
+## 2026-12-08
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0171 | 2026-12-08 | Midterm and final options chosen per exam | IMPLEMENTED | `governance/proposals/SHULL-CHG-0171-exam-options-chosen-per-exam.md` |
+| SHULL-CHG-0170 | 2026-12-08 | Name for the Physics midterm and final written sheet | IMPLEMENTED | `governance/proposals/SHULL-CHG-0170-physics-written-sheet-name.md` |
+| SHULL-CHG-0169 | 2026-12-08 | Midterm and final test format, all three courses | IMPLEMENTED | `governance/proposals/SHULL-CHG-0169-midterm-final-test-format.md` |
+| SHULL-CHG-0168 | 2026-12-08 | reconcile-session-files still says names carry no course | IMPLEMENTED | `governance/proposals/SHULL-CHG-0168-reconcile-skill-stale-course-sentence.md` |
+| SHULL-CHG-0167 | 2026-12-08 | Overseer and reconcile-session-files follow-up to SHULL-CHG-0149 | APPROVED | `governance/proposals/SHULL-CHG-0167-overseer-reconcile-follow-up-to-0149.md` |
+| SHULL-CHG-0166 | 2026-12-08 | Names and a Drive folder for midterm and final exams | APPROVED | `governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md` |
+| SHULL-CHG-0165 | 2026-12-08 | A study guide template family, spec-driven, with a separate key and a catalog preview | APPROVED | `governance/proposals/SHULL-CHG-0165-study-guide-template-family.md` |
+
+## 2026-12-07
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0149 | 2026-12-07 | Content Factory jobs filed by File Butler's File button | IMPLEMENTED | `governance/proposals/SHULL-CHG-0149-content-factory-jobs-filing.md` |
+| SHULL-CHG-0125 | 2026-12-07 | App curriculum parser reads all Chemistry units | APPROVED | `governance/proposals/SHULL-CHG-0125-app-curriculum-parser-drops-chem-units.md` |
+
 ## 2026-12-07
 
 One batch: the user's decisions from the 2026-12-07 sweep (SHULL-CHG-0034 recording path), the
@@ -35,7 +60,7 @@ ID collision, noted here and not cited by the record.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0163 | 2026-12-07 | No naming grammar and no Drive home for | PARTIAL | `governance/proposals/SHULL-CHG-0163-midterm-naming-and-drive-home.md` |
+| SHULL-CHG-0163 | 2026-12-07 | Midterm naming and Drive home: superseded by SHULL-CHG-0166 | SUPERSEDED | `governance/proposals/SHULL-CHG-0163-midterm-naming-and-drive-home.md` |
 | SHULL-CHG-0162 | 2026-12-07 | Physics U3 Drive folders carry the old seven-section | PARTIAL | `governance/proposals/SHULL-CHG-0162-physics-u3-drive-folder-titles-stale.md` |
 | SHULL-CHG-0161 | 2026-12-07 | SHULL-CHG-0149 does not cite SHULL-CHG-0027, the filing gate | CONFIRMED | `governance/proposals/SHULL-CHG-0161-chg-0149-supersedes-omits-0027.md` |
 | SHULL-CHG-0160 | 2026-12-07 | Physics DECISIONS keeps superseded study-guide wording beside the | CONFIRMED | `governance/proposals/SHULL-CHG-0160-physics-decisions-duplicate-study-guide-wording.md` |
@@ -48,7 +73,6 @@ ID collision, noted here and not cited by the record.
 | SHULL-CHG-0152 | 2026-12-07 | SHULL-CHG-0145 carries three different statuses | PARTIAL | `governance/proposals/SHULL-CHG-0152-chg-0145-three-statuses.md` |
 | SHULL-CHG-0151 | 2026-12-07 | SHULL-CHG-0146 record is not closed (SHA, Verified, CHANGELOG | CONFIRMED | `governance/proposals/SHULL-CHG-0151-chg-0146-record-not-closed.md` |
 | SHULL-CHG-0150 | 2026-12-07 | How a curriculum-editor change is applied to DECISIONS.md | CONFIRMED | `governance/proposals/SHULL-CHG-0150-curriculum-editor-applies-changes.md` |
-| SHULL-CHG-0149 | 2026-12-07 | Content Factory jobs are filed by File Butler's | CONFIRMED | `governance/proposals/SHULL-CHG-0149-content-factory-jobs-filing.md` |
 | SHULL-CHG-0146 | 2026-11-30 | Cut sub-agent token use: per-agent models, audit absorbs | CONFIRMED | `governance/proposals/SHULL-CHG-0146-cut-agent-token-use.md` |
 | SHULL-CHG-0145 | 2026-11-30 | Study guides carry answer space on the sheet | PARTIAL | `governance/proposals/SHULL-CHG-0145-study-guides-answer-space-on-sheet.md` |
 | SHULL-CHG-0143 | 2026-12-07 | Chemistry DECISIONS "Last updated" date is stale | CONFIRMED | `governance/proposals/SHULL-CHG-0143-chem-decisions-header-date-stale.md` |

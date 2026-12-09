@@ -2,7 +2,7 @@
 
 **Authority:** SHULL-CHG-0024 (short, section-led names), SHULL-CHG-0041 (short topics),
 SHULL-CHG-0069 (course-level Reference names), SHULL-CHG-0148 (one-letter course prefix; reverses
-the "course is not in the name" sentences of -0024 and -0069), SHULL-CHG-0163 (the midterm form).
+the "course is not in the name" sentences of -0024 and -0069), SHULL-CHG-0166 (exam-level names).
 **Enforced by:** `scripts/validate_codes.py`
 **Folder names** are in `standards/DRIVE_ARCHITECTURE.md`; this file covers documents and images.
 
@@ -30,7 +30,7 @@ carries the course too; the two must agree.
 Section-level:  [L][S.S] [Type] [Version] [Key] - [Topic].[ext]
 Unit-level:     [L] Unit [X] [Type] [Version] [Key] - [Unit Title].[ext]
 Course-level:   [L] Reference - [Topic].pdf
-Midterm:        [L] Midterm Test [Version] [Key] - [Units Covered].[ext]
+Exam-level:     [L] [Midterm|Final] [Type] [Version] [Key] - Units [X]-[Y].[ext]
 ```
 
 | Part | Rule |
@@ -54,12 +54,30 @@ it is always a PDF. A document that spans several units but not the year is stil
 carries the course letter like every other name; the folder path (`[Course]/Reference/`,
 `standards/DRIVE_ARCHITECTURE.md`) carries the course too.
 
-A **midterm or other cumulative exam** has one form (SHULL-CHG-0163), named the same way as a unit
-test: the course letter, the type `Test`, the parallel-form letter when there is one, `Key` on its
-key, then a hyphen. `Midterm` takes the place of `Unit [X]`, and the topic is the span of units the
-exam covers (`Units 0-3`), written as the span itself and not taken from a Short titles table. It is
-always unit-level in this grammar, never course-level, because it does not span the whole year. It
-is filed in the course's `Midterm` folder (`standards/DRIVE_ARCHITECTURE.md`).
+A **midterm or final exam** is exam-level, not unit-level (SHULL-CHG-0166). It takes the word
+`Midterm` or `Final` in place of `Unit [X]`, and the units it covers follow the hyphen as `Units
+X-Y`. Only the Types `Study_Guide` and `Test` have an exam form. `Version` and `Key` follow the
+same rules as in the table above: `C Midterm Test A Key - Units 1-4.docx`. A `Study_Guide` never
+carries a version letter. Units that run in a row are written as a range (`Units 1-4`); units that
+do not are listed (`Units 1, 2 and 4`); a unit covered only in part counts by its unit number. The
+letter must match the course folder. The sentence above, "A document that spans several units but
+not the year is still unit-level", does not apply to an exam.
+
+An exam `Test` name in any course may carry the descriptor `Written` after the units, to tell the
+written test from the multiple-choice test (SHULL-CHG-0170, widened to all three courses by
+SHULL-CHG-0171). `Version` and `Key` keep their place after the Type; the descriptor follows
+`Units X-Y`. A written test has 1 to 3 versions (A, B, C). The multiple-choice test carries no
+descriptor. The written test's keys are separate files, like every key.
+
+```
+C Midterm Test A - Units 1-4 Written.docx          (Chemistry written test, version A)
+C Midterm Test A Key - Units 1-4 Written.docx      (Chemistry written key, version A)
+P Midterm Test A - Units 1-4.docx                  (multiple choice)
+P Midterm Test A - Units 1-4 Written.docx          (written sheet, version A)
+P Midterm Test B - Units 1-4 Written.docx          (written sheet, version B)
+P Midterm Test A Key - Units 1-4 Written.docx      (written key, version A)
+P Midterm Test B Key - Units 1-4 Written.docx      (written key, version B)
+```
 
 **Types:** `Slides` · `Guided_Notes` · `Practice_Set` · `Quiz` · `Test` · `Lab` · `Study_Guide` ·
 `Reference` · `Key` · `Rubric` · `Activity` · `Organizer` · `Roadmap` · `Reading`
@@ -83,13 +101,14 @@ P1.3 Lab Key - Motion Graphs.pdf
 C2.3 Practice Set - Electron Configs Longhand.docx
 C1.5 Slides - Average Atomic Mass.pptx
 C Unit 1 Test B - Matter & Atoms.docx
-P Midterm Test A - Units 0-3.pdf                   (midterm, SHULL-CHG-0163)
-P Midterm Test A Key - Units 0-3.pdf
 P1.3 Lab.pdf                                       (a section with no short title)
 C Reference - Polyatomic Ions.pdf                  (course-level, whole year)
 C Reference - Multi-Charge Metals.pdf              (course-level, whole year)
 C Reference - Full Packet.pdf                      (course-level, all sheets combined for printing)
 G4.2 Slides.pptx                                   (Geology, no short title)
+C Midterm Study Guide - Units 1-4.docx             (exam-level)
+C Midterm Test A - Units 1-4.docx                  (exam-level)
+C Final Test Key - Units 1-8.docx                  (exam-level)
 ```
 
 Two courses can both have a section `1.4`; the letter tells them apart (`C1.4 Slides`,

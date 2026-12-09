@@ -7,9 +7,29 @@ The one-page opener filed at the front of each unit's binder section. Document t
 |---|---|
 | `build_unit_roadmap.py` | Spec → HTML → PDF (WeasyPrint, like `templates/lab/`), with the checks below |
 | `unit_roadmap.css` | Layout. Colours only through `../lab/shull-lab-tokens.css`; fonts from `brand/fonts/` |
-| `specs/<course>_u<NN>.json` | One per unit. Chemistry has all sixteen, `chem_u00`–`chem_u15` |
+| `specs/<course>_u<NN>.json` | One per unit (`chem_`, `phys_`, `geo_`). Chemistry has all sixteen, `chem_u00`–`chem_u15` |
 | `build_course_outline.py` | The one-page Course Outline (SHULL-CHG-0111): every unit by phase with its taught sections |
 | `course_outline.css` | Outline layout, loaded after `unit_roadmap.css` (same fonts, page box and type sizes) |
+
+## Start a new roadmap
+
+```
+python3 templates/new_unit_spec.py roadmap physics 4
+```
+
+Writes `specs/phys_u04.json` with the unit's taught sections already listed, in order, and every line
+you have to write marked `TODO`. Fill those in, then build. The builder refuses a spec that still has a
+`TODO`, so a starter spec can't print by mistake. An existing spec is never overwritten.
+
+What to write: the grade band; the big idea (two or three sentences, **bold** the one or two ideas it
+rests on); what the unit builds on; per section a focus line and about three I-can statements with a
+bold verb; standards (or delete them, below); and the "How Learning Is Measured" lines, which must
+agree with the course's assessment section in DECISIONS.md. Keep it to one page: if the build says two
+pages, shorten the text.
+
+All three courses build: the curriculum map is read in each course's own format. Physics and
+Chemistry print their phase above the title; Geology has no phases, so it prints the course only.
+Colours follow the course (`body.chem`, `body.phys`, `body.geo`).
 
 ## Build
 

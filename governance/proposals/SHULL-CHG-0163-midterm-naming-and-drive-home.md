@@ -16,5 +16,15 @@
 | **Recommendation** | Matt answers the one question, then Secretary drafts the Path B text. 5 minutes ask, 15 minutes Path B. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (question 20). Approved: midterms go in a "Midterm" folder under each course, named the same way as unit tests (with the SHULL-CHG-0148 course letter). Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **APPROVED** |
-| **Implemented By** | aac9a4b (standards text only) |
-| **Verified** | 2026-12-07, Secretary. `standards/NAMING.md:5`, :57-62 and the examples at :86-87 (midterm form `[L] Midterm Test [Version] [Key] - [Units Covered]`); `standards/DRIVE_ARCHITECTURE.md:21-22`, :41 and :140-145 (`Midterm` course-level folder). Validators and npm test passed on aac9a4b (main session). **Remains, so Status stays APPROVED:** `templates/_shull_name.py` and `templates/shull_name.cjs` do not yet build the midterm name; `config/drive.json` has no `Midterm` folder entries and the folders are not confirmed to exist in Drive; the midterm files are still unfiled and unnamed to the new form. The exact name string was drafted by the Secretary and is for the teacher to confirm. |
+| **Implemented By** | |
+| **Verified** | |
+
+**Superseded in part (appended 2026-12-08).** The destination and naming in this record's Decision (a
+`Midterm` folder directly under each course, named the same way as unit tests) are superseded by
+SHULL-CHG-0166 (`governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md`), whose
+Q1 the user approved on 2026-12-08: the exam names `[L] Midterm [Type] ... - Units X-Y` and the folder
+`[Course]/Exams/<YYYY-YY> Midterm/` replace them. This record's finding (no grammar, no destination)
+is answered by 0166; nothing in it is implemented separately. Status and Decision above are left as
+the main session recorded them.
+
+**Merge note (2026-12-09, main session).** The Secretary's 2026-12-07 standards text for this record (aac9a4b: a `Midterm` folder and the form `[L] Midterm Test ... - [Units Covered]`) conflicted with SHULL-CHG-0166, decided 2026-12-08 and merged to main first. On the merge the 0166 text was kept in `standards/NAMING.md` and `standards/DRIVE_ARCHITECTURE.md`, and the 0163 text was dropped, so each fact stays in one place. Nothing of this record remains in force; see 0166.

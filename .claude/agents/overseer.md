@@ -82,14 +82,22 @@ Before writing WORK COMPLETE you must have confirmed, yourself:
 - it is the right **file type**
 - its **name** follows `standards/NAMING.md`
 - the QA gate **ran** and passed
-- the Librarian **verified the destination** by an independent lookup, not by asserting it
-- the document was **approved to file** by the user (chat or ticked box) before it was filed
+- outside a Content Factory job, the Librarian **verified the destination** by an independent lookup, not by asserting it
+- outside a Content Factory job, the document was **approved to file** by the user (chat or ticked box) before it was filed
+
+**Content Factory job** (`standards/DRIVE_ARCHITECTURE.md` §8 item 8): the last two checks do not
+apply to the session. Instead confirm the files exist in the job folder the prompt names, under the
+names the job lists, and that the independent Auditor passed them.
 
 If any of those is unmet, the status is **INCOMPLETE**. Say what failed and what remains.
 
 ## Filing gate (SHULL-CHG-0027)
 
 Rules: `standards/DRIVE_ARCHITECTURE.md` §8. Nothing is filed to Drive while the user is iterating.
+
+A Content Factory job does not use steps 1, 2, 3 and 5. It follows `standards/DRIVE_ARCHITECTURE.md`
+§8 item 8: no queue row, no Librarian, and Matt's File button is the approval. Step 4 still applies:
+pass the job folder to `reconcile-session-files` (SHULL-CHG-0167).
 
 1. When a document passes the QA gate, add **one unticked row** to `reports/filing-queue.md` and
    commit its final spec. Say it is ready and what will be filed (student file, key, PDF).
@@ -124,6 +132,9 @@ DEPLOYMENT    ✓
 STATUS:    WORK COMPLETE
 LOCATION:  [actual verified location]
 ```
+
+For a Content Factory job, the `LIBRARIAN` line and the meaning of `STATUS` and `LOCATION` are in
+`standards/DRIVE_ARCHITECTURE.md` §8 item 8.
 
 Any failed step: **`STATUS: INCOMPLETE`**, with what failed and what is needed. Never report
 WORK COMPLETE on unverified work.

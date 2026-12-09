@@ -25,6 +25,10 @@ SHA-256. It skips templates, previews, build leftovers and system folders.
   Never guess a start time.
 - It is read-only. A file it does not list was not created in this session, or was filed under a
   folder it skips. If the user names a file it missed, add it by path.
+- A **Content Factory job folder** (`standards/DRIVE_ARCHITECTURE.md` §8 item 8) is named to this
+  skill by the Overseer; the script is not expected to find it. It is not checked against Drive.
+  List its files separately as **Filed by File Butler** and take no action: they never go to step 3,
+  are never marked **Not filed**, and are not offered in step 4 (SHULL-CHG-0167).
 
 ## 2. Check Drive for each file
 
@@ -46,7 +50,7 @@ Classify:
 
 ## 3. Work out each destination
 
-The new names carry no course. Take Course, Unit, Section and content type from, in this order:
+The name starts with the course letter (`standards/NAMING.md` §2). Take Unit, Section and content type from the name, then confirm with, in this order:
 
 1. a row in `reports/filing-queue.md`
 2. the spec the file was built from (`templates/*/specs/`, `templates/slide/decks/`)
@@ -84,7 +88,7 @@ reparent and rename with `update_file`, then **verify by an independent `parentI
 | File | Result | Drive path | File ID |
 |---|---|---|---|
 
-Results: **Filed**, **Already on Drive**, **Waiting on you**, **Could not file** (with the reason).
+Results: **Filed**, **Already on Drive**, **Filed by File Butler**, **Waiting on you**, **Could not file** (with the reason).
 A file that is gone from disk and cannot be rebuilt from a spec is reported as **Lost**, never
 skipped. Update the matching row in `reports/filing-queue.md` to Filed, with the path, ID and date.
 

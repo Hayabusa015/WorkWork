@@ -41,6 +41,28 @@ test('every unit parses the number of sections its own decisions file declares',
   }
 });
 
+test('every unit heading in each course map becomes a unit, and retired codes are never offered (SHULL-CHG-0125)', () => {
+  for (const course of COURSES) {
+    const text = decisions(course);
+    const start = text.search(/^##\s+Curriculum map/m);
+    const rest = start < 0 ? text : text.slice(start + 3);
+    const end = start < 0 ? -1 : rest.search(/^##\s(?!#)/m);
+    const region = end < 0 ? rest : rest.slice(0, end);
+    const headed = [...region.matchAll(/^(?:###\s+|\*\*)U(\d{1,2})\b/gm)].map(m => Number(m[1]));
+    const parsed = parseCurriculum(text, course).units.map(u => u.unit);
+    assert.deepEqual(parsed, [...new Set(headed)].sort((a, b) => a - b),
+      `${course}: a unit heading in the curriculum map did not parse into a unit`);
+    const offered = curriculum(text, course).units.flatMap(u => u.sections.map(s => s.code));
+    const retired = [...text.matchAll(/(\d{1,2}\.\d)[^·\n]*?[—–-]\s*(?:RETIRED|FOLDED|DROPPED)\b/gi)].map(m => m[1]);
+    for (const code of retired) assert.ok(!offered.includes(code), `${course} ${code} is retired but is offered`);
+  }
+  // The newer Chemistry heading form, with its taught count, in its own right.
+  const u = parseCurriculum('## Curriculum map\n**U6 Chemical Nomenclature** (6 section codes, 4 taught) — *note*\n6.1 A · 6.2 B · 6.3 C · 6.4 D · 6.5 — RETIRED, never reused · 6.6 — RETIRED, never reused\n', 'chemistry').units[0];
+  assert.equal(u.unit, 6);
+  assert.deepEqual(u.sections.map(s => s.code), ['6.1', '6.2', '6.3', '6.4']);
+  assert.equal(u.warning, undefined);
+});
+
 test('a section the picker offers is a section the agent workflow accepts', () => {
   // The picker and checkScope read the same file. If they can ever disagree, a
   // teacher picks a section and the run dies after the money is spent.
@@ -221,4 +243,31 @@ test('a design request is checked against the course decisions before anything i
     assert.equal(ok.status, 400);
     assert.match((await ok.json()).error, /Connect your Anthropic key/);
   });
+});
+
+test('a midterm or final is named at exam level: Midterm or Final, then the units (SHULL-CHG-0166)', () => {
+  assert.equal(documentName({course: 'chemistry', type: 'Study_Guide', scope: 'midterm', units: [1, 2, 3, 4]}), 'C Midterm Study Guide - Units 1-4.docx');
+  assert.equal(documentName({course: 'chemistry', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'A'}), 'C Midterm Test A - Units 1-4.docx');
+  assert.equal(documentName({course: 'chemistry', type: 'Test', scope: 'final', units: [1, 2, 3, 4, 5, 6, 7, 8], key: true}), 'C Final Test Key - Units 1-8.docx');
+  assert.equal(documentName({course: 'geology', type: 'Study_Guide', scope: 'final', units: [4, 1, 2]}), 'G Final Study Guide - Units 1, 2 and 4.docx');
+  assert.throws(() => documentName({course: 'physics', type: 'Lab', scope: 'final', units: [1, 2]}), /Study_Guide or Test only/);
+  assert.throws(() => documentName({course: 'physics', type: 'Study_Guide', scope: 'final', units: [1, 2], version: 'A'}), /no version letter/);
+  assert.throws(() => documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [2]}), /two or more units/);
+});
+
+test('an exam Test takes the descriptor Written after the units, for any course, and no other (SHULL-CHG-0170)', () => {
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'A', descriptor: 'Written'}), 'P Midterm Test A - Units 1-4 Written.docx');
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'B', descriptor: 'Written'}), 'P Midterm Test B - Units 1-4 Written.docx');
+  for (const [course, L] of [['chemistry', 'C'], ['physics', 'P'], ['geology', 'G']]) {
+    for (const version of ['A', 'B', 'C']) {
+      assert.equal(documentName({course, type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version, descriptor: 'Written'}), `${L} Midterm Test ${version} - Units 1-4 Written.docx`);
+      assert.equal(documentName({course, type: 'Test', scope: 'final', units: [1, 2, 3, 4], version, key: true, descriptor: 'Written'}), `${L} Final Test ${version} Key - Units 1-4 Written.docx`);
+    }
+  }
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 3, 4], version: 'A'}), 'P Midterm Test A - Units 1-4.docx');
+  assert.equal(documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2, 4], version: 'A', descriptor: 'Written'}), 'P Midterm Test A - Units 1, 2 and 4 Written.docx');
+  for (const descriptor of ['Longhand', 'written', 'Problems']) {
+    assert.throws(() => documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2], descriptor}), /no descriptor except/);
+  }
+  assert.throws(() => documentName({course: 'physics', type: 'Study_Guide', scope: 'midterm', units: [1, 2], descriptor: 'Written'}), /for Test only/);
 });

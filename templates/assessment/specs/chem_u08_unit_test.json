@@ -1,11 +1,10 @@
 {
   "course": "chemistry",
-  "unit": 7,
+  "unit": 8,
   "sections": [
-    "7.1",
-    "7.2",
-    "7.3",
-    "7.4"
+    "8.1",
+    "8.2",
+    "8.3"
   ],
   "standardNote": "PROVISIONAL — Ohio HS Chemistry standard codes not yet confirmed for this unit. Do not print a code until Matt confirms it.",
   "day1": {
@@ -17,7 +16,7 @@
         "items": [
           {
             "id": "d1-1",
-            "learningTarget": "Define the mole as a counting unit (S7.2)",
+            "learningTarget": "Define the mole as a counting unit (S8.2)",
             "stem": "A mole is best described as which of the following?",
             "choices": [
               "A unit of mass equal to one gram",
@@ -35,7 +34,7 @@
           },
           {
             "id": "d1-2",
-            "learningTarget": "Avogadro's number (S7.2)",
+            "learningTarget": "Avogadro's number (S8.2)",
             "stem": "One mole of any substance contains how many particles?",
             "choices": [
               "6.022 × 10²³",
@@ -53,7 +52,7 @@
           },
           {
             "id": "d1-3",
-            "learningTarget": "Molar mass from a formula (S7.3)",
+            "learningTarget": "Molar mass from a formula (S8.2)",
             "stem": "To find the molar mass of a compound, you should:",
             "choices": [
               "Add the atomic numbers of every element in the formula",
@@ -71,7 +70,7 @@
           },
           {
             "id": "d1-4",
-            "learningTarget": "Subscripts outside parentheses (S7.3)",
+            "learningTarget": "Subscripts outside parentheses (S8.2)",
             "stem": "In Ca(NO₃)₂, how many total oxygen atoms are present?",
             "choices": [
               "3",
@@ -89,7 +88,7 @@
           },
           {
             "id": "d1-5",
-            "learningTarget": "Grams-to-particles requires two steps (S7.4)",
+            "learningTarget": "Grams-to-particles requires two steps (S8.3)",
             "stem": "A student wants to convert 10.0 g of a compound directly into a number of molecules in one step. What is wrong with that plan?",
             "choices": [
               "Grams and particles never convert directly — the calculation has to pass through moles first",
@@ -107,7 +106,7 @@
           },
           {
             "id": "d1-6",
-            "learningTarget": "Choosing the right conversion factor (S7.4)",
+            "learningTarget": "Choosing the right conversion factor (S8.3)",
             "stem": "Which conversion factor correctly turns a known mass in grams into moles?",
             "choices": [
               "mass (g) × molar mass (g/mol)",
@@ -125,7 +124,7 @@
           },
           {
             "id": "d1-7",
-            "learningTarget": "Units as a check (S7.1, S7.4)",
+            "learningTarget": "Units as a check (S8.1, S8.3)",
             "stem": "After setting up a mole-conversion problem, the units do not cancel to the unit the question asked for. What does that mean?",
             "choices": [
               "It does not matter, as long as the final number looks reasonable",
@@ -143,7 +142,7 @@
           },
           {
             "id": "d1-8",
-            "learningTarget": "Sample size vs. amount of substance (S7.2)",
+            "learningTarget": "Sample size vs. amount of substance (S8.2)",
             "stem": "Sample X is 1.00 mol of helium gas. Sample Y is 1.00 mol of lead. Which contains more atoms?",
             "choices": [
               "Sample X, because gases have more particles per mole",
@@ -166,7 +165,7 @@
         "items": [
           {
             "id": "d1-1",
-            "learningTarget": "Define the mole as a counting unit (S7.2)",
+            "learningTarget": "Define the mole as a counting unit (S8.2)",
             "stem": "Which statement best defines a mole?",
             "choices": [
               "A measurement of an object's mass in grams",
@@ -184,7 +183,7 @@
           },
           {
             "id": "d1-2",
-            "learningTarget": "Avogadro's number (S7.2)",
+            "learningTarget": "Avogadro's number (S8.2)",
             "stem": "Avogadro's number is used to convert between moles and:",
             "choices": [
               "Number of particles",
@@ -202,7 +201,7 @@
           },
           {
             "id": "d1-3",
-            "learningTarget": "Molar mass from a formula (S7.3)",
+            "learningTarget": "Molar mass from a formula (S8.2)",
             "stem": "The molar mass of a compound is found by:",
             "choices": [
               "Averaging the atomic masses of the elements present",
@@ -220,7 +219,7 @@
           },
           {
             "id": "d1-4",
-            "learningTarget": "Subscripts outside parentheses (S7.3)",
+            "learningTarget": "Subscripts outside parentheses (S8.2)",
             "stem": "In Mg(OH)₂, how many total hydrogen atoms are present?",
             "choices": [
               "1",
@@ -238,7 +237,7 @@
           },
           {
             "id": "d1-5",
-            "learningTarget": "Grams-to-particles requires two steps (S7.4)",
+            "learningTarget": "Grams-to-particles requires two steps (S8.3)",
             "stem": "Why can't grams be converted straight to number of particles in a single step?",
             "choices": [
               "Because there is no direct conversion factor between grams and particles — moles are the required middle step",
@@ -256,7 +255,7 @@
           },
           {
             "id": "d1-6",
-            "learningTarget": "Choosing the right conversion factor (S7.4)",
+            "learningTarget": "Choosing the right conversion factor (S8.3)",
             "stem": "To convert a known number of moles into a mass in grams, you should:",
             "choices": [
               "Divide moles by molar mass (g/mol)",
@@ -274,7 +273,7 @@
           },
           {
             "id": "d1-7",
-            "learningTarget": "Units as a check (S7.1, S7.4)",
+            "learningTarget": "Units as a check (S8.1, S8.3)",
             "stem": "A student's units cancel to \"mol²/g\" instead of \"mol.\" What should they do?",
             "choices": [
               "Keep going; the arithmetic will still be correct",
@@ -292,7 +291,7 @@
           },
           {
             "id": "d1-8",
-            "learningTarget": "Sample size vs. amount of substance (S7.2)",
+            "learningTarget": "Sample size vs. amount of substance (S8.2)",
             "stem": "Sample X is 2.00 mol of neon gas. Sample Y is 2.00 mol of iron. Which statement is correct?",
             "choices": [
               "Sample X contains more atoms because gases pack more particles per mole",

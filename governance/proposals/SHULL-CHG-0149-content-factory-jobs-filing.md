@@ -22,8 +22,8 @@
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-07, answering the main session's sweep (group A, approve as recommended). Approved: the record's Recommendation. Verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. |
 | **Status** | **IMPLEMENTED** |
-| **Implemented By** | aac9a4b |
-| **Verified** | 2026-12-07, Secretary. `standards/DRIVE_ARCHITECTURE.md` §8 item 8 added verbatim (:274-). Items 2, 4, 6 and the Overseer's Filing gate are unchanged, as §6 of the record says. The Content Factory test job in §5 was not run (it needs the desktop suite). The `LIBRARIAN — not required` line is consistent with `workflows/build-deliverable.md`. Validators and npm test passed on aac9a4b (main session). |
+| **Implemented By** | Secretary, 2026-12-08: added standards/DRIVE_ARCHITECTURE.md §8 item 8 verbatim from §3. Implementation and push authorized by Matt in the main session, 2026-12-08: "yes implement it and push". Commit: this commit. |
+| **Verified** | — Not yet. The §5 check needs a real Content Factory job on Matt's PC (task report with the LIBRARIAN line, no filing-queue row, files in the job folder only; after File, a receipt showing both copies verified). Not covered by this implementation: the Overseer's Filing gate, the task-report format in `.claude/agents/overseer.md`, and the two skills (reconcile-session-files, shelve-drive-file) were not edited, as they are outside the approved Proposed Rule. |
 
 ---
 
