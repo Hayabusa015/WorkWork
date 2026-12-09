@@ -15,9 +15,9 @@
 | **Risk** | medium |
 | **Recommendation** | Adopt as a tooling fix. Take the retired-code logic from the builder, not a second hand-written list, so the "one place" rule holds. |
 | **Decision** | Approved by the user in chat, 2026-12-07, twice: answering the main session's question "Should I fix the WorkWork heading bug so Chemistry Unit 6 shows up in your course list?": "yes fix the WorkWork bug"; and in the sweep (group A, approve as recommended), verbatim: "Just do the suggestions. Let's right now take the suggestions and approve all suggestions." Recorded under SHULL-CHG-0034. Merge to main approved 2026-12-08: "yes merge it". |
-| **Status** | **APPROVED** |
-| **Implemented By** | Commit a44a4ee (`app/curriculum.mjs`, `app/design.test.mjs`), merged to main 2026-12-08. |
-| **Verified** | 2026-12-08: after Content Factory updated WorkWork to main, Matt confirmed all Chemistry units show ("updated, chemistry units all show now"). The main-branch parser returns 16 Chemistry units. |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | Commit a44a4ee (`app/curriculum.mjs`, `app/design.test.mjs`), merged to main 2026-12-08; bb51b46 (added test, 2026-12-09). |
+| **Verified** | 2026-12-08: after Content Factory updated WorkWork to main, Matt confirmed all Chemistry units show ("updated, chemistry units all show now"). The main-branch parser returns 16 Chemistry units. 2026-12-09, Secretary, by reading the files (tests not run by me): the parser accepts the "(N section codes, M taught)" form (`app/curriculum.mjs:34`, taught count in group 5); `app/design.test.mjs:59-64` tests that form with retired 6.5 and 6.6 not offered; `app/design.test.mjs:56-57` asserts no retired, folded or dropped code is offered in any course; `app/design.test.mjs:66-83` (bb51b46) asserts every Chemistry heading's stated unit and taught count, no parse warning, U1, U3, U6, U7 and U8 present, U7 titled Chemical Reactions and U8 titled The Mole (SHULL-CHG-0172). All three parts of the Proposed Rule are covered. |
 
 Verification idea: after the fix, `/api/curriculum?course=chemistry` lists units 0–15, and none of
 1.4, 3.5, 6.5, 6.6, 7.6 or 7.7 appears in any unit's sections.
