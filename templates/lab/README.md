@@ -90,6 +90,8 @@ for every printed SHULL document, not a choice made for this template.
 **No write space on the handout.** No ruled lines, no answer blanks, no fillable data tables. **The
 lab notebook is the write-on surface and the carbonless copy is what gets graded.** The pre-lab
 makes students draw their own tables — the table skeletons on page 2 exist to be copied, not filled.
+A Physics handout may show a data-table layout to copy (SHULL-CHG-0157); the scope is in
+`courses/physics/DECISIONS.md` and the lab skill.
 
 **Colour** — *corrected from the original, which is superseded.* Values come from
 `brand/tokens.json`. White is the ground. Course identity colours apply across all media, not
@@ -100,8 +102,10 @@ Kinetic" reference are archived in `brand/palette-archive/`.
 **The `<body>` course class** stays a structural hook. It may now carry a real colour difference,
 where it previously changed nothing visual.
 
-**Alconox cleanup block.** Disposal items 4–6 are standing boilerplate. **Keep them verbatim.** Only
-items 1–3 change per lab.
+**Alconox cleanup block.** When it is present, disposal items 4–6 are standing boilerplate. **Keep
+them verbatim.** Only items 1–3 change per lab. The Safety section and this block apply only when the
+lab uses chemicals or glassware (SHULL-CHG-0096); a lab with neither deletes both. The rule is stated in
+`.claude/skills/build-lab/SKILL.md`, not here.
 
 **The teacher key is its own file.** Never appended to the student handout.
 

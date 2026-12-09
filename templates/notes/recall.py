@@ -79,12 +79,52 @@ def offences(spec):
     return found
 
 
+# An inline blank is a run of underscores standing in for a word. SHULL-CHG-0069 (section 3 is
+# the rule, and brand/SHULL_DESIGN_SYSTEM.md section 11 is its home; section 8 asked for this
+# mechanism). Header `fields` (NAME ____ DATE ____) are not in FIELDS and stay exempt, and so do
+# fill-in tables and the worked example's `Answer:` ruled line.
+INLINE_BLANK = re.compile(r"_{3,}")
+
+
+def _entries(spec):
+    """Yield (section code, field, text) for every cue, lead and notes line in a spec."""
+    for section in spec.get("sectionsContent", []):
+        code = section.get("code", "?")
+        for row in rows(section):
+            for field in FIELDS:
+                entries = row.get(field) or []
+                if isinstance(entries, (str, dict)):
+                    entries = [entries]
+                for entry in entries:
+                    text = entry if isinstance(entry, str) else (
+                        entry.get("text") or entry.get("prompt") or "")
+                    yield code, field, str(text).lstrip("*").strip()
+
+
+def blank_offences(spec):
+    """Every cue or notes line with an inline underscore blank, as (code, field, text).
+
+    Empty means no inline blanks. Kept apart from offences() so the question rule and the
+    blank rule report separately.
+    """
+    return [(c, f, t) for c, f, t in _entries(spec) if INLINE_BLANK.search(t)]
+
+
 def check(spec, builder):
     """Print the refusal and return 1, or return 0. Callers return the result."""
+    import sys
+    blanks = blank_offences(spec)
+    if blanks:
+        print(f"{builder}: guided notes use no inline fill-in blanks (SHULL-CHG-0069), "
+              "and these have one:", file=sys.stderr)
+        for code, field, text in blanks:
+            where = "cue column" if field == "cues" else "notes line"
+            print(f"   {code} \u00b7 {where}: {text}", file=sys.stderr)
+        print("\nWrite a cue that names what to record and give it ruled lines sized to the\n"
+              "answer. See brand/SHULL_DESIGN_SYSTEM.md section 11.", file=sys.stderr)
     found = offences(spec)
     if not found:
-        return 0
-    import sys
+        return 1 if blanks else 0
     print(f"{builder}: guided notes are strictly recall, and these are questions:",
           file=sys.stderr)
     for code, field, text in found:

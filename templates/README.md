@@ -14,6 +14,13 @@ detail lives there, not here.
 | `snow_day/` | Snow-day packets | `snow_day/build_snow_day_docx.py` |
 | `unit-roadmap/` | One-page Unit Roadmap at the front of each unit's binder section (PDF) | `unit-roadmap/README.md` |
 | `reading/` | Unit Reading (textbook-style chapter with a tear-off sheet) and its key (`.docx` and PDF) | `reading/README.md` |
+| `activity/` | Activity sheets and parallel-version quizzes, student handout and a separate key from one spec (`.docx`) | `activity/build_quiz.py` |
+| `assessment/` | Chemistry two-day unit test: Day 1 item bank and Day 2 free-response test, plus the question bank | `assessment/README.md` |
+| `missing-work/` | One-page Missing Work sheet, a neutral master and one version per course (HTML to PDF) | `missing-work/TEACHER_NOTES.md` |
+| `quiz/` | Quiz student copy, Physics worked keys and the one-page quick grader (`.docx`) | `quiz/build_quiz_docx.py` |
+| `reference/` | Chemistry reference packet (HTML to PDF) and the Physics direction reference | `reference/build_reference.py` |
+| `teacher_aids/` | Teacher-only board aids; the incline-components board guide (SVG) | `teacher_aids/make_incline_components_board_guide.py` |
+| `test/` | Physics Unit 2 test (multiple choice, written, gradesheet) and the midterm written-problem pool | `test/build_u2_mc.py` |
 
 **Starting a new roadmap or reading** for any course and unit:
 `python3 templates/new_unit_spec.py roadmap|reading <course> <unit>` writes a starter spec with the

@@ -68,11 +68,24 @@ TIER_GAP_IN = 0.10              # the gap between the tag and the prompt it labe
 # shipped packet to read; Chemistry does not, so it gets the ORDER of the ramp enforced
 # and picks its own counts. Inventing a Chemistry count and calling it locked is how
 # the 8-question figure got into the system in the first place.
+# Physics: the standing default ramp and the rule that its STUDENT pages carry no tier label
+# are in courses/physics/DECISIONS.md, the 2026-12-07 entry (SHULL-CHG-0062, SHULL-CHG-0091).
+# This table follows that entry; it does not restate it. A spec may set its own counts with a
+# top-level "ramp" object (same four tier keys); an in-memory override of RAMP still works.
 RAMP = {
-    "physics":   {"warm-up": 2, "practice": 2, "challenge": 1, "multi-topic": 1},
+    "physics":   {"warm-up": 3, "practice": 3, "challenge": 3, "multi-topic": 1},
     "chemistry": None,
     "geology":   None,          # a Geology sheet is an activity, not a question ladder
 }
+
+
+def student_tier_tags(course, wanted=True):
+    """Whether a STUDENT page prints the tier tag. Physics never does (see RAMP above).
+
+    Only the student builder asks; the teacher key builds its own labels and is not
+    covered by the Physics entry. Chemistry and Geology keep the "tierTags" switch.
+    """
+    return bool(wanted) and course != "physics"
 
 
 def tier_col_in():
@@ -988,7 +1001,7 @@ def question_card(cell, q, n, pal, course, base_dir, width, tier_tags=True):
     run(p, f"{n}.", 10.5, bold=True, color=pal.ink)
     # "tierTags": false (opt-in, section or spec) leaves the tag off the card. The tier stays in
     # the spec, where the ramp check reads it. The default prints it, as before.
-    if q.get("tier") and tier_tags:
+    if q.get("tier") and student_tier_tags(course, tier_tags):
         colour = tier_colour(q["tier"], pal)
         run(p, "\t", TIER_PT)
         run(p, "•  ", TIER_PT + 1, bold=True, color=colour)
@@ -1228,7 +1241,7 @@ def square(cell, pal, side, caption=None, tier=None):
         tier_tag(p, tier, pal)
 
 
-def render_grid(doc, questions, pal, g):
+def render_grid(doc, questions, pal, g, course=None):
     """Draw-only items as a grid of square boxes, `columns` across.
 
     Each grid row is two table rows: the prompts, top-aligned, then the squares, so every
@@ -1257,7 +1270,7 @@ def render_grid(doc, questions, pal, g):
             for k in range(span):
                 sq = t.rows[1].cells[(col + k) * 2]
                 square(sq, pal, g["square"], caps[k] if span > 1 and k < len(caps) else None,
-                       q.get("tier") if k == 0 and g["tierTags"] else None)
+                       q.get("tier") if k == 0 and student_tier_tags(course, g["tierTags"]) else None)
         unpad_cell(outer)
 
 
@@ -1395,6 +1408,8 @@ def check_profile(spec, course, sec):
                     "they finish without a net. SHULL-CHG-0021.")
 
     ramp = RAMP[course]
+    if spec.get("ramp") and course == "physics":
+        ramp = {k: int(spec["ramp"].get(k, 0)) for k in TIERS}
     if ramp and qs:
         shape = {}
         for q in qs:
@@ -1643,7 +1658,7 @@ def main():
             err = grid_check(sec.get("questions", []), g)
             if err:
                 return refuse(f"section {sec['code']}: {err}")
-            render_grid(doc, sec.get("questions", []), pal, g)
+            render_grid(doc, sec.get("questions", []), pal, g, course)
         else:
             render_questions(doc, sec.get("questions", []), pal, course, HERE,
                              tier_tags=bool(sec.get("tierTags", spec.get("tierTags", True))))
