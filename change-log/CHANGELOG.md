@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-09
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0172 | 2026-12-09 | Chemistry U7 and U8 swap: Reactions before the Mole | PROPOSED | `governance/proposals/SHULL-CHG-0172-chem-u7-u8-swap.md` |
+
 ## 2026-12-08
 
 | ID | Date | Change | Status | Record |
