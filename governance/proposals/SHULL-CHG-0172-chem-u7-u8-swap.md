@@ -22,7 +22,7 @@
 | **Recommendation** | Approve. Apply the follow-ups below before anything new is built for U7 or U8. |
 | **Decision** | Approved by the user, 2026-12-09: "Essentially swapping unit 7 and  8". Then, choosing between renumbering and keeping the numbers: "Na swap the numbers" |
 | **Status** | **IMPLEMENTED** |
-| **Implemented By** | SHA pending (Secretary applied the `courses/chemistry/DECISIONS.md` edits exactly as drafted; the main session commits). |
+| **Implemented By** | 95cfbc3 (courses/chemistry/DECISIONS.md, applied by the Secretary as drafted); 41f530b (repository follow-ups: roadmaps, reading, unit test, worksheet renumbered) |
 | **Verified** | Pending: `scripts/validate_codes.py` to be run by the main session at commit (Chemistry accepted-code total expected unchanged; 7.5 out, 8.5 in). |
 
 ## Exact edits to `courses/chemistry/DECISIONS.md`
