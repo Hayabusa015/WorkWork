@@ -1,0 +1,240 @@
+{
+ "course": "chemistry",
+ "unit": 6,
+ "sections": [
+  "6.1",
+  "6.2",
+  "6.3",
+  "6.4"
+ ],
+ "docType": "Test",
+ "docLabel": "UNIT TEST · DAY 2 · VERSION B",
+ "pagesPerSection": 2,
+ "sectionsContent": [
+  {
+   "code": "6.1",
+   "coversSections": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4"
+   ],
+   "chip": "U06 / S6.1–S6.4",
+   "title": "Unit 6 Test · Version B",
+   "conceptLabel": "REFERENCE",
+   "concept": {
+    "summary": "You may use your reference packet for polyatomic ions and metals with more than one charge.",
+    "keyIdeas": []
+   },
+   "directions": "Part A: write the name of each compound. Part B, on the back: write the formula for each name, and write (aq) after the formula of an acid. Each item is worth 2 points.",
+   "questions": [],
+   "blocks": [
+    {
+     "kind": "table",
+     "label": "PART A · NAME EACH COMPOUND · 2 POINTS EACH",
+     "headers": [
+      "#",
+      "Formula",
+      "Name"
+     ],
+     "widths": [
+      0.07,
+      0.36,
+      0.57
+     ],
+     "rows": [
+      [
+       "1",
+       "S₂Cl₂",
+       "disulfur dichloride"
+      ],
+      [
+       "2",
+       "Fe(NO₃)₂",
+       "iron(II) nitrate"
+      ],
+      [
+       "3",
+       "SnS₂",
+       "tin(IV) sulfide"
+      ],
+      [
+       "4",
+       "HClO(aq)",
+       "hypochlorous acid"
+      ],
+      [
+       "5",
+       "NH₃",
+       "nitrogen trihydride"
+      ],
+      [
+       "6",
+       "Mn₂O₃",
+       "manganese(III) oxide"
+      ],
+      [
+       "7",
+       "Na₂SO₃",
+       "sodium sulfite"
+      ],
+      [
+       "8",
+       "Ag₂O",
+       "silver oxide"
+      ],
+      [
+       "9",
+       "H₂CO₃(aq)",
+       "carbonic acid"
+      ],
+      [
+       "10",
+       "NiO",
+       "nickel(II) oxide"
+      ],
+      [
+       "11",
+       "Cl₂O₇",
+       "dichlorine heptoxide"
+      ],
+      [
+       "12",
+       "Mg(OH)₂",
+       "magnesium hydroxide"
+      ],
+      [
+       "13",
+       "HCN(aq)",
+       "hydrocyanic acid"
+      ],
+      [
+       "14",
+       "Al₂O₃",
+       "aluminum oxide"
+      ],
+      [
+       "15",
+       "CH₄",
+       "carbon tetrahydride"
+      ]
+     ],
+     "rowHeightIn": 0.47,
+     "bodySize": 11,
+     "boldFirst": false,
+     "blankCols": [
+      2
+     ],
+     "points": 30
+    },
+    {
+     "kind": "table",
+     "label": "PART B · WRITE EACH FORMULA · 2 POINTS EACH",
+     "headers": [
+      "#",
+      "Name",
+      "Formula"
+     ],
+     "widths": [
+      0.07,
+      0.36,
+      0.57
+     ],
+     "rows": [
+      [
+       "1",
+       "iodine monochloride",
+       "ICl"
+      ],
+      [
+       "2",
+       "cadmium chloride",
+       "CdCl₂"
+      ],
+      [
+       "3",
+       "aluminum hydroxide",
+       "Al(OH)₃"
+      ],
+      [
+       "4",
+       "copper(I) bromide",
+       "CuBr"
+      ],
+      [
+       "5",
+       "phosphorus pentachloride",
+       "PCl₅"
+      ],
+      [
+       "6",
+       "periodic acid",
+       "HIO₄(aq)"
+      ],
+      [
+       "7",
+       "nickel(III) oxide",
+       "Ni₂O₃"
+      ],
+      [
+       "8",
+       "strontium nitride",
+       "Sr₃N₂"
+      ],
+      [
+       "9",
+       "hydrosulfuric acid",
+       "H₂S(aq)"
+      ],
+      [
+       "10",
+       "sulfur trioxide",
+       "SO₃"
+      ],
+      [
+       "11",
+       "iron(II) sulfate",
+       "FeSO₄"
+      ],
+      [
+       "12",
+       "tin(IV) bromide",
+       "SnBr₄"
+      ],
+      [
+       "13",
+       "iodic acid",
+       "HIO₃(aq)"
+      ],
+      [
+       "14",
+       "dinitrogen tetrafluoride",
+       "N₂F₄"
+      ],
+      [
+       "15",
+       "sodium carbonate",
+       "Na₂CO₃"
+      ]
+     ],
+     "rowHeightIn": 0.47,
+     "bodySize": 11,
+     "boldFirst": false,
+     "blankCols": [
+      2
+     ],
+     "points": 30,
+     "pageBreakBefore": true
+    }
+   ],
+   "keyNotes": [
+    "CHEAT CHECK, front #5: NH₃ is nitrogen trihydride. An answer of \"ammonia\" is the common name, not the name the rules give, so it points to outside help.",
+    "CHEAT CHECK, front #15: CH₄ is carbon tetrahydride. An answer of \"methane\" is the common name, not the name the rules give, so it points to outside help.",
+    "Forms to decide on (your call, not on the student page): spaced Roman numerals, as in iron (II); (aq) left off an acid in Part B; \"sulfur monochloride\" for S₂Cl₂ is the older name.",
+    "Front types · M: 1, 5, 11, 15 · A: 4, 9, 13 · I: 8, 14 · V: 3, 6, 10 · P: 2, 7, 12",
+    "Back types · M: 1, 5, 10, 14 · A: 6, 9, 13 · I: 2, 8 · V: 4, 7, 12 · P: 3, 11, 15",
+    "M molecular · A acid · I fixed-charge ionic · V variable-charge metal · P polyatomic ion. Two points for each item, 60 in all."
+   ]
+  }
+ ]
+}
