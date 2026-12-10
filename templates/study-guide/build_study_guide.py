@@ -756,8 +756,10 @@ def b_sort_table(c, pal, b, key, w, ctx):
     l, r = t0.rows[0].cells
     p = para(l, b.get("label", "ITEMS TO SORT") + "     ", LABEL, color=pal.accent, bold=True, after=0,
              caps=True, keep_next=True)
-    for it in b["items"]:
-        fmt(p, it + "     ", 10.5, color=pal.ink, bold=True)
+    for k, it in enumerate(b["items"]):
+        if k:
+            fmt(p, "  |  ", 10.5, color=pal.label)
+        fmt(p, it, 10.5, color=pal.ink, bold=True)
     if b.get("prompt"):
         para(r, b["prompt"], BODY, color=pal.ink, after=0, align=WD_ALIGN_PARAGRAPH.RIGHT)
     r.vertical_alignment = WD_ALIGN_VERTICAL.BOTTOM
@@ -780,7 +782,8 @@ def b_sort_table(c, pal, b, key, w, ctx):
         borders(cell, pal.hair, sz=4)
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         if key:
-            hand_cell(cell, "   ".join(ans[i]["items"]), widths[i], size=24)
+            for one in ans[i]["items"]:
+                hand_cell(cell, one, widths[i], size=24)
     if b.get("why"):
         no_split(t.rows[2], float(b.get("whyHeightIn", 0.62)))
         for i in range(n):
@@ -1231,7 +1234,7 @@ def draw_block(doc, pal, blk, key, ctx):
 
 def part_heading(doc, pal, n, title, codes, continued=False):
     t = doc.add_table(rows=1, cols=2)
-    fix_widths(t, [TEXT_W_IN - 1.5, 1.5])
+    fix_widths(t, [TEXT_W_IN - 2.1, 2.1])
     no_split(t.rows[0])
     left, right = t.rows[0].cells
     for cell in (left, right):

@@ -10,7 +10,7 @@
   6
  ],
  "directions": [
-  "Use a periodic table and the Electronegativity Table. Write ion charges as 2+ and 3−.",
+  "Use the periodic table, Electronegativity Table, Polyatomic Ions sheet and Multi-Charge Metals sheet. Write ion charges as 1+, 2+, 3−.",
   "Show your work for each count and calculation in its box or table cell.",
   "Fill every blank, line and cell. Give reasons in one short sentence."
  ],
@@ -43,8 +43,8 @@
       "HOMOGENEOUS MIXTURE",
       "HETEROGENEOUS MIXTURE"
      ],
-     "bodyHeightIn": 0.7,
-     "whyHeightIn": 0.45,
+     "bodyHeightIn": 0.9,
+     "whyHeightIn": 0.55,
      "answers": [
       {
        "items": [
@@ -240,20 +240,20 @@
      "start": 1,
      "items": [
       "Energy level 3 has {{3}} sublevels, named {{s, p, d}}. The p sublevel has {{3}} orbitals and the d sublevel has {{5}} orbitals.",
-      "Energy level 2 holds at most {{8}} electrons. Energy level 4 holds at most {{32}} electrons.",
+      "Energy level 1 holds at most {{2}} electrons. Energy level 4 holds at most {{32}} electrons.",
       "The first energy level that has an f sublevel is n = {{4}}."
      ]
     },
     {
      "kind": "fill_table",
-     "label": "ELECTRON CONFIGURATIONS  ·  WRITE EACH ONE IN THE FORM THE ROW ASKS FOR",
+     "label": "ELECTRON CONFIGURATIONS  ·  WRITE EACH CONFIGURATION IN THE FORM ITS COLUMN NAMES",
      "rowLabels": true,
      "widths": [
       0.2,
-      0.45,
-      0.35
+      0.52,
+      0.28
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.34,
      "headers": [
       "ELEMENT",
       "FULL CONFIGURATION",
@@ -372,19 +372,19 @@
      "items": [
       "ductile and shiny",
       "brittle and dull",
-      "shiny yet brittle",
+      "conducts better than a nonmetal but worse than a metal",
       "a gas at room temperature",
       "malleable and a good conductor",
       "a semiconductor"
      ],
-     "prompt": "Write each property set in the column it describes.",
+     "prompt": "Write each property in the column it describes.",
      "columns": [
       "METAL",
       "NONMETAL",
       "METALLOID"
      ],
-     "bodyHeightIn": 0.6,
-     "whyHeightIn": 0.4,
+     "bodyHeightIn": 0.65,
+     "whyHeightIn": 0.5,
      "answers": [
       {
        "items": [
@@ -400,7 +400,7 @@
       },
       {
        "items": [
-        "shiny yet brittle",
+        "conducts better than a nonmetal but worse than a metal",
         "a semiconductor"
        ]
       }
@@ -424,12 +424,20 @@
      "pitchPt": 17,
      "items": [
       {
-       "prompt": "<b>3.</b>  Rank K, Li, F and Be from lowest to highest first ionization energy. Name the trend.",
-       "answer": "K, Li, Be, F. Ionization energy rises across a period and falls down a group."
+       "prompt": "<b>3.</b>  Rank K, Li, F and Be from lowest to highest first ionization energy.",
+       "answer": "K, Li, Be, F"
       },
       {
-       "prompt": "<b>4.</b>  Rank Mg, N, F and Be from lowest to highest electronegativity. Name the trend.",
-       "answer": "Mg, Be, N, F. Electronegativity rises across a period and falls down a group."
+       "prompt": "<i>Name the trend.</i>",
+       "answer": "Ionization energy rises across a period and falls down a group."
+      },
+      {
+       "prompt": "<b>4.</b>  Rank Mg, N, F and Be from lowest to highest electronegativity.",
+       "answer": "Mg, Be, N, F"
+      },
+      {
+       "prompt": "<i>Name the trend.</i>",
+       "answer": "Electronegativity rises across a period and falls down a group."
       },
       {
        "prompt": "<b>5.</b>  Which has the greater ionization energy, nitrogen or phosphorus? Say why.",
@@ -596,8 +604,8 @@
       "ONLY COVALENT BONDS",
       "BOTH KINDS"
      ],
-     "bodyHeightIn": 0.4,
-     "whyHeightIn": 0.45,
+     "bodyHeightIn": 0.9,
+     "whyHeightIn": 0.6,
      "answers": [
       {
        "items": [
@@ -624,7 +632,7 @@
     },
     {
      "kind": "fill_table",
-     "label": "BOND TYPE  ·  USE THE ELECTRONEGATIVITY TABLE. UNDER 0.40 NONPOLAR, 0.40 TO 1.80 POLAR COVALENT, OVER 1.80 IONIC.",
+     "label": "BOND TYPE  ·  USE THE ELECTRONEGATIVITY TABLE. UNDER 0.40 NONPOLAR, 0.40 TO 1.80 POLAR COVALENT, OVER 1.80 IONIC. WRITE NEITHER IF THE BOND IS NONPOLAR.",
      "widths": [
       0.14,
       0.34,
@@ -636,7 +644,7 @@
       "BOND",
       "DIFFERENCE IN EN (SHOW)",
       "BOND TYPE",
-      "MORE NEGATIVE ATOM"
+      "MORE ELECTRONEGATIVE ATOM"
      ],
      "rowLabels": true,
      "rows": [
@@ -689,15 +697,15 @@
        }
       ],
       [
-       "Li–Cl",
+       "Cs–F",
        {
-        "a": "3.16 − 0.98 = 2.18"
+        "a": "3.98 − 0.79 = 3.19"
        },
        {
         "a": "ionic"
        },
        {
-        "a": "Cl"
+        "a": "F"
        }
       ]
      ]
@@ -832,12 +840,12 @@
      "pitchPt": 17,
      "items": [
       {
-       "prompt": "<b>1.</b>  CH_{4} and NH_{3} both have four electron domains. Which one has a lone pair on the central atom?",
-       "answer": "NH_{3}"
+       "prompt": "<b>1.</b>  CH_{4} and NH_{3} both have four electron domains. Explain why their molecular shapes differ.",
+       "answer": "NH_{3} has a lone pair on N, and CH_{4} has none. The lone pair is not part of the shape."
       },
       {
-       "prompt": "<i>Explain why their molecular shapes are different.</i>",
-       "answer": "The lone pair is not part of the shape, so the three H atoms form a pyramid. CH_{4} has four atoms and no lone pair."
+       "prompt": "<i>Which atoms form each shape?</i>",
+       "answer": "Only the bonded atoms. NH_{3}'s three H atoms form a pyramid, and CH_{4}'s four H atoms form a tetrahedron."
       }
      ]
     },
@@ -944,9 +952,9 @@
         ],
         [
          {
-          "a": "P_{2}O_{5}"
+          "a": "Cl_{2}O_{7}"
          },
-         "diphosphorus pentoxide"
+         "dichlorine heptoxide"
         ],
         [
          "SeO_{2}",
@@ -988,9 +996,9 @@
          "potassium nitrite"
         ],
         [
-         "BaSO_{3}",
+         "(NH_{4})_{2}CO_{3}",
          {
-          "a": "barium sulfite"
+          "a": "ammonium carbonate"
          }
         ],
         [
@@ -1031,9 +1039,9 @@
         ],
         [
          {
-          "a": "SnS_{2}"
+          "a": "CoF_{3}"
          },
-         "tin(IV) sulfide"
+         "cobalt(III) fluoride"
         ],
         [
          "ZnBr_{2}",
