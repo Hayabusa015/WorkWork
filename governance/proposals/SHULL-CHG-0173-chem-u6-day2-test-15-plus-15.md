@@ -23,8 +23,8 @@
 | **Affected Courses** | Chemistry only. |
 | **Risk** | low. One unit, one test day, a count and scoring change to an existing exception. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-10, as his own instruction for the test: "I want 15 on the front of the paper where they have to write the name from the formula, and 15 on the back where they have to write the formula from the name. Create a nice mix of each. I want 3 different versions of the test not just 2 and an answer key. Each question is worth 2 points for a total of 60 poiints." |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
