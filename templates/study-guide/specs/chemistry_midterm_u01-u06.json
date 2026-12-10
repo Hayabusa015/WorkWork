@@ -26,14 +26,14 @@
      "kind": "sort_table",
      "label": "SAMPLES TO CLASSIFY",
      "items": [
-      "copper wire",
-      "sucrose (C_{12}H_{22}O_{11})",
-      "brass (copper and zinc melted together)",
+      "copper wire",
+      "sucrose (C_{12}H_{22}O_{11})",
+      "brass (copper + zinc)",
       "granite",
-      "ammonia (NH_{3})",
-      "orange juice with pulp",
-      "helium gas",
-      "rubbing alcohol and water, mixed evenly"
+      "ammonia (NH_{3})",
+      "orange juice with pulp",
+      "helium gas",
+      "rubbing alcohol + water"
      ],
      "prompt": "Write each sample in one column, with a short reason.",
      "why": true,
@@ -43,34 +43,34 @@
       "HOMOGENEOUS MIXTURE",
       "HETEROGENEOUS MIXTURE"
      ],
-     "bodyHeightIn": 0.9,
-     "whyHeightIn": 0.55,
+     "bodyHeightIn": 1.0,
+     "whyHeightIn": 0.5,
      "answers": [
       {
        "items": [
-        "copper wire",
-        "helium gas"
+        "copper wire",
+        "helium gas"
        ],
        "why": "One kind of atom only."
       },
       {
        "items": [
-        "sucrose (C_{12}H_{22}O_{11})",
-        "ammonia (NH_{3})"
+        "sucrose (C_{12}H_{22}O_{11})",
+        "ammonia (NH_{3})"
        ],
        "why": "Two or more elements bonded in a fixed ratio."
       },
       {
        "items": [
-        "brass (copper and zinc melted together)",
-        "rubbing alcohol and water, mixed evenly"
+        "brass (copper + zinc)",
+        "rubbing alcohol + water"
        ],
        "why": "Mixture that looks the same throughout."
       },
       {
        "items": [
         "granite",
-        "orange juice with pulp"
+        "orange juice with pulp"
        ],
        "why": "Mixture with visibly different parts."
       }
@@ -86,7 +86,7 @@
       0.2,
       0.22
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.33,
      "headers": [
       "NUCLEAR SYMBOL",
       "PROTONS",
@@ -210,7 +210,7 @@
      "label": "ISOTOPES  ·  ONE LINE, USING PARTICLE COUNTS",
      "layout": "below",
      "numbering": "none",
-     "pitchPt": 17,
+     "pitchPt": 16,
      "items": [
       {
        "prompt": "<b>1.</b>  Atom J has 15 protons and 16 neutrons. Atom K has 15 protons and 17 neutrons. Are they isotopes? Explain.",
@@ -253,7 +253,7 @@
       0.52,
       0.28
      ],
-     "rowHeightIn": 0.34,
+     "rowHeightIn": 0.32,
      "headers": [
       "ELEMENT",
       "FULL CONFIGURATION",
@@ -308,7 +308,7 @@
      "label": "ORBITAL DIAGRAM ERRORS  ·  NAME THE RULE THE STUDENT BROKE, THEN SAY HOW TO FIX IT",
      "layout": "below",
      "numbering": "none",
-     "pitchPt": 17,
+     "pitchPt": 16,
      "items": [
       {
        "prompt": "<b>4.</b>  A student draws nitrogen's 2p sublevel (3 electrons) as three boxes: the first holds an up and a down electron, the second holds one up electron, and the third is empty. Rule broken?",
@@ -370,12 +370,12 @@
      "kind": "sort_table",
      "label": "PROPERTIES TO SORT",
      "items": [
-      "ductile and shiny",
-      "brittle and dull",
-      "conducts better than a nonmetal but worse than a metal",
-      "a gas at room temperature",
-      "malleable and a good conductor",
-      "a semiconductor"
+      "ductile and shiny",
+      "brittle and dull",
+      "conducts better than a nonmetal but worse than a metal",
+      "a gas at room temperature",
+      "malleable and a good conductor",
+      "found along the line between metals and nonmetals"
      ],
      "prompt": "Write each property in the column it describes.",
      "columns": [
@@ -383,25 +383,25 @@
       "NONMETAL",
       "METALLOID"
      ],
-     "bodyHeightIn": 0.65,
+     "bodyHeightIn": 0.9,
      "whyHeightIn": 0.5,
      "answers": [
       {
        "items": [
-        "ductile and shiny",
-        "malleable and a good conductor"
+        "ductile and shiny",
+        "malleable and a good conductor"
        ]
       },
       {
        "items": [
-        "brittle and dull",
-        "a gas at room temperature"
+        "brittle and dull",
+        "a gas at room temperature"
        ]
       },
       {
        "items": [
-        "conducts better than a nonmetal but worse than a metal",
-        "a semiconductor"
+        "conducts better than a nonmetal but worse than a metal",
+        "found along the line between metals and nonmetals"
        ]
       }
      ]
@@ -421,7 +421,7 @@
      "label": "RANK AND EXPLAIN",
      "layout": "below",
      "numbering": "none",
-     "pitchPt": 17,
+     "pitchPt": 16,
      "items": [
       {
        "prompt": "<b>3.</b>  Rank K, Li, F and Be from lowest to highest first ionization energy.",
@@ -588,7 +588,7 @@
     },
     {
      "kind": "sort_table",
-     "label": "COMPOUNDS TO SORT",
+     "label": "COMPOUNDS",
      "items": [
       "LiBr",
       "CCl_{4}",
@@ -837,7 +837,7 @@
      "label": "SHAPE AND LONE PAIRS",
      "layout": "below",
      "numbering": "none",
-     "pitchPt": 17,
+     "pitchPt": 16,
      "items": [
       {
        "prompt": "<b>1.</b>  CH_{4} and NH_{3} both have four electron domains. Explain why their molecular shapes differ.",
@@ -845,7 +845,11 @@
       },
       {
        "prompt": "<i>Which atoms form each shape?</i>",
-       "answer": "Only the bonded atoms. NH_{3}'s three H atoms form a pyramid, and CH_{4}'s four H atoms form a tetrahedron."
+       "answer": "Only the bonded atoms, not the lone pair."
+      },
+      {
+       "prompt": "<i>What shape does that give each molecule?</i>",
+       "answer": "NH_{3}'s three H atoms form a pyramid, and CH_{4}'s four H atoms form a tetrahedron."
       }
      ]
     },
@@ -935,8 +939,8 @@
        "kind": "fill_table",
        "label": "COVALENT COMPOUNDS",
        "widths": [
-        0.5,
-        0.5
+        0.42,
+        0.58
        ],
        "rowHeightIn": 0.36,
        "headers": [
@@ -974,8 +978,8 @@
        "kind": "fill_table",
        "label": "POLYATOMIC IONS",
        "widths": [
-        0.5,
-        0.5
+        0.42,
+        0.58
        ],
        "rowHeightIn": 0.36,
        "headers": [
@@ -1022,8 +1026,8 @@
        "kind": "fill_table",
        "label": "METALS WITH ROMAN NUMERALS",
        "widths": [
-        0.5,
-        0.5
+        0.42,
+        0.58
        ],
        "rowHeightIn": 0.36,
        "headers": [
@@ -1061,8 +1065,8 @@
        "kind": "fill_table",
        "label": "ACIDS (IN WATER)",
        "widths": [
-        0.5,
-        0.5
+        0.42,
+        0.58
        ],
        "rowHeightIn": 0.36,
        "headers": [
