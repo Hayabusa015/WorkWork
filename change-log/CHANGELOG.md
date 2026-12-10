@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0173 | 2026-12-10 | Chem U6: Day 2 test is 15 + 15 items, 60 points | APPROVED | `governance/proposals/SHULL-CHG-0173-chem-u6-day2-test-15-plus-15.md` |
+| SHULL-CHG-0173 | 2026-12-10 | Chem U6: Day 2 test is 15 + 15 items, 60 points | CONFIRMED | `governance/proposals/SHULL-CHG-0173-chem-u6-day2-test-15-plus-15.md` |
 
 ## 2026-12-09
 Batch 2 of the 2026-12-07 decisions (tooling), closed against commits 0225205, 0f9a8ec, bb51b46 and
