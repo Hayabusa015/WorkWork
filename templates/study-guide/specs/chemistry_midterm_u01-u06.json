@@ -1,0 +1,1096 @@
+{
+ "course": "chemistry",
+ "scope": "midterm",
+ "units": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "directions": [
+  "Use a periodic table and the Electronegativity Table. Write ion charges as 2+ and 3−.",
+  "Show your work for each count and calculation in its box or table cell.",
+  "Fill every blank, line and cell. Give reasons in one short sentence."
+ ],
+ "parts": [
+  {
+   "title": "Matter & Atomic Structure",
+   "sections": [
+    "1.1",
+    "1.3"
+   ],
+   "blocks": [
+    {
+     "kind": "sort_table",
+     "label": "SAMPLES TO CLASSIFY",
+     "items": [
+      "copper wire",
+      "sucrose (C_{12}H_{22}O_{11})",
+      "brass (copper and zinc melted together)",
+      "granite",
+      "ammonia (NH_{3})",
+      "orange juice with pulp",
+      "helium gas",
+      "rubbing alcohol and water, mixed evenly"
+     ],
+     "prompt": "Write each sample in one column, with a short reason.",
+     "why": true,
+     "columns": [
+      "ELEMENT",
+      "COMPOUND",
+      "HOMOGENEOUS MIXTURE",
+      "HETEROGENEOUS MIXTURE"
+     ],
+     "bodyHeightIn": 0.7,
+     "whyHeightIn": 0.45,
+     "answers": [
+      {
+       "items": [
+        "copper wire",
+        "helium gas"
+       ],
+       "why": "One kind of atom only."
+      },
+      {
+       "items": [
+        "sucrose (C_{12}H_{22}O_{11})",
+        "ammonia (NH_{3})"
+       ],
+       "why": "Two or more elements bonded in a fixed ratio."
+      },
+      {
+       "items": [
+        "brass (copper and zinc melted together)",
+        "rubbing alcohol and water, mixed evenly"
+       ],
+       "why": "Mixture that looks the same throughout."
+      },
+      {
+       "items": [
+        "granite",
+        "orange juice with pulp"
+       ],
+       "why": "Mixture with visibly different parts."
+      }
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "label": "COMPLETE EACH ROW. THE SYMBOL SHOWS MASS NUMBER ON TOP AND ATOMIC NUMBER BELOW.",
+     "widths": [
+      0.22,
+      0.17,
+      0.19,
+      0.2,
+      0.22
+     ],
+     "rowHeightIn": 0.36,
+     "headers": [
+      "NUCLEAR SYMBOL",
+      "PROTONS",
+      "NEUTRONS",
+      "ELECTRONS",
+      "NET CHARGE"
+     ],
+     "rows": [
+      [
+       {
+        "nuc": [
+         80,
+         34,
+         "Se^{2−}"
+        ]
+       },
+       {
+        "a": "34"
+       },
+       {
+        "a": "46"
+       },
+       {
+        "a": "36"
+       },
+       "2−"
+      ],
+      [
+       {
+        "nuc": [
+         55,
+         25,
+         "Mn"
+        ]
+       },
+       {
+        "a": "25"
+       },
+       {
+        "a": "30"
+       },
+       {
+        "a": "25"
+       },
+       {
+        "a": "0"
+       }
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          63,
+          29,
+          "Cu^{2+}"
+         ]
+        }
+       },
+       "29",
+       "34",
+       "27",
+       {
+        "a": "2+"
+       }
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          119,
+          50,
+          "Sn^{4+}"
+         ]
+        }
+       },
+       "50",
+       "69",
+       "46",
+       {
+        "a": "4+"
+       }
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          52,
+          24,
+          "Cr^{3+}"
+         ]
+        }
+       },
+       "24",
+       "28",
+       {
+        "a": "21"
+       },
+       "3+"
+      ],
+      [
+       {
+        "a": {
+         "nuc": [
+          79,
+          35,
+          "Br^{1−}"
+         ]
+        }
+       },
+       {
+        "a": "35"
+       },
+       "44",
+       "36",
+       "1−"
+      ]
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "ISOTOPES  ·  ONE LINE, USING PARTICLE COUNTS",
+     "layout": "below",
+     "numbering": "none",
+     "pitchPt": 17,
+     "items": [
+      {
+       "prompt": "<b>1.</b>  Atom J has 15 protons and 16 neutrons. Atom K has 15 protons and 17 neutrons. Are they isotopes? Explain.",
+       "answer": "Yes. Both have 15 protons, so the same element. Neutrons differ, 16 and 17."
+      },
+      {
+       "prompt": "<b>2.</b>  Atom L has 20 protons and 20 neutrons. Atom M has 19 protons and 21 neutrons. Both have mass number 40. Are they isotopes? Explain.",
+       "answer": "No. L has 20 protons and M has 19, so they are different elements."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electrons & Atomic Theory",
+   "newPage": true,
+   "sections": [
+    "2.2",
+    "2.3",
+    "2.4"
+   ],
+   "blocks": [
+    {
+     "kind": "blanks",
+     "label": "ENERGY LEVELS, SUBLEVELS AND ORBITALS",
+     "numbering": "numbers",
+     "start": 1,
+     "items": [
+      "Energy level 3 has {{3}} sublevels, named {{s, p, d}}. The p sublevel has {{3}} orbitals and the d sublevel has {{5}} orbitals.",
+      "Energy level 2 holds at most {{8}} electrons. Energy level 4 holds at most {{32}} electrons.",
+      "The first energy level that has an f sublevel is n = {{4}}."
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "label": "ELECTRON CONFIGURATIONS  ·  WRITE EACH ONE IN THE FORM THE ROW ASKS FOR",
+     "rowLabels": true,
+     "widths": [
+      0.2,
+      0.45,
+      0.35
+     ],
+     "rowHeightIn": 0.36,
+     "headers": [
+      "ELEMENT",
+      "FULL CONFIGURATION",
+      "NOBLE-GAS CONFIGURATION"
+     ],
+     "rows": [
+      [
+       "Phosphorus (15)",
+       {
+        "a": "1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{3}"
+       },
+       {
+        "a": "[Ne] 3s^{2} 3p^{3}"
+       }
+      ],
+      [
+       "Potassium (19)",
+       "1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6} 4s^{1}",
+       {
+        "a": "[Ar] 4s^{1}"
+       }
+      ],
+      [
+       "Manganese (25)",
+       {
+        "a": "1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6} 4s^{2} 3d^{5}"
+       },
+       {
+        "a": "[Ar] 4s^{2} 3d^{5}"
+       }
+      ],
+      [
+       "Zinc (30)",
+       {
+        "a": "1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6} 4s^{2} 3d^{10}"
+       },
+       "[Ar] 4s^{2} 3d^{10}"
+      ],
+      [
+       "Bromine (35)",
+       {
+        "a": "1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6} 4s^{2} 3d^{10} 4p^{5}"
+       },
+       {
+        "a": "[Ar] 4s^{2} 3d^{10} 4p^{5}"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "ORBITAL DIAGRAM ERRORS  ·  NAME THE RULE THE STUDENT BROKE, THEN SAY HOW TO FIX IT",
+     "layout": "below",
+     "numbering": "none",
+     "pitchPt": 17,
+     "items": [
+      {
+       "prompt": "<b>4.</b>  A student draws nitrogen's 2p sublevel (3 electrons) as three boxes: the first holds an up and a down electron, the second holds one up electron, and the third is empty. Rule broken?",
+       "answer": "Hund's rule"
+      },
+      {
+       "prompt": "<i>Fix:</i>",
+       "answer": "Put one electron in each 2p box, all spin up, before pairing any."
+      },
+      {
+       "prompt": "<b>5.</b>  A student draws a 3s orbital as one box holding two electrons, both spin up. Rule broken?",
+       "answer": "Pauli exclusion principle"
+      },
+      {
+       "prompt": "<i>Fix:</i>",
+       "answer": "Two electrons in one orbital need opposite spins: one up, one down."
+      },
+      {
+       "prompt": "<b>6.</b>  A student draws oxygen (8 electrons) with 1s full, 2s empty, and 2p full with six electrons. Rule broken?",
+       "answer": "Aufbau principle"
+      },
+      {
+       "prompt": "<i>Fix:</i>",
+       "answer": "2s is lower in energy and fills before 2p. Draw 2s full and 2p with four electrons."
+      }
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "FROM CONFIGURATION TO THE PERIODIC TABLE  ·  GIVE THE GROUP, PERIOD AND VALENCE ELECTRONS",
+     "layout": "inline",
+     "numbering": "numbers",
+     "start": 7,
+     "promptShare": 0.5,
+     "items": [
+      {
+       "prompt": "[Ar] 4s^{2} 3d^{10} 4p^{2}",
+       "answer": "Group 14, period 4, 4 valence electrons"
+      },
+      {
+       "prompt": "[Ne] 3s^{2} 3p^{1}",
+       "answer": "Group 13, period 3, 3 valence electrons"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Periodic Table",
+   "newPage": true,
+   "sections": [
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.7"
+   ],
+   "blocks": [
+    {
+     "kind": "sort_table",
+     "label": "PROPERTIES TO SORT",
+     "items": [
+      "ductile and shiny",
+      "brittle and dull",
+      "shiny yet brittle",
+      "a gas at room temperature",
+      "malleable and a good conductor",
+      "a semiconductor"
+     ],
+     "prompt": "Write each property set in the column it describes.",
+     "columns": [
+      "METAL",
+      "NONMETAL",
+      "METALLOID"
+     ],
+     "bodyHeightIn": 0.6,
+     "whyHeightIn": 0.4,
+     "answers": [
+      {
+       "items": [
+        "ductile and shiny",
+        "malleable and a good conductor"
+       ]
+      },
+      {
+       "items": [
+        "brittle and dull",
+        "a gas at room temperature"
+       ]
+      },
+      {
+       "items": [
+        "shiny yet brittle",
+        "a semiconductor"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "blanks",
+     "label": "GROUPS AND PERIODS",
+     "numbering": "numbers",
+     "start": 1,
+     "items": [
+      "The elements in group 17 are called the {{halogens}}.",
+      "Elements in one {{group}} (a column) have the same number of valence electrons. Elements in one {{period}} (a row) have the same number of energy levels."
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "RANK AND EXPLAIN",
+     "layout": "below",
+     "numbering": "none",
+     "pitchPt": 17,
+     "items": [
+      {
+       "prompt": "<b>3.</b>  Rank K, Li, F and Be from lowest to highest first ionization energy. Name the trend.",
+       "answer": "K, Li, Be, F. Ionization energy rises across a period and falls down a group."
+      },
+      {
+       "prompt": "<b>4.</b>  Rank Mg, N, F and Be from lowest to highest electronegativity. Name the trend.",
+       "answer": "Mg, Be, N, F. Electronegativity rises across a period and falls down a group."
+      },
+      {
+       "prompt": "<b>5.</b>  Which has the greater ionization energy, nitrogen or phosphorus? Say why.",
+       "answer": "Nitrogen. Its valence electrons are closer to the nucleus, so they are held more tightly."
+      }
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "label": "ION FORMATION  ·  EACH ION ENDS UP WITH THE ELECTRON COUNT OF A NOBLE GAS",
+     "widths": [
+      0.14,
+      0.17,
+      0.17,
+      0.2,
+      0.32
+     ],
+     "rowHeightIn": 0.36,
+     "headers": [
+      "ELEMENT",
+      "VALENCE e^{−}",
+      "LOSE OR GAIN",
+      "ION CHARGE",
+      "ISOELECTRONIC WITH"
+     ],
+     "rowLabels": true,
+     "rows": [
+      [
+       "Sr",
+       {
+        "a": "2"
+       },
+       {
+        "a": "lose"
+       },
+       {
+        "a": "2+"
+       },
+       {
+        "a": "krypton"
+       }
+      ],
+      [
+       "Se",
+       {
+        "a": "6"
+       },
+       {
+        "a": "gain"
+       },
+       {
+        "a": "2−"
+       },
+       {
+        "a": "krypton"
+       }
+      ],
+      [
+       {
+        "a": "N"
+       },
+       "5",
+       {
+        "a": "gain"
+       },
+       "3−",
+       "neon"
+      ],
+      [
+       {
+        "a": "I"
+       },
+       "7",
+       {
+        "a": "gain"
+       },
+       {
+        "a": "1−"
+       },
+       "xenon"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chemical Bonding",
+   "newPage": true,
+   "sections": [
+    "4.2",
+    "4.3",
+    "4.5",
+    "4.6"
+   ],
+   "blocks": [
+    {
+     "kind": "fill_table",
+     "label": "IONIC FORMULAS  ·  BALANCE THE CHARGES, THEN WRITE THE FORMULA",
+     "widths": [
+      0.26,
+      0.46,
+      0.28
+     ],
+     "rowHeightIn": 0.36,
+     "headers": [
+      "IONS",
+      "SHOW THE CHARGE BALANCE",
+      "FORMULA"
+     ],
+     "rows": [
+      [
+       "Li^{1+} and N^{3−}",
+       {
+        "a": "3(1+) + 1(3−) = 0"
+       },
+       {
+        "a": "Li_{3}N"
+       }
+      ],
+      [
+       "Sr^{2+} and Br^{1−}",
+       {
+        "a": "1(2+) + 2(1−) = 0"
+       },
+       {
+        "a": "SrBr_{2}"
+       }
+      ],
+      [
+       "Ga^{3+} and O^{2−}",
+       {
+        "a": "2(3+) + 3(2−) = 0"
+       },
+       {
+        "a": "Ga_{2}O_{3}"
+       }
+      ],
+      [
+       "Ba^{2+} and P^{3−}",
+       {
+        "a": "3(2+) + 2(3−) = 0"
+       },
+       {
+        "a": "Ba_{3}P_{2}"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "sort_table",
+     "label": "COMPOUNDS TO SORT",
+     "items": [
+      "LiBr",
+      "CCl_{4}",
+      "KNO_{3}",
+      "HF",
+      "CaS",
+      "NaOH"
+     ],
+     "prompt": "Count every bond in the compound, then sort.",
+     "why": true,
+     "columns": [
+      "ONLY IONIC BONDS",
+      "ONLY COVALENT BONDS",
+      "BOTH KINDS"
+     ],
+     "bodyHeightIn": 0.4,
+     "whyHeightIn": 0.45,
+     "answers": [
+      {
+       "items": [
+        "LiBr",
+        "CaS"
+       ],
+       "why": "Metal and nonmetal ions only."
+      },
+      {
+       "items": [
+        "CCl_{4}",
+        "HF"
+       ],
+       "why": "Nonmetal atoms sharing electrons."
+      },
+      {
+       "items": [
+        "KNO_{3}",
+        "NaOH"
+       ],
+       "why": "Ionic bond to the polyatomic ion, covalent bonds inside it."
+      }
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "label": "BOND TYPE  ·  USE THE ELECTRONEGATIVITY TABLE. UNDER 0.40 NONPOLAR, 0.40 TO 1.80 POLAR COVALENT, OVER 1.80 IONIC.",
+     "widths": [
+      0.14,
+      0.34,
+      0.28,
+      0.24
+     ],
+     "rowHeightIn": 0.36,
+     "headers": [
+      "BOND",
+      "DIFFERENCE IN EN (SHOW)",
+      "BOND TYPE",
+      "MORE NEGATIVE ATOM"
+     ],
+     "rowLabels": true,
+     "rows": [
+      [
+       "N–H",
+       {
+        "a": "3.04 − 2.20 = 0.84"
+       },
+       {
+        "a": "polar covalent"
+       },
+       {
+        "a": "N"
+       }
+      ],
+      [
+       "K–Br",
+       {
+        "a": "2.96 − 0.82 = 2.14"
+       },
+       {
+        "a": "ionic"
+       },
+       {
+        "a": "Br"
+       }
+      ],
+      [
+       "P–H",
+       {
+        "a": "2.20 − 2.19 = 0.01"
+       },
+       {
+        "a": "nonpolar covalent"
+       },
+       {
+        "a": "neither"
+       }
+      ],
+      [
+       "Si–O",
+       {
+        "a": "3.44 − 1.90 = 1.54"
+       },
+       {
+        "a": "polar covalent"
+       },
+       {
+        "a": "O"
+       }
+      ],
+      [
+       "Li–Cl",
+       {
+        "a": "3.16 − 0.98 = 2.18"
+       },
+       {
+        "a": "ionic"
+       },
+       {
+        "a": "Cl"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Molecular Structure",
+   "newPage": true,
+   "sections": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4"
+   ],
+   "blocks": [
+    {
+     "kind": "fill_table",
+     "label": "TOTAL VALENCE ELECTRONS  ·  ADD A POLYATOMIC ION'S CHARGE IN",
+     "widths": [
+      0.2,
+      0.5,
+      0.3
+     ],
+     "rowHeightIn": 0.36,
+     "rowLabels": true,
+     "headers": [
+      "SPECIES",
+      "SHOW THE COUNT",
+      "TOTAL"
+     ],
+     "rows": [
+      [
+       "PH_{3}",
+       {
+        "a": "5 + 3(1) = 8"
+       },
+       {
+        "a": "8"
+       }
+      ],
+      [
+       "OF_{2}",
+       {
+        "a": "6 + 2(7) = 20"
+       },
+       {
+        "a": "20"
+       }
+      ],
+      [
+       "CCl_{4}",
+       {
+        "a": "4 + 4(7) = 32"
+       },
+       {
+        "a": "32"
+       }
+      ],
+      [
+       "NO_{3}^{1−}",
+       {
+        "a": "5 + 3(6) + 1 = 24"
+       },
+       {
+        "a": "24"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "label": "ELECTRON DOMAINS AND SHAPE",
+     "widths": [
+      0.16,
+      0.24,
+      0.3,
+      0.3
+     ],
+     "rowHeightIn": 0.36,
+     "rowLabels": true,
+     "headers": [
+      "MOLECULE",
+      "LONE PAIRS ON CENTRAL ATOM",
+      "ELECTRON GEOMETRY",
+      "MOLECULAR SHAPE"
+     ],
+     "rows": [
+      [
+       "CH_{4}",
+       {
+        "a": "0"
+       },
+       {
+        "a": "tetrahedral"
+       },
+       {
+        "a": "tetrahedral"
+       }
+      ],
+      [
+       "NH_{3}",
+       {
+        "a": "1"
+       },
+       {
+        "a": "tetrahedral"
+       },
+       {
+        "a": "trigonal pyramidal"
+       }
+      ],
+      [
+       "H_{2}O",
+       {
+        "a": "2"
+       },
+       {
+        "a": "tetrahedral"
+       },
+       {
+        "a": "bent"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "lines",
+     "label": "SHAPE AND LONE PAIRS",
+     "layout": "below",
+     "numbering": "none",
+     "pitchPt": 17,
+     "items": [
+      {
+       "prompt": "<b>1.</b>  CH_{4} and NH_{3} both have four electron domains. Which one has a lone pair on the central atom?",
+       "answer": "NH_{3}"
+      },
+      {
+       "prompt": "<i>Explain why their molecular shapes are different.</i>",
+       "answer": "The lone pair is not part of the shape, so the three H atoms form a pyramid. CH_{4} has four atoms and no lone pair."
+      }
+     ]
+    },
+    {
+     "kind": "fill_table",
+     "label": "IS THE MOLECULE POLAR  ·  CHECK THE BONDS, THEN THE SHAPE",
+     "widths": [
+      0.14,
+      0.26,
+      0.28,
+      0.32
+     ],
+     "rowHeightIn": 0.36,
+     "rowLabels": true,
+     "headers": [
+      "MOLECULE",
+      "MOLECULAR SHAPE",
+      "ARE THE BONDS POLAR?",
+      "MOLECULE POLAR OR NONPOLAR?"
+     ],
+     "rows": [
+      [
+       "CF_{4}",
+       "tetrahedral",
+       {
+        "a": "yes"
+       },
+       {
+        "a": "nonpolar"
+       }
+      ],
+      [
+       "OF_{2}",
+       {
+        "a": "bent"
+       },
+       {
+        "a": "yes"
+       },
+       {
+        "a": "polar"
+       }
+      ],
+      [
+       "SiH_{4}",
+       "tetrahedral",
+       {
+        "a": "no"
+       },
+       {
+        "a": "nonpolar"
+       }
+      ],
+      [
+       "NF_{3}",
+       {
+        "a": "trigonal pyramidal"
+       },
+       {
+        "a": "yes"
+       },
+       {
+        "a": "polar"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chemical Nomenclature",
+   "sections": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4"
+   ],
+   "blocks": [
+    {
+     "kind": "row",
+     "widths": [
+      0.5,
+      0.5
+     ],
+     "blocks": [
+      {
+       "kind": "fill_table",
+       "label": "COVALENT COMPOUNDS",
+       "widths": [
+        0.5,
+        0.5
+       ],
+       "rowHeightIn": 0.36,
+       "headers": [
+        "FORMULA",
+        "NAME"
+       ],
+       "rows": [
+        [
+         "SF_{6}",
+         {
+          "a": "sulfur hexafluoride"
+         }
+        ],
+        [
+         {
+          "a": "P_{2}O_{5}"
+         },
+         "diphosphorus pentoxide"
+        ],
+        [
+         "SeO_{2}",
+         {
+          "a": "selenium dioxide"
+         }
+        ],
+        [
+         {
+          "a": "ICl"
+         },
+         "iodine monochloride"
+        ]
+       ]
+      },
+      {
+       "kind": "fill_table",
+       "label": "POLYATOMIC IONS",
+       "widths": [
+        0.5,
+        0.5
+       ],
+       "rowHeightIn": 0.36,
+       "headers": [
+        "FORMULA",
+        "NAME"
+       ],
+       "rows": [
+        [
+         "Mg(NO_{3})_{2}",
+         {
+          "a": "magnesium nitrate"
+         }
+        ],
+        [
+         {
+          "a": "KNO_{2}"
+         },
+         "potassium nitrite"
+        ],
+        [
+         "BaSO_{3}",
+         {
+          "a": "barium sulfite"
+         }
+        ],
+        [
+         {
+          "a": "Ca_{3}(PO_{4})_{2}"
+         },
+         "calcium phosphate"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "row",
+     "widths": [
+      0.5,
+      0.5
+     ],
+     "blocks": [
+      {
+       "kind": "fill_table",
+       "label": "METALS WITH ROMAN NUMERALS",
+       "widths": [
+        0.5,
+        0.5
+       ],
+       "rowHeightIn": 0.36,
+       "headers": [
+        "FORMULA",
+        "NAME"
+       ],
+       "rows": [
+        [
+         "Cu_{2}O",
+         {
+          "a": "copper(I) oxide"
+         }
+        ],
+        [
+         {
+          "a": "SnS_{2}"
+         },
+         "tin(IV) sulfide"
+        ],
+        [
+         "ZnBr_{2}",
+         {
+          "a": "zinc bromide"
+         }
+        ],
+        [
+         {
+          "a": "Cr(NO_{3})_{3}"
+         },
+         "chromium(III) nitrate"
+        ]
+       ]
+      },
+      {
+       "kind": "fill_table",
+       "label": "ACIDS (IN WATER)",
+       "widths": [
+        0.5,
+        0.5
+       ],
+       "rowHeightIn": 0.36,
+       "headers": [
+        "FORMULA",
+        "NAME"
+       ],
+       "rows": [
+        [
+         "HI(aq)",
+         {
+          "a": "hydroiodic acid"
+         }
+        ],
+        [
+         {
+          "a": "H_{3}PO_{4}(aq)"
+         },
+         "phosphoric acid"
+        ],
+        [
+         "H_{2}SO_{3}(aq)",
+         {
+          "a": "sulfurous acid"
+         }
+        ],
+        [
+         {
+          "a": "HF(aq)"
+         },
+         "hydrofluoric acid"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
