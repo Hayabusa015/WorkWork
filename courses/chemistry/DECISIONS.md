@@ -1,7 +1,7 @@
 # CHEMISTRY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -157,8 +157,10 @@ calculation just to make it cumulative.
 **Exception — U3 only:** U3 ends with one quiz in the Quizzes shape above, not a unit test. Every
 other unit keeps the two-day test. See the 2026-10-26 decision-log entry.
 
-**Exception — U6 only:** Day 2 is a naming test instead of calculation problems; Day 1 is
-unchanged. Every other unit keeps the two-day test. See the 2026-12-01 decision-log entry.
+**Exception — U6 only:** Day 2 is a naming test instead of calculation problems: 15 formulas to name
+(front) and 15 names to write as formulas (back), 2 points each, 60 points, three versions (A–C).
+Day 1 is unchanged. Every other unit keeps the two-day test. See the 2026-12-01 and 2026-12-10
+decision-log entries.
 
 Brief durable-skill recall may appear on quizzes and the conceptual test; the computational
 test stays focused on the current unit. No curve. No retakes. Study guides align to concepts
@@ -536,6 +538,20 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-10 — U6: Day 2 naming test is 15 + 15 items, 60 points, three versions
+The U6 Day 2 naming test is 15 formulas to name, on the front of the paper, and 15 names to write as
+formulas, on the back: 30 items, a nice mix of compound types on each side. Each item is worth 2
+points, 60 points total. There are three versions, A, B and C, each with its own answer key. This
+replaces the item count in the 2026-12-01 entry (25 + 25, 50 items). Still standing from that entry:
+Day 1 is unchanged (~25 conceptual multiple choice, versions A–D); the test uses a different compound
+set from the U6 study guide; and this is a U6-only exception, every other unit keeping the two-day
+test. Decided by Matt, 2026-12-10, in the request for the test: "I want 15 on the front of the paper
+where they have to write the name from the formula, and 15 on the back where they have to write the
+formula from the name. Create a nice mix of each. I want 3 different versions of the test not just 2
+and an answer key. Each question is worth 2 points for a total of 60 poiints."
+Supersedes: 2026-12-01 entry (SHULL-CHG-0147), item count only (25 + 25, 50 items).
+Status: CONFIRMED · SHULL-CHG-0173
 
 ### 2026-12-09 — U7 and U8 swap: Chemical Reactions before The Mole
 Chemical Reactions is now U7, the end of Phase 2, taught as 7.1 Reading & Writing Chemical
