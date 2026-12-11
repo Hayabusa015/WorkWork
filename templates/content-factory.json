@@ -1,13 +1,19 @@
 {
   "schema": "shull.templates/1",
   "templates": {
-    "worksheet":    { "type": "Practice_Set", "skill": "build-document", "formats": ["docx", "pdf"] },
-    "notes":        { "type": "Guided_Notes", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined" },
-    "lab":          { "type": "Lab", "skill": "build-lab", "formats": ["pdf"] },
-    "practice":     { "type": "Activity", "skill": "build-document", "formats": ["docx", "pdf"] },
-    "study-guide":  { "type": "Study_Guide", "skill": "build-document", "formats": ["docx", "pdf"] },
-    "unit-roadmap": { "type": "Roadmap", "skill": "build-document", "formats": ["pdf"], "split": "combined", "noKey": true },
-    "reading":      { "type": "Reading", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined" },
-    "slide":        { "type": "Slides", "skill": "build-presentation", "formats": ["pptx"], "noKey": true }
+    "worksheet":      { "type": "Practice_Set", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "practice-plain": { "type": "Practice_Set", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "notes":          { "type": "Guided_Notes", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined" },
+    "lab":            { "type": "Lab", "skill": "build-lab", "formats": ["pdf"] },
+    "practice":       { "type": "Activity", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "study-guide":    { "type": "Study_Guide", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "unit-roadmap":   { "type": "Roadmap", "skill": "build-document", "formats": ["pdf"], "split": "combined", "noKey": true },
+    "reading":        { "type": "Reading", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined" },
+    "quiz-versions":  { "type": "Quiz", "skill": "build-assessment", "formats": ["docx", "pdf"], "split": "combined" },
+    "quiz-written":   { "type": "Quiz", "skill": "build-assessment", "formats": ["docx", "pdf"] },
+    "test-mc":        { "type": "Test", "skill": "build-assessment", "formats": ["docx", "pdf"], "split": "combined", "descriptor": "Multiple Choice" },
+    "test-written":   { "type": "Test", "skill": "build-assessment", "formats": ["docx", "pdf"], "split": "combined", "descriptor": "Written" },
+    "test-bank":      { "type": "Test", "skill": "build-assessment", "formats": ["docx", "pdf"], "split": "combined", "descriptor": "Edulastic" },
+    "slide":          { "type": "Slides", "skill": "build-presentation", "formats": ["pptx"], "noKey": true }
   }
 }

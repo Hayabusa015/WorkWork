@@ -116,6 +116,68 @@ FAMILIES = [
         "pages": 2,
     },
     {
+        "id": "practice-plain",
+        "name": "Practice set: plain notebook layout",
+        "course": "all",
+        "app": False,
+        "blurb": "For sets students work in their notebooks: directions, the equations they may use, "
+                 "and numbered questions divided by thin rules, with a self-check bracket. No cards, "
+                 "no work areas. The worked key comes from the same spec.",
+        "detail": "templates/worksheet/build_practice_docx.py",
+        "pages": 1,
+    },
+    {
+        "id": "test-mc",
+        "name": "Test A: multiple choice",
+        "course": "all",
+        "app": False,
+        "blurb": "A printed multiple-choice test, one item per card, with a separate key for each "
+                 "version. Wrong choices are real misconceptions.",
+        "detail": "templates/test/README.md",
+        "pages": 1,
+    },
+    {
+        "id": "test-written",
+        "name": "Test B: written problems",
+        "course": "all",
+        "app": False,
+        "blurb": "A written test worked on the page: open work areas, versions with the same "
+                 "blueprint, and a worked key for each version in the key-handwriting face.",
+        "detail": "templates/test/README.md",
+        "pages": 1,
+    },
+    {
+        "id": "test-bank",
+        "name": "Test C: Edulastic question bank",
+        "course": "all",
+        "app": False,
+        "blurb": "Every multiple-choice item, grouped by section and copy-ready for Edulastic, which "
+                 "scrambles question and answer order, so there is one form. The key gives each answer, "
+                 "the learning target and why each wrong choice is wrong.",
+        "detail": "templates/assessment/build_question_bank_docx.py",
+        "pages": 1,
+    },
+    {
+        "id": "quiz-versions",
+        "name": "Quiz A: parallel versions",
+        "course": "all",
+        "app": False,
+        "blurb": "A quiz in parallel versions. Every version is written out and solved on its own; the "
+                 "builder refuses versions whose blueprints or point totals differ. A key per version.",
+        "detail": "templates/activity/build_quiz.py",
+        "pages": 1,
+    },
+    {
+        "id": "quiz-written",
+        "name": "Quiz B: worked on the page",
+        "course": "all",
+        "app": False,
+        "blurb": "A quiz students write on: the cards are the work space and short questions share a "
+                 "row. The key comes from the same spec, and a one-page grader can sit beside the stack.",
+        "detail": "templates/quiz/build_quiz_docx.py",
+        "pages": 1,
+    },
+    {
         "id": "slide",
         "name": "Section slide deck",
         "course": "all",
@@ -400,6 +462,103 @@ def build_reading(workdir):
     return items
 
 
+def _docx_pair(workdir, stem, student_cmd, key_cmd, student_docx, key_docx):
+    """Build a student copy and its key with two commands; return their PDFs."""
+    run(student_cmd)
+    pdfs = [to_pdf(student_docx, workdir)]
+    if key_cmd:
+        run(key_cmd)
+        pdfs.append(to_pdf(key_docx, workdir))
+    return pdfs
+
+
+def _items(family, stem, course, title, source, pdfs, spec=None):
+    """A student item and, when there is a second PDF, its key item (an id ending in -key)."""
+    base = {"course": course, "source": source}
+    if spec:
+        base["spec"] = spec
+    out = [dict(base, id=f"{family}-{stem}", title=title, pdf=pdfs[0])]
+    if len(pdfs) > 1:
+        out.append(dict(base, id=f"{family}-{stem}-key", title=title + " key", pdf=pdfs[1]))
+    return out
+
+
+def _worksheet_pair(family, workdir, spec, title, course, student_builder="build_worksheet_docx.py"):
+    """A worksheet-family spec built as a student copy plus the worksheet key builder's key."""
+    spec_path = os.path.join(REPO, "templates/worksheet/specs", spec)
+    stem = os.path.splitext(spec)[0]
+    student = os.path.join(workdir, stem + ".docx")
+    key = os.path.join(workdir, stem + "_key.docx")
+    pdfs = _docx_pair(
+        workdir, stem,
+        [python_exe(), os.path.join(REPO, "templates/worksheet", student_builder), spec_path, student]
+        if student_builder != "quiz" else
+        [python_exe(), os.path.join(REPO, "templates/quiz/build_quiz_docx.py"), spec_path, student],
+        [python_exe(), os.path.join(REPO, "templates/worksheet/build_worksheet_key_docx.py"), spec_path, key],
+        student, key)
+    return _items(family, stem, course, title, "templates/worksheet/specs/" + spec, pdfs, spec)
+
+
+def _physics_u2(family, workdir, builder, label):
+    """The Physics Unit 2 test builders write versions A-C; the gallery shows version A and its key."""
+    out = os.path.join(workdir, family + "_phys_u2")
+    os.makedirs(out, exist_ok=True)
+    run([python_exe(), os.path.join(REPO, "templates/test", builder), out], timeout=600)
+    docx = sorted(f for f in os.listdir(out) if f.endswith(".docx") and " Test A" in f)
+    student = [f for f in docx if " Key" not in f]
+    key = [f for f in docx if " Key" in f]
+    pdfs = [to_pdf(os.path.join(out, student[0]), out)] + ([to_pdf(os.path.join(out, key[0]), out)] if key else [])
+    return _items(family, "phys_u02", "physics", f"Physics Unit 2 {label}", "templates/test/" + builder, pdfs)
+
+
+def build_practice_plain(workdir):
+    return _worksheet_pair("practice-plain", workdir, "phys_u02_s02.3_part1.json",
+                           "Physics 2.3 practice set, part 1", "physics", "build_practice_docx.py")
+
+
+def build_test_mc(workdir):
+    return (_worksheet_pair("test-mc", workdir, "chem_u05_test_day1.json",
+                            "Chemistry Unit 5 multiple choice", "chemistry")
+            + _physics_u2("test-mc", workdir, "build_u2_mc.py", "multiple choice, version A"))
+
+
+def build_test_written(workdir):
+    return (_physics_u2("test-written", workdir, "build_u2_written.py", "written test, version A")
+            + _worksheet_pair("test-written", workdir, "chem_u05_test_written_A.json",
+                              "Chemistry Unit 5 written test, version A", "chemistry"))
+
+
+def build_test_bank(workdir):
+    spec = "geo_u02_question_bank.json"
+    spec_path = os.path.join(REPO, "templates/assessment/specs", spec)
+    builder = os.path.join(REPO, "templates/assessment/build_question_bank_docx.py")
+    student = os.path.join(workdir, "bank.docx")
+    key = os.path.join(workdir, "bank_key.docx")
+    pdfs = _docx_pair(workdir, "bank", [python_exe(), builder, spec_path, student],
+                      [python_exe(), builder, spec_path, key, "--key"], student, key)
+    return _items("test-bank", "geo_u02", "geology", "Geology Unit 2 question bank",
+                  "templates/assessment/specs/" + spec, pdfs, spec)
+
+
+def build_quiz_versions(workdir):
+    spec = "chem_u03_quiz.json"
+    out = os.path.join(workdir, "quiz_versions")
+    os.makedirs(out, exist_ok=True)
+    run([python_exe(), os.path.join(REPO, "templates/activity/build_quiz.py"),
+         os.path.join(REPO, "templates/activity/specs", spec), out])
+    docx = sorted(f for f in os.listdir(out) if f.endswith(".docx") and " Quiz A" in f)
+    student = [f for f in docx if " Key" not in f]
+    key = [f for f in docx if " Key" in f]
+    pdfs = [to_pdf(os.path.join(out, student[0]), out)] + ([to_pdf(os.path.join(out, key[0]), out)] if key else [])
+    return _items("quiz-versions", "chem_u03", "chemistry", "Chemistry Unit 3 quiz, version A",
+                  "templates/activity/specs/" + spec, pdfs, spec)
+
+
+def build_quiz_written(workdir):
+    return _worksheet_pair("quiz-written", workdir, "phys_u02_s02.2_quiz_a.json",
+                           "Physics 2.2 quiz, version A", "physics", "quiz")
+
+
 def build_slide(workdir):
     slide_dir = os.path.join(REPO, "templates/slide")
     if not os.path.isdir(os.path.join(slide_dir, "node_modules")):
@@ -424,7 +583,11 @@ SKIPPED = []
 
 BUILDERS = {"worksheet": build_worksheet, "notes": build_notes, "lab": build_lab,
             "practice": build_practice, "study-guide": build_study_guide,
-            "unit-roadmap": build_unit_roadmap, "reading": build_reading, "slide": build_slide}
+            "unit-roadmap": build_unit_roadmap, "reading": build_reading,
+            "practice-plain": build_practice_plain, "test-mc": build_test_mc,
+            "test-written": build_test_written, "test-bank": build_test_bank,
+            "quiz-versions": build_quiz_versions, "quiz-written": build_quiz_written,
+            "slide": build_slide}
 
 # Spec-file prefix -> course, as the roadmap and reading spec names use it.
 COURSE_OF = {"chem": "chemistry", "phys": "physics", "geo": "geology"}

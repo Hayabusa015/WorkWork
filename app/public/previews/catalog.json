@@ -353,6 +353,250 @@
       "status": "built"
     },
     {
+      "id": "practice-plain",
+      "name": "Practice set: plain notebook layout",
+      "course": "all",
+      "app": false,
+      "blurb": "For sets students work in their notebooks: directions, the equations they may use, and numbered questions divided by thin rules, with a self-check bracket. No cards, no work areas. The worked key comes from the same spec.",
+      "detail": "templates/worksheet/build_practice_docx.py",
+      "pages": 1,
+      "items": [
+        {
+          "course": "physics",
+          "source": "templates/worksheet/specs/phys_u02_s02.3_part1.json",
+          "spec": "phys_u02_s02.3_part1.json",
+          "id": "practice-plain-phys_u02_s02.3_part1",
+          "title": "Physics 2.3 practice set, part 1",
+          "images": [
+            "practice-plain-phys_u02_s02.3_part1-1.png"
+          ],
+          "total": 1
+        },
+        {
+          "course": "physics",
+          "source": "templates/worksheet/specs/phys_u02_s02.3_part1.json",
+          "spec": "phys_u02_s02.3_part1.json",
+          "id": "practice-plain-phys_u02_s02.3_part1-key",
+          "title": "Physics 2.3 practice set, part 1 key",
+          "images": [
+            "practice-plain-phys_u02_s02.3_part1-key-1.png"
+          ],
+          "total": 4
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "test-mc",
+      "name": "Test A: multiple choice",
+      "course": "all",
+      "app": false,
+      "blurb": "A printed multiple-choice test, one item per card, with a separate key for each version. Wrong choices are real misconceptions.",
+      "detail": "templates/test/README.md",
+      "pages": 1,
+      "items": [
+        {
+          "course": "chemistry",
+          "source": "templates/worksheet/specs/chem_u05_test_day1.json",
+          "spec": "chem_u05_test_day1.json",
+          "id": "test-mc-chem_u05_test_day1",
+          "title": "Chemistry Unit 5 multiple choice",
+          "images": [
+            "test-mc-chem_u05_test_day1-1.png"
+          ],
+          "total": 2
+        },
+        {
+          "course": "chemistry",
+          "source": "templates/worksheet/specs/chem_u05_test_day1.json",
+          "spec": "chem_u05_test_day1.json",
+          "id": "test-mc-chem_u05_test_day1-key",
+          "title": "Chemistry Unit 5 multiple choice key",
+          "images": [
+            "test-mc-chem_u05_test_day1-key-1.png"
+          ],
+          "total": 1
+        },
+        {
+          "course": "physics",
+          "source": "templates/test/build_u2_mc.py",
+          "id": "test-mc-phys_u02",
+          "title": "Physics Unit 2 multiple choice, version A",
+          "images": [
+            "test-mc-phys_u02-1.png"
+          ],
+          "total": 3
+        },
+        {
+          "course": "physics",
+          "source": "templates/test/build_u2_mc.py",
+          "id": "test-mc-phys_u02-key",
+          "title": "Physics Unit 2 multiple choice, version A key",
+          "images": [
+            "test-mc-phys_u02-key-1.png"
+          ],
+          "total": 2
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "test-written",
+      "name": "Test B: written problems",
+      "course": "all",
+      "app": false,
+      "blurb": "A written test worked on the page: open work areas, versions with the same blueprint, and a worked key for each version in the key-handwriting face.",
+      "detail": "templates/test/README.md",
+      "pages": 1,
+      "items": [
+        {
+          "course": "physics",
+          "source": "templates/test/build_u2_written.py",
+          "id": "test-written-phys_u02",
+          "title": "Physics Unit 2 written test, version A",
+          "images": [
+            "test-written-phys_u02-1.png"
+          ],
+          "total": 2
+        },
+        {
+          "course": "physics",
+          "source": "templates/test/build_u2_written.py",
+          "id": "test-written-phys_u02-key",
+          "title": "Physics Unit 2 written test, version A key",
+          "images": [
+            "test-written-phys_u02-key-1.png"
+          ],
+          "total": 3
+        },
+        {
+          "course": "chemistry",
+          "source": "templates/worksheet/specs/chem_u05_test_written_A.json",
+          "spec": "chem_u05_test_written_A.json",
+          "id": "test-written-chem_u05_test_written_A",
+          "title": "Chemistry Unit 5 written test, version A",
+          "images": [
+            "test-written-chem_u05_test_written_A-1.png"
+          ],
+          "total": 1
+        },
+        {
+          "course": "chemistry",
+          "source": "templates/worksheet/specs/chem_u05_test_written_A.json",
+          "spec": "chem_u05_test_written_A.json",
+          "id": "test-written-chem_u05_test_written_A-key",
+          "title": "Chemistry Unit 5 written test, version A key",
+          "images": [
+            "test-written-chem_u05_test_written_A-key-1.png"
+          ],
+          "total": 1
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "test-bank",
+      "name": "Test C: Edulastic question bank",
+      "course": "all",
+      "app": false,
+      "blurb": "Every multiple-choice item, grouped by section and copy-ready for Edulastic, which scrambles question and answer order, so there is one form. The key gives each answer, the learning target and why each wrong choice is wrong.",
+      "detail": "templates/assessment/build_question_bank_docx.py",
+      "pages": 1,
+      "items": [
+        {
+          "course": "geology",
+          "source": "templates/assessment/specs/geo_u02_question_bank.json",
+          "spec": "geo_u02_question_bank.json",
+          "id": "test-bank-geo_u02",
+          "title": "Geology Unit 2 question bank",
+          "images": [
+            "test-bank-geo_u02-1.png"
+          ],
+          "total": 8
+        },
+        {
+          "course": "geology",
+          "source": "templates/assessment/specs/geo_u02_question_bank.json",
+          "spec": "geo_u02_question_bank.json",
+          "id": "test-bank-geo_u02-key",
+          "title": "Geology Unit 2 question bank key",
+          "images": [
+            "test-bank-geo_u02-key-1.png"
+          ],
+          "total": 14
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "quiz-versions",
+      "name": "Quiz A: parallel versions",
+      "course": "all",
+      "app": false,
+      "blurb": "A quiz in parallel versions. Every version is written out and solved on its own; the builder refuses versions whose blueprints or point totals differ. A key per version.",
+      "detail": "templates/activity/build_quiz.py",
+      "pages": 1,
+      "items": [
+        {
+          "course": "chemistry",
+          "source": "templates/activity/specs/chem_u03_quiz.json",
+          "spec": "chem_u03_quiz.json",
+          "id": "quiz-versions-chem_u03",
+          "title": "Chemistry Unit 3 quiz, version A",
+          "images": [
+            "quiz-versions-chem_u03-1.png"
+          ],
+          "total": 1
+        },
+        {
+          "course": "chemistry",
+          "source": "templates/activity/specs/chem_u03_quiz.json",
+          "spec": "chem_u03_quiz.json",
+          "id": "quiz-versions-chem_u03-key",
+          "title": "Chemistry Unit 3 quiz, version A key",
+          "images": [
+            "quiz-versions-chem_u03-key-1.png"
+          ],
+          "total": 1
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "quiz-written",
+      "name": "Quiz B: worked on the page",
+      "course": "all",
+      "app": false,
+      "blurb": "A quiz students write on: the cards are the work space and short questions share a row. The key comes from the same spec, and a one-page grader can sit beside the stack.",
+      "detail": "templates/quiz/build_quiz_docx.py",
+      "pages": 1,
+      "items": [
+        {
+          "course": "physics",
+          "source": "templates/worksheet/specs/phys_u02_s02.2_quiz_a.json",
+          "spec": "phys_u02_s02.2_quiz_a.json",
+          "id": "quiz-written-phys_u02_s02.2_quiz_a",
+          "title": "Physics 2.2 quiz, version A",
+          "images": [
+            "quiz-written-phys_u02_s02.2_quiz_a-1.png"
+          ],
+          "total": 1
+        },
+        {
+          "course": "physics",
+          "source": "templates/worksheet/specs/phys_u02_s02.2_quiz_a.json",
+          "spec": "phys_u02_s02.2_quiz_a.json",
+          "id": "quiz-written-phys_u02_s02.2_quiz_a-key",
+          "title": "Physics 2.2 quiz, version A key",
+          "images": [
+            "quiz-written-phys_u02_s02.2_quiz_a-key-1.png"
+          ],
+          "total": 2
+        }
+      ],
+      "status": "built"
+    },
+    {
       "id": "slide",
       "name": "Section slide deck",
       "course": "all",

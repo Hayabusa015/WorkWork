@@ -29,6 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0175 | 2026-12-11 | Content Factory offers test, quiz, plain practice styles | PROPOSED | `governance/proposals/SHULL-CHG-0175-content-factory-tests-quizzes-plain-practice.md` |
 | SHULL-CHG-0174 | 2026-12-11 | Content Factory template list in WorkWork | CONFIRMED | `governance/proposals/SHULL-CHG-0174-content-factory-template-list.md` |
 
 ## 2026-12-09
