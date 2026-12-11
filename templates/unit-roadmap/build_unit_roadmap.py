@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Unit Roadmap builder (SHULL-CHG-0100).
 
-    python3 templates/unit-roadmap/build_unit_roadmap.py templates/unit-roadmap/specs/chem_u06.json
+    python3 templates/unit-roadmap/build_unit_roadmap.py templates/unit-roadmap/specs/chem_u06.json [OUT_DIR]
 
 One page, filed at the front of a unit's binder section. Writes the HTML and PDF to
-output/<course>/u<NN>/ under the standards/NAMING.md name, then checks:
+output/<course>/u<NN>/ (or OUT_DIR, when given) under the standards/NAMING.md name, then checks:
   · every taught section in courses/<course>/DECISIONS.md has an entry in the spec, and the spec
     names no section the decisions file does not (codes are never built from a spec alone)
   · the page count is exactly 1
@@ -203,12 +203,15 @@ def leftover(pg):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         print(__doc__)
         return 2
     spec = json.loads(Path(sys.argv[1]).read_text())
     page, course, unit, title = render(spec)
-    out = REPO / "output" / course / f"u{unit:02d}"
+    # OUT_DIR lets the template gallery build a preview without touching the tracked output/ copy.
+    home = REPO / "output" / course / f"u{unit:02d}"
+    out = Path(sys.argv[2]).resolve() if len(sys.argv) == 3 else home
+    base = home.as_uri() + "/"   # the stylesheet links are relative to output/<course>/u<NN>/
     out.mkdir(parents=True, exist_ok=True)
     name = document_name("Roadmap", ["a", "b"], unit, unit_title=short_title(course, f"U{unit}"), ext="pdf",
                          course=course)
@@ -216,7 +219,7 @@ def main():
     html_path.write_text(page)
 
     from weasyprint import HTML
-    doc = HTML(filename=str(html_path)).render()
+    doc = HTML(filename=str(html_path), base_url=base).render()
     # Rows fill the page: measure the height left under the bottom block on a one-page render and
     # share it out as row padding, then render again. Type is never changed, only the space.
     if len(doc.pages) == 1:
@@ -228,11 +231,11 @@ def main():
             page = page.replace("</head>", f"<style>table.sec tbody td {{ padding-top: {6 + top:.1f}px; "
                                 f"padding-bottom: {6 + bot:.1f}px; }}</style></head>", 1)
             html_path.write_text(page)
-            doc = HTML(filename=str(html_path)).render()
+            doc = HTML(filename=str(html_path), base_url=base).render()
     pdf = out / name
     doc.write_pdf(pdf)
     pages = len(doc.pages)
-    print(f"{pdf.relative_to(REPO)}  pages={pages}")
+    print(f"{pdf.relative_to(REPO) if pdf.is_relative_to(REPO) else pdf}  pages={pages}")
     if pages != 1:
         print("FAIL: a Unit Roadmap is one page. Shorten the spec text; never shrink the type.")
         return 1

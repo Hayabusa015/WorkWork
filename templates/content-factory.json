@@ -1,0 +1,13 @@
+{
+  "schema": "shull.templates/1",
+  "templates": {
+    "worksheet":    { "type": "Practice_Set", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "notes":        { "type": "Guided_Notes", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined" },
+    "lab":          { "type": "Lab", "skill": "build-lab", "formats": ["pdf"] },
+    "practice":     { "type": "Activity", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "study-guide":  { "type": "Study_Guide", "skill": "build-document", "formats": ["docx", "pdf"] },
+    "unit-roadmap": { "type": "Roadmap", "skill": "build-document", "formats": ["pdf"], "split": "combined", "noKey": true },
+    "reading":      { "type": "Reading", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined" },
+    "slide":        { "type": "Slides", "skill": "build-presentation", "formats": ["pptx"], "noKey": true }
+  }
+}
