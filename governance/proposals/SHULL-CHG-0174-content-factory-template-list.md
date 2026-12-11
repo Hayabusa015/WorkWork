@@ -21,8 +21,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | low. Content Factory checks every entry and falls back to its built-in table if the file is missing or unusable. No builder output changes: the roadmap builder gains an optional output folder, used only by the gallery. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-11, answering the report that draft pull request #29 (this record, the template list, the previews and the build-document pointer) was open with its checks passing. Verbatim: "Merge plz". Relayed word for word, server-copied, by the Content Factory channel session. Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | Branch `claude/project-thread-m8ac3q`: e2e001d (list, previews, test), c933514 (build-document pointer). Not on main until approved and merged. |
 | **Verified** | On the branch: all nine validators in `.github/workflows/validate.yml`, the three `--check` generators and `npm test` (52 of 52) pass; CI green on both commits. Loading this clone with the Desktop Suite branch `claude/project-thread-1cc16b`: the list is read with no problems, Create can ticket all eight families, and Chemistry U6 plans `C Unit 6 Roadmap - Nomenclature.pdf` and `C Unit 6 Reading [Key] - Nomenclature.docx/.pdf`. |
 
