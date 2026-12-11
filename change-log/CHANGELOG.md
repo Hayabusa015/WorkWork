@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-11
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0174 | 2026-12-11 | Content Factory template list in WorkWork | CONFIRMED | `governance/proposals/SHULL-CHG-0174-content-factory-template-list.md` |
+
 ## 2026-12-09
 Batch 2 of the 2026-12-07 decisions (tooling), closed against commits 0225205, 0f9a8ec, bb51b46 and
 4f73834; approval date 2026-12-07; open items are in each record's Verified field. Those ten rows come

@@ -27,6 +27,12 @@ detail lives there, not here.
 unit's sections already in it and every line to write marked TODO. The builders refuse a spec that
 still has a TODO.
 
+**`content-factory.json`** lists the templates Content Factory (Shull Desktop Suite) can make a job
+for: each template family's document Type (`standards/NAMING.md` §2), the skill that builds it, the
+files it leaves, whether several sections make one document (`split`), and whether it never has a
+key (`noKey`). Content Factory reads it from the WorkWork clone; a family listed here also needs a
+gallery preview (`scripts/build_template_previews.py`). `app/content-factory.test.mjs` checks both.
+
 `_shull_docx.py`, `_shull_name.py` and `shull_name.cjs` are shared helpers: document furniture and
 the filename rule from `standards/NAMING.md` (the naming helpers take the course and derive the
 letter prefix).

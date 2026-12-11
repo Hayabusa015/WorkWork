@@ -92,6 +92,30 @@ FAMILIES = [
         "pages": 2,
     },
     {
+        "id": "unit-roadmap",
+        "name": "Unit roadmap",
+        "course": "all",
+        "app": False,
+        "blurb": "One page at the front of a unit's binder section: big idea, what it builds on, every "
+                 "section with its I-can statements and standards, and how learning is measured. Unit "
+                 "title, phase and section titles come from the course decisions file; the build fails "
+                 "if it runs past one page.",
+        "detail": "templates/unit-roadmap/README.md",
+        "pages": 1,
+    },
+    {
+        "id": "reading",
+        "name": "Unit reading",
+        "course": "all",
+        "app": False,
+        "blurb": "A textbook-style chapter for the whole unit: a cover with key refreshers, two-column "
+                 "reading by section with figures, worked examples, On Your Own boxes and a Connection, "
+                 "and a tear-off sheet of questions and vocabulary. One spec builds the student copy and "
+                 "a separate key.",
+        "detail": "templates/reading/README.md",
+        "pages": 2,
+    },
+    {
         "id": "slide",
         "name": "Section slide deck",
         "course": "all",
@@ -311,6 +335,71 @@ def build_study_guide(workdir):
     return items
 
 
+def build_unit_roadmap(workdir):
+    """Every roadmap spec is one unit, so preview the ones the gallery names, not all sixteen."""
+    items = []
+    for spec in ROADMAP_PREVIEWS:
+        spec_path = os.path.join(REPO, "templates/unit-roadmap/specs", spec)
+        if not os.path.exists(spec_path):
+            continue
+        out = os.path.join(workdir, "rm_" + os.path.splitext(spec)[0])
+        run([python_exe(), os.path.join(REPO, "templates/unit-roadmap/build_unit_roadmap.py"),
+             spec_path, out])
+        produced = sorted(f for f in os.listdir(out) if f.endswith(".pdf"))
+        course = COURSE_OF.get(spec.split("_")[0], "all")
+        unit = int(os.path.splitext(spec)[0].split("_u")[-1])
+        items.append({
+            "id": "unit-roadmap-" + os.path.splitext(spec)[0],
+            "title": f"{course.capitalize()} Unit {unit} roadmap",
+            "course": course,
+            "spec": spec,
+            "source": "templates/unit-roadmap/specs/" + spec,
+            "pdf": os.path.join(out, produced[0]),
+        })
+    if not items:
+        raise RuntimeError("none of the roadmap preview specs exist: " + ", ".join(ROADMAP_PREVIEWS))
+    return items
+
+
+def build_reading(workdir):
+    """Every reading spec builds its student copy; the first one also shows its key."""
+    spec_dir = os.path.join(REPO, "templates/reading/specs")
+    items = []
+    for spec in sorted(f for f in os.listdir(spec_dir) if f.endswith("_reading.json")):
+        spec_path = os.path.join(spec_dir, spec)
+        stem = os.path.splitext(spec)[0].replace("_reading", "")
+        out = os.path.join(workdir, "rd_" + stem)
+        os.makedirs(out, exist_ok=True)
+        try:
+            run([python_exe(), os.path.join(REPO, "templates/reading/build_reading_docx.py"),
+                 spec_path, out, "--no-figure-check"], timeout=900)
+        except subprocess.CalledProcessError as e:
+            # A reading's figure script may need a library this machine lacks (rdkit for
+            # Chemistry U8). One spec must not take the other previews with it.
+            lines = ((e.stdout or "") + "\n" + (e.stderr or "")).splitlines()
+            reason = [l.strip() for l in lines if l.strip() and "warn" not in l.lower()][-1:] or [str(e)]
+            SKIPPED.append(f"{spec}: {reason[0][:300]}")
+            print(f"  skipped {spec} — {reason[0][:300]}")
+            continue
+        pdfs = sorted(f for f in os.listdir(out) if f.endswith(".pdf"))
+        student = [f for f in pdfs if " Key " not in f]
+        key = [f for f in pdfs if " Key " in f]
+        course = COURSE_OF.get(stem.split("_")[0], "all")
+        unit = int(stem.split("_u")[-1])
+        base = {"course": course, "spec": spec, "source": "templates/reading/specs/" + spec}
+        items.append(dict(base, id="reading-" + stem,
+                          title=f"{course.capitalize()} Unit {unit} reading",
+                          pdf=os.path.join(out, student[0])))
+        # Content Factory shows an item whose id ends in "-key" as the teacher's key.
+        if key and not any(i["id"].endswith("-key") for i in items):
+            items.append(dict(base, id="reading-" + stem + "-key",
+                              title=f"{course.capitalize()} Unit {unit} reading key",
+                              pdf=os.path.join(out, key[0])))
+    if not items:
+        raise RuntimeError("no reading spec built: " + SKIPPED[-1])
+    return items
+
+
 def build_slide(workdir):
     slide_dir = os.path.join(REPO, "templates/slide")
     if not os.path.isdir(os.path.join(slide_dir, "node_modules")):
@@ -334,7 +423,14 @@ def build_slide(workdir):
 SKIPPED = []
 
 BUILDERS = {"worksheet": build_worksheet, "notes": build_notes, "lab": build_lab,
-            "practice": build_practice, "study-guide": build_study_guide, "slide": build_slide}
+            "practice": build_practice, "study-guide": build_study_guide,
+            "unit-roadmap": build_unit_roadmap, "reading": build_reading, "slide": build_slide}
+
+# Spec-file prefix -> course, as the roadmap and reading spec names use it.
+COURSE_OF = {"chem": "chemistry", "phys": "physics", "geo": "geology"}
+
+# The roadmap specs the gallery previews. Chemistry Unit 6 is the roadmap Matt drew the layout from.
+ROADMAP_PREVIEWS = ["chem_u06.json"]
 
 
 def main(argv):

@@ -1,0 +1,56 @@
+// templates/content-factory.json is the list of templates Content Factory (Shull Desktop Suite) offers.
+// Content Factory leaves out any entry it can't use, so a mistake here would quietly drop a template
+// from Create. These checks catch that in WorkWork, before it ships.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const list = JSON.parse(fs.readFileSync(path.join(repo, 'templates', 'content-factory.json'), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(path.join(repo, 'app', 'public', 'previews', 'catalog.json'), 'utf8'));
+
+// The Types line in standards/NAMING.md §2: "**Types:** `Slides` · `Guided_Notes` · ..."
+function namingTypes() {
+  const text = fs.readFileSync(path.join(repo, 'standards', 'NAMING.md'), 'utf8');
+  const start = text.indexOf('**Types:**');
+  assert.ok(start >= 0, 'standards/NAMING.md has no **Types:** line');
+  const block = text.slice(start, text.indexOf('\n\n', start));
+  return [...block.matchAll(/`([A-Za-z_]+)`/g)].map(m => m[1]);
+}
+
+test('the Content Factory template list has the shull.templates/1 shape', () => {
+  assert.equal(list.schema, 'shull.templates/1');
+  assert.ok(list.templates && typeof list.templates === 'object' && !Array.isArray(list.templates));
+  assert.ok(Object.keys(list.templates).length > 0);
+});
+
+test('every listed template is one Content Factory will accept', () => {
+  const types = namingTypes();
+  const families = new Map(catalog.families.map(f => [f.id, f]));
+  for (const [id, t] of Object.entries(list.templates)) {
+    assert.match(id, /^[a-z0-9][a-z0-9-]*$/, `${id}: a family name is lower case, digits and -`);
+    assert.ok(types.includes(t.type), `${id}: ${t.type} is not a Type in standards/NAMING.md`);
+    assert.match(t.skill, /^[a-z0-9][a-z0-9-]*$/, `${id}: bad skill name`);
+    assert.ok(fs.existsSync(path.join(repo, '.claude', 'skills', t.skill, 'SKILL.md')),
+      `${id}: .claude/skills/${t.skill}/SKILL.md does not exist`);
+    assert.ok(Array.isArray(t.formats) && t.formats.length, `${id}: no formats`);
+    for (const f of t.formats) assert.ok(['docx', 'pdf', 'pptx', 'xlsx'].includes(f), `${id}: unknown format ${f}`);
+    if ('split' in t) assert.ok(['each', 'combined'].includes(t.split), `${id}: split is each or combined`);
+    if ('noKey' in t) assert.equal(typeof t.noKey, 'boolean', `${id}: noKey is true or false`);
+    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey']);
+    for (const k of Object.keys(t)) assert.ok(known.has(k), `${id}: unknown field ${k}`);
+  }
+});
+
+test('every listed template has a gallery family, so Create can show and pick it', () => {
+  const families = new Map(catalog.families.map(f => [f.id, f]));
+  for (const id of Object.keys(list.templates)) {
+    const family = families.get(id);
+    assert.ok(family, `${id} is listed for Content Factory but app/public/previews/catalog.json has no family "${id}". Add it to scripts/build_template_previews.py and re-run it.`);
+    const folder = /^templates\/([^/]+)\//.exec(family.detail ?? '')?.[1];
+    assert.ok(folder && fs.existsSync(path.join(repo, 'templates', folder)),
+      `${id}: its gallery family's detail does not point into a templates/ folder`);
+  }
+});

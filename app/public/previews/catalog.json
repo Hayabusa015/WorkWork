@@ -270,6 +270,89 @@
       "status": "built"
     },
     {
+      "id": "unit-roadmap",
+      "name": "Unit roadmap",
+      "course": "all",
+      "app": false,
+      "blurb": "One page at the front of a unit's binder section: big idea, what it builds on, every section with its I-can statements and standards, and how learning is measured. Unit title, phase and section titles come from the course decisions file; the build fails if it runs past one page.",
+      "detail": "templates/unit-roadmap/README.md",
+      "pages": 1,
+      "items": [
+        {
+          "id": "unit-roadmap-chem_u06",
+          "title": "Chemistry Unit 6 roadmap",
+          "course": "chemistry",
+          "spec": "chem_u06.json",
+          "source": "templates/unit-roadmap/specs/chem_u06.json",
+          "images": [
+            "unit-roadmap-chem_u06-1.png"
+          ],
+          "total": 1
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "reading",
+      "name": "Unit reading",
+      "course": "all",
+      "app": false,
+      "blurb": "A textbook-style chapter for the whole unit: a cover with key refreshers, two-column reading by section with figures, worked examples, On Your Own boxes and a Connection, and a tear-off sheet of questions and vocabulary. One spec builds the student copy and a separate key.",
+      "detail": "templates/reading/README.md",
+      "pages": 2,
+      "items": [
+        {
+          "course": "chemistry",
+          "spec": "chem_u06_reading.json",
+          "source": "templates/reading/specs/chem_u06_reading.json",
+          "id": "reading-chem_u06",
+          "title": "Chemistry Unit 6 reading",
+          "images": [
+            "reading-chem_u06-1.png",
+            "reading-chem_u06-2.png"
+          ],
+          "total": 8
+        },
+        {
+          "course": "chemistry",
+          "spec": "chem_u06_reading.json",
+          "source": "templates/reading/specs/chem_u06_reading.json",
+          "id": "reading-chem_u06-key",
+          "title": "Chemistry Unit 6 reading key",
+          "images": [
+            "reading-chem_u06-key-1.png",
+            "reading-chem_u06-key-2.png"
+          ],
+          "total": 2
+        },
+        {
+          "course": "chemistry",
+          "spec": "chem_u08_reading.json",
+          "source": "templates/reading/specs/chem_u08_reading.json",
+          "id": "reading-chem_u08",
+          "title": "Chemistry Unit 8 reading",
+          "images": [
+            "reading-chem_u08-1.png",
+            "reading-chem_u08-2.png"
+          ],
+          "total": 8
+        },
+        {
+          "course": "physics",
+          "spec": "phys_u04_reading.json",
+          "source": "templates/reading/specs/phys_u04_reading.json",
+          "id": "reading-phys_u04",
+          "title": "Physics Unit 4 reading",
+          "images": [
+            "reading-phys_u04-1.png",
+            "reading-phys_u04-2.png"
+          ],
+          "total": 8
+        }
+      ],
+      "status": "built"
+    },
+    {
       "id": "slide",
       "name": "Section slide deck",
       "course": "all",

@@ -37,7 +37,8 @@ Colours follow the course (`body.chem`, `body.phys`, `body.geo`).
 python3 templates/unit-roadmap/build_unit_roadmap.py templates/unit-roadmap/specs/chem_u06.json
 ```
 
-Writes `output/<course>/u<NN>/Unit N Roadmap[ - Short Title].pdf` (and the HTML beside it). The topic
+Writes `output/<course>/u<NN>/Unit N Roadmap[ - Short Title].pdf` (and the HTML beside it). A second argument
+writes to that folder instead (the template gallery uses it, so a preview never touches `output/`). The topic
 is the unit's row in the course "Short titles" table; with no row the name has no topic.
 
 ## What comes from where

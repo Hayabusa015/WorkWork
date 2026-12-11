@@ -155,6 +155,16 @@ Foldables, cut-and-sequence, diagram labelling and colouring, graphic organizers
 note-taking format. **Clear fold lines, generous cut margins, print-safe non-bleeding colour
 regions** — these have to survive scissors and glue in a 50-minute period.
 
+## Unit roadmaps and unit readings
+
+Both are unit-level and cover every section of the unit; the details live in their READMEs, not here.
+
+- **Unit Roadmap** (Type `Roadmap`, one page, PDF, never keyed): `templates/unit-roadmap/README.md`.
+- **Unit Reading** (Type `Reading`, student copy and separate key, `.docx` and PDF):
+  `templates/reading/README.md`, built by the process in `workflows/unit-textbook.md`.
+
+Start either with `python3 templates/new_unit_spec.py roadmap|reading <course> <unit>`.
+
 ## Page budget
 
 If over: `@page` margins → base font size → line-height → block margins. **In that order. Never
