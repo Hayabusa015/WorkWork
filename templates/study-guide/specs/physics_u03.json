@@ -1,0 +1,550 @@
+{
+ "course": "physics",
+ "unit": 3,
+ "sections": [
+  "3.1",
+  "3.2",
+  "3.3",
+  "3.4",
+  "3.5",
+  "3.6"
+ ],
+ "directions": [
+  "This guide takes about an hour: about 10 minutes to read Part 1, 20 minutes for Part 2 and 30 minutes for Part 3.",
+  "It reviews the ideas on the Unit 3 test. Use 9.81 m/s² for g, round answers to three significant figures and draw an FBD for every problem."
+ ],
+ "parts": [
+  {
+   "title": "Concept Recap",
+   "sections": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6"
+   ],
+   "intro": "Read these first. Each line is an idea the test asks about.",
+   "blocks": [
+    {
+     "kind": "text",
+     "label": "S3.1  NEWTON’S LAWS",
+     "bullets": [
+      "First law: an object keeps doing what it is doing (resting, or moving at a constant velocity) unless a net force acts on it. Inertia is that resistance to a change in motion, and mass measures it.",
+      "Second law: ∑F = ma. The net force sets the acceleration, and the acceleration points the same way as the net force.",
+      "Third law: forces come in pairs. If A pushes on B, B pushes back on A with the same size force in the opposite direction. The two forces act on different objects, so they never cancel each other.",
+      "Mass (kg) is the amount of matter and is the same everywhere. Weight is the force of gravity, F_{g} = mg, in newtons, and it changes with g."
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "S3.2  FREE-BODY DIAGRAMS",
+     "bullets": [
+      "Draw the object as a box or a dot. Draw one arrow for each force, starting at the object and pointing the way the force pulls or pushes.",
+      "Only real forces with a source go on the diagram: gravity F_{g}, normal F_{N}, tension T, friction f, an applied push or pull. There is no “force of motion” arrow."
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "S3.3  FORCES ON AN INCLINE",
+     "bullets": [
+      "Tilt the axes so x runs along the ramp. Gravity splits into mg sin θ down the ramp and mg cos θ into the ramp.",
+      "With no other force pushing into or pulling away from the ramp, F_{N} = mg cos θ. On a frictionless ramp, a = g sin θ, whatever the mass. A steeper ramp means a bigger pull down the ramp and a smaller normal force."
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "S3.4  NET FORCE AND ACCELERATION",
+     "bullets": [
+      "Add the forces along each axis with signs. If ∑F = 0, the object is at rest or moving at a constant velocity (balanced forces). If ∑F ≠ 0, it speeds up, slows down or changes direction.",
+      "Double the net force and the acceleration doubles. Double the mass with the same net force and the acceleration is cut in half."
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "S3.5  FRICTION",
+     "bullets": [
+      "Static friction holds a resting object in place and only grows as large as it needs to, up to f_{s,max} = μ_{s}F_{N}. If the push is bigger than f_{s,max}, the object starts to slide.",
+      "Once it slides, kinetic friction is f_{k} = μ_{k}F_{N}, opposite the motion. μ_{k} is usually smaller than μ_{s}, so it is easier to keep a box sliding than to start it."
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "S3.6  CONNECTED OBJECTS",
+     "bullets": [
+      "Objects tied by a tight string move together, so they share the same size of acceleration.",
+      "To find a: treat them as one system, ∑F = m_{total}a, using only outside forces. To find the tension: go back to one object’s FBD and use ∑F = ma for that object alone."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Check Yourself",
+   "sections": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6"
+   ],
+   "newPage": true,
+   "intro": "Answer each question in your own words. One or two sentences is enough.",
+   "blocks": [
+    {
+     "kind": "lines",
+     "layout": "below",
+     "numbering": "numbers",
+     "pitchPt": 16,
+     "items": [
+      {
+       "prompt": "A spaceship coasts through deep space with its engines off. Does it slow down? Explain with the first law.",
+       "answer": "No. With no net force it keeps moving at a constant velocity. A force is needed to change motion, not to keep it.",
+       "lines": 2
+      },
+      {
+       "prompt": "What is the difference between mass and weight? Which one changes on the Moon?",
+       "answer": "Mass is the amount of matter in kg; weight is the pull of gravity, mg, in newtons. Weight changes on the Moon; mass does not.",
+       "lines": 2
+      },
+      {
+       "prompt": "A hammer hits a nail. Compare the force of the hammer on the nail with the force of the nail on the hammer.",
+       "answer": "They are equal in size and opposite in direction (third law). They act on different objects.",
+       "lines": 2
+      },
+      {
+       "prompt": "A book rests on a table. Name the two forces on the book and say why they are equal here.",
+       "answer": "Gravity down and the normal force up. The book is not accelerating, so ∑F = 0 and the two are equal.",
+       "lines": 2
+      },
+      {
+       "prompt": "A ball is thrown straight up. After it leaves your hand, what forces act on it? (Ignore air.)",
+       "answer": "Only gravity, pointing down. There is no upward “throw” force once it leaves the hand.",
+       "lines": 2
+      },
+      {
+       "prompt": "Why do we tilt the axes for a box on a ramp? Which part of gravity pulls the box down the ramp?",
+       "answer": "So the motion lies along one axis. The part mg sin θ pulls it down the ramp; mg cos θ presses it into the ramp.",
+       "lines": 2
+      },
+      {
+       "prompt": "A ramp is made steeper. What happens to the normal force and to the acceleration of a sliding box (no friction)?",
+       "answer": "The normal force gets smaller (cos θ drops) and the acceleration gets bigger (sin θ grows).",
+       "lines": 2
+      },
+      {
+       "prompt": "A car drives at a constant 25 m/s on a straight road. What is the net force on it? Explain.",
+       "answer": "Zero. Constant velocity means no acceleration, so the forces are balanced.",
+       "lines": 2
+      },
+      {
+       "prompt": "The same net force acts on a 2 kg cart and a 4 kg cart. How do their accelerations compare?",
+       "answer": "The 2 kg cart's acceleration is twice as big, because a = ∑F ÷ m.",
+       "lines": 2
+      },
+      {
+       "prompt": "What is the difference between static and kinetic friction? Which is usually larger?",
+       "answer": "Static acts while the object is still; kinetic acts while it slides. Static (its maximum) is usually larger.",
+       "lines": 2
+      },
+      {
+       "prompt": "You push a heavy box at rest with 40 N and it does not move. How big is the static friction force?",
+       "answer": "40 N, opposite your push. Static friction matches the push until it reaches its maximum.",
+       "lines": 2
+      },
+      {
+       "prompt": "What two things set the size of kinetic friction? How can you tell if a resting box will start to slide?",
+       "answer": "μ_{k} and the normal force: f_{k} = μ_{k}F_{N}. It slides if the push is greater than f_{s,max} = μ_{s}F_{N}.",
+       "lines": 2
+      },
+      {
+       "prompt": "A cart on a table is tied to a hanging mass. Why do they have the same acceleration?",
+       "answer": "The string stays tight and doesn’t stretch, so they move together by the same amount in the same time.",
+       "lines": 2
+      },
+      {
+       "prompt": "Two blocks tied by a string are pulled across a frictionless floor by a force on the front block. Is the string’s tension less than, equal to or more than the pull? Why?",
+       "answer": "Less. The pull speeds up both blocks, but the string only has to speed up the back block.",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Practice Problems",
+   "sections": [
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6"
+   ],
+   "intro": "The same kinds of problems as the written test. Draw the FBD, write the equation, then plug in with units. Up and forward are positive.",
+   "blocks": [
+    {
+     "kind": "reference",
+     "bands": [
+      {
+       "label": "FORCE EQUATIONS",
+       "columns": [
+        {
+         "title": "SECOND LAW",
+         "lines": [
+          "∑F = ma",
+          "F_{g} = mg",
+          "g = 9.81 m/s^{2}"
+         ]
+        },
+        {
+         "title": "RAMPS",
+         "lines": [
+          "F_{g,parallel} = mg sin θ",
+          "F_{g,perp} = mg cos θ"
+         ]
+        },
+        {
+         "title": "FRICTION",
+         "lines": [
+          "f_{s,max} = μ_{s}F_{N}",
+          "f_{k} = μ_{k}F_{N}"
+         ]
+        },
+        {
+         "title": "CONNECTED",
+         "lines": [
+          "∑F = m_{total}a",
+          "then one object’s FBD for T"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 1,
+     "tag": "NET FORCE  ·  SECOND LAW",
+     "workHeight": 1.6,
+     "prompt": "A 5.00 kg box is pushed to the right with a 30.0 N force across a floor. Friction on the box is 12.0 N. Draw the FBD, then find the net force and the acceleration.",
+     "solution": "∑F = 30.0 − 12.0 = 18.0 N right; a = 18.0 ÷ 5.00 = 3.60 m/s² right.",
+     "keyImage": {
+      "scene": "fbd",
+      "labelPad": 22,
+      "panels": [
+       {
+        "object": "box",
+        "surface": true,
+        "forces": [
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 1.0
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 1.0
+         },
+         {
+          "label": "F_{push}",
+          "dir": "right",
+          "mag": 0.75
+         },
+         {
+          "label": "f",
+          "dir": "left",
+          "mag": 0.35
+         }
+        ]
+       }
+      ]
+     },
+     "steps": [
+      {
+       "row": [
+        "∑F = 30.0 − 12.0"
+       ]
+      },
+      {
+       "answer": [
+        "∑F ="
+       ],
+       "value": "18.0 N right"
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "∑F",
+          "m"
+         ]
+        },
+        "=",
+        {
+         "frac": [
+          "18.0",
+          "5.00"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "3.60 m/s^{2} right"
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 2,
+     "tag": "INCLINE  ·  NO FRICTION",
+     "workHeight": 1.8,
+     "prompt": "An 8.00 kg block slides down a frictionless ramp tilted at 30.0°. Draw the FBD, then find the normal force and the block’s acceleration.",
+     "solution": "F_N = 8.00(9.81)cos 30.0° = 68.0 N; a = 9.81 sin 30.0° = 4.91 m/s² down the ramp.",
+     "keyImage": {
+      "scene": "fbd",
+      "labelPad": 22,
+      "panels": [
+       {
+        "object": "box",
+        "tiltDeg": 30,
+        "surface": true,
+        "forces": [
+         {
+          "label": "F_{N}",
+          "dir": 120,
+          "mag": 0.87
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 1.0
+         }
+        ]
+       }
+      ]
+     },
+     "steps": [
+      {
+       "row": [
+        "F_{N} = mg cos θ = (8.00)(9.81) cos 30.0°"
+       ]
+      },
+      {
+       "answer": [
+        "F_{N} ="
+       ],
+       "value": "68.0 N"
+      },
+      {
+       "row": [
+        "ma = mg sin θ,  so a = g sin θ = (9.81) sin 30.0°"
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "4.91 m/s^{2} down the ramp"
+      },
+      {
+       "say": "The mass cancels: any block slides down this ramp with the same acceleration.",
+       "ink": "pen"
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 3,
+     "tag": "FRICTION  ·  DOES IT SLIDE?",
+     "workHeight": 2.1,
+     "prompt": "A 20.0 kg box rests on a level floor (μ_{s} = 0.500, μ_{k} = 0.400). You push it with a level 120 N force. (a) Find the normal force and the maximum static friction. (b) Does the box start to slide? (c) If it slides, find the kinetic friction and the acceleration.",
+     "solution": "(a) F_N = 196 N, f_s,max = 98.1 N. (b) Yes, 120 N > 98.1 N. (c) f_k = 78.5 N, a = (120 − 78.48) ÷ 20.0 = 2.08 m/s².",
+     "keyImage": {
+      "scene": "fbd",
+      "labelPad": 22,
+      "panels": [
+       {
+        "object": "box",
+        "surface": true,
+        "forces": [
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 1.0
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 1.0
+         },
+         {
+          "label": "F_{push}",
+          "dir": "right",
+          "mag": 0.62
+         },
+         {
+          "label": "f_{k}",
+          "dir": "left",
+          "mag": 0.4
+         }
+        ]
+       }
+      ]
+     },
+     "steps": [
+      {
+       "row": [
+        "F_{N} = mg = (20.0)(9.81)"
+       ]
+      },
+      {
+       "answer": [
+        "F_{N} ="
+       ],
+       "value": "196 N"
+      },
+      {
+       "row": [
+        "f_{s,max} = μ_{s}F_{N} = (0.500)(196.2)"
+       ]
+      },
+      {
+       "answer": [
+        "f_{s,max} ="
+       ],
+       "value": "98.1 N"
+      },
+      {
+       "say": "120 N > 98.1 N, so yes, the box slides.",
+       "ink": "pen"
+      },
+      {
+       "row": [
+        "f_{k} = μ_{k}F_{N} = (0.400)(196.2)"
+       ]
+      },
+      {
+       "answer": [
+        "f_{k} ="
+       ],
+       "value": "78.5 N"
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "120 − 78.48",
+          "20.0"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "2.08 m/s^{2} forward"
+      }
+     ]
+    },
+    {
+     "kind": "problem",
+     "number": 4,
+     "tag": "CONNECTED OBJECTS",
+     "workHeight": 2.1,
+     "prompt": "A 4.00 kg cart on a frictionless table is tied by a string over a pulley to a 1.00 kg mass hanging off the edge. Draw an FBD for each object, then find the acceleration and the tension in the string.",
+     "solution": "a = (1.00)(9.81) ÷ 5.00 = 1.96 m/s²; T = (4.00)(1.962) = 7.85 N.",
+     "keyImage": {
+      "scene": "fbd",
+      "labelPad": 22,
+      "panels": [
+       {
+        "caption": "Cart",
+        "object": "box",
+        "surface": true,
+        "forces": [
+         {
+          "label": "F_{N}",
+          "dir": "up",
+          "mag": 1.0
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 1.0
+         },
+         {
+          "label": "T",
+          "dir": "right",
+          "mag": 0.5
+         }
+        ]
+       },
+       {
+        "caption": "Hanging mass",
+        "object": "box",
+        "forces": [
+         {
+          "label": "T",
+          "dir": "up",
+          "mag": 0.5
+         },
+         {
+          "label": "F_{g}",
+          "dir": "down",
+          "mag": 0.62
+         }
+        ]
+       }
+      ]
+     },
+     "steps": [
+      {
+       "row": [
+        "∑F = m_{total}a:   (1.00)(9.81) = (4.00 + 1.00)a"
+       ]
+      },
+      {
+       "row": [
+        "a =",
+        {
+         "frac": [
+          "9.81",
+          "5.00"
+         ]
+        }
+       ]
+      },
+      {
+       "answer": [
+        "a ="
+       ],
+       "value": "1.96 m/s^{2} (cart toward the pulley)"
+      },
+      {
+       "row": [
+        "cart alone:  T = m_{cart}a = (4.00)(1.962)"
+       ]
+      },
+      {
+       "answer": [
+        "T ="
+       ],
+       "value": "7.85 N"
+      },
+      {
+       "say": "Check with the hanging mass: 9.81 − T = (1.00)(1.962), so T = 7.85 N.",
+       "ink": "pen"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
