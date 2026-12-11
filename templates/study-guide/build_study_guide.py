@@ -758,7 +758,7 @@ def b_sort_table(c, pal, b, key, w, ctx):
              caps=True, keep_next=True)
     for k, it in enumerate(b["items"]):
         if k:
-            fmt(p, "  |\u00a0\u00a0", 10.5, color=pal.label)   # a wrap puts the bar at the start of a line, never the end
+            fmt(p, ",  ", 10.5, color=pal.ink, bold=True)   # a comma wraps naturally; no mark is ever left at a line end
         fmt(p, it, 10.5, color=pal.ink, bold=True)
     if b.get("prompt"):
         para(r, b["prompt"], BODY, color=pal.ink, after=0, align=WD_ALIGN_PARAGRAPH.RIGHT)

@@ -26,13 +26,13 @@
      "kind": "sort_table",
      "label": "SAMPLES TO CLASSIFY",
      "items": [
-      "copper wire",
-      "sucrose (C_{12}H_{22}O_{11})",
-      "brass (copper + zinc)",
       "granite",
-      "ammonia (NH_{3})",
-      "orange juice with pulp",
+      "sucrose (C_{12}H_{22}O_{11})",
       "helium gas",
+      "brass (copper + zinc)",
+      "orange juice with pulp",
+      "ammonia (NH_{3})",
+      "copper wire",
       "rubbing alcohol + water"
      ],
      "prompt": "Write each sample in one column, with a short reason.",
@@ -525,7 +525,6 @@
   },
   {
    "title": "Chemical Bonding",
-   "newPage": true,
    "sections": [
     "4.2",
     "4.3",
@@ -541,7 +540,7 @@
       0.46,
       0.28
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.31,
      "headers": [
       "IONS",
       "SHOW THE CHARGE BALANCE",
@@ -634,12 +633,12 @@
      "kind": "fill_table",
      "label": "BOND TYPE  ·  USE THE ELECTRONEGATIVITY TABLE. UNDER 0.40 NONPOLAR, 0.40 TO 1.80 POLAR COVALENT, OVER 1.80 IONIC. WRITE NEITHER IF THE BOND IS NONPOLAR.",
      "widths": [
-      0.14,
-      0.34,
-      0.28,
-      0.24
+      0.12,
+      0.3,
+      0.26,
+      0.32
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.31,
      "headers": [
       "BOND",
       "DIFFERENCE IN EN (SHOW)",
@@ -714,7 +713,6 @@
   },
   {
    "title": "Molecular Structure",
-   "newPage": true,
    "sections": [
     "5.1",
     "5.2",
@@ -730,7 +728,7 @@
       0.5,
       0.3
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.31,
      "rowLabels": true,
      "headers": [
       "SPECIES",
@@ -780,16 +778,16 @@
      "kind": "fill_table",
      "label": "ELECTRON DOMAINS AND SHAPE",
      "widths": [
-      0.16,
-      0.24,
+      0.14,
       0.3,
-      0.3
+      0.28,
+      0.28
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.3,
      "rowLabels": true,
      "headers": [
       "MOLECULE",
-      "LONE PAIRS ON CENTRAL ATOM",
+      "LONE PAIRS (CENTRAL ATOM)",
       "ELECTRON GEOMETRY",
       "MOLECULAR SHAPE"
      ],
@@ -862,13 +860,13 @@
       0.28,
       0.32
      ],
-     "rowHeightIn": 0.36,
+     "rowHeightIn": 0.3,
      "rowLabels": true,
      "headers": [
       "MOLECULE",
       "MOLECULAR SHAPE",
       "ARE THE BONDS POLAR?",
-      "MOLECULE POLAR OR NONPOLAR?"
+      "POLAR OR NONPOLAR?"
      ],
      "rows": [
       [
@@ -937,12 +935,12 @@
      "blocks": [
       {
        "kind": "fill_table",
-       "label": "COVALENT COMPOUNDS",
+       "label": "COVALENT COMPOUNDS, THEN POLYATOMIC IONS",
        "widths": [
         0.42,
         0.58
        ],
-       "rowHeightIn": 0.36,
+       "rowHeightIn": 0.3,
        "headers": [
         "FORMULA",
         "NAME"
@@ -971,22 +969,7 @@
           "a": "ICl"
          },
          "iodine monochloride"
-        ]
-       ]
-      },
-      {
-       "kind": "fill_table",
-       "label": "POLYATOMIC IONS",
-       "widths": [
-        0.42,
-        0.58
-       ],
-       "rowHeightIn": 0.36,
-       "headers": [
-        "FORMULA",
-        "NAME"
-       ],
-       "rows": [
+        ],
         [
          "Mg(NO_{3})_{2}",
          {
@@ -1012,24 +995,15 @@
          "calcium phosphate"
         ]
        ]
-      }
-     ]
-    },
-    {
-     "kind": "row",
-     "widths": [
-      0.5,
-      0.5
-     ],
-     "blocks": [
+      },
       {
        "kind": "fill_table",
-       "label": "METALS WITH ROMAN NUMERALS",
+       "label": "ROMAN-NUMERAL METALS, THEN ACIDS",
        "widths": [
         0.42,
         0.58
        ],
-       "rowHeightIn": 0.36,
+       "rowHeightIn": 0.3,
        "headers": [
         "FORMULA",
         "NAME"
@@ -1058,22 +1032,7 @@
           "a": "Cr(NO_{3})_{3}"
          },
          "chromium(III) nitrate"
-        ]
-       ]
-      },
-      {
-       "kind": "fill_table",
-       "label": "ACIDS (IN WATER)",
-       "widths": [
-        0.42,
-        0.58
-       ],
-       "rowHeightIn": 0.36,
-       "headers": [
-        "FORMULA",
-        "NAME"
-       ],
-       "rows": [
+        ],
         [
          "HI(aq)",
          {
