@@ -21,8 +21,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | low. New entries only; Content Factory leaves out any entry it can't use. Until the Desktop Suite reads `descriptor` (section 3), the three Test templates plan the same file names. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-11, answering "Should I open the Workwork pull request for these and fix the file names?" after the report of the six new templates. Verbatim: "Yes, both, then merge". Relayed word for word, server-copied, by the Content Factory channel session. Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | Branch `claude/project-thread-m8ac3q` (after 0174 merged). |
 | **Verified** | On the branch: all nine validators, the three `--check` generators and `npm test` (53 of 53) pass. Loading this clone with the Desktop Suite branch `claude/project-thread-1cc16b`: the list is read with no problems and Create can ticket all fourteen families. |
 
