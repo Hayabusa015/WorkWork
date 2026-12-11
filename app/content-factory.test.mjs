@@ -39,7 +39,10 @@ test('every listed template is one Content Factory will accept', () => {
     for (const f of t.formats) assert.ok(['docx', 'pdf', 'pptx', 'xlsx'].includes(f), `${id}: unknown format ${f}`);
     if ('split' in t) assert.ok(['each', 'combined'].includes(t.split), `${id}: split is each or combined`);
     if ('noKey' in t) assert.equal(typeof t.noKey, 'boolean', `${id}: noKey is true or false`);
-    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey']);
+    // descriptor: the words after the topic that tell two templates of one Type apart
+    // (standards/NAMING.md §2, "A descriptor"), e.g. "Multiple Choice" and "Written" for two Tests.
+    if ('descriptor' in t) assert.match(t.descriptor, /^[A-Za-z0-9][A-Za-z0-9 ]{0,30}$/, `${id}: descriptor is a few plain words`);
+    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor']);
     for (const k of Object.keys(t)) assert.ok(known.has(k), `${id}: unknown field ${k}`);
   }
 });
@@ -52,5 +55,17 @@ test('every listed template has a gallery family, so Create can show and pick it
     const folder = /^templates\/([^/]+)\//.exec(family.detail ?? '')?.[1];
     assert.ok(folder && fs.existsSync(path.join(repo, 'templates', folder)),
       `${id}: its gallery family's detail does not point into a templates/ folder`);
+  }
+});
+
+test('two templates of the same Type are told apart by a descriptor, so their files never share a name', () => {
+  const seen = new Map();
+  for (const [id, t] of Object.entries(list.templates)) {
+    const k = `${t.type}|${t.split ?? 'each'}|${t.descriptor ?? ''}`;
+    // The card and plain worksheet layouts are one document drawn two ways: a section gets one or the other.
+    if (seen.has(k) && t.type !== 'Practice_Set') {
+      assert.fail(`${id} and ${seen.get(k)} would both name files "${t.type}" with no descriptor to tell them apart`);
+    }
+    seen.set(k, id);
   }
 });
