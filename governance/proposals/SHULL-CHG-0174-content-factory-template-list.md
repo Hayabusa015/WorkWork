@@ -1,15 +1,15 @@
-# SHULL-CHG-0173 — WorkWork lists the templates Content Factory can make, with the Unit Roadmap and Unit Reading added
+# SHULL-CHG-0174 — WorkWork lists the templates Content Factory can make, with the Unit Roadmap and Unit Reading added
 
 > **Path B (new list file in `templates/`, two catalog families, one skill pointer), all three courses.**
-> No LOCKED rule is in conflict and no existing rule is replaced. **The Change ID is held only once
-> this record reaches `origin/main`** (`governance/CHANGE_CONTROL.md` §2): it was written on branch
-> `claude/project-thread-m8ac3q` as the next free number after a fresh fetch of `origin/main`
-> (highest there: SHULL-CHG-0172). If another record takes 0173 on main first, this one is renumbered
-> before it merges.
+> No LOCKED rule is in conflict and no existing rule is replaced. **Numbering:** after a fresh fetch
+> of `origin/main` the highest ID there was SHULL-CHG-0172, but unmerged branch
+> `claude/sharp-bell-376uzt` already carries a SHULL-CHG-0173 record (Chemistry U6 Day 2 test). This
+> record takes SHULL-CHG-0174 so the two never collide; the number is final when this record reaches
+> `origin/main` (`governance/CHANGE_CONTROL.md` §2).
 
 | Field | Value |
 |---|---|
-| **Change ID** | SHULL-CHG-0173 |
+| **Change ID** | SHULL-CHG-0174 |
 | **Date** | 2026-12-11 |
 | **Source** | User. Matt, 2026-12-11, choosing among the Content Factory restructure options (option 3 was "Workwork owns the template list"): "Lets do q 2 and 3 why not." Then, sending his Chemistry Unit 6 roadmap and reading: "Here are to things I want turned into templates. The Unit road map and the unit reading". On the build-document line: "Yeah, add a line there for that for number 3." Asked whether the Secretary should write this record as pending: "Yes, do 1 and 2". |
 | **Current Rule** | None in WorkWork. Content Factory (Shull Desktop Suite) keeps its own built-in table of template family → Type, skill and formats (`apps/content-factory/src/content/catalog.mjs`, marked PROVISIONAL), with six families. `app/public/previews/catalog.json` has no family for `templates/unit-roadmap/` or `templates/reading/`. `.claude/skills/build-document/SKILL.md` names neither template. |
