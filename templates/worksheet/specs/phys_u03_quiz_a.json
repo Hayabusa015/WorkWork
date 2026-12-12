@@ -1,0 +1,532 @@
+{
+  "$comment": "Physics U3 quiz, version A, sections 3.1-3.4. Built by phys_u03_quiz.build.sh (in-memory layout overrides; shared builders not edited). Checked by phys_u03_quiz.verify.py. Blueprint field per item: M1-M4 (multiple choice), P1-P3 (problems). Multiple-choice fields choices/answer/why/layout are local to this document.",
+  "course": "physics",
+  "unit": 3,
+  "sections": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4"
+  ],
+  "docType": "Quiz",
+  "version": "A",
+  "tierTags": false,
+  "keyLayout": "side",
+  "keyFbdIn": 2.6,
+  "keyStepScale": 0.85,
+  "key": {
+    "title": "Unit 3 Quiz, Version A"
+  },
+  "sectionsContent": [
+    {
+      "code": "3.1",
+      "coversSections": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "title": "Unit 3 Quiz, Version A",
+      "equations": [
+        "∑F = ma",
+        "F_{g} = mg",
+        "g = 9.8 m/s^2",
+        "F_{N} = mg cos θ",
+        "F_{g,parallel} = mg sin θ",
+        "F_{x} = F cos θ",
+        "F_{y} = F sin θ",
+        "∑F = √((∑F_{x})^{2} + (∑F_{y})^{2})",
+        "θ = tan^{−1}(∑F_{y} / ∑F_{x})"
+      ],
+      "equationNames": [
+        [
+          "Newton's second law",
+          "∑F = ma"
+        ],
+        [
+          "weight",
+          "F_{g} = mg     g = 9.8 m/s^2"
+        ],
+        [
+          "normal force on a ramp",
+          "F_{N} = mg cos θ"
+        ],
+        [
+          "gravity along the ramp",
+          "F_{g,parallel} = mg sin θ"
+        ],
+        [
+          "angled force",
+          "F_{x} = F cos θ     F_{y} = F sin θ"
+        ],
+        [
+          "size and direction",
+          "∑F = √((∑F_{x})^{2} + (∑F_{y})^{2})     θ = tan^{−1}(∑F_{y} / ∑F_{x})"
+        ]
+      ],
+      "directions": "For multiple choice, circle one letter. In problems 5–7, draw an FBD, show your setup in the work box, and box your answer with its unit and direction. Forward, east and north are positive. On the ramp, down the ramp is positive. Round answers to two significant figures. Use g = 9.8 m/s².",
+      "questions": [
+        {
+          "blueprint": "M1",
+          "points": 1,
+          "prompt": "Which unit is the same as one newton?",
+          "choices": [
+            "kg·m/s",
+            "kg/s²",
+            "kg·m/s²",
+            "m/s²"
+          ],
+          "answer": 2,
+          "why": "∑F = ma, so kg × m/s²",
+          "layout": "row",
+          "solution": "C. kg·m/s²: ∑F = ma, so kg × m/s².",
+          "finalAnswer": "C  kg·m/s²"
+        },
+        {
+          "blueprint": "M2",
+          "points": 1,
+          "prompt": "Jordan drives his car at a steady 25 m/s in a straight line on a level road. What is the net force on the car?",
+          "choices": [
+            "∑F = 0",
+            "∑F points forward",
+            "∑F points backward",
+            "∑F equals the car's weight"
+          ],
+          "answer": 0,
+          "why": "constant velocity, so a = 0",
+          "layout": "grid",
+          "solution": "A. ∑F = 0: constant velocity, so a = 0.",
+          "finalAnswer": "A  ∑F = 0"
+        },
+        {
+          "blueprint": "M3",
+          "points": 1,
+          "prompt": "Marco (80 kg) and his little sister Lucia (40 kg) stand on smooth ice in skates and push off each other. How does Marco's push on Lucia compare with Lucia's push on Marco?",
+          "choices": [
+            "Marco's push is twice as large",
+            "Lucia's push is twice as large",
+            "Equal in size, same direction",
+            "Equal in size, opposite in direction"
+          ],
+          "answer": 3,
+          "why": "third law: equal and opposite",
+          "layout": "grid",
+          "solution": "D. Equal in size, opposite in direction: third law: equal and opposite.",
+          "finalAnswer": "D  Equal in size, opposite in direction"
+        },
+        {
+          "blueprint": "M4",
+          "points": 1,
+          "prompt": "Dad (90 kg) and his son Leo (30 kg) each ride the same frictionless water slide from rest. How do their accelerations compare?",
+          "choices": [
+            "Dad's is 3 times Leo's",
+            "The same for both",
+            "Leo's is 3 times Dad's",
+            "Dad's is larger, because his ∑F is larger"
+          ],
+          "answer": 1,
+          "why": "mass cancels: a = g sin θ",
+          "layout": "grid",
+          "solution": "B. The same for both: mass cancels: a = g sin θ.",
+          "finalAnswer": "B  The same for both"
+        },
+        {
+          "points": 5,
+          "prompt": "Jalen and Rosa roll a 45 kg cart of gym equipment across the gym floor. Jalen pushes it 46 N east and Rosa pulls it 38 N east. Friction on the wheels is 12 N west. Find the net force on the cart and its acceleration.",
+          "solution": "east positive: ∑F = 46 + 38 − 12 = 72 N, so 72 N east. a = ∑F/m = 72 N / 45 kg = 1.6 m/s², so 1.6 m/s² east.",
+          "finalAnswer": "∑F = 72 N east; a = 1.6 m/s² east",
+          "steps": [
+            {
+              "row": [
+                "east +:   ∑F = 46 + 38 − 12 = 72 N"
+              ]
+            },
+            {
+              "answer": [
+                "∑F ="
+              ],
+              "value": "72 N east"
+            },
+            {
+              "mistake": [
+                "∑F = 46 + 38 + 12 = 96 N"
+              ],
+              "note": "forces in opposite directions get opposite signs"
+            },
+            {
+              "row": [
+                "a =",
+                {
+                  "frac": [
+                    "∑F",
+                    "m"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "72 N",
+                    "45 kg"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "72 kg m/s^{2}",
+                    "45 kg"
+                  ]
+                },
+                "= 1.6 m/s^{2}"
+              ],
+              "note": "kg cancels"
+            },
+            {
+              "answer": [
+                "a ="
+              ],
+              "value": "1.6 m/s^{2} east"
+            },
+            {
+              "label": "Grading (5): FBD 1 · ∑F setup with signs 1 · ∑F 1"
+            },
+            {
+              "label": "    a 1 · unit and direction 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "Jalen 46 N",
+                    "dir": "right",
+                    "mag": 46,
+                    "offset": -0.4
+                  },
+                  {
+                    "label": "Rosa 38 N",
+                    "dir": "right",
+                    "mag": 38,
+                    "offset": 0.4
+                  },
+                  {
+                    "label": "f = 12 N",
+                    "dir": "left",
+                    "mag": 12,
+                    "offset": 0.0
+                  },
+                  {
+                    "label": "F_{N}",
+                    "dir": "up",
+                    "mag": 46
+                  },
+                  {
+                    "label": "F_{g}",
+                    "dir": "down",
+                    "mag": 46
+                  }
+                ],
+                "surface": true,
+                "caption": "F_{N} and F_{g} not to scale"
+              }
+            ],
+            "arrowPx": 130,
+            "labelPad": 24
+          },
+          "sketch": {
+            "scene": "linear",
+            "find": "∑F and a",
+            "lanes": [
+              {
+                "name": "cart, 45 kg",
+                "a": "?",
+                "a_dir": 1
+              }
+            ]
+          },
+          "blueprint": "P1",
+          "boxHeightIn": 2.8
+        },
+        {
+          "points": 8,
+          "prompt": "At the school library, Ethan lets a 5.5 kg box of books slide down a roller ramp tilted 30°. Treat the ramp as frictionless.",
+          "parts": [
+            "(a)  Draw the free-body diagram of the box.",
+            "(b)  Find the normal force on the box.",
+            "(c)  Find the force of gravity along the ramp."
+          ],
+          "solution": "(a) F_g straight down; F_N perpendicular to the ramp, shorter than F_g. (b) F_N = mg cos θ = 5.5(9.8) cos 30° = 46.7 N, so 47 N perpendicular to the ramp. (c) F_g,parallel = mg sin θ = 5.5(9.8) sin 30° = 27.0 N, so 27 N down the ramp.",
+          "finalAnswer": "F_N = 47 N perpendicular to the ramp; F_g,parallel = 27 N down the ramp",
+          "steps": [
+            {
+              "label": "(a) left: F_{g} straight down, F_{N} perpendicular to the ramp, F_{N} shorter"
+            },
+            {
+              "label": "(b) normal force"
+            },
+            {
+              "row": [
+                "F_{N} = mg cos θ = (5.5 kg)(9.8 m/s^{2}) cos 30° = 46.7 N"
+              ]
+            },
+            {
+              "mistake": [
+                "F_{N} = mg = 53.9 N"
+              ],
+              "note": "on a ramp the normal force is only mg cos θ"
+            },
+            {
+              "answer": [
+                "F_{N} ="
+              ],
+              "value": "47 N, perpendicular to the ramp"
+            },
+            {
+              "label": "(c) gravity along the ramp"
+            },
+            {
+              "row": [
+                "F_{g,parallel} = mg sin θ = (5.5 kg)(9.8 m/s^{2}) sin 30° = 27.0 N"
+              ]
+            },
+            {
+              "row": [
+                "kg · m/s^{2} = N"
+              ],
+              "note": "the unit"
+            },
+            {
+              "answer": [
+                "F_{g,parallel} ="
+              ],
+              "value": "27 N down the ramp"
+            },
+            {
+              "label": "Grading (8): (a) FBD, 2 labeled forces, F_{N} shorter 2"
+            },
+            {
+              "label": "    (b) F_{N} setup 1 · value 1 · unit and direction 1"
+            },
+            {
+              "label": "    (c) F_{g,parallel} setup 1 · value 1 · unit and direction 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "F_{N}",
+                    "dir": 120,
+                    "mag": 46.68
+                  },
+                  {
+                    "label": "F_{g}",
+                    "dir": "down",
+                    "mag": 53.9
+                  }
+                ],
+                "tiltDeg": 30,
+                "surface": true
+              }
+            ],
+            "arrowPx": 150,
+            "labelPad": 24
+          },
+          "blueprint": "P2",
+          "boxHeightIn": 2.55
+        },
+        {
+          "points": 9,
+          "prompt": "Owen and Grace pull a 28 kg sled of firewood across a frozen pond. Owen pulls 82 N at 20° north of east, and Grace pulls 55 N at 25° north of west. You are looking down from above, so north is up the page. Ignore friction.",
+          "parts": [
+            "(a)  Draw the free-body diagram, seen from above.",
+            "(b)  Find ∑F_{x} and ∑F_{y}.",
+            "(c)  Find the net force: size and direction.",
+            "(d)  Find the sled's acceleration, with its direction."
+          ],
+          "solution": "East +x, north +y. Owen: F_x = 82 cos 20° = 77.1 N, F_y = 82 sin 20° = 28.0 N. Grace: F_x = −55 cos 25° = −49.8 N, F_y = 55 sin 25° = 23.2 N. ∑F_x = 77.1 − 49.8 = 27.3 N; ∑F_y = 28.0 + 23.2 = 51.2 N. ∑F = √(27.3² + 51.2²) = 58.0 N; θ = tan⁻¹(51.2/27.3) = 61.9°, so ∑F = 58 N at 62° north of east. a = 58.0 N / 28 kg = 2.07 m/s², so 2.1 m/s² at 62° north of east.",
+          "finalAnswer": "∑F = 58 N at 62° north of east; a = 2.1 m/s² at 62° north of east",
+          "steps": [
+            {
+              "row": [
+                "east = +x, north = +y"
+              ]
+            },
+            {
+              "row": [
+                "Owen:  F_{x} = 82 N cos 20° = 77.1 N"
+              ]
+            },
+            {
+              "row": [
+                "F_{y} = 82 N sin 20° = 28.0 N"
+              ]
+            },
+            {
+              "row": [
+                "Grace:  F_{x} = −55 N cos 25° = −49.8 N"
+              ]
+            },
+            {
+              "row": [
+                "F_{y} = 55 N sin 25° = 23.2 N"
+              ]
+            },
+            {
+              "row": [
+                "∑F_{x} = 77.1 N − 49.8 N = 27.3 N"
+              ]
+            },
+            {
+              "answer": [
+                "∑F_{x} ="
+              ],
+              "value": "27 N"
+            },
+            {
+              "mistake": [
+                "∑F_{x} = 77.1 N + 49.8 N"
+              ],
+              "note": "Grace pulls west, so that x part is negative"
+            },
+            {
+              "row": [
+                "∑F_{y} = 28.0 N + 23.2 N = 51.2 N"
+              ]
+            },
+            {
+              "answer": [
+                "∑F_{y} ="
+              ],
+              "value": "51 N"
+            },
+            {
+              "row": [
+                "∑F =",
+                {
+                  "sqrt": "(∑F_{x})^{2} + (∑F_{y})^{2}"
+                }
+              ]
+            },
+            {
+              "row": [
+                "∑F =",
+                {
+                  "sqrt": "(27.3 N)^{2} + (51.2 N)^{2}"
+                },
+                "= 58.0 N"
+              ]
+            },
+            {
+              "row": [
+                "θ = tan^{-1}(",
+                {
+                  "frac": [
+                    "∑F_{y}",
+                    "∑F_{x}"
+                  ]
+                },
+                ")"
+              ]
+            },
+            {
+              "row": [
+                "θ = tan^{-1}(",
+                {
+                  "frac": [
+                    "51.2 N",
+                    "27.3 N"
+                  ]
+                },
+                ") = 61.9°"
+              ]
+            },
+            {
+              "answer": [
+                "∑F ="
+              ],
+              "value": "58 N at 62° north of east"
+            },
+            {
+              "row": [
+                "a =",
+                {
+                  "frac": [
+                    "∑F",
+                    "m"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "58.0 N",
+                    "28 kg"
+                  ]
+                },
+                "=",
+                {
+                  "frac": [
+                    "58.0 kg m/s^{2}",
+                    "28 kg"
+                  ]
+                },
+                "= 2.07 m/s^{2}"
+              ],
+              "note": "kg cancels"
+            },
+            {
+              "answer": [
+                "a ="
+              ],
+              "value": "2.1 m/s^{2} at 62° north of east"
+            },
+            {
+              "say": "a points the same way as ∑F.",
+              "ink": "pen"
+            },
+            {
+              "label": "Grading (9): (a) FBD, 2 labeled forces with angles 1"
+            },
+            {
+              "label": "    (b) component setup 1 · ∑F_{x} with signs 1 · ∑F_{y} 1"
+            },
+            {
+              "label": "    (c) ∑F 1 · θ 1 · direction words 1"
+            },
+            {
+              "label": "    (d) a, value and unit 1 · direction 1"
+            }
+          ],
+          "keyImage": {
+            "scene": "fbd",
+            "panels": [
+              {
+                "forces": [
+                  {
+                    "label": "82 N, 20° N of E",
+                    "dir": 20,
+                    "mag": 82
+                  },
+                  {
+                    "label": "55 N, 25° N of W",
+                    "dir": 155,
+                    "mag": 55
+                  }
+                ],
+                "object": "dot",
+                "caption": "seen from above"
+              }
+            ],
+            "arrowPx": 150,
+            "labelPad": 24
+          },
+          "blueprint": "P3",
+          "boxHeightIn": 4.25
+        }
+      ]
+    }
+  ]
+}

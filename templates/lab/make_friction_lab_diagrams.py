@@ -66,7 +66,7 @@ class Svg:
         self.add('<polygon points="' + " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
                  + f'" fill="{c}" stroke="none"/>')
 
-    def text(self, x, y, parts, size=15, c=INK, weight="normal", anchor="start"):
+    def text(self, x, y, parts, size=15, c=INK, weight="normal", anchor="start", sub_scale=0.72):
         """parts: a string, or a list of (text, 'sub'|None) runs for subscripts."""
         if isinstance(parts, str):
             parts = [(parts, None)]
@@ -74,8 +74,8 @@ class Svg:
         for t, kind in parts:
             t = t.replace("&", "&amp;").replace("<", "&lt;")
             if kind == "sub":
-                runs.append(f'<tspan dy="4" font-size="{size * 0.72:.1f}">{t}</tspan>'
-                            f'<tspan dy="-4"> </tspan>')
+                runs.append(f'<tspan dy="{size * 0.18:.1f}" font-size="{size * sub_scale:.1f}">{t}</tspan>'
+                            f'<tspan dy="{-size * 0.18:.1f}"> </tspan>')
             else:
                 runs.append(f"<tspan>{t}</tspan>")
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{size}" '
@@ -172,6 +172,7 @@ def ft_graph(path):
     """Sized to print at about 3.3 in wide: 23 px text lands at about 8 pt (the printBody floor)."""
     s = Svg(640, 380)
     T = 23
+    LBL = 28
     ox, oy, xmax, ytop = 80, 290, 612, 30
     s.line(ox, oy, xmax, oy, INK, 2.4)
     s.head(xmax + 10, oy, "r", INK, 14)
@@ -195,7 +196,9 @@ def ft_graph(path):
 
     # Peak
     s.circle(peak_x, peak_y, 7, ACC, 2.8)
-    s.text(300, 62, [("static max:  f", None), ("s,max", "sub")], T, ACC, "bold")
+    # Labels with subscripts are set larger (LBL) so the subscript itself prints at 8 pt or more
+    # at 3.3 in wide: 0.8 x 28 px x 0.371 pt/px = 8.3 pt (printBody floor, brand/tokens.json).
+    s.text(300, 62, [("static max:  f", None), ("s,max", "sub")], LBL, ACC, "bold", sub_scale=0.8)
     s.text(300, 88, "read the peak", T, INK, "normal")
 
     # Plateau bracket, below the plateau
@@ -203,7 +206,7 @@ def ft_graph(path):
     s.line(304, by, 506, by, ACC, 2)
     s.line(304, by, 304, by - 8, ACC, 2)
     s.line(506, by, 506, by - 8, ACC, 2)
-    s.text(316, by + 30, [("kinetic:  f", None), ("k", "sub")], T, ACC, "bold")
+    s.text(316, by + 32, [("kinetic:  f", None), ("k", "sub")], LBL, ACC, "bold", sub_scale=0.8)
     s.text(316, by + 56, "average this part", T, INK, "normal")
 
     # Regions under the axis
@@ -215,8 +218,18 @@ def ft_graph(path):
     s.write(path)
 
 
+USAGE = "usage: python3 templates/lab/make_friction_lab_diagrams.py [OUTPUT_FOLDER]   (default: .)"
+
+
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "."
+    args = sys.argv[1:]
+    if args and args[0] in ("-h", "--help"):
+        print(USAGE)
+        return 0
+    if len(args) > 1 or (args and args[0].startswith("-")):
+        print(USAGE, file=sys.stderr)
+        return 2
+    out = args[0] if args else "."
     os.makedirs(out, exist_ok=True)
     a = os.path.join(out, "3.5-friction-setup.svg")
     b = os.path.join(out, "3.5-friction-ft-graph.svg")
@@ -224,7 +237,8 @@ def main():
     ft_graph(b)
     print(a)
     print(b)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
