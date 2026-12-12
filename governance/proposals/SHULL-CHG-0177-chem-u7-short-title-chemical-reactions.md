@@ -18,9 +18,9 @@
 | **Risk** | Low. Future U7 unit-level names gain the topic. Files already built or on Drive keep their names until a confirmed, logged rename (NAMING §5). |
 | **Recommendation** | Approve. |
 | **Decision** | Matt, 2026-12-12, answering "Add the row `U7 \| Chemical Reactions` to the Chemistry Short titles table so the U7 reading can be named `C Unit 7 Reading - Chemical Reactions.docx`?": "Yes, add the row". Recorded by the main session. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | Secretary edit, committed 25d17b6 |
+| **Verified** | Yes: validate_codes.py OK; short_title('chemistry','U7') prints Chemical Reactions |
 
 ## Draft decision-log entry
 
