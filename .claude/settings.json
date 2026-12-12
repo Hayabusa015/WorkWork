@@ -17,7 +17,7 @@
           },
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/desktop_queue.py\"",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/run-python.sh\" \"$CLAUDE_PROJECT_DIR/scripts/desktop_queue.py\" || true",
             "timeout": 120
           }
         ]

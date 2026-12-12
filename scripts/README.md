@@ -72,7 +72,9 @@ approval — Drive has no permanent delete, only trash, so trash is the destruct
 guards. `hook-validate.sh` is the Stop hook that runs every validator above before a session ends;
 that is where drift actually gets caught. `setup-environment.sh` is the SessionStart hook that
 builds the environment (fonts, Python toolchain) — idempotent, safe to re-run. All three are wired
-in `.claude/settings.json`.
+in `.claude/settings.json`. Hooks start Python through `run-python.sh`, which uses whichever of
+`python3`, `python` or `py -3` really runs Python 3: Windows has no `python3` but a Microsoft Store
+stand-in that fails, so a hook calling `python3` failed at every start on Matt's PC.
 
 `.github/workflows/validate.yml` runs the same validators and `--check` generators, plus `npm test`,
 on every push and pull request. The Stop hook reports and never blocks; the workflow is what puts a
