@@ -20,8 +20,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | low. Rows only add a topic to names made from now on. **Files already filed keep their names**: nothing is renamed, in the library or in `SHULL Science/`. File Butler matches a revision to its document by ID and falls back to the earlier name, so a document filed without a topic can still be revised. |
 | **Recommendation** | Approve, with any rows Matt wants worded differently changed first. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-12, answering "Should I merge it once the checks pass?" about draft pull request #37 (this record, the 101 rows and the Physics Unit 2 test update). Verbatim: "Yes". Relayed word for word, server-copied, by the Content Factory channel session. Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
