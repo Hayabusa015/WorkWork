@@ -519,6 +519,7 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | U2 | Electrons in Atoms |
 | U5 | Structure & IMFs |
 | U6 | Nomenclature |
+| U7 | Chemical Reactions |
 | U8 | The Mole |
 | U13 | Rates & Equilibrium |
 | 0.3 | Lab & Basic Skills |
@@ -582,6 +583,13 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-12 — U7 short title
+U7 Chemical Reactions gets the short title "Chemical Reactions", so its unit-level files are named
+`Unit 7 [Type] - Chemical Reactions`, starting with the unit reading. Files already built under U7
+keep their names until a confirmed, logged rename. Decided by Matt 2026-12-12 ("Yes, add the row").
+Supersedes: None (new short-title row; no rule replaced).
+Status: CONFIRMED · SHULL-CHG-0177
 
 ### 2026-12-12 — Short titles for every section and unit over 20 characters
 40 sections and 4 units whose titles are over 20 characters get rows in "Short titles", so
