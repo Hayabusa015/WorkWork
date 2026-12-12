@@ -36,6 +36,11 @@
 | No two topics the same within a course (proposed rows, existing rows, and titles of 20 characters or fewer that Content Factory uses as the topic) | no new clash. One clash already exists and is not touched here: Physics U5 and 5.1 are both "Momentum & Impulse". |
 | Rows applied to a scratch copy, read back with `shortTitle()` | 101 of 101 read back exactly; no section or unit is left over 20 characters without a row |
 | Content Factory whole-unit plans (`planUnit` with the default choices, Desktop Suite `main` 2af880b) against that scratch copy | 37 of 37 units plan with no problems; on `main` it is 1 of 37 |
+| Naming grammar (`standards/NAMING.md` §2): two names per row built with `documentName` (a section's Slides and Lab A Key, a unit's Test B Key and Roadmap), 202 names | every name is legal; none contains the ` - ` separator inside its topic, ends in a copy marker such as `(1)`, or starts with a version letter |
+| File Butler's reader (`crates/classify`, Desktop Suite 2af880b) on those 202 names, with a rule pack compiled from the scratch copy | all 202 read back to the right course, code, type, version and key, are filed without asking, and are proposed under exactly the same name |
+| The same reader on 197 file names already in this repository's reports and output, old rule pack against new | 12 names that couldn't be placed before (no course letter, such as `3.4 Practice Set - Newton's Second Law.docx` and the Chemistry 2.4 organizer) are now placed. Topic-less names in the new rows' sections (such as `C6.1 Practice Set.docx`) still file as before; File Butler only proposes adding the topic if Matt runs a WorkWork-names bulk rename, which previews and needs his approval |
+| `SHULL Science/` folders | unchanged: File Butler names and matches `Unit ##` and `Section ##.#` folders from the full title and the number, never from the short title, so no new folder is created beside an existing one |
+| Rows applied in a scratch worktree: `npm test`, the validators, and the Python template tests | `npm test` 53 of 53 pass; validators unchanged. One Python test changes: `templates/study-guide/test_study_guide.py::test_names` expects Physics Unit 2 to have no short title (`P Unit 2 Study Guide.docx`). It is updated in the implementing commit (section 3) |
 
 ## 2. Proposed rows
 
@@ -174,8 +179,11 @@ Wording choices worth a look:
 1. In each course's `DECISIONS.md`, add that course's rows to "Short titles" in code order.
 2. Add one dated decision-log entry per course (Path A): "Short titles for the sections and units
    over 20 characters (SHULL-CHG-0176)", naming the rows added and quoting Matt's approval.
-3. Commit with the Change ID; fill in `Implemented By:`.
-4. **Verify:** `shortTitle()` reads every row back; no section or unit over 20 characters is left
+3. In `templates/study-guide/test_study_guide.py::test_names`, the Physics case becomes
+   `P Unit 2 Study Guide - 2D Motion.docx` and its key, and its comment no longer says Physics U2 has
+   no row.
+4. Commit with the Change ID; fill in `Implemented By:`.
+5. **Verify:** `shortTitle()` reads every row back; no section or unit over 20 characters is left
    without a row; the validators and `npm test` pass; Content Factory's whole-unit plans load clean
    for every unit.
 
