@@ -21,9 +21,9 @@
 | **Risk** | low. Rows only add a topic to names made from now on. **Files already filed keep their names**: nothing is renamed, in the library or in `SHULL Science/`. File Butler matches a revision to its document by ID and falls back to the earlier name, so a document filed without a topic can still be revised. |
 | **Recommendation** | Approve, with any rows Matt wants worded differently changed first. |
 | **Decision** | Approved by the user in chat, 2026-12-12, answering "Should I merge it once the checks pass?" about draft pull request #37 (this record, the 101 rows and the Physics Unit 2 test update). Verbatim: "Yes". Relayed word for word, server-copied, by the Content Factory channel session. Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | 333eaa7 (rows, decision-log entries, study-guide test); merged to main through pull request #37. |
+| **Verified** | yes. On the branch: `shortTitle()` reads all 101 rows back; no section or unit over 20 characters is left without a row; `npm test` 53 of 53 and the validators pass; the Python template tests show no new failure against `main` here, and `test_study_guide.py::test_names` and `test_shull_name.py` pass; Content Factory (Desktop Suite 2af880b) plans all 37 units with no problems, and its whole-unit tests pass against this clone (13 of 13). CI is checked on the pull request before merging. |
 
 ---
 
