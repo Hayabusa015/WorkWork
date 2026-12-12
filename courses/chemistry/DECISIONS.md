@@ -514,14 +514,58 @@ filename. Never shorten a title automatically; add a row when the user approves 
 
 | Code | Short title |
 |---|---|
+| U0 | Foundations |
 | U1 | Matter & Atoms |
+| U2 | Electrons in Atoms |
+| U5 | Structure & IMFs |
 | U6 | Nomenclature |
 | U8 | The Mole |
+| U13 | Rates & Equilibrium |
+| 0.3 | Lab & Basic Skills |
 | 0.4 | Observations |
 | 1.1 | Matter & Changes |
+| 1.2 | Atomic Model History |
+| 1.3 | Atomic Structure |
 | 1.4 | Isotopes |
 | 1.5 | Average Atomic Mass |
+| 2.2 | Levels & Orbitals |
 | 2.3 | Electron Configs |
+| 2.4 | Valence Electrons |
+| 2.5 | Atomic Spectra |
+| 3.1 | Families & Groups |
+| 3.2 | Metals & Nonmetals |
+| 3.3 | Atomic & Ion Radius |
+| 3.4 | Ionization & EN |
+| 3.6 | Periodic Trends |
+| 4.5 | EN & Bond Type |
+| 5.1 | Lewis Structures |
+| 5.5 | IMFs |
+| 5.6 | Physical Properties |
+| 6.1 | Covalent Naming |
+| 6.3 | Ionic Naming |
+| 6.4 | Acid Naming |
+| 7.1 | Chemical Equations |
+| 8.2 | Mole & Molar Mass |
+| 8.4 | Empirical Formulas |
+| 9.2 | Endo & Exothermic |
+| 10.2 | Stoich Calculations |
+| 10.3 | Mass-Mass Stoich |
+| 10.5 | Percent Yield |
+| 11.1 | Solutions |
+| 11.3 | Solubility Factors |
+| 11.7 | Solution Stoich |
+| 12.1 | Kinetic Theory |
+| 12.2 | Gas Pressure |
+| 12.3 | Simple Gas Laws |
+| 12.5 | Avogadro's Law |
+| 13.2 | Rate Factors |
+| 13.5 | Le Chatelier |
+| 14.1 | Acid-Base Properties |
+| 14.2 | Strong vs Weak |
+| 14.5 | Acid-Base Stoich |
+| 15.1 | Nuclear Stability |
+| 15.2 | Radioactive Decay |
+| 15.6 | Nuclear Applications |
 | REF | Equations |
 | REF | Sig Figs |
 | REF | VSEPR Shapes |
@@ -538,6 +582,15 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-12 — Short titles for every section and unit over 20 characters
+40 sections and 4 units whose titles are over 20 characters get rows in "Short titles", so
+their files carry a topic and Content Factory can plan every unit: units U0 "Foundations", U2 "Electrons in Atoms", U5 "Structure & IMFs", U13 "Rates & Equilibrium"; the
+section rows are listed in the table and in SHULL-CHG-0176. Titles stay as they are. Files
+already built keep their names until a confirmed, logged rename. Decided by Matt 2026-12-12 ("Yes"),
+answering whether to merge the draft with these rows.
+Supersedes: None (new short-title rows; no rule replaced).
+Status: CONFIRMED · SHULL-CHG-0176
 
 ### 2026-12-10 — U6: Day 2 naming test is 15 + 15 items, 60 points, three versions
 The U6 Day 2 naming test is 15 formulas to name, on the front of the paper, and 15 names to write as

@@ -343,15 +343,52 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | Code | Short title |
 |---|---|
 | U1 | 1D Motion |
+| U2 | 2D Motion |
 | U4 | Work & Energy |
+| U6 | Circular Motion |
+| U9 | Electromagnetism |
+| U10 | Modern Physics |
+| 0.3 | Solving Equations |
 | 0.4 | Physics Graphing |
 | 1.1 | Distance & Velocity |
 | 1.2 | Acceleration |
 | 1.3 | Motion Graphs |
 | 1.4 | Free Fall |
+| 2.1 | Vector Basics |
+| 2.3 | Projectile Motion |
 | 3.1 | Newton's Laws |
+| 3.4 | Newton's Second Law |
+| 4.2 | Kinetic Energy |
+| 4.3 | Potential Energy |
+| 4.4 | Energy Conservation |
+| 5.2 | Conserving Momentum |
+| 5.3 | Collisions |
+| 6.1 | Centripetal Motion |
+| 6.2 | Gravitation |
+| 7.1 | Harmonic Motion |
+| 7.2 | Wave Basics |
+| 7.4 | Standing Waves |
+| 7.5 | EM Waves & Light |
+| 8.2 | Refraction |
+| 9.1 | Coulomb's Law |
+| 9.2 | Fields & Potential |
+| 9.4 | DC Circuits |
+| 9.5 | Magnetism |
+| 9.6 | EM Induction |
+| 10.1 | Nuclear Structure |
+| 10.4 | Mass-Energy |
+| 10.6 | Nuclear Applications |
 
 ## Decision log
+
+### 2026-12-12 — Short titles for every section and unit over 20 characters
+24 sections and 4 units whose titles are over 20 characters get rows in "Short titles", so
+their files carry a topic and Content Factory can plan every unit: units U2 "2D Motion", U6 "Circular Motion", U9 "Electromagnetism", U10 "Modern Physics"; the
+section rows are listed in the table and in SHULL-CHG-0176. 3.4 is "Newton's Second Law", the name of the 3.4 practice set (2026-12-07 entry, item 3). Titles stay as they are. Files
+already built keep their names until a confirmed, logged rename. Decided by Matt 2026-12-12 ("Yes"),
+answering whether to merge the draft with these rows.
+Supersedes: None (new short-title rows; no rule replaced).
+Status: CONFIRMED · SHULL-CHG-0176
 
 ### 2026-12-08 — Midterm and final test: count, format and difficulty chosen per exam
 Question count, format (Multiple choice and/or Written), written versions and difficulty are chosen
