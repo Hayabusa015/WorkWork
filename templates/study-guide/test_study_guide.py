@@ -93,8 +93,9 @@ def test_names():
                                                 "C Unit 1 Study Guide Key - Matter & Atoms.docx")
     assert sg.file_names(spec("geology")) == ("G Unit 2 Study Guide - Geologic Time.docx",
                                               "G Unit 2 Study Guide Key - Geologic Time.docx")
-    # Physics U2 has no row in its Short titles table, so the name carries no topic.
-    assert sg.file_names(spec("physics")) == ("P Unit 2 Study Guide.docx", "P Unit 2 Study Guide Key.docx")
+    # Physics U2's short title is "2D Motion" (SHULL-CHG-0176).
+    assert sg.file_names(spec("physics")) == ("P Unit 2 Study Guide - 2D Motion.docx",
+                                              "P Unit 2 Study Guide Key - 2D Motion.docx")
 
 
 def exam_spec():

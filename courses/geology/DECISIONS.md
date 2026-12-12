@@ -283,9 +283,47 @@ filename. Never shorten a title automatically; add a row when the user approves 
 
 | Code | Short title |
 |---|---|
+| U1 | The Universe |
 | U2 | Geologic Time |
+| 1.2 | Early Universe |
+| 1.3 | Universe Scale |
+| 1.4 | Solar System Origin |
+| 2.1 | Geologic Time Scale |
+| 2.2 | Eons & Eras |
+| 2.3 | Period Deep Dive |
+| 2.4 | Supercontinents |
+| 2.5 | Mass Extinctions |
+| 3.1 | Mineral ID |
+| 4.4 | Plate Boundaries |
+| 5.1 | Magma Types |
+| 5.2 | Volcano Composition |
+| 5.3 | Explosivity Index |
+| 6.1 | Elastic Rebound |
+| 6.3 | Quake Properties |
+| 7.1 | Karst Topography |
+| 7.5 | Ohio Caves |
+| 8.1 | Glacier Formation |
+| 8.3 | Glacial Erosion |
+| 8.4 | Glacial Deposits |
+| 8.5 | Ohio Glacial History |
+| 8.6 | Ice Cores |
+| 9.2 | Ocean Water |
+| 9.6 | Climate System |
+| 10.1 | Renewable Resources |
+| 10.2 | Fossil Fuels |
+| 10.3 | Ohio Energy |
+| 10.6 | Air Resources |
 
 ## Decision log
+
+### 2026-12-12 — Short titles for every section and unit over 20 characters
+28 sections and 1 unit whose titles are over 20 characters get rows in "Short titles", so
+their files carry a topic and Content Factory can plan every unit: unit U1 "The Universe"; the
+section rows are listed in the table and in SHULL-CHG-0176. Titles stay as they are. Files
+already built keep their names until a confirmed, logged rename. Decided by Matt 2026-12-12 ("Yes"),
+answering whether to merge the draft with these rows.
+Supersedes: None (new short-title rows; no rule replaced).
+Status: CONFIRMED · SHULL-CHG-0176
 
 ### 2026-12-08 — Midterm and final test: count, format and difficulty chosen per exam
 Question count, format (Multiple choice and/or Written), written versions and difficulty are chosen
