@@ -1,0 +1,576 @@
+{
+  "course": "geology",
+  "unit": 3,
+  "sections": [
+    "3.2"
+  ],
+  "docType": "Practice Set",
+  "timeTargetMin": "30",
+  "pagesPerSection": 2,
+  "sectionsContent": [
+    {
+      "code": "3.2",
+      "title": "Igneous Rocks: The Basics",
+      "concept": {
+        "summary": "Texture shows how fast an igneous rock cooled and where. Use your guided notes (slides 18–24) for every answer.",
+        "keyIdeas": [
+          "Crystal size = cooling speed. Color is a clue to composition: light usually means felsic, dark usually means mafic."
+        ]
+      },
+      "blocks": [
+        {
+          "kind": "plan",
+          "label": "INTRUSIVE VS. EXTRUSIVE",
+          "points": 6,
+          "rows": [
+            [
+              [
+                "Intrusive · cools where:",
+                1.4
+              ],
+              [
+                "Cooling speed:",
+                0.55
+              ],
+              [
+                "Crystals look:",
+                1.4
+              ]
+            ],
+            [
+              [
+                "Extrusive · cools where:",
+                1.4
+              ],
+              [
+                "Cooling speed:",
+                0.55
+              ],
+              [
+                "Crystals look:",
+                1.4
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "COOLING AND TEXTURE · FILL IN THE CHART",
+          "points": 8,
+          "gapBefore": 8,
+          "minRowHeightIn": 0.4,
+          "lead": "Use slide 19. What does each kind of cooling make, and why?",
+          "headers": [
+            "Cooling",
+            "What it makes",
+            "Why"
+          ],
+          "widths": [
+            0.24,
+            0.3,
+            0.46
+          ],
+          "rows": [
+            [
+              "Slow cooling",
+              "",
+              ""
+            ],
+            [
+              "Fast cooling",
+              "",
+              ""
+            ],
+            [
+              "Very rapid cooling",
+              "",
+              ""
+            ],
+            [
+              "Trapped gas",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "kind": "match",
+          "label": "IGNEOUS TEXTURES",
+          "points": 5,
+          "gapBefore": 8,
+          "instruction": "Write the letter of the matching description in the blank beside each texture.",
+          "terms": [
+            "Coarse",
+            "Fine",
+            "Glassy",
+            "Vesicular",
+            "Porphyritic"
+          ],
+          "descriptions": [
+            "Holes left by gas bubbles",
+            "Large crystals in a finer background",
+            "Crystals easy to see",
+            "No visible crystals, cooled almost instantly",
+            "Crystals too small to see easily"
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "FELSIC TO ULTRAMAFIC · FILL IN THE CHART",
+          "points": 16,
+          "gapBefore": 8,
+          "lead": "Use slide 22. Write what each group looks like and what it is made of.",
+          "headers": [
+            "",
+            "Felsic",
+            "Intermediate",
+            "Mafic",
+            "Ultramafic"
+          ],
+          "widths": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "rows": [
+            [
+              "Color",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Silica (more or less?)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Iron + magnesium",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Example rock",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "minRowHeightIn": 0.42
+        },
+        {
+          "kind": "plan",
+          "label": "IGNEOUS DETECTIVE · WHAT DOES THE DESCRIPTION TELL YOU?",
+          "points": 12,
+          "rows": [
+            [
+              [
+                "Example:&nbsp; dark, no crystals, full of holes",
+                0
+              ]
+            ],
+            [
+              [
+                "→ cooled very fast at the surface with gas bubbles · mafic (more Fe + Mg) · scoria",
+                0
+              ]
+            ],
+            [
+              [
+                "1.&nbsp; Light pink and white, with large crystals of pink, clear and black minerals.",
+                0
+              ]
+            ],
+            [
+              [
+                "Cooling:",
+                1.5
+              ],
+              [
+                "Composition:",
+                1.1
+              ],
+              [
+                "Rock:",
+                0.6
+              ]
+            ],
+            [
+              [
+                "2.&nbsp; Dark gray to black. Tiny crystals, too small to see easily.",
+                0
+              ]
+            ],
+            [
+              [
+                "Cooling:",
+                1.5
+              ],
+              [
+                "Composition:",
+                1.1
+              ],
+              [
+                "Rock:",
+                0.6
+              ]
+            ],
+            [
+              [
+                "3.&nbsp; Very light colored and full of holes.",
+                0
+              ]
+            ],
+            [
+              [
+                "Cooling:",
+                1.5
+              ],
+              [
+                "Composition:",
+                1.1
+              ],
+              [
+                "Rock:",
+                0.6
+              ]
+            ],
+            [
+              [
+                "4.&nbsp; Salt-and-pepper gray. Large crystals, about half light and half dark.",
+                0
+              ]
+            ],
+            [
+              [
+                "Cooling:",
+                1.5
+              ],
+              [
+                "Composition:",
+                1.1
+              ],
+              [
+                "Rock:",
+                0.6
+              ]
+            ]
+          ],
+          "pageBreakBefore": true,
+          "heading": "Reading Igneous Rocks"
+        },
+        {
+          "kind": "figure",
+          "widthIn": 4.9,
+          "image": "../notes/assets/geo_u03_bowens_ref.png",
+          "label": "BOWEN'S REACTION SERIES · TOP = HOTTEST, FIRST TO FORM · RIGHT = ROCK TYPE",
+          "gapBefore": 6
+        },
+        {
+          "kind": "plan",
+          "label": "WALK THROUGH THE CHART",
+          "points": 7,
+          "gapBefore": 4,
+          "rows": [
+            [
+              [
+                "1.&nbsp; First mineral to crystallize as magma cools:",
+                1
+              ]
+            ],
+            [
+              [
+                "2.&nbsp; Last mineral to crystallize:",
+                1
+              ]
+            ],
+            [
+              [
+                "3.&nbsp; Minerals beside MAFIC on the chart (rocks like basalt or gabbro):",
+                1
+              ]
+            ],
+            [
+              [
+                "4.&nbsp; Minerals beside FELSIC on the chart (rocks like granite):",
+                1
+              ]
+            ],
+            [
+              [
+                "5.&nbsp; A rock is full of olivine. Felsic or ultramafic?",
+                1
+              ]
+            ],
+            [
+              [
+                "6.&nbsp; A rock has lots of quartz. Did it form hotter or cooler?",
+                1
+              ]
+            ],
+            [
+              [
+                "7.&nbsp; Minerals beside MAFIC and ULTRAMAFIC (the dark minerals, rich in Fe + Mg):",
+                1
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "key": {
+    "title": "Igneous Rocks: The Basics",
+    "blocks": [
+      {
+        "kind": "table",
+        "label": "INTRUSIVE VS. EXTRUSIVE",
+        "headers": [
+          "",
+          "Where it cools",
+          "Cooling speed",
+          "Crystals"
+        ],
+        "widths": [
+          0.16,
+          0.28,
+          0.2,
+          0.36
+        ],
+        "rows": [
+          [
+            "Intrusive",
+            "Inside Earth, underground",
+            "Slow",
+            "Large, easy to see (coarse)"
+          ],
+          [
+            "Extrusive",
+            "At or near the surface",
+            "Fast",
+            "Small or none (fine, glassy)"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "COOLING AND TEXTURE",
+        "headers": [
+          "Cooling",
+          "What it makes",
+          "Why"
+        ],
+        "widths": [
+          0.24,
+          0.3,
+          0.46
+        ],
+        "rows": [
+          [
+            "Slow cooling",
+            "Large crystals",
+            "More time to grow"
+          ],
+          [
+            "Fast cooling",
+            "Small crystals",
+            "Less time to grow"
+          ],
+          [
+            "Very rapid cooling",
+            "Glass (no crystals)",
+            "Crystals may not have time to form"
+          ],
+          [
+            "Trapped gas",
+            "Holes (vesicles)",
+            "Gas bubbles leave spaces"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "IGNEOUS TEXTURES",
+        "headers": [
+          "Texture",
+          "Letter",
+          "Description"
+        ],
+        "widths": [
+          0.2,
+          0.1,
+          0.7
+        ],
+        "rows": [
+          [
+            "Coarse",
+            "c",
+            "Crystals easy to see"
+          ],
+          [
+            "Fine",
+            "e",
+            "Crystals too small to see easily"
+          ],
+          [
+            "Glassy",
+            "d",
+            "No visible crystals, cooled almost instantly"
+          ],
+          [
+            "Vesicular",
+            "a",
+            "Holes left by gas bubbles"
+          ],
+          [
+            "Porphyritic",
+            "b",
+            "Large crystals in a finer background"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "FELSIC TO ULTRAMAFIC",
+        "headers": [
+          "",
+          "Felsic",
+          "Intermediate",
+          "Mafic",
+          "Ultramafic"
+        ],
+        "widths": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "rows": [
+          [
+            "Color",
+            "Light pink or white",
+            "Salt-and-pepper gray",
+            "Mostly dark",
+            "Often olive-green"
+          ],
+          [
+            "Silica",
+            "More (most)",
+            "In between",
+            "Less",
+            "Least"
+          ],
+          [
+            "Iron + magnesium",
+            "Less (least)",
+            "In between",
+            "More",
+            "Most (rich in Fe + Mg)"
+          ],
+          [
+            "Example rock",
+            "Granite (or rhyolite)",
+            "Diorite (or andesite)",
+            "Gabbro (or basalt)",
+            "Peridotite"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "IGNEOUS DETECTIVE",
+        "headers": [
+          "#",
+          "Cooling",
+          "Composition",
+          "Rock"
+        ],
+        "widths": [
+          0.06,
+          0.4,
+          0.3,
+          0.24
+        ],
+        "boldFirst": false,
+        "rows": [
+          [
+            "1",
+            "Slow, underground (intrusive): large crystals",
+            "Felsic (light; quartz and feldspar)",
+            "Granite"
+          ],
+          [
+            "2",
+            "Fast, at the surface (extrusive): tiny crystals",
+            "Mafic (dark; more Fe + Mg)",
+            "Basalt"
+          ],
+          [
+            "3",
+            "Very fast at the surface, with trapped gas",
+            "Felsic (light)",
+            "Pumice"
+          ],
+          [
+            "4",
+            "Slow, underground (intrusive): large crystals",
+            "Intermediate (half light, half dark)",
+            "Diorite"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "WALK THROUGH THE CHART",
+        "headers": [
+          "#",
+          "Answer"
+        ],
+        "widths": [
+          0.06,
+          0.94
+        ],
+        "boldFirst": false,
+        "rows": [
+          [
+            "1",
+            "Olivine (calcium-rich plagioclase also starts early on the continuous side)"
+          ],
+          [
+            "2",
+            "Quartz"
+          ],
+          [
+            "3",
+            "Pyroxene and calcium-rich plagioclase. Also accept olivine."
+          ],
+          [
+            "4",
+            "Potassium feldspar, muscovite and quartz, with biotite and sodium-rich plagioclase. Accept any three."
+          ],
+          [
+            "5",
+            "Ultramafic: olivine forms first and hottest"
+          ],
+          [
+            "6",
+            "Cooler: quartz is the last mineral to form, at the lowest temperature (about 650 °C)"
+          ],
+          [
+            "7",
+            "Olivine and pyroxene. Also accept amphibole and biotite (dark, Fe + Mg-rich minerals)."
+          ]
+        ]
+      }
+    ]
+  }
+}
