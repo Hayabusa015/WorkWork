@@ -24,6 +24,13 @@
 | **Implemented By** | |
 | **Verified** | |
 
+## Audit before approval
+
+A separate Auditor checked commit bcdc0b8: the footer and chip XML follow the rule on every
+slide of builds with and without pictures; over the glow the footer measures 4.0:1 or better at
+the worst 10% on every slide (median 6.3 to 19.9:1), against 2.0 and 2.9:1 for the old colour on
+slides 2 and 6; nothing else changed; validators and `npm test` pass. No defects.
+
 ## Verification plan
 
 1. Every validator and the three `--check` scripts pass; `npm test` passes.
