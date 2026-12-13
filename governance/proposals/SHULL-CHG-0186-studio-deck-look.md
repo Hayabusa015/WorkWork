@@ -20,8 +20,8 @@
 | **Affected Courses** | All three may use it. The first spec is Chemistry 4.2 Ionic Bonding (`templates/slide/studio/decks/chem_u04_s04.2_ionic_bonding.json`); 4.2 is in `courses/chemistry/DECISIONS.md`. |
 | **Risk** | low. New files plus two new tokens; `build.js`, `build_deck.js` and every existing deck spec are untouched, and `image_prompts.py` takes the new path only for a spec that says `"look": "studio"`. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-13, answering the Content Factory channel's report that draft pull request WorkWork #41 (this record) was ready with its checks passing, and its question whether to record his approval and merge it into main. Verbatim: "Yes, merge it". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
