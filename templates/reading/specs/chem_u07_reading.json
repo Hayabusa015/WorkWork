@@ -1,0 +1,646 @@
+{
+  "$comment": "Chemistry U7 Chemical Reactions unit reading, four sections (7.1-7.4), built under workflows/unit-textbook.md from reports/chem_u07_reactions_reading_dossier.md; nothing the dossier marks UNVERIFIED is printed (no baking-soda decomposition temperature, no airbag or sodium azide context). Section titles and the unit title are read from courses/chemistry/DECISIONS.md, never typed here. Filenames come from templates/_shull_name.py (document type Reading; U7 short title 'Chemical Reactions', SHULL-CHG-0177). Teacher plan decision, recorded verbatim with its date (SHULL-CHG-0138): 2026-12-12, \"I want to generate the reading, last page should be a review question for each section, back of the page should be the 10 more important vocabualry for the unit.\" Build decisions relayed by the Overseer on 2026-12-12, each PROVISIONAL until Matt confirms (they are listed in the key's teacher notes, never on a student page): vocabulary Option A (dossier section 5; reactant and product kept, 7.4 has no bold term); the five reaction types; 7.4 uses the reference packet's Activity Series and Solubility Grid with ambiguous cells avoided (dossier A-2); the free metal's charge is given in the prompt (A-3); Mg + O2 is classified as synthesis (A-4); 'no reaction' is written in words (A-8); page budget 'Standard' = the repository default, 8 pages, max 10. Closer = the SHULL-CHG-0141 What's next line and chain (U6, U7 highlighted, U8). Markup: **bold term**, *italic*, _{subscript}, ^{superscript}. Build: python templates/reading/build_reading_docx.py templates/reading/specs/chem_u07_reading.json OUT_DIR",
+  "course": "chemistry",
+  "unit": 7,
+  "sections": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4"
+  ],
+  "kind": "Unit Reading",
+  "banned": [
+    {
+      "text": "\\b[Mm]oles?\\b|\\b[Mm]ol\\b|[Mm]olar|Avogadro|6\\.02",
+      "why": "dossier section 8: the mole is Unit 8; Unit 8 follows Unit 7 since 2026-12-09",
+      "except": [
+        "Next comes Unit 8, The Mole & Chemical Quantities."
+      ]
+    },
+    {
+      "text": "[Ss]toichiometr|[Ll]imiting|[Ee]xcess|[Tt]heoretical yield|[Pp]ercent yield",
+      "why": "dossier section 8: Unit 10"
+    },
+    {
+      "text": "[Ee]mpirical|[Mm]olecular formula|[Pp]ercent composition",
+      "why": "dossier section 8: Unit 8"
+    },
+    {
+      "text": "[Ee]nthalpy|ΔH|[Ee]ndotherm|[Ee]xotherm|[Cc]alorimet",
+      "why": "dossier section 8: Unit 9; say 'releases energy as heat and light' instead"
+    },
+    {
+      "text": "[Ss]olubility(?! Grid)|[Ss]aturat|[Cc]oncentrat|[Mm]olarity|[Ee]lectrolyte|[Dd]issociat",
+      "why": "dossier section 8: Unit 11; only the grid's own labels soluble, insoluble and slightly soluble, and the sheet name Solubility Grid"
+    },
+    {
+      "text": "[Nn]et ionic|[Cc]omplete ionic|[Ss]pectator",
+      "why": "dossier section 8: not in any DECISIONS section"
+    },
+    {
+      "text": "[Cc]ollision theory|[Aa]ctivation energy|[Cc]atalyst|[Rr]eaction rate",
+      "why": "dossier section 8: Unit 13"
+    },
+    {
+      "text": "[Ee]quilibrium|[Rr]eversible|⇌|Le Châtelier",
+      "why": "dossier section 8: Unit 13; the arrow shows one direction"
+    },
+    {
+      "text": "[Nn]eutraliz|\\b[Ss]alts?\\b|\\bpH\\b|\\b[Bb]ases?\\b",
+      "why": "dossier section 8: Unit 14; keep acid and base reactions out of Unit 7"
+    },
+    {
+      "text": "[Oo]xidation|[Rr]eduction|[Rr]edox|[Oo]xidiz|[Rr]educing",
+      "why": "dossier A-7: no section teaches redox; five types only"
+    },
+    {
+      "text": "\\bSTP\\b|[Ii]deal gas",
+      "why": "dossier section 8: Unit 12"
+    },
+    {
+      "text": "[Nn]uclear equation|[Bb]eta decay|[Aa]lpha decay",
+      "why": "dossier section 8: Unit 15"
+    },
+    {
+      "text": "\\b[Rr]ust\\b",
+      "why": "dossier A-12 and the Unit 6 house rule: rust is not given a formula"
+    },
+    {
+      "text": "azide|air ?bag",
+      "why": "dossier section 10: the airbag context is UNVERIFIED"
+    },
+    {
+      "text": "baking soda[^.]{0,80}°|°C",
+      "why": "dossier section 10: the baking-soda decomposition temperature is UNVERIFIED, sources disagree"
+    }
+  ],
+  "pageBudget": {
+    "target": 8,
+    "max": 10,
+    "even": true
+  },
+  "figures": {
+    "dir": "figures",
+    "script": "make_chem_u07_figures.py"
+  },
+  "front": {
+    "layout": "opener",
+    "listTitle": "In this unit",
+    "how": [
+      "Read one section at a time, with a pencil. Keep your Solubility Grid and Activity Series sheets beside you for Section 7.4.",
+      "Each term in **bold** is defined where it first appears. Work each On Your Own in its box before you move on.",
+      "Tear off the last sheet. Answer its four questions, write the ten definitions, and turn it in."
+    ],
+    "why": {
+      "title": "Why It Matters",
+      "text": "Natural gas is mostly methane, CH_{4}. When it burns, the flame is the visible part of a chemical reaction, and one line of symbols can describe all of it: CH_{4} + 2O_{2} → CO_{2} + 2H_{2}O. In this unit you will learn to read a line like that, balance it, sort reactions into five types, and predict what a new reaction makes."
+    },
+    "refreshers": {
+      "title": "Key Refreshers",
+      "items": [
+        {
+          "codes": [
+            "1.1"
+          ],
+          "text": "A chemical change makes a new substance; a physical change does not."
+        },
+        {
+          "codes": [
+            "3.7"
+          ],
+          "text": "Metals lose electrons to become cations; nonmetals gain electrons to become anions."
+        },
+        {
+          "codes": [
+            "6.3"
+          ],
+          "text": "In an ionic formula, the positive and negative charges add up to zero."
+        },
+        {
+          "codes": [
+            "6.3"
+          ],
+          "text": "Seven elements exist as diatomic molecules: H_{2}, N_{2}, O_{2}, F_{2}, Cl_{2}, Br_{2} and I_{2}."
+        }
+      ]
+    }
+  },
+  "vocab": [
+    {
+      "term": "chemical equation",
+      "section": "7.1",
+      "def": "a statement in formulas and symbols of the substances that react, the substances that form, and how many units of each take part"
+    },
+    {
+      "term": "reactant",
+      "section": "7.1",
+      "def": "a starting substance in a chemical reaction, written to the left of the arrow"
+    },
+    {
+      "term": "product",
+      "section": "7.1",
+      "def": "a new substance formed in a chemical reaction, written to the right of the arrow"
+    },
+    {
+      "term": "law of conservation of mass",
+      "section": "7.2",
+      "def": "mass is neither created nor destroyed in a chemical reaction, because atoms are only rearranged"
+    },
+    {
+      "term": "coefficient",
+      "section": "7.2",
+      "def": "the whole number in front of a formula that tells how many molecules or formula units of that substance take part"
+    },
+    {
+      "term": "synthesis reaction",
+      "section": "7.3",
+      "def": "a reaction in which two or more substances combine to form one product"
+    },
+    {
+      "term": "decomposition reaction",
+      "section": "7.3",
+      "def": "a reaction in which one compound breaks down into two or more simpler substances"
+    },
+    {
+      "term": "single-replacement reaction",
+      "section": "7.3",
+      "def": "a reaction in which one element takes the place of another element in a compound"
+    },
+    {
+      "term": "double-replacement reaction",
+      "section": "7.3",
+      "def": "a reaction in which the positive ions of two ionic compounds trade places to form two new compounds"
+    },
+    {
+      "term": "combustion reaction",
+      "section": "7.3",
+      "def": "a reaction in which a substance reacts rapidly with oxygen, releasing energy as heat and light"
+    }
+  ],
+  "body": [
+    {
+      "type": "section",
+      "code": "7.1"
+    },
+    {
+      "type": "sub",
+      "text": "Evidence of a reaction"
+    },
+    {
+      "type": "p",
+      "text": "A chemical reaction is a change in which one or more substances turn into different substances. You can't watch atoms rearrange, so you look for evidence. Four common clues are a color change, a gas forming, a solid forming in a liquid, and energy given off or taken in as heat or light. The solid that forms when two clear solutions are mixed is called a precipitate. Each clue only suggests that a new substance has formed. Boiling water makes bubbles and melting takes in energy, but no new substance forms in either one. The sure test is whether the substances after the change differ from the ones before (Unit 1 (1.1))."
+    },
+    {
+      "type": "sub",
+      "text": "Reading an equation"
+    },
+    {
+      "type": "p",
+      "text": "A **chemical equation** is a statement in formulas and symbols of the substances that react, the substances that form, and how many units of each take part. Figure 7.1 shows the equation for burning methane."
+    },
+    {
+      "type": "figure",
+      "n": "7.1",
+      "image": "fig7_1_anatomy.png",
+      "caption": "The parts of an equation. Read left to right: reactants, then the arrow, then products."
+    },
+    {
+      "type": "p",
+      "text": "A **reactant** is a starting substance in a chemical reaction, written to the left of the arrow. A **product** is a new substance formed in a chemical reaction, written to the right of the arrow. Plus signs separate the substances on each side, and the arrow means “yields.” It points one way: from what you start with to what you end up with."
+    },
+    {
+      "type": "p",
+      "text": "After a formula you may see a state symbol in parentheses: (s) for solid, (l) for liquid, (g) for gas, and (aq) for dissolved in water, as in Unit 6 (6.4). The small numbers inside a formula are subscripts, and they belong to the substance. The number in front of a formula tells how many units take part. Section 7.2 covers it."
+    },
+    {
+      "type": "sub",
+      "text": "From words to formulas"
+    },
+    {
+      "type": "p",
+      "text": "To turn a word equation into a formula equation, write the correct formula for each name, using what you learned in Unit 6. Watch for the seven elements that exist as diatomic molecules: H_{2}, N_{2}, O_{2}, F_{2}, Cl_{2}, Br_{2} and I_{2}. “Oxygen gas” is O_{2}, not O. An equation with the right formulas but no numbers in front of them yet is a *skeleton equation*."
+    },
+    {
+      "type": "example",
+      "n": "7.1",
+      "title": "Write the skeleton equation: hydrogen gas reacts with oxygen gas to form liquid water.",
+      "grid": {
+        "head": [
+          "Step",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Hydrogen gas",
+            "diatomic: H_{2}(g)"
+          ],
+          [
+            "Oxygen gas",
+            "diatomic: O_{2}(g)"
+          ],
+          [
+            "Liquid water",
+            "H_{2}O(l)"
+          ],
+          [
+            "Equation",
+            "H_{2}(g) + O_{2}(g) → H_{2}O(l)"
+          ]
+        ]
+      },
+      "after": "Hydrogen and oxygen are both diatomic, so each is written with a subscript 2. Water keeps the formula H_{2}O. The equation is not balanced yet. Section 7.2 fixes that."
+    },
+    {
+      "type": "onYourOwn",
+      "n": "7.1",
+      "q": "Write the skeleton equation: solid zinc reacts with aqueous copper(II) sulfate to produce aqueous zinc sulfate and solid copper.",
+      "workIn": 1.0,
+      "solution": {
+        "steps": [
+          "Zinc is not diatomic, so it is written Zn.",
+          "Zn^{2+} with sulfate, SO_{4}^{2−}, gives ZnSO_{4}. Copper(II) sulfate is CuSO_{4}.",
+          "Answer:"
+        ],
+        "answer": "Zn(s) + CuSO_{4}(aq) → ZnSO_{4}(aq) + Cu(s)",
+        "note": "Zinc is not diatomic. Sulfate is SO_{4}^{2−}, so zinc(2+) gives ZnSO_{4}. This one happens to be balanced already."
+      }
+    },
+    {
+      "type": "connection",
+      "title": "Bubbles are not proof",
+      "text": "Water boiling in a pot and baking soda dropped into vinegar both make bubbles. Only one is a chemical reaction. The bubbles in the pot are water vapor, still H_{2}O, so no new substance formed. The bubbles in the vinegar are a gas that was in neither starting substance, so a new substance has formed. The clue looks the same both times. You have to ask what the bubbles are made of."
+    },
+    {
+      "type": "section",
+      "code": "7.2"
+    },
+    {
+      "type": "sub",
+      "text": "Why equations must balance"
+    },
+    {
+      "type": "p",
+      "text": "In a chemical reaction, atoms change partners. They don't appear or vanish. The **law of conservation of mass** states that mass is neither created nor destroyed in a chemical reaction, because atoms are only rearranged. So every atom on the left of the arrow has to be on the right. An equation that shows this is *balanced*: it has the same number of atoms of each element on both sides."
+    },
+    {
+      "type": "p",
+      "text": "Take the skeleton equation H_{2} + O_{2} → H_{2}O from Section 7.1. It has two oxygen atoms on the left and one on the right, so it is not balanced. You fix that with a **coefficient**, the whole number in front of a formula that tells how many molecules or formula units of that substance take part. A coefficient multiplies every atom in its formula, so 2H_{2}O is two molecules holding 4 hydrogen atoms and 2 oxygen atoms. A coefficient of 1 is not written."
+    },
+    {
+      "type": "sub",
+      "text": "Change coefficients, never subscripts"
+    },
+    {
+      "type": "p",
+      "text": "It is tempting to fix the oxygen by changing H_{2}O to H_{2}O_{2}. Don't. A subscript is part of what a substance is, and H_{2}O_{2} is a different substance from water. Only a coefficient changes how many units of a substance take part. Put a 2 in front of H_{2}O and the oxygen matches. The hydrogen is now short, so put a 2 in front of H_{2} as well: 2H_{2} + O_{2} → 2H_{2}O."
+    },
+    {
+      "type": "p",
+      "text": "Figure 7.2 draws that result as atoms. There are 4 hydrogen atoms and 2 oxygen atoms on each side, so atoms are conserved. Molecules are not: three go in and two come out. Balancing counts atoms, not molecules."
+    },
+    {
+      "type": "figure",
+      "n": "7.2",
+      "image": "fig7_2_particles.png",
+      "caption": "2H_{2} + O_{2} → 2H_{2}O as atoms. The circles show how many atoms there are and how they are grouped, not their true sizes or the angle in water."
+    },
+    {
+      "type": "p",
+      "text": "A reliable order for balancing:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Count each element on both sides. Treat a group such as NO_{3} as one unit if it stays together.",
+        "Start with an element that appears in only one substance on each side. Leave H and O, or any element that appears alone, for last.",
+        "Add coefficients until the counts match. If you would need a fraction, double every coefficient to clear it.",
+        "Recount every element. Make sure the coefficients share no common factor."
+      ],
+      "keepTogether": true
+    },
+    {
+      "type": "example",
+      "n": "7.2",
+      "title": "Balance N_{2} + H_{2} → NH_{3}.",
+      "grid": {
+        "head": [
+          "Step",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Count atoms",
+            "N: 2 left, 1 right. H: 2 left, 3 right"
+          ],
+          [
+            "Balance N",
+            "2NH_{3} gives 2 N on each side"
+          ],
+          [
+            "Balance H",
+            "2NH_{3} has 6 H, so 3H_{2} on the left"
+          ],
+          [
+            "Balanced",
+            "N_{2} + 3H_{2} → 2NH_{3}"
+          ]
+        ]
+      },
+      "after": "Recount: 2 N and 6 H on each side. NH_{3} stayed NH_{3}. Only the coefficients changed."
+    },
+    {
+      "type": "onYourOwn",
+      "n": "7.2",
+      "q": "Balance Al + O_{2} → Al_{2}O_{3}.",
+      "workIn": 1.1,
+      "solution": {
+        "steps": [
+          "O: 2 on the left, 3 on the right. The lowest common multiple is 6, so 3O_{2} and 2Al_{2}O_{3}.",
+          "Al: 4 on the right, so 4Al.",
+          "Answer:"
+        ],
+        "answer": "4Al + 3O_{2} → 2Al_{2}O_{3}",
+        "note": "Recount: 4 Al and 6 O on each side."
+      }
+    },
+    {
+      "type": "connection",
+      "title": "Where the methane goes",
+      "text": "A gas burner burns methane and leaves nothing you can see. The atoms are not gone. In CH_{4} + 2O_{2} → CO_{2} + 2H_{2}O, the left side holds 1 carbon, 4 hydrogen and 4 oxygen atoms, and so does the right side. The carbon and hydrogen atoms left the burner inside carbon dioxide and water vapor, gases that mix into the air."
+    },
+    {
+      "type": "section",
+      "code": "7.3"
+    },
+    {
+      "type": "sub",
+      "text": "Five patterns"
+    },
+    {
+      "type": "p",
+      "text": "Reactions fall into a few patterns, and you can often name the type from the reactants and products alone. In the patterns below, each letter stands for an element or a group of atoms."
+    },
+    {
+      "type": "p",
+      "text": "A **synthesis reaction** is a reaction in which two or more substances combine to form one product: A + B → AB. Sodium and chlorine combine to make sodium chloride: 2Na + Cl_{2} → 2NaCl."
+    },
+    {
+      "type": "p",
+      "text": "A **decomposition reaction** is a reaction in which one compound breaks down into two or more simpler substances: AB → A + B. Water can be split into hydrogen and oxygen: 2H_{2}O → 2H_{2} + O_{2}."
+    },
+    {
+      "type": "p",
+      "text": "A **single-replacement reaction** is a reaction in which one element takes the place of another element in a compound: A + BC → AC + B. Zinc replaces copper in copper(II) sulfate: Zn + CuSO_{4} → ZnSO_{4} + Cu."
+    },
+    {
+      "type": "p",
+      "text": "A **double-replacement reaction** is a reaction in which the positive ions of two ionic compounds trade places to form two new compounds: AB + CD → AD + CB. In AgNO_{3} + NaCl → AgCl + NaNO_{3}, silver and sodium trade partners."
+    },
+    {
+      "type": "p",
+      "text": "A **combustion reaction** is a reaction in which a substance reacts rapidly with oxygen, releasing energy as heat and light. A hydrocarbon, a compound of only carbon and hydrogen, burns completely to carbon dioxide and water: CH_{4} + 2O_{2} → CO_{2} + 2H_{2}O."
+    },
+    {
+      "type": "sub",
+      "text": "Sorting a reaction"
+    },
+    {
+      "type": "p",
+      "text": "Figure 7.3 sorts a reaction by asking questions in order. Stop at the first yes. The order matters. Magnesium burning in oxygen, 2Mg + O_{2} → 2MgO, is a reaction with oxygen, but it has only one product. In this unit it is a synthesis reaction."
+    },
+    {
+      "type": "figure",
+      "n": "7.3",
+      "image": "fig7_3_types.png",
+      "caption": "Sort by asking the questions from the top. Each letter stands for an element or a group of atoms."
+    },
+    {
+      "type": "example",
+      "n": "7.3",
+      "title": "Write the balanced equation for the complete combustion of propane, C_{3}H_{8}.",
+      "grid": {
+        "head": [
+          "Step",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Products",
+            "CO_{2} and H_{2}O"
+          ],
+          [
+            "Skeleton",
+            "C_{3}H_{8} + O_{2} → CO_{2} + H_{2}O"
+          ],
+          [
+            "Balance C",
+            "3 C on the left, so 3CO_{2}"
+          ],
+          [
+            "Balance H",
+            "8 H on the left, so 4H_{2}O"
+          ],
+          [
+            "Balance O last",
+            "3 × 2 + 4 = 10 O, so 5O_{2}"
+          ],
+          [
+            "Equation",
+            "C_{3}H_{8} + 5O_{2} → 3CO_{2} + 4H_{2}O"
+          ]
+        ]
+      },
+      "after": "Carbon and hydrogen come first because each is in only one product. Oxygen is in two products, so it comes last. Recount: 3 C, 8 H and 10 O on each side."
+    },
+    {
+      "type": "onYourOwn",
+      "n": "7.3",
+      "q": "Name the type of each reaction. (a) 2KClO_{3} → 2KCl + 3O_{2}. (b) CuSO_{4} + 2NaOH → Cu(OH)_{2} + Na_{2}SO_{4}.",
+      "workIn": 0.9,
+      "solution": {
+        "steps": [
+          "(a) One reactant breaks into two products.",
+          "(b) Two ionic compounds trade ions.",
+          "Answer:"
+        ],
+        "answer": "(a) decomposition; (b) double replacement",
+        "note": "Both equations are balanced as written."
+      }
+    },
+    {
+      "type": "connection",
+      "title": "Heat and light from a flame",
+      "text": "A gas burner is combustion put to work. Methane and oxygen react, and the energy leaves as heat and light in a flame. The equation lists the substances, not the energy. You have to remember that a combustion reaction releases heat and light even though the arrow does not show it."
+    },
+    {
+      "type": "section",
+      "code": "7.4"
+    },
+    {
+      "type": "sub",
+      "text": "Start from the type"
+    },
+    {
+      "type": "p",
+      "text": "To predict products, decide the type from the reactants, then follow that type's pattern. Write each product's formula from its ion charges, as in Unit 6 (6.3), instead of copying subscripts from the reactants. Balance last. An element by itself has no charge, so write Zn, not Zn^{2+}. It becomes an ion only in a product."
+    },
+    {
+      "type": "sub",
+      "text": "Single replacement: which element is more active?"
+    },
+    {
+      "type": "p",
+      "text": "In a single replacement, a free element takes the place of another only if it is more active. Your Activity Series sheet lists metals, and separately halogens, from most active to least active. A metal can replace a metal below it on the list. A halogen can replace a halogen below it. Figure 7.4 shows the check for both types of replacement."
+    },
+    {
+      "type": "figure",
+      "n": "7.4",
+      "image": "fig7_4_predict.png",
+      "caption": "Two checks. Single replacement uses the Activity Series. Double replacement uses the Solubility Grid. Each letter stands for an element or a group of atoms."
+    },
+    {
+      "type": "p",
+      "text": "Zinc is above copper, so zinc replaces copper: Zn(s) + CuSO_{4}(aq) → ZnSO_{4}(aq) + Cu(s). Turn it around and nothing happens. Copper is below zinc, so copper cannot replace it. Write that result in words: Cu(s) + ZnSO_{4}(aq) → no reaction."
+    },
+    {
+      "type": "sub",
+      "text": "Double replacement: is there a precipitate?"
+    },
+    {
+      "type": "p",
+      "text": "In a double replacement, the compounds swap partners. Pair each positive ion with the other compound's negative ion, write the new formulas from the charges, and check the Solubility Grid. A new compound marked I is insoluble. It leaves the solution as a solid precipitate, and you write (s) after it. If both new compounds are soluble, nothing leaves the solution and there is no reaction."
+    },
+    {
+      "type": "example",
+      "n": "7.4",
+      "title": "Predict the products of Pb(NO_{3})_{2}(aq) + KI(aq).",
+      "grid": {
+        "head": [
+          "Step",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Type",
+            "two ionic compounds: double replacement"
+          ],
+          [
+            "Swap partners",
+            "Pb^{2+} with I^{−}; K^{+} with NO_{3}^{−}"
+          ],
+          [
+            "Formulas",
+            "PbI_{2} and KNO_{3}"
+          ],
+          [
+            "Solubility Grid",
+            "Pb with I: I, so PbI_{2}(s). K with NO_{3}: S, so KNO_{3}(aq)"
+          ],
+          [
+            "Balance",
+            "PbI_{2} has 2 I, so 2KI, then 2KNO_{3}"
+          ],
+          [
+            "Equation",
+            "Pb(NO_{3})_{2}(aq) + 2KI(aq) → PbI_{2}(s) + 2KNO_{3}(aq)"
+          ]
+        ]
+      },
+      "after": "Lead is Pb^{2+} because the formula has two NO_{3}^{−}. Recount: 1 Pb, 2 NO_{3}, 2 K and 2 I on each side."
+    },
+    {
+      "type": "p",
+      "text": "Now try two compounds that do not react. Swapping partners in NaCl(aq) + KNO_{3}(aq) gives KCl and NaNO_{3}. The Solubility Grid marks both as soluble, so nothing leaves the solution: NaCl(aq) + KNO_{3}(aq) → no reaction."
+    },
+    {
+      "type": "onYourOwn",
+      "n": "7.4",
+      "q": "Predict the products of Cu(s) + AgNO_{3}(aq), or write no reaction. Copper forms Cu^{2+} here. Balance the equation.",
+      "workIn": 1.2,
+      "solution": {
+        "steps": [
+          "Single replacement. Cu is above Ag on the Activity Series, so Cu replaces Ag.",
+          "Cu^{2+} with NO_{3}^{−} gives Cu(NO_{3})_{2}. Silver stays as Ag.",
+          "2 NO_{3} on the right, so 2AgNO_{3} and 2Ag.",
+          "Answer:"
+        ],
+        "answer": "Cu(s) + 2AgNO_{3}(aq) → Cu(NO_{3})_{2}(aq) + 2Ag(s)",
+        "note": "Recount: 1 Cu, 2 Ag and 2 NO_{3} on each side. The charge on copper is given because the Activity Series does not say whether copper forms Cu^{+} or Cu^{2+}."
+      }
+    },
+    {
+      "type": "sub",
+      "text": "Synthesis and combustion"
+    },
+    {
+      "type": "p",
+      "text": "Two of the other types follow the same habit of writing formulas from charges. Two elements that combine make a compound: magnesium (Mg^{2+}) and oxygen (O^{2−}) make MgO, so 2Mg + O_{2} → 2MgO. A hydrocarbon that burns completely makes carbon dioxide and water."
+    },
+    {
+      "type": "connection",
+      "title": "Predicting what you will see",
+      "text": "Section 7.1 listed the clues for a reaction, and a solid forming in a liquid is one of them. When the Solubility Grid marks a product insoluble, the prediction is a cloudy mixture. When both possible products are soluble, the prediction is that you see nothing, and the equation reads no reaction. A prediction like this is a claim an experiment can test."
+    }
+  ],
+  "closer": {
+    "title": "What’s next",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Next comes Unit 8, The Mole & Chemical Quantities."
+      },
+      {
+        "type": "figure",
+        "n": "7.5",
+        "image": "fig7_5_chain.png",
+        "caption": "The units this one connects to. Unit 7 is outlined twice. Unit 8 is next."
+      }
+    ]
+  },
+  "tearOff": {
+    "instruction": "Due ASAP. No late work will be accepted. We will start the unit with this.",
+    "lines": 5,
+    "questions": [
+      {
+        "n": "7.1",
+        "q": "What is one observation that shows a chemical reaction may have happened?",
+        "answer": "Any one: a color change, a gas forming, a solid forming in a liquid (a precipitate), or energy given off or taken in as heat or light.",
+        "accept": "One clue is enough. A clue only suggests a reaction, so a student who adds that it needs checking is correct but need not say it."
+      },
+      {
+        "n": "7.2",
+        "q": "Why can you change coefficients, but not subscripts, when you balance an equation?",
+        "answer": "Changing a subscript changes the substance itself (H_{2}O would become H_{2}O_{2}). A coefficient only changes how many units of the same substance there are.",
+        "accept": "Full credit needs both halves: a subscript changes what the substance is, and a coefficient changes how many."
+      },
+      {
+        "n": "7.3",
+        "q": "What type of reaction is CaCO_{3} → CaO + CO_{2}?",
+        "answer": "Decomposition: one compound breaks down into two simpler substances.",
+        "accept": "The type name is the answer. The reason (one reactant, two products) is a good addition but is not a second question."
+      },
+      {
+        "n": "7.4",
+        "q": "Why does copper metal not react with zinc sulfate solution?",
+        "answer": "Copper is below zinc on the Activity Series, so it is less active and cannot replace zinc.",
+        "accept": "Accept 'zinc is more active than copper' or 'copper is not above zinc'."
+      }
+    ],
+    "vocabMode": "write",
+    "vocabLines": 2,
+    "vocabTitle": "Unit 7 vocabulary",
+    "vocabNote": "Write each definition in your own words, using the reading. Each term is in bold where it is first defined."
+  },
+  "key": {
+    "teacherNotes": [
+      "PROVISIONAL, confirm with Matt before filing (none is in DECISIONS yet): (1) Vocabulary Option A: chemical equation, reactant, product (7.1); law of conservation of mass, coefficient (7.2); the five reaction types (7.3). Section 7.4 has no bold term. Option B swaps reactant and product for precipitate and activity series. (2) Five reaction types. Ohio also lists oxidation and reduction; no section teaches redox, so the reading never uses the word. (3) Section 7.4 uses the packet's Activity Series and Solubility Grid. DECISIONS confirms both sheets are in the packet and usable on tests but does not assign them to 7.4; the assignment comes from the unit roadmap's 7.4 I-can statements and Ohio's classroom example. If Matt says no, replace the 7.4 tear-off question with: What are the products when propane, C_{3}H_{8}, burns completely in oxygen? (carbon dioxide and water). (4) Page length 'Standard' is the repository default, 8 pages target, 10 maximum. (5) State-symbol depth: (s), (l), (g), (aq) are taught in 7.1 and appear on the 7.1 and 7.4 equations; the 7.2 and 7.3 balancing items omit them so the counting stays visible. (6) 'no reaction' is written in words, never NR; Matt may prefer NR.",
+      "Key Refreshers (SHULL-CHG-0117): four reminders from Unit 1 (1.1), Unit 3 (3.7) and Unit 6 (6.3, twice). No tear-off question depends on them.",
+      "Every equation was checked by counting atoms on both sides (dossier section 4); the figure script re-counts the equations it draws. The builder's verify blocks do not cover equations, so none is attached.",
+      "Grid and series cells. Every precipitate or no-reaction case uses a clear S or I cell. Slightly soluble (SS) and X cells are kept out on purpose (PbCl_{2}, Ca(OH)_{2}, CaSO_{4}, Ag_{2}SO_{4}, the X iodides and carbonates) because they give ambiguous answers. A free metal with a variable charge (Cu, Fe, Sn, Pb, Co, Ni, Cr, Mn) gets its charge in the prompt, as On Your Own 7.4 does. Fe + CuSO_{4} gives iron(II) sulfate, FeSO_{4}; state Fe^{2+} if it is ever used.",
+      "Mg + O_{2} → 2MgO is classified as synthesis (one product). Some books also call it combustion: accept either with a reason. It is kept out of the 7.3 tear-off.",
+      "Left out on purpose: moles and stoichiometry (Units 8, 10), energy terms (Unit 9), solubility as a quantity (Unit 11), catalysts, rates and the double arrow (Unit 13), neutralization, salt and pH (Unit 14), redox. Unverified, so not printed: the baking-soda decomposition temperature and the sodium azide airbag context.",
+      "Sources, all in the dossier with locators. Opened and read: OpenStax Chemistry 2e §4.1 (equation, reactants and products, state symbols, coefficients, methane combustion), §4.2 (precipitation, single replacement, combustion), §1.2 (conservation of matter), §1.3; LibreTexts CK-12 Introductory Chemistry 2.18 (the four clues, and that a clue is not proof). Search excerpts only, not opened: U.S. EIA (natural gas is mostly methane) and ACS Middle School Chemistry Chapter 6 (baking soda in vinegar). The IUPAC Gold Book returned HTTP 403, so no IUPAC wording was retrieved. 'Law of conservation of mass' is the school name for OpenStax's law of conservation of matter."
+    ]
+  },
+  "keyLabel": "Answer Key"
+}
