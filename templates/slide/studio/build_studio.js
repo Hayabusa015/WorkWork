@@ -95,10 +95,18 @@ const plain = (t) => String(t || "").replace(/[\^_]\{([^}]*)\}/g, "$1");
 /* Estimated wrapped lines: greedy word wrap at a characters-per-inch figure for Trade Gothic Next
  * (about 0.5 em a character; 18 pt is 8 characters an inch). Deliberately a little pessimistic. */
 function lines(t, widthIn, pt) {
-  const perLine = Math.floor(widthIn * 144 / pt);
+  const perLine = Math.max(1, Math.floor(widthIn * 136 / pt));
+  // Capitals and wide letters take more room than the average character.
+  const len = (w) => w.length + 0.4 * (w.match(/[A-Z MW]/g) || []).length;
   let n = 1, cur = 0;
   for (const w of plain(t).split(/\s+/).filter(Boolean)) {
-    if (cur && cur + 1 + w.length > perLine) { n += 1; cur = w.length; } else cur += (cur ? 1 : 0) + w.length;
+    const wl = len(w);
+    if (wl > perLine) {   // a word wider than the line breaks across lines
+      n += (cur ? 1 : 0) + Math.ceil(wl / perLine) - 1;
+      cur = wl % perLine || perLine;
+      continue;
+    }
+    if (cur && cur + 1 + wl > perLine) { n += 1; cur = wl; } else cur += (cur ? 1 : 0) + wl;
   }
   return n;
 }

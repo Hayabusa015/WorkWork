@@ -66,6 +66,12 @@ the next `## ` heading (`NEXT_SECTION` lacks the `m` flag), so a unit's last sec
 carry the text after it, and the app's section picker shows the same text. That is a separate
 change for its own record; this one only guards against it.
 
+A third audit (commit ab93a69) confirmed those three and found that the line estimate counted a
+word wider than its column, such as "electronegativity" in a 1.6 in cell, as one line. The next
+commit breaks such a word across lines and allows more room for capitals; a table that then
+overruns is refused, and one that fits renders with its rows grown. That last fix was checked by
+rebuild and render, not yet by an Auditor.
+
 ## Not in this change
 
 Content Factory does not offer the Studio look yet; Codex making the pictures automatically is
