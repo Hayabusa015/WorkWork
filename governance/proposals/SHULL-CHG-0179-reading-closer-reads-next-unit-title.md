@@ -20,10 +20,10 @@
 | **Affected Courses** | Chemistry (U7 spec). The builder feature is available to all three; no other spec uses it yet. |
 | **Risk** | low. The printed U7 reading and key are unchanged (verified below). A spec that misplaces the token is refused at build time rather than printing it. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
-| **Implemented By** | Branch `claude/project-thread-al7sdb`, draft pull request (not merged). |
-| **Verified** | Partly, on the branch, before approval. All nine validators in `.github/workflows/validate.yml` pass (`validate_layers` included), the three `--check` token scripts pass, and `npm test` passes (53). The U7 reading built from `main` and from the branch gives identical paragraph and table text in both the student copy and the key, including "Next comes Unit 8, The Mole & Chemical Quantities."; the build logs match line for line. A spec with `{{title U8}}` in its body is refused with "{{title U#}} is filled in only in the closer and its "except" sentences". |
+| **Decision** | Approved by the user in chat, 2026-12-13, answering the report that draft pull requests WorkWork #40 (this record) and Shull Desktop Suite #27 passed every check, with record 0179 waiting on his approval and the question whether to approve it and merge both. Verbatim: "Yes". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | 2ec6a03 (builder feature, U7 spec); merged to main through pull request #40. |
+| **Verified** | yes. The Validate workflow passed on pull request #40 at 2ec6a03. Locally, on the branch: All nine validators in `.github/workflows/validate.yml` pass (`validate_layers` included), the three `--check` token scripts pass, and `npm test` passes (53). The U7 reading built from `main` and from the branch gives identical paragraph and table text in both the student copy and the key, including "Next comes Unit 8, The Mole & Chemical Quantities."; the build logs match line for line. A spec with `{{title U8}}` in its body is refused with "{{title U#}} is filled in only in the closer and its "except" sentences". |
 
 ## What changes
 
