@@ -20,8 +20,8 @@
 | **Affected Courses** | All three. No course file changes. |
 | **Risk** | low. The Auditor still renders and views every page and re-solves every number; nothing in `standards/QA_GATE.md` is dropped. The one real trade: a Designer that no longer views every page before handing off may pass the Auditor a visible fault the scripts cannot see (a crowded figure, say), which costs one fix round. Slide clipping is still caught by `audit_slide_geometry.py`, and page spill by each builder's `--verify`. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-13, answering the report that draft pull requests WorkWork #39 (this record, `scripts/qa_check.py`, the agent and skill edits) and Shull Desktop Suite #26 were open, with the question whether to record his approval of 0178 and merge both. Verbatim: "Approve and push to live". Relayed word for word, server-copied, by the Content Factory channel session. Recorded under SHULL-CHG-0034. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
