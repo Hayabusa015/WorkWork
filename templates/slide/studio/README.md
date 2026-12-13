@@ -50,7 +50,8 @@ A deck is teachable before any picture exists, so nothing waits on ChatGPT:
 Breadcrumb `SHULL <COURSE> / <unit> / <UNIT TITLE>` at top left; on Chemistry decks a periodic
 table thumbnail at top right that jumps to a hidden full-size table with a Back button; an
 orange-ruled takeaway bar; footer `SHULL SCIENCE` and `<COURSE> <section>`; a numbered chip in the
-course colour. Unit and section titles come from the course `DECISIONS.md`; a spec never types them.
+course colour. Over a picture or background the footer turns white and the chip gets a dark edge,
+so neither disappears into a glow (SHULL-CHG-0187). Unit and section titles come from the course `DECISIONS.md`; a spec never types them.
 
 ## Layouts
 

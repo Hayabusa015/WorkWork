@@ -221,17 +221,22 @@ function ground(s, n, sl, plainGround) {
   s.background = bg ? { path: bg } : { color: C.ground };
   if (bg) placedBg.add(s);
 }
-function chrome(s, n, sl, { thumb = true, plainGround = false, groundDone = false } = {}) {
+function chrome(s, n, sl, { thumb = true, plainGround = false, groundDone = false, onPicture = false } = {}) {
   if (!groundDone) ground(s, n, sl, plainGround);
+  // Over a picture or background the muted 9 pt footer can vanish into a glow (SHULL-CHG-0187):
+  // there the footer is white and the number chip gets a dark edge.
+  const overPicture = onPicture || bgPlaced(s);
+  const footColor = overPicture ? C.text : C.muted;
   txt(s, CRUMB, { x: X, y: 0.32, w: 8, h: 0.3, size: 11, bold: true });
   if (thumb && PT) {
     s.addShape(pres.ShapeType.rect, { x: 10.42, y: 0.12, w: 2.62, h: 1.32, fill: { color: C.ground }, line: { color: C.rule, width: 0.75 } });
     s.addImage({ path: path.join(HERE, "assets", "periodic_table_thumb.png"), x: 10.47, y: 0.17, w: 2.52, h: 1.22, hyperlink: { slide: REF, tooltip: "Open the periodic table" } });
     txt(s, "PERIODIC TABLE • CLICK TO ENLARGE", { x: 10.42, y: 1.48, w: 2.62, h: 0.2, size: 8, color: C.muted });
   }
-  txt(s, "SHULL SCIENCE", { x: X, y: 7.05, w: 3, h: 0.25, size: 9, color: C.muted });
-  txt(s, FOOT, { x: 9.6, y: 7.05, w: 2.5, h: 0.25, size: 9, color: C.muted, align: "right" });
-  s.addShape(pres.ShapeType.roundRect, { x: 12.25, y: 6.93, w: 0.6, h: 0.42, fill: { color: C.primary }, line: { color: C.primary }, rectRadius: 0.08 });
+  txt(s, "SHULL SCIENCE", { x: X, y: 7.05, w: 3, h: 0.25, size: 9, color: footColor });
+  txt(s, FOOT, { x: 9.6, y: 7.05, w: 2.5, h: 0.25, size: 9, color: footColor, align: "right" });
+  s.addShape(pres.ShapeType.roundRect, { x: 12.25, y: 6.93, w: 0.6, h: 0.42, fill: { color: C.primary },
+    line: overPicture ? { color: C.ground, width: 1.5 } : { color: C.primary }, rectRadius: 0.08 });
   txt(s, String(n), { x: 12.25, y: 6.93, w: 0.6, h: 0.42, size: 16, bold: true, color: C.ground, align: "center", valign: "middle" });
 }
 function heading(s, title, sub) {
@@ -321,7 +326,7 @@ content.forEach((sl, i) => {
     ground(s, n, sl, false);
     const pic = pictureFile(sl, n, "picture");
     if (pic) s.addImage({ path: pic, x: 5.6, y: 0, w: W - 5.6, h: H, sizing: { type: "cover", w: W - 5.6, h: H } });
-    chrome(s, n, sl, { thumb: false, groundDone: true });   // after the picture, so the footer sits on top
+    chrome(s, n, sl, { thumb: false, groundDone: true, onPicture: !!pic });   // after the picture, so the footer sits on top
     txt(s, spec.section, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
     const th = lines(OPENER_TITLE, openerTitleW(!!pic), 44) * TITLE_LINE;
     txt(s, OPENER_TITLE, { x: X, y: 2.55, w: openerTitleW(!!pic), h: th, size: 44, bold: true });
