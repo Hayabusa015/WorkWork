@@ -13,6 +13,11 @@ evokes isotopes" from a headline is how a deck ends up with seven interchangeabl
 stock-looking images, which is the definition of slop in the standard.
 
     python3 scripts/image_prompts.py templates/slide/decks/<spec>.json
+    python3 scripts/image_prompts.py templates/slide/studio/decks/<spec>.json [--pictures <dir>]
+
+A Studio spec (SHULL-CHG-0186) declares each slide's "picture" and "background" with the file
+name and a "subject"; this script prints the shared style paragraph and a prompt for each file
+that is not in the pictures folder yet.
 """
 import json, os, re, sys
 
@@ -33,8 +38,77 @@ STYLE = (
 )
 
 
+# The Studio deck look (SHULL-CHG-0186): Matt's Bonding and Molecular Structure deck. One style
+# paragraph is pasted once at the start of a ChatGPT chat; then one prompt per missing file. The
+# hexes are read from brand/tokens.json, never typed here.
+STUDIO_STYLE = (
+    "Match this look for every image I ask for: a cinematic, glossy, high-contrast digital render "
+    "on a dark charcoal ground ({ground}), lit with warm {primary_name} ({primary}) rim light and "
+    "cool {secondary_name} ({secondary}) fill, soft smoky wisps of haze in those two colours, "
+    "shallow depth of field. No text, letters, labels, numbers, chemical symbols, logos, "
+    "watermarks or people. Wide 16:9 landscape unless I say otherwise."
+)
+COLOUR_NAMES = {"chemistry": ("orange", "cyan-blue"), "physics": ("amber", "violet"),
+                "geology": ("teal", "burnt orange")}
+BACKGROUND = ("An abstract background that is almost entirely dark charcoal. {subject} The left two "
+              "thirds and the top band must stay nearly black and plain, because the slide's text "
+              "sits there.")
+
+
+def studio(spec, spec_path, pictures):
+    """Prompts for every Studio picture and background whose file is not there yet."""
+    tokens = json.load(open(os.path.join(REPO, "brand", "tokens.json")))
+    course = spec["course"]
+    c = tokens["courses"][course]
+    names = COLOUR_NAMES.get(course, ("warm", "cool"))
+    pics = pictures or (os.path.join(os.path.dirname(os.path.abspath(spec_path)), spec["pictures"])
+                        if spec.get("pictures") else
+                        os.path.join(os.path.dirname(os.path.abspath(spec_path)), "pictures",
+                                     os.path.splitext(os.path.basename(spec_path))[0]))
+    rows = []
+    for i, sl in enumerate(spec["slides"], 1):
+        for key in ("picture", "background"):
+            p = sl.get(key)
+            if not p or os.path.exists(os.path.join(pics, p["file"])):
+                continue
+            if not p.get("subject"):
+                rows.append((i, key, p["file"], None, None))
+                continue
+            if key == "background":
+                text = BACKGROUND.format(subject=p["subject"])
+                shape = "16:9"
+            else:
+                text = p["subject"]
+                shape = "square, 1:1" if p.get("shape") == "square" else "16:9"
+            rows.append((i, key, p["file"], f"{text}", (shape, p.get("check"))))
+    print(f"Studio pictures still missing - {course.upper()} {spec['section']}")
+    print(f"Save each as PNG in: {pics}\n")
+    if not rows:
+        print("All pictures are in place.")
+        return 0
+    print("Paste once at the start of the ChatGPT chat:\n")
+    print("  " + STUDIO_STYLE.format(ground=tokens["ground"]["asphalt"]["hex"],
+                                    primary=c["primary"]["hex"], secondary=c["secondary"]["hex"],
+                                    primary_name=names[0], secondary_name=names[1]) + "\n")
+    for i, key, fname, text, extra in rows:
+        if text is None:
+            print(f"  slide {i:>2}  {key}: {fname}\n    No subject declared. Say what the picture is OF in the spec.\n")
+            continue
+        shape, check = extra
+        print(f"  slide {i:>2}  {key}: {fname}  ({shape})\n    {text}")
+        if check:
+            print(f"    Check before class: {check}")
+        print()
+    print(f"{len(rows)} file(s) missing. The deck builds without them: a missing picture leaves no "
+          "frame, and a missing background leaves the plain dark ground.")
+    return 0
+
+
 def main():
     spec = json.load(open(sys.argv[1]))
+    if spec.get("look") == "studio":
+        pictures = sys.argv[sys.argv.index("--pictures") + 1] if "--pictures" in sys.argv else None
+        return studio(spec, sys.argv[1], pictures)
     course, unit, section = spec["course"], spec["unit"], spec["section"]
     slots = __import__("subprocess").run(
         ["node", "-e",

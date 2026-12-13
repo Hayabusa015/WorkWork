@@ -1,0 +1,90 @@
+{
+  "$comment": "Chemistry 4.2 Studio deck, the first deck in the Studio look (SHULL-CHG-0186). Content audited in the photo pilot on 2026-12-13. Section and unit titles come from DECISIONS.md. Pictures go in pictures/chem_u04_s04.2_ionic_bonding/ beside this file; any that are missing fall back cleanly.",
+  "look": "studio",
+  "course": "chemistry",
+  "unit": 4,
+  "section": "4.2",
+  "slides": [
+    {
+      "layout": "opener",
+      "subtitle": "Why a soft metal and a toxic gas end up as table salt.",
+      "picture": { "file": "ionic-opener.png", "shape": "square",
+        "subject": "A single glowing cube-shaped crystal of table salt resting on dark stone, lit from behind with rim light, a faint haze around it, tiny salt grains scattered in soft focus. Keep the left edge of the image dark." },
+      "notes": "Opener. Read the subtitle aloud and ask what students already know about table salt."
+    },
+    {
+      "layout": "content",
+      "title": "Metal Plus Gas Makes Salt",
+      "subtitle": "Two dangerous elements combine into something you eat.",
+      "blocks": [
+        { "label": "Sodium", "body": "A soft metal that reacts violently with water.", "color": "primary" },
+        { "label": "Chlorine", "body": "A toxic yellow-green gas.", "color": "secondary" },
+        { "label": "Together", "body": "Table salt, NaCl.", "color": "text" }
+      ],
+      "picture": { "file": "sodium-and-chlorine.png",
+        "subject": "A freshly cut piece of sodium metal with a bright silver cut face and a dull grey crust, beside a sealed glass flask of pale yellow-green chlorine gas, on a dark lab bench." },
+      "background": { "file": "bg-02.png",
+        "subject": "Only along the right edge and bottom right corner: a soft out-of-focus wisp of warm haze meeting a faint pale green-yellow gas haze." },
+      "takeaway": "Key question: what happens to their electrons?",
+      "notes": "Hook. Ask the key question and hold the answer until the next slide."
+    },
+    {
+      "layout": "figure",
+      "title": "Electron Transfer",
+      "subtitle": "Sodium gives one electron to chlorine. Click to move it.",
+      "figure": { "type": "bohr-transfer",
+        "from": { "symbol": "Na", "name": "Sodium", "shells": [2, 8, 1] },
+        "to": { "symbol": "Cl", "name": "Chlorine", "shells": [2, 8, 7] } },
+      "blocks": [
+        { "label": "Sodium", "body": "Loses its 1 valence electron and becomes Na^{+}.", "color": "primary", "reveal": 2 },
+        { "label": "Chlorine", "body": "Gains 1 electron and becomes Cl^{−}.", "color": "secondary", "reveal": 2 },
+        { "label": "The check", "body": "One electron lost, one gained. Total charge: zero.", "color": "text", "reveal": 2 }
+      ],
+      "takeaway": "In an ionic bond, electrons transfer from a metal to a nonmetal.",
+      "notes": "Click 1: sodium's outer electron moves to chlorine. Click 2: the ions and the three notes appear. Valence counts are review from S2.4. Do not say atoms 'want' electrons; describe what happens."
+    },
+    {
+      "layout": "content",
+      "title": "Ionic Crystals",
+      "subtitle": "Opposite charges hold the ions together in every direction.",
+      "blocks": [
+        { "label": "Opposites attract", "body": "Each Na^{+} pulls on the Cl^{−} around it, and each Cl^{−} pulls back.", "color": "primary" },
+        { "label": "A crystal, not a molecule", "body": "Each Na^{+} sits among six Cl^{−}, and each Cl^{−} among six Na^{+}.", "color": "secondary" }
+      ],
+      "picture": { "file": "salt-lattice.png", "caption": "Alternating sodium and chloride ions", "check": "The spheres must alternate in every direction and each may touch only the other colour. If not, ask instead for a single clear cubic halite crystal on dark stone.",
+        "subject": "A glossy 3D model of a sodium chloride crystal lattice: a cube of spheres in straight rows that alternate in every direction, larger blue spheres and smaller orange spheres, each sphere touching only spheres of the other color, seen slightly from above, floating in dark haze." },
+      "background": { "file": "bg-04.png",
+        "subject": "In the bottom right corner only: a faint, blurred grid of alternating warm and cool points of light fading into darkness, like a crystal lattice seen out of focus." },
+      "takeaway": "An ionic bond is the attraction between oppositely charged ions.",
+      "notes": "Illustrative, not to scale. Chloride (blue) is the larger sphere."
+    },
+    {
+      "layout": "table",
+      "title": "Practice: Magnesium and Oxygen",
+      "subtitle": "Magnesium burns in oxygen. Which ions form, and how many electrons move from each Mg atom?",
+      "table": [["Atom", "Electrons by level", "Valence"], ["Mg", "2, 8, 2", "2"], ["O", "2, 6", "6"]],
+      "colW": [1.6, 3.1, 1.9],
+      "text": "Work it on the board before the next slide.",
+      "picture": { "file": "burning-magnesium.png",
+        "subject": "A strip of magnesium ribbon held in metal tongs, burning with a brilliant white flame, white sparks and white smoke rising into darkness, warm glow on the tongs." },
+      "background": { "file": "bg-05.png",
+        "subject": "Along the right edge only: a soft white-hot glow with faint warm smoke drifting upward, like light from a burning flame just out of frame." },
+      "takeaway": "The metal loses its valence electrons; the nonmetal gains until its outer level holds 8.",
+      "notes": "Givens only. Students predict the ions before you advance."
+    },
+    {
+      "layout": "table",
+      "title": "Solution: Mg^{2+} and O^{2−}",
+      "subtitle": "Two electrons move from each magnesium atom to an oxygen atom.",
+      "table": [["Atom", "Start", "Change", "Ion"], ["Mg", "2, 8, 2", "loses 2", "Mg^{2+}  2, 8"], ["O", "2, 6", "gains 2", "O^{2−}  2, 8"]],
+      "colW": [1.2, 1.6, 1.7, 2.4],
+      "text": "The charges +2 and −2 cancel, so magnesium oxide has no overall charge.",
+      "picture": { "file": "magnesium-oxide-ash.png",
+        "subject": "A small heap of fine white powder in a ceramic crucible on a dark bench, the ash left after burning magnesium, faint wisps of smoke, calm cool light." },
+      "background": { "file": "bg-06.png",
+        "subject": "In the bottom right corner only: a calm, soft cool haze with a few faint drifting white particles, like settled ash." },
+      "takeaway": "Electrons lost by the metal equal electrons gained by the nonmetal.",
+      "notes": "Check only, nothing new to write."
+    }
+  ]
+}

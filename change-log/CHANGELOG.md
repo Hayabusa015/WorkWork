@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-13
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0186 | 2026-12-13 | Studio deck look from the Bonding deck | PROPOSED | `governance/proposals/SHULL-CHG-0186-studio-deck-look.md` |
+
 ## 2026-12-11
 
 | ID | Date | Change | Status | Record |

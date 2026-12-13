@@ -17,6 +17,29 @@ cd templates/slide && SHULL_COURSE=<course> node build.js <deck>.pptx
 One file, three courses. There is no per-course fork and you must not create one — a course that
 needs different colour is a token change in `brand/tokens.json`.
 
+## The Studio look (SHULL-CHG-0186)
+
+A second look, chosen per deck: Matt's Bonding and Molecular Structure deck. Dark ground on every
+slide, a breadcrumb, a periodic-table button (Chemistry), framed topic pictures, brown-header
+tables, an orange-ruled takeaway bar and a slide number on every slide.
+
+```bash
+node templates/slide/studio/build_studio.js templates/slide/studio/decks/<spec>.json [out.pptx]
+python3 scripts/image_prompts.py templates/slide/studio/decks/<spec>.json   # ChatGPT prompts
+```
+
+- **Claude writes the content and the structure; ChatGPT or Codex makes the visual layer**: a
+  topic picture and a topic background for each slide, from the spec's `subject` lines, in one
+  shared style. Science that is read (numbers, labels, electron counts) is still built.
+- **Titles are short noun phrases, never questions** ("Bond Dipoles", not "Do the bond dipoles
+  cancel?"). The question goes in the subtitle. The builder refuses a title with a question mark
+  or over six words.
+- **A deck is teachable before its pictures exist.** A missing picture leaves no frame and the
+  text takes the width; a missing background leaves the plain dark ground.
+- Layouts, fields and caps: `templates/slide/studio/README.md`.
+
+The rest of this skill describes the twelve-layout template.
+
 ## Scope
 
 **One deck covers one section**, not a whole unit. Default 12–20 content slides for a one-period

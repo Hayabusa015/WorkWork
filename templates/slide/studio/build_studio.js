@@ -1,0 +1,323 @@
+/* SHULL OS: the Studio deck look (SHULL-CHG-0186).
+ *
+ *   node templates/slide/studio/build_studio.js <spec.json> [out.pptx] [--pictures <dir>]
+ *
+ * A second look beside the twelve-layout template in ../build.js, taken from Matt's Chemistry
+ * Units 04-05 Bonding and Molecular Structure deck: dark ground on every slide, a breadcrumb,
+ * a periodic-table button (Chemistry), framed topic pictures, brown-header tables, an
+ * orange-ruled takeaway bar and a numbered chip on every slide. Short noun-phrase titles only.
+ *
+ * Who makes what (Matt, 2026-12-13): Claude writes the content and the structure; ChatGPT or
+ * Codex makes the visual layer, a picture and a background for each slide, fitted to its
+ * topic. Anything a student reads as science (a number, a label, an electron count) is built
+ * here, never generated.
+ *
+ * Pictures are optional, so a deck is always teachable before they exist:
+ *   - a slide's "picture" file missing -> no frame is drawn and the text takes the full width;
+ *   - a slide's "background" file missing -> the deck's shared "background", else the plain
+ *     dark ground. Figure slides always keep the plain ground, because their click build
+ *     hides an electron under a ground-coloured disc.
+ * Missing files are listed at the end of the build. scripts/image_prompts.py writes the
+ * ChatGPT prompts for exactly those files.
+ *
+ * Colours come from brand/tokens.json through ../tokens.generated.js. The course, unit and
+ * section titles come from the course DECISIONS.md, so a spec never types a course fact.
+ */
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+const HERE = __dirname, SLIDE = path.join(HERE, ".."), REPO = path.join(SLIDE, "..", "..");
+const PptxGenJS = require(path.join(SLIDE, "node_modules", "pptxgenjs"));
+const JSZip = require(path.join(SLIDE, "node_modules", "jszip"));
+const K = require(path.join(SLIDE, "tokens.generated"));
+const { documentName, shortTitle } = require(path.join(REPO, "templates", "shull_name.cjs"));
+
+/* ---------- arguments and spec ---------- */
+const args = process.argv.slice(2);
+const pi = args.indexOf("--pictures");
+const pictureArg = pi >= 0 ? args.splice(pi, 2)[1] : null;
+const [specPath, outArg] = args;
+if (!specPath) {
+  console.error("usage: node build_studio.js <spec.json> [out.pptx] [--pictures <dir>]");
+  process.exit(1);
+}
+const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
+const fail = (msg) => { console.error(`build_studio: ${msg}`); process.exit(1); };
+if (spec.look !== "studio") fail(`"${specPath}" is not a Studio spec ("look": "studio")`);
+const CO = K.courses[spec.course];
+if (!CO) fail(`unknown course "${spec.course}"`);
+
+/* ---------- course facts from DECISIONS.md (never typed in a spec) ---------- */
+const decisions = fs.readFileSync(path.join(REPO, "courses", spec.course, "DECISIONS.md"), "utf8");
+const mapEnd = decisions.indexOf("## Course sequencing rules");
+const curriculum = (mapEnd > 0 ? decisions.slice(0, mapEnd) : decisions);
+function unitTitle(u) {
+  const m = curriculum.match(new RegExp(`^\\*\\*U${Number(u)} ([^*]+?)\\*\\*`, "m"));
+  return m ? m[1].trim() : null;
+}
+function sectionTitle(code) {
+  const flat = curriculum.replace(/\s*\n\s*/g, " ");
+  const esc = code.replace(".", "\\.");
+  const m = flat.match(new RegExp(`(?<![\\d.])${esc} (.+?)(?= · | —|\\*\\*| \\d{1,2}\\.\\d |$)`));
+  return m ? m[1].trim() : null;
+}
+const UNIT_TITLE = unitTitle(spec.unit);
+const SECTION_TITLE = sectionTitle(spec.section);
+if (!UNIT_TITLE || !SECTION_TITLE) fail(`section ${spec.section} (unit ${spec.unit}) is not in courses/${spec.course}/DECISIONS.md. Nothing is built against a code that is not in the decisions file.`);
+if (parseInt(spec.section, 10) !== Number(spec.unit)) fail(`unit ${spec.unit} disagrees with section ${spec.section}`);
+
+const pad = (n) => String(n).padStart(2, "0");
+const COURSE_LABEL = CO.label;
+const CRUMB = `SHULL ${COURSE_LABEL} / ${pad(spec.unit)} / ${UNIT_TITLE.toUpperCase()}`;
+const FOOT = `${COURSE_LABEL} ${spec.section}`;
+const topic = shortTitle(decisions, spec.section) || SECTION_TITLE;
+const OUT = outArg || path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: [spec.section], unit: spec.unit, topic, extension: "pptx" }));
+const PICS = pictureArg || spec.pictures && path.resolve(path.dirname(specPath), spec.pictures)
+  || path.join(path.dirname(specPath), "pictures", path.basename(specPath, ".json"));
+
+/* ---------- colours (tokens only) and geometry ---------- */
+const G = K.ground, F = K.fonts.body;
+const C = {
+  ground: G.asphalt, text: G.white, soft: G.parchment, muted: G.mutedOnDark,
+  primary: CO.primary, secondary: CO.secondary,
+  panel: G.graphite, bar: G.graphite, cell: G.graphite, head: G.tableHeader, rule: G.ruleOnDark,
+  innerElectron: G.ruleHairline,
+};
+const W = K.geom.W, H = K.geom.H, X = 0.5, CW = W - 2 * X;   // Studio keeps 0.5 in side margins
+const FLOOR = K.floor;   // 16 pt: everything a student reads from a seat
+
+/* ---------- rules a spec must meet (refuse, never shrink) ---------- */
+const plain = (t) => String(t || "").replace(/[\^_]\{([^}]*)\}/g, "$1");
+const problems = [];
+spec.slides.forEach((sl, i) => {
+  const n = i + 1, t = plain(sl.title);
+  if (sl.layout !== "opener") {
+    if (!t) problems.push(`slide ${n}: no title`);
+    if (/\?/.test(t)) problems.push(`slide ${n}: the title "${t}" is a question. Titles are short noun phrases ("Bond Dipoles"); put the question in the subtitle.`);
+    if (t.split(/\s+/).length > 6) problems.push(`slide ${n}: the title "${t}" is over 6 words. Shorten it.`);
+  }
+  if ((sl.blocks || []).length > 3) problems.push(`slide ${n}: ${sl.blocks.length} blocks; the cap is 3. Split the slide.`);
+  (sl.blocks || []).forEach((b, j) => { if (plain(b.body).length > 110) problems.push(`slide ${n}: block ${j + 1} is ${plain(b.body).length} characters; the cap is 110.`); });
+  if (plain(sl.takeaway).length > 95) problems.push(`slide ${n}: the takeaway is ${plain(sl.takeaway).length} characters; the cap is 95.`);
+  if (sl.table && sl.table.length - 1 > K.lineCaps.tableDataRows) problems.push(`slide ${n}: ${sl.table.length - 1} table rows; the cap is ${K.lineCaps.tableDataRows}.`);
+  if (sl.layout === "figure" && sl.background) problems.push(`slide ${n}: a figure slide keeps the plain ground; remove its background.`);
+});
+if (problems.length) fail("the spec breaks the Studio rules:\n  " + problems.join("\n  "));
+
+/* ---------- pictures: present or listed as missing ---------- */
+const missing = [];
+const have = (f) => f && fs.existsSync(path.join(PICS, f));
+function pictureFile(sl, n, key) {
+  const p = sl[key];
+  if (!p || !p.file) return null;
+  if (have(p.file)) return path.join(PICS, p.file);
+  missing.push(`slide ${n} ${key}: ${p.file}`);
+  return null;
+}
+
+/* ---------- drawing helpers ---------- */
+const pres = new PptxGenJS();
+pres.layout = "LAYOUT_WIDE";
+pres.author = "Matthew Shull";
+pres.company = "SHULL Science";
+pres.title = `SHULL ${COURSE_LABEL} ${spec.section} ${SECTION_TITLE}`;
+
+function runs(t, base = {}) {
+  const out = [];
+  String(t).split(/(\^\{[^}]*\}|_\{[^}]*\})/).forEach((p) => {
+    if (!p) return;
+    const m = p.match(/^([\^_])\{(.*)\}$/);
+    if (m) out.push({ text: m[2], options: { ...base, [m[1] === "^" ? "superscript" : "subscript"]: true } });
+    else out.push({ text: p, options: { ...base } });
+  });
+  return out;
+}
+const txt = (s, t, o) => s.addText(runs(t, { color: o.color || C.text, bold: !!o.bold }), {
+  x: o.x, y: o.y, w: o.w, h: o.h, fontFace: F, fontSize: o.size || 18, align: o.align || "left",
+  valign: o.valign || "top", margin: 0, objectName: o.name, lineSpacingMultiple: 1.05,
+});
+const colorOf = (k) => ({ primary: C.primary, secondary: C.secondary, text: C.text })[k || "primary"] || C.primary;
+
+const PT = spec.course === "chemistry" && spec.periodicTable !== false;
+const content = spec.slides;
+const REF = content.length + 1;   // the hidden periodic-table slide
+
+function ground(s, n, sl, plainGround) {
+  const bg = plainGround ? null : (pictureFile(sl, n, "background") || (spec.background && have(spec.background.file) ? path.join(PICS, spec.background.file) : null));
+  s.background = bg ? { path: bg } : { color: C.ground };
+}
+function chrome(s, n, sl, { thumb = true, plainGround = false, groundDone = false } = {}) {
+  if (!groundDone) ground(s, n, sl, plainGround);
+  txt(s, CRUMB, { x: X, y: 0.32, w: 8, h: 0.3, size: 11, bold: true });
+  if (thumb && PT) {
+    s.addShape(pres.ShapeType.rect, { x: 10.42, y: 0.12, w: 2.62, h: 1.32, fill: { color: C.ground }, line: { color: C.rule, width: 0.75 } });
+    s.addImage({ path: path.join(HERE, "assets", "periodic_table_thumb.png"), x: 10.47, y: 0.17, w: 2.52, h: 1.22, hyperlink: { slide: REF, tooltip: "Open the periodic table" } });
+    txt(s, "PERIODIC TABLE • CLICK TO ENLARGE", { x: 10.42, y: 1.48, w: 2.62, h: 0.2, size: 8, color: C.muted });
+  }
+  txt(s, "SHULL SCIENCE", { x: X, y: 7.05, w: 3, h: 0.25, size: 9, color: C.muted });
+  txt(s, FOOT, { x: 9.6, y: 7.05, w: 2.5, h: 0.25, size: 9, color: C.muted, align: "right" });
+  s.addShape(pres.ShapeType.roundRect, { x: 12.25, y: 6.93, w: 0.6, h: 0.42, fill: { color: C.primary }, line: { color: C.primary }, rectRadius: 0.08 });
+  txt(s, String(n), { x: 12.25, y: 6.93, w: 0.6, h: 0.42, size: 16, bold: true, color: C.ground, align: "center", valign: "middle" });
+}
+function heading(s, title, sub) {
+  txt(s, title, { x: X, y: 0.78, w: 9.6, h: 0.75, size: 32, bold: true });
+  if (sub) txt(s, sub, { x: X, y: 1.62, w: 9.6, h: 0.62, size: 18, color: C.soft });
+}
+function takeaway(s, t) {
+  if (!t) return;
+  s.addShape(pres.ShapeType.line, { x: X, y: 6.12, w: CW, h: 0, line: { color: C.primary, width: 1.5 } });
+  s.addShape(pres.ShapeType.roundRect, { x: X, y: 6.2, w: CW, h: 0.58, fill: { color: C.bar }, line: { color: C.bar }, rectRadius: 0.06 });
+  txt(s, t, { x: X + 0.2, y: 6.2, w: CW - 0.4, h: 0.58, size: 18, bold: true, valign: "middle" });
+}
+function blocks(s, list, x, y, w, gap = 1.15) {
+  (list || []).forEach((b, i) => {
+    const name = b.reveal ? `c${b.reveal}_block${i}` : undefined;
+    txt(s, b.label, { x, y: y + i * gap, w, h: 0.34, size: 18, bold: true, color: colorOf(b.color), name: name && name + "_label" });
+    txt(s, b.body, { x, y: y + i * gap + 0.38, w, h: 0.75, size: 18, name: name && name + "_body" });
+  });
+}
+function picture(s, file, x, y, w, h, caption) {
+  s.addShape(pres.ShapeType.rect, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: C.panel }, line: { color: C.rule, width: 0.75 } });
+  s.addImage({ path: file, x, y, w, h, sizing: { type: "cover", w, h } });
+  if (caption) txt(s, caption, { x, y: y + h + 0.1, w, h: 0.34, size: 16, color: C.secondary, align: "center" });
+}
+function table(s, rows, x, y, colW) {
+  const body = rows.map((r, i) => r.map((c) => ({
+    text: runs(c, { color: C.text, bold: i === 0 }),
+    options: { fill: { color: i === 0 ? C.head : C.cell }, valign: "middle" },
+  })));
+  s.addTable(body, { x, y, colW, rowH: 0.52, fontFace: F, fontSize: 18, border: { type: "solid", color: C.rule, pt: 0.75 }, margin: [0.04, 0.1, 0.04, 0.1] });
+}
+
+/* ---------- built figure: Bohr electron transfer ---------- */
+const SUP = { 1: "", 2: "2", 3: "3" };
+function bohrTransfer(s, fig) {
+  const from = fig.from, to = fig.to;
+  const moves = from.shells[from.shells.length - 1];
+  const toLast = to.shells[to.shells.length - 1];
+  if (moves > 3 || toLast + moves !== 8) fail(`the transfer ${from.symbol} -> ${to.symbol} does not leave ${to.symbol} with 8 outer electrons`);
+  const cap = (k) => (k === 0 ? 2 : 8);
+  for (const a of [from, to]) a.shells.forEach((e, k) => { if (e > cap(k)) fail(`${a.symbol} level ${k + 1} holds ${e}; at most ${cap(k)} are drawn`); });
+  const levels = Math.max(from.shells.length, to.shells.length);
+  if (levels > 4) fail("a Bohr figure draws at most four levels");
+  const R = Array.from({ length: levels }, (_, k) => 0.5 + k * (levels > 3 ? 0.26 : 0.3));
+  const two = [-90, 90], eight = [0, 180, -90, 90, -45, 45, 135, 225];   // order: facing first
+  const pos = (cx, cy, k, deg) => [cx + R[k] * Math.cos(deg * Math.PI / 180), cy + R[k] * Math.sin(deg * Math.PI / 180)];
+  const dot = (x, y, color, name) => s.addShape(pres.ShapeType.ellipse, { x: x - 0.08, y: y - 0.08, w: 0.16, h: 0.16, fill: { color }, line: { color }, objectName: name });
+  const outerFrom = [0, 45, -45], openTo = [180, 135, 225];
+  const atom = (cx, cy, a, color, outerAngles) => {
+    R.slice(0, a.shells.length).forEach((r) => s.addShape(pres.ShapeType.ellipse, { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, line: { color: C.rule, width: 1 }, fill: { type: "none" } }));
+    s.addShape(pres.ShapeType.ellipse, { x: cx - 0.3, y: cy - 0.3, w: 0.6, h: 0.6, fill: { color: C.panel }, line: { color: C.secondary, width: 1.5 } });
+    txt(s, a.symbol, { x: cx - 0.3, y: cy - 0.3, w: 0.6, h: 0.6, size: 18, bold: true, align: "center", valign: "middle" });
+    a.shells.forEach((e, k) => {
+      const outer = k === a.shells.length - 1;
+      const angles = k === 0 ? two : outer ? outerAngles(e) : eight;
+      angles.slice(0, e).forEach((deg, i) => dot(...pos(cx, cy, k, deg), outer ? color : C.innerElectron, `c0_${a.symbol}_${k}_${i}`));
+    });
+  };
+  const A = [2.0, 3.85], B = [6.3, 3.85];
+  atom(A[0], A[1], from, C.primary, (e) => outerFrom.slice(0, e));
+  atom(B[0], B[1], to, C.secondary, (e) => eight.filter((d) => !openTo.slice(0, moves).includes(d)).slice(0, e));
+  const kA = from.shells.length - 1, kB = to.shells.length - 1;
+  outerFrom.slice(0, moves).forEach((deg, i) => {
+    const [ex, ey] = pos(A[0], A[1], kA, deg), [gx, gy] = pos(B[0], B[1], kB, openTo[i]);
+    s.addShape(pres.ShapeType.ellipse, { x: ex - 0.12, y: ey - 0.12, w: 0.24, h: 0.24, fill: { color: C.ground }, line: { color: C.ground }, objectName: `c1_leaves${i}` });
+    s.addShape(pres.ShapeType.ellipse, { x: ex - 0.1, y: ey - 0.1, w: 0.2, h: 0.2, fill: { type: "none" }, line: { color: C.primary, width: 1, dashType: "dash" }, objectName: `c1_ghost${i}` });
+    dot(gx, gy, C.primary, `c1_gains${i}`);
+  });
+  const [ax] = pos(A[0], A[1], kA, 0), [bx] = pos(B[0], B[1], kB, 180);
+  s.addShape(pres.ShapeType.line, { x: ax + 0.2, y: A[1], w: bx - ax - 0.4, h: 0, line: { color: C.primary, width: 2.5, endArrowType: "triangle" }, objectName: "c1_arrow" });
+  const cfg = (sh) => sh.join(", ");
+  const ionFrom = from.shells.slice(0, -1), ionTo = [...to.shells.slice(0, -1), 8];
+  txt(s, `${from.name}   ${cfg(from.shells)}`, { x: A[0] - 1.6, y: 5.07, w: 3.2, h: 0.34, size: 18, align: "center", color: C.soft });
+  txt(s, `${to.name}   ${cfg(to.shells)}`, { x: B[0] - 1.6, y: 5.07, w: 3.2, h: 0.34, size: 18, align: "center", color: C.soft });
+  txt(s, `${from.symbol}^{${SUP[moves]}+}   ${cfg(ionFrom)}`, { x: A[0] - 1.6, y: 5.5, w: 3.2, h: 0.36, size: 20, bold: true, align: "center", color: C.primary, name: "c2_ion_from" });
+  txt(s, `${to.symbol}^{${SUP[moves]}−}   ${cfg(ionTo)}`, { x: B[0] - 1.6, y: 5.5, w: 3.2, h: 0.36, size: 20, bold: true, align: "center", color: C.secondary, name: "c2_ion_to" });
+}
+
+/* ---------- the slides ---------- */
+const NOTE = "Generated imagery is illustrative.";
+const notesFor = (sl, picturesOnSlide) => [picturesOnSlide ? NOTE : null, ...[].concat(sl.notes || [])].filter(Boolean).join("\n");
+
+content.forEach((sl, i) => {
+  const n = i + 1, s = pres.addSlide();
+  if (sl.layout === "opener") {
+    ground(s, n, sl, false);
+    const pic = pictureFile(sl, n, "picture");
+    if (pic) s.addImage({ path: pic, x: 5.6, y: 0, w: W - 5.6, h: H, sizing: { type: "cover", w: W - 5.6, h: H } });
+    chrome(s, n, sl, { thumb: false, groundDone: true });   // after the picture, so the footer sits on top
+    txt(s, spec.section, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
+    txt(s, SECTION_TITLE, { x: X, y: 2.55, w: pic ? 4.9 : 9.5, h: 1.2, size: 44, bold: true });
+    if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 3.85, w: pic ? 4.6 : 8.5, h: 1.0, size: 20, color: C.soft });
+    s.addNotes(notesFor(sl, !!pic));
+    return;
+  }
+  const plainGround = sl.layout === "figure";
+  chrome(s, n, sl, { plainGround });
+  heading(s, sl.title, sl.subtitle);
+  if (sl.layout === "figure") {
+    if (!sl.figure || sl.figure.type !== "bohr-transfer") fail(`slide ${n}: a figure slide needs a built figure ("type": "bohr-transfer")`);
+    bohrTransfer(s, sl.figure);
+    blocks(s, sl.blocks, 8.75, 2.45, 4.1);
+    takeaway(s, sl.takeaway);
+    s.addNotes(notesFor({ notes: ["Built figure, no generated image.", ...[].concat(sl.notes || [])] }, false));
+    return;
+  }
+  const pic = pictureFile(sl, n, "picture");
+  const textW = pic ? 5.9 : CW - 0.5;
+  if (sl.layout === "content") {
+    blocks(s, sl.blocks, X, 2.45, textW, sl.blocks && sl.blocks.length === 2 ? 1.3 : 1.15);
+    if (pic) picture(s, pic, 6.95, 2.35, 5.85, 3.29, sl.picture.caption);
+  } else if (sl.layout === "table") {
+    const cols = sl.table[0].length, colW = sl.colW || Array(cols).fill(6.6 / cols);
+    table(s, sl.table, X, 2.5, colW);
+    const below = 2.5 + 0.52 * sl.table.length + 0.3;
+    if (sl.text) txt(s, sl.text, { x: X, y: below, w: pic ? 6.9 : CW - 0.5, h: 0.75, size: 18, color: C.soft });
+    if (pic) picture(s, pic, 7.6, 2.45, 5.2, 2.93, sl.picture.caption);
+  } else fail(`slide ${n}: unknown layout "${sl.layout}" (opener, content, figure, table)`);
+  takeaway(s, sl.takeaway);
+  s.addNotes(notesFor(sl, !!pic));
+});
+
+/* The hidden periodic table, reached from every thumbnail; Back returns to the slide you came from. */
+if (PT) {
+  const s = pres.addSlide();
+  s.hidden = true;   // pptxgenjs ignores addSlide({ hidden: true }); the property is what it writes
+  s.background = { color: C.ground };
+  txt(s, "Periodic Table", { x: X, y: 0.25, w: 6, h: 0.5, size: 24, bold: true });
+  const th = 6.05, tw = th * 1650 / 1275;
+  s.addImage({ path: path.join(HERE, "assets", "periodic_table.png"), x: (W - tw) / 2, y: 0.85, w: tw, h: th });
+  s.addShape(pres.ShapeType.roundRect, { x: 11.6, y: 0.25, w: 1.25, h: 0.5, fill: { color: C.primary }, line: { color: C.primary }, rectRadius: 0.08, objectName: "back_btn" });
+  txt(s, "Back", { x: 11.6, y: 0.25, w: 1.25, h: 0.5, size: 18, bold: true, color: C.ground, align: "center", valign: "middle", name: "back_btn_text" });
+  s.addNotes("Reference slide, hidden. Back (or right-click > Last Viewed) returns to the slide you came from.");
+}
+
+/* ---------- finish: things pptxgenjs cannot write ---------- */
+const LAST_VIEWED = '<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslideviewed"/>';
+function notesParagraphs(x) {
+  return x.replace(/<a:p><a:r>(<a:rPr[^>]*\/>)<a:t>([^<]*\n[^<]*)<\/a:t><\/a:r>(<a:endParaRPr[^>]*\/>)<\/a:p>/g,
+    (_, rpr, text, end) => text.split("\n").map((l) => `<a:p><a:r>${rpr}<a:t>${l}</a:t></a:r>${end}</a:p>`).join(""));
+}
+(async () => {
+  const buf = await pres.write({ outputType: "nodebuffer" });
+  const zip = await JSZip.loadAsync(buf);
+  for (const name of Object.keys(zip.files)) {
+    if (/^ppt\/slides\/slide\d+\.xml$/.test(name)) {
+      const x = await zip.file(name).async("string");
+      zip.file(name, x.replace(/(<p:cNvPr id="\d+" name="back_btn(?:_text)?">)(<\/p:cNvPr>)/g, `$1${LAST_VIEWED}$2`));
+    } else if (/^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(name)) {
+      zip.file(name, notesParagraphs(await zip.file(name).async("string")));
+    }
+  }
+  fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
+  fs.writeFileSync(OUT, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  // Click builds: objects named c<N>_ fade in on click N (scripts/add_named_click_builds.py).
+  execFileSync("python3", ["-I", path.join(REPO, "scripts", "add_named_click_builds.py"), OUT], { stdio: "inherit" });
+  console.log(`wrote ${OUT}`);
+  if (missing.length) {
+    console.log(`\n${missing.length} picture(s) not found in ${PICS}; those slides fall back cleanly:`);
+    missing.forEach((m) => console.log(`  ${m}`));
+    console.log(`Prompts for them: python3 scripts/image_prompts.py ${specPath}`);
+  } else console.log("All pictures placed.");
+})().catch((e) => fail(e.message));

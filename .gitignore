@@ -23,3 +23,7 @@ build/
 
 # Python wheels are not tracked (SHULL-CHG-0087)
 *.whl
+
+# Built Studio decks (SHULL-CHG-0186); only the specs are source.
+templates/slide/studio/*.pptx
+templates/slide/studio/*.pdf
