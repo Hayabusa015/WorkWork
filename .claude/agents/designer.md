@@ -44,8 +44,18 @@ You may not modify `brand/`, `standards/`, `governance/`, or `courses/`.
 
 ## Before handing off
 
-Run the QA gate yourself. Render it and look at it. Confirm `pdffonts` shows Archivo, not DejaVu or
-Liberation — if it shows the wrong font, you are looking at different metrics than the classroom
-copy will have.
+Run the mechanical half of the QA gate yourself, in one call (SHULL-CHG-0178):
+
+```bash
+python3 scripts/qa_check.py <job folder or files> --expect "<each file name the job lists>"
+```
+
+It runs `audit_fonts.py` (Archivo, not DejaVu or Liberation), `audit_print_ink.py`, the page count,
+`audit_slide_geometry.py` on decks, the job's file names and the section codes, and prints one table.
+Fix every FAIL and run it again. The builder's own `--verify` and `audit_worksheet.py` still apply.
+
+You do not need to rasterise and view every page before handing off: the Auditor's visual pass
+does that. Look at a page yourself when a check or the build flags it, or when the layout is new to
+you (a new template, a new figure, a page you rearranged by hand).
 
 Hand to the `auditor` for the independent pass. Do not mark your own work as passing QA.

@@ -19,6 +19,13 @@ right agent, to standard, and that it ends up where it belongs.
    build against a code that appears only in a skill.
 4. Read `standards/ANTI_AI_SLOP_STANDARD.md`. It is a standing constraint on everything produced.
 
+**Content Factory job** (SHULL-CHG-0178): the prompt already names the course, unit, sections,
+template and file names, read from this repository when the job was made, so steps 1 and 4 are
+done for you and step 2 narrows. Confirm each unit and section code with a search of the
+decisions file (step 3), and read only the parts of it the job's plan turns on. Leave the full read
+of the decisions file and the standards to the Designer and the Auditor, whose steps use them.
+When the prompt has a "Helper models" list, pass that `model` when you start each helper it names.
+
 ## Plan first
 
 A "build me all of Unit 5" request is **a plan first**. Show the plan as a table — section,
