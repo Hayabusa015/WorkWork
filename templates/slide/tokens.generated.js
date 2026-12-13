@@ -14,7 +14,9 @@ module.exports = {
     "mutedOnDark": "BDB6AA",
     "ruleHairline": "C8CDC2",
     "label": "55604F",
-    "footer": "61675B"
+    "footer": "61675B",
+    "tableHeader": "5A3A24",
+    "ruleOnDark": "5E636B"
   },
   "courses": {
     "chemistry": {

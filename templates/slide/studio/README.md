@@ -1,0 +1,95 @@
+# Studio deck look
+
+**Authority:** `governance/proposals/SHULL-CHG-0186-studio-deck-look.md`. Taken from Matt's
+Chemistry Units 04-05 Bonding and Molecular Structure deck, with his two changes: short
+noun-phrase titles and a slide number on every slide.
+
+A second look beside the twelve-layout template in `../build.js`, chosen per deck. The twelve
+layouts are unchanged.
+
+## Who makes what
+
+Matt, 2026-12-13: Claude gets the information and sets up the slides; ChatGPT or Codex makes
+the visual layer, a picture and a background for each slide, fitted to its topic. In practice:
+
+| Layer | Made by |
+| --- | --- |
+| Content, titles, layout, tables, labels, click builds | Claude, in the spec |
+| Science a student reads: electron counts, ion labels, numbers | Built by this builder, never generated |
+| Topic pictures and slide backgrounds | ChatGPT or Codex, from the spec's `subject` lines |
+
+## Build
+
+```bash
+node templates/slide/studio/build_studio.js templates/slide/studio/decks/<spec>.json [out.pptx] [--pictures <dir>]
+python3 scripts/image_prompts.py templates/slide/studio/decks/<spec>.json [--pictures <dir>]
+```
+
+Course, unit and section titles are read from the course `DECISIONS.md` by `app/curriculum.mjs`,
+the parser the app's section picker uses; a retired, folded or dropped code is refused. The
+opener uses the section's short title where the Short titles table has one. Works for all three
+courses; the periodic-table button is Chemistry only (`"periodicTable": false` turns it off).
+
+Pictures are read from `--pictures`, else the spec's `"pictures"` folder, else
+`decks/pictures/<spec name>/`. The build lists every missing file, and `image_prompts.py` prints
+the shared style paragraph and one ChatGPT prompt per missing file. Drop the files in and build
+again. Needs pptxgenjs (`scripts/setup-environment.sh`) and Python 3 for the click builds.
+
+## Pictures are optional
+
+A deck is teachable before any picture exists, so nothing waits on ChatGPT:
+
+- **Missing picture:** no frame and no placeholder text are drawn; the text takes the width.
+- **Missing background:** the deck's shared `"background"` (a spec-level `{ "file", "subject" }`),
+  else the plain dark ground.
+- **Figure slides** always keep the plain ground, because their click build hides the moving
+  electron under a ground-coloured disc.
+
+## Every slide
+
+Breadcrumb `SHULL <COURSE> / <unit> / <UNIT TITLE>` at top left; on Chemistry decks a periodic
+table thumbnail at top right that jumps to a hidden full-size table with a Back button; an
+orange-ruled takeaway bar; footer `SHULL SCIENCE` and `<COURSE> <section>`; a numbered chip in the
+course colour. Unit and section titles come from the course `DECISIONS.md`; a spec never types them.
+
+## Layouts
+
+| `layout` | Fields | Notes |
+| --- | --- | --- |
+| `opener` | `subtitle`, `picture` (square works best) | Section code and section title from `DECISIONS.md` |
+| `content` | `title`, `subtitle`, `blocks` (1 to 3), `picture` (+ `caption`), `background`, `takeaway` | |
+| `figure` | `title`, `subtitle`, `figure`, `blocks`, `takeaway` | Built figure; plain ground |
+| `table` | `title`, `subtitle`, `table` (header row first), `colW`, `text`, `picture`, `background`, `takeaway` | |
+
+A block is `{ "label", "body", "color": "primary" | "secondary" | "text", "reveal": 2 }`;
+`reveal: N` makes it appear on click N. Text takes `^{}` superscripts and `_{}` subscripts.
+
+**Figure `bohr-transfer`:** `{ "type": "bohr-transfer", "from": { "symbol", "name", "shells" },
+"to": { ... } }`. The metal's outer electrons move to the nonmetal on click 1; the ion labels
+(computed, never typed) appear on click 2. The build refuses a transfer that does not leave the
+nonmetal with 8 outer electrons.
+
+A picture or background is `{ "file", "subject" }`; a picture may add `"caption"`, `"shape":
+"square"` and `"check"` (what to verify before class, printed with its prompt).
+
+## Rules the builder enforces
+
+- **Titles are short noun phrases**: no question mark, six words at most. The question goes in
+  the subtitle.
+- **Caps**: 3 blocks a slide, 110 characters a block, 95 a takeaway, 120 a subtitle, and a title
+  that fits on one line. A table fits about 5 one-line data rows, or 4 with a line of text under
+  it; rows grow with wrapped cells. Blocks stack by their wrapped height, measured at the
+  width they have beside a picture, and the build refuses a slide whose blocks, or table and
+  text, would run into the takeaway; an opener title over two lines; and a table too wide to sit
+  beside its picture. Over a cap, split the slide; type never shrinks.
+- **16 pt floor** for read text. Below it only navigation: breadcrumb 11, footer 9, thumbnail
+  label 8.
+- Every slide with a generated picture or background carries "Generated imagery is
+  illustrative." in its notes.
+- A figure slide's blocks are typed in the spec; check that they name the figure's two atoms.
+
+## Not yet
+
+The Studio look has no worked-example or must-write layouts, and Content Factory does not offer
+it yet. Codex making the pictures automatically is a separate step (Content Factory AI plan, Gate
+2b).

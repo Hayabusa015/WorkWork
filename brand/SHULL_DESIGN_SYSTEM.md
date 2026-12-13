@@ -63,6 +63,12 @@ If not, revise it. `standards/ANTI_AI_SLOP_STANDARD.md` is the binding elaborati
 index — and one deliberate exception layout where an image panel carries the slide. A dark
 background is never chosen because a dark colour exists in the palette.
 
+**The Studio deck look is the one exception to that rule** (SHULL-CHG-0186). It is a second slide
+look, beside the twelve-layout template, taken from Matt's Chemistry Units 04-05 Bonding and
+Molecular Structure deck: every slide sits on `ground.asphalt`, with a topic picture and a topic
+background made in ChatGPT or Codex. It is chosen per deck, never mixed into a twelve-layout deck.
+Its rules and geometry: `templates/slide/studio/README.md`.
+
 **Parchment is not a background.** `ground.parchment` remains an official SHULL colour and is now a
 special-purpose branded surface: selected presentation surfaces, callout areas, selected branded
 materials, intentional variation. It does not replace white. *(It was the default until 2026-09-07;

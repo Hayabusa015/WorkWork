@@ -142,8 +142,9 @@ audit report. A builder never audits its own build, so a Designer never self-cer
 ## Deliverable-specific additions
 
 **Slide decks** — no text under the 16pt content floor in the student-facing area · at most one
-highlight block per slide · dark grounds only on title, divider, summary, index · the code chip on
-every slide, matching the filename · **every worked example followed by a solution slide** · subheads
+highlight block per slide · dark grounds only on title, divider, summary, index (a Studio-look deck
+is dark throughout, SHULL-CHG-0186) · the code chip on every slide, matching the filename (a Studio
+deck carries the course and section in its footer and a slide-number chip instead) · **every worked example followed by a solution slide** · subheads
 clear of the first bullet · rail card content vertically centred · headlines read correctly as
 grammar, not just spelling.
 
