@@ -29,7 +29,9 @@ What it makes, from one spec so the student copy and the key cannot drift:
               p / example (with "label") / figure / equation / math; no bold terms, no
               tear-off question; Matt's "Putting It Together", first used in Physics U4).
               A spec's "banned" entry may list "except" sentences, which must sit in the
-              closer and appear once. The tear-off leaf is the last physical sheet: front (odd page) a
+              closer and appear once. A closer that names another unit ("What's next",
+              SHULL-CHG-0141) writes {{title U8}} for its title; the builder reads the
+              title from DECISIONS.md, so the spec never types it. The tear-off leaf is the last physical sheet: front (odd page) a
               Name line, the due instruction and one question per section; reverse (last
               even page) the vocabulary, in one of two modes set by tearOff.vocabMode:
                 "write" (the default; SHULL-CHG-0118) - each term and its section code
@@ -1819,6 +1821,34 @@ def check_spec(spec, titles):
 CLOSER_TYPES = ("p", "example", "figure", "equation", "math")
 
 
+# A closer points at another unit by its number and title ("What's next", SHULL-CHG-0141).
+# The title is a course fact, so the spec writes {{title U8}} and the builder fills it in from
+# courses/<course>/DECISIONS.md; scripts/validate_layers.py refuses a spec that types it.
+TITLE_TOKEN = re.compile(r"\{\{title U(\d{1,2})\}\}")
+
+
+def fill_unit_titles(spec):
+    """Replace {{title U#}} with that unit's title, in the closer and in the "except"
+    sentences that must match it. Anywhere else the token is refused."""
+    def fill(o):
+        if isinstance(o, dict):
+            return {k: fill(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [fill(x) for x in o]
+        if isinstance(o, str):
+            return TITLE_TOKEN.sub(lambda m: unit_title(spec["course"], int(m.group(1))), o)
+        return o
+    if "closer" in spec:
+        spec["closer"] = fill(spec["closer"])
+    for b in spec.get("banned", []):
+        if "except" in b:
+            b["except"] = fill(b["except"])
+    rest = {k: v for k, v in spec.items() if k != "$comment"}
+    if "{{title" in json.dumps(rest, ensure_ascii=False):
+        raise SystemExit("{{title U#}} is filled in only in the closer and its \"except\" sentences")
+    return spec
+
+
 def closer_blocks(spec):
     return spec.get("closer", {}).get("blocks", [])
 
@@ -2308,7 +2338,7 @@ def main():
     if len(args) != 2:
         print(__doc__.strip(), file=sys.stderr); return 2
     spec_path, out_dir = args
-    spec = json.load(open(spec_path))
+    spec = fill_unit_titles(json.load(open(spec_path)))
     todo = []
     def walk(v, key=""):
         if key.startswith(("_comment", "$comment")):

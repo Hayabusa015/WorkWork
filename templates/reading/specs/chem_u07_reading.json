@@ -1,5 +1,5 @@
 {
-  "$comment": "Chemistry U7 Chemical Reactions unit reading, four sections (7.1-7.4), built under workflows/unit-textbook.md from reports/chem_u07_reactions_reading_dossier.md; nothing the dossier marks UNVERIFIED is printed (no baking-soda decomposition temperature, no airbag or sodium azide context). Section titles and the unit title are read from courses/chemistry/DECISIONS.md, never typed here. Filenames come from templates/_shull_name.py (document type Reading; U7 short title 'Chemical Reactions', SHULL-CHG-0177). Teacher plan decision, recorded verbatim with its date (SHULL-CHG-0138): 2026-12-12, \"I want to generate the reading, last page should be a review question for each section, back of the page should be the 10 more important vocabualry for the unit.\" Build decisions relayed by the Overseer on 2026-12-12, each PROVISIONAL until Matt confirms (they are listed in the key's teacher notes, never on a student page): vocabulary Option A (dossier section 5; reactant and product kept, 7.4 has no bold term); the five reaction types; 7.4 uses the reference packet's Activity Series and Solubility Grid with ambiguous cells avoided (dossier A-2); the free metal's charge is given in the prompt (A-3); Mg + O2 is classified as synthesis (A-4); 'no reaction' is written in words (A-8); page budget 'Standard' = the repository default, 8 pages, max 10. Closer = the SHULL-CHG-0141 What's next line and chain (U6, U7 highlighted, U8). Markup: **bold term**, *italic*, _{subscript}, ^{superscript}. Build: python templates/reading/build_reading_docx.py templates/reading/specs/chem_u07_reading.json OUT_DIR",
+  "$comment": "Chemistry U7 unit reading, four sections (7.1-7.4), built under workflows/unit-textbook.md from reports/chem_u07_reactions_reading_dossier.md; nothing the dossier marks UNVERIFIED is printed (no baking-soda decomposition temperature, no airbag or sodium azide context). Section titles and the unit title are read from courses/chemistry/DECISIONS.md, never typed here. Filenames come from templates/_shull_name.py (document type Reading; U7 short title, SHULL-CHG-0177). Teacher plan decision, recorded verbatim with its date (SHULL-CHG-0138): 2026-12-12, \"I want to generate the reading, last page should be a review question for each section, back of the page should be the 10 more important vocabualry for the unit.\" Build decisions relayed by the Overseer on 2026-12-12, each PROVISIONAL until Matt confirms (they are listed in the key's teacher notes, never on a student page): vocabulary Option A (dossier section 5; reactant and product kept, 7.4 has no bold term); the five reaction types; 7.4 uses the reference packet's Activity Series and Solubility Grid with ambiguous cells avoided (dossier A-2); the free metal's charge is given in the prompt (A-3); Mg + O2 is classified as synthesis (A-4); 'no reaction' is written in words (A-8); page budget 'Standard' = the repository default, 8 pages, max 10. Closer = the SHULL-CHG-0141 What's next line and chain (U6, U7 highlighted, U8). Markup: **bold term**, *italic*, _{subscript}, ^{superscript}. Build: python templates/reading/build_reading_docx.py templates/reading/specs/chem_u07_reading.json OUT_DIR",
   "course": "chemistry",
   "unit": 7,
   "sections": [
@@ -14,7 +14,7 @@
       "text": "\\b[Mm]oles?\\b|\\b[Mm]ol\\b|[Mm]olar|Avogadro|6\\.02",
       "why": "dossier section 8: the mole is Unit 8; Unit 8 follows Unit 7 since 2026-12-09",
       "except": [
-        "Next comes Unit 8, The Mole & Chemical Quantities."
+        "Next comes Unit 8, {{title U8}}."
       ]
     },
     {
@@ -587,7 +587,7 @@
     "blocks": [
       {
         "type": "p",
-        "text": "Next comes Unit 8, The Mole & Chemical Quantities."
+        "text": "Next comes Unit 8, {{title U8}}."
       },
       {
         "type": "figure",
