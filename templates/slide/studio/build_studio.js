@@ -58,6 +58,7 @@ const CUR = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-
   `import { parseCurriculum } from ${JSON.stringify("file://" + path.join(REPO, "app", "curriculum.mjs"))};
    import fs from "fs";
    console.log(JSON.stringify(parseCurriculum(fs.readFileSync(${JSON.stringify(DECISIONS)}, "utf8"), ${JSON.stringify(spec.course)})));`]).toString());
+if (Number(String(spec.section).split(".")[0]) !== Number(spec.unit)) fail(`unit ${spec.unit} disagrees with section ${spec.section}`);
 const UNIT = CUR.units.find((u) => u.unit === Number(spec.unit));
 const SECTION = UNIT && UNIT.sections.find((x) => x.code === String(spec.section));
 if (!SECTION) fail(`section ${spec.section} (unit ${spec.unit}) is not a live code in courses/${spec.course}/DECISIONS.md. Nothing is built against a code that is not in the decisions file, or one that is retired.`);
@@ -71,6 +72,9 @@ const SHORT = shortTitle(decisions, spec.section);
 const SECTION_TITLE = SECTION.title;
 const topic = SHORT || SECTION_TITLE;
 const OPENER_TITLE = SHORT || SECTION_TITLE;   // the short title where the course has one
+/* The curriculum parser can carry a unit's trailing notes into its last section's title. A title
+ * with markdown in it is never shown or written into the file. */
+if (/[*#`]|\s---\s/.test(OPENER_TITLE) || OPENER_TITLE.length > 80) fail(`the title read for ${spec.section} from DECISIONS.md is not clean ("${OPENER_TITLE.slice(0, 60)}..."). Add a row for ${spec.section} to the Short titles table.`);
 const OUT = outArg || path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: [spec.section], unit: spec.unit, topic, extension: "pptx" }));
 const PICS = pictureArg || spec.pictures && path.resolve(path.dirname(specPath), spec.pictures)
   || path.join(path.dirname(specPath), "pictures", path.basename(specPath, ".json"));
@@ -99,6 +103,7 @@ function lines(t, widthIn, pt) {
   return n;
 }
 const LINE = (pt) => pt * 1.05 / 72 + 0.02;   // inches a line takes
+const TITLE_LINE = 44 * 1.2 / 72;            // the opener title's line, measured looser
 const BODY_FLOOR_Y = 6.0;                     // nothing may run into the takeaway rule at 6.12
 const BLOCK_TOP = 2.45, TABLE_TOP = 2.5, ROW_H = 0.52;
 /* Blocks stack by their own wrapped height, never by a fixed gap, so a long one cannot overrun
@@ -115,6 +120,12 @@ function stack(list, w) {
   const last = at[at.length - 1];
   return { at, end: last ? last.y + 0.38 + last.h : BLOCK_TOP };
 }
+/* Each table row is as tall as its tallest wrapped cell. */
+function rowHeights(sl) {
+  const cols = sl.table[0].length, colW = sl.colW || Array(cols).fill(6.6 / cols);
+  return sl.table.map((r) => Math.max(ROW_H, ...r.map((c, j) => lines(c, colW[j] - 0.2, 18) * LINE(18) + 0.08)));
+}
+const sum = (a) => a.reduce((x, y) => x + y, 0);
 const blockW = (sl, hasPic) => sl.layout === "figure" ? 4.1 : hasPic ? 5.9 : CW - 0.5;
 const tableTextW = (hasPic) => (hasPic ? 6.9 : CW - 0.5);
 const TABLE_MAX_W = 7.6 - X - 0.15;   // left of the picture
@@ -140,9 +151,9 @@ spec.slides.forEach((sl, i) => {
     if (st.end > BODY_FLOOR_Y) problems.push(`slide ${n}: the blocks run to ${st.end.toFixed(2)} in, into the takeaway. Shorten them or split the slide.`);
   }
   if (sl.layout === "table" && Array.isArray(sl.table)) {
-    const bottom = TABLE_TOP + ROW_H * sl.table.length;
+    const bottom = TABLE_TOP + sum(rowHeights(sl));
     const end = sl.text ? bottom + 0.3 + lines(sl.text, tableTextW(declaresPic), 18) * LINE(18) : bottom;
-    if (end > BODY_FLOOR_Y) problems.push(`slide ${n}: the table${sl.text ? " and its text" : ""} run to ${end.toFixed(2)} in, into the takeaway. Use fewer rows or split the slide.`);
+    if (end > BODY_FLOOR_Y) problems.push(`slide ${n}: ${sl.text ? "the table and its text run" : "the table runs"} to ${end.toFixed(2)} in, into the takeaway. Use fewer or shorter rows, or split the slide.`);
     const cw = (sl.colW || []).reduce((a, b) => a + b, 0);
     if (declaresPic && cw > TABLE_MAX_W) problems.push(`slide ${n}: the table is ${cw.toFixed(2)} in wide; beside a picture it may be ${TABLE_MAX_W.toFixed(2)} in.`);
   }
@@ -170,7 +181,7 @@ const pres = new PptxGenJS();
 pres.layout = "LAYOUT_WIDE";
 pres.author = "Matthew Shull";
 pres.company = "SHULL Science";
-pres.title = `SHULL ${COURSE_LABEL} ${spec.section} ${SECTION_TITLE}`;
+pres.title = `SHULL ${COURSE_LABEL} ${spec.section} ${topic}`;
 
 function runs(t, base = {}) {
   const out = [];
@@ -238,12 +249,12 @@ function picture(s, file, x, y, w, h, caption) {
   s.addImage({ path: file, x, y, w, h, sizing: { type: "cover", w, h } });
   if (caption) txt(s, caption, { x, y: y + h + 0.1, w, h: 0.34, size: 16, color: C.secondary, align: "center" });
 }
-function table(s, rows, x, y, colW) {
+function table(s, rows, x, y, colW, rowH) {
   const body = rows.map((r, i) => r.map((c) => ({
     text: runs(c, { color: C.text, bold: i === 0 }),
     options: { fill: { color: i === 0 ? C.head : C.cell }, valign: "middle" },
   })));
-  s.addTable(body, { x, y, colW, rowH: 0.52, fontFace: F, fontSize: 18, border: { type: "solid", color: C.rule, pt: 0.75 }, margin: [0.04, 0.1, 0.04, 0.1] });
+  s.addTable(body, { x, y, colW, rowH, fontFace: F, fontSize: 18, border: { type: "solid", color: C.rule, pt: 0.75 }, margin: [0.04, 0.1, 0.04, 0.1] });
 }
 
 /* ---------- built figure: Bohr electron transfer ---------- */
@@ -304,7 +315,7 @@ content.forEach((sl, i) => {
     if (pic) s.addImage({ path: pic, x: 5.6, y: 0, w: W - 5.6, h: H, sizing: { type: "cover", w: W - 5.6, h: H } });
     chrome(s, n, sl, { thumb: false, groundDone: true });   // after the picture, so the footer sits on top
     txt(s, spec.section, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
-    const th = lines(OPENER_TITLE, openerTitleW(!!pic), 44) * LINE(44);
+    const th = lines(OPENER_TITLE, openerTitleW(!!pic), 44) * TITLE_LINE;
     txt(s, OPENER_TITLE, { x: X, y: 2.55, w: openerTitleW(!!pic), h: th, size: 44, bold: true });
     if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 2.55 + th + 0.25, w: pic ? 4.6 : 8.5, h: 1.0, size: 20, color: C.soft });
     s.addNotes(notesFor(sl, !!pic || bgPlaced(s)));
@@ -327,8 +338,9 @@ content.forEach((sl, i) => {
     if (pic) picture(s, pic, 6.95, 2.35, 5.85, 3.29, sl.picture.caption);
   } else if (sl.layout === "table") {
     const cols = sl.table[0].length, colW = sl.colW || Array(cols).fill(6.6 / cols);
-    table(s, sl.table, X, TABLE_TOP, colW);
-    const below = TABLE_TOP + ROW_H * sl.table.length + 0.3;
+    const rh = rowHeights(sl);
+    table(s, sl.table, X, TABLE_TOP, colW, rh);
+    const below = TABLE_TOP + sum(rh) + 0.3;
     if (sl.text) txt(s, sl.text, { x: X, y: below, w: tableTextW(!!pic), h: lines(sl.text, tableTextW(!!pic), 18) * LINE(18), size: 18, color: C.soft });
     if (pic) picture(s, pic, 7.6, TABLE_TOP, 5.2, 2.93, sl.picture.caption);
   } else fail(`slide ${n}: unknown layout "${sl.layout}" (opener, content, figure, table)`);
@@ -351,9 +363,10 @@ if (PT) {
 
 /* ---------- finish: things pptxgenjs cannot write ---------- */
 const LAST_VIEWED = '<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslideviewed"/>';
-// pptxgenjs already writes each notes line as its own paragraph, but leaves a carriage return
-// at the end of the text; PowerPoint shows it as a stray break.
-const notesClean = (x) => x.replace(/\r(?=<\/a:t>)/g, "");
+// pptxgenjs writes every notes line into one run joined by CR LF; PowerPoint shows that as one
+// paragraph with stray breaks. Each line becomes its own paragraph.
+const notesClean = (x) => x.replace(/<a:p><a:r>(<a:rPr[^>]*\/>)<a:t>([^<]*)<\/a:t><\/a:r>(<a:endParaRPr[^>]*\/>)<\/a:p>/g,
+  (_, rpr, text, end) => text.split(/\r?\n/).map((l) => `<a:p><a:r>${rpr}<a:t>${l}</a:t></a:r>${end}</a:p>`).join(""));
 (async () => {
   const buf = await pres.write({ outputType: "nodebuffer" });
   const zip = await JSZip.loadAsync(buf);

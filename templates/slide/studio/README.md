@@ -76,8 +76,9 @@ A picture or background is `{ "file", "subject" }`; a picture may add `"caption"
 
 - **Titles are short noun phrases**: no question mark, six words at most. The question goes in
   the subtitle.
-- **Caps**: 3 blocks a slide, 110 characters a block, 95 a takeaway, 120 a subtitle, 6 table data
-  rows, and a title that fits on one line. Blocks stack by their wrapped height, measured at the
+- **Caps**: 3 blocks a slide, 110 characters a block, 95 a takeaway, 120 a subtitle, and a title
+  that fits on one line. A table fits about 5 one-line data rows, or 4 with a line of text under
+  it; rows grow with wrapped cells. Blocks stack by their wrapped height, measured at the
   width they have beside a picture, and the build refuses a slide whose blocks, or table and
   text, would run into the takeaway; an opener title over two lines; and a table too wide to sit
   beside its picture. Over a cap, split the slide; type never shrinks.

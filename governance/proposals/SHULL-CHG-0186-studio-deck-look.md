@@ -56,6 +56,16 @@ and refuses more than two lines. Its minor points were taken too: background pro
 footer band dark, notes lose a stray carriage return, a background-only slide gets the imagery
 note, the shared background is reported and prompted, and more inputs are checked.
 
+A second audit of the fixes (commit b806e29) confirmed all five and found three more, fixed in
+the next commit: speaker notes were one paragraph with stray line breaks (now one paragraph a
+line); table rows with wrapped cells could reach the takeaway (rows now grow to their tallest
+cell and the check uses the real height); and the file's Title property could carry a unit's
+trailing notes from `DECISIONS.md` (it now uses the short title, and a title with markdown in it
+is refused). The root of the last one is in `app/curriculum.mjs`: its map region never stops at
+the next `## ` heading (`NEXT_SECTION` lacks the `m` flag), so a unit's last section title can
+carry the text after it, and the app's section picker shows the same text. That is a separate
+change for its own record; this one only guards against it.
+
 ## Not in this change
 
 Content Factory does not offer the Studio look yet; Codex making the pictures automatically is

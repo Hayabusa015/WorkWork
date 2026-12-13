@@ -24,7 +24,7 @@
       "picture": { "file": "sodium-and-chlorine.png",
         "subject": "A freshly cut piece of sodium metal with a bright silver cut face and a dull grey crust, beside a sealed glass flask of pale yellow-green chlorine gas, on a dark lab bench." },
       "background": { "file": "bg-02.png",
-        "subject": "Only along the right edge and bottom right corner: a soft out-of-focus wisp of warm haze meeting a faint pale green-yellow gas haze." },
+        "subject": "Only along the right edge, above the bottom inch: a soft out-of-focus wisp of warm haze meeting a faint pale green-yellow gas haze." },
       "takeaway": "Key question: what happens to their electrons?",
       "notes": "Hook. Ask the key question and hold the answer until the next slide."
     },
@@ -54,7 +54,7 @@
       "picture": { "file": "salt-lattice.png", "caption": "Alternating sodium and chloride ions", "check": "The spheres must alternate in every direction and each may touch only the other colour. If not, ask instead for a single clear cubic halite crystal on dark stone.",
         "subject": "A glossy 3D model of a sodium chloride crystal lattice: a cube of spheres in straight rows that alternate in every direction, larger blue spheres and smaller orange spheres, each sphere touching only spheres of the other color, seen slightly from above, floating in dark haze." },
       "background": { "file": "bg-04.png",
-        "subject": "In the bottom right corner only: a faint, blurred grid of alternating warm and cool points of light fading into darkness, like a crystal lattice seen out of focus." },
+        "subject": "Along the right edge only, above the bottom inch: a faint, blurred grid of alternating warm and cool points of light fading into darkness, like a crystal lattice seen out of focus." },
       "takeaway": "An ionic bond is the attraction between oppositely charged ions.",
       "notes": "Illustrative, not to scale. Chloride (blue) is the larger sphere."
     },
@@ -68,7 +68,7 @@
       "picture": { "file": "burning-magnesium.png",
         "subject": "A strip of magnesium ribbon held in metal tongs, burning with a brilliant white flame, white sparks and white smoke rising into darkness, warm glow on the tongs." },
       "background": { "file": "bg-05.png",
-        "subject": "Along the right edge only: a soft white-hot glow with faint warm smoke drifting upward, like light from a burning flame just out of frame." },
+        "subject": "Along the right edge only, above the bottom inch: a soft white-hot glow with faint warm smoke drifting upward, like light from a burning flame just out of frame." },
       "takeaway": "The metal loses its valence electrons; the nonmetal gains until its outer level holds 8.",
       "notes": "Givens only. Students predict the ions before you advance."
     },
@@ -82,7 +82,7 @@
       "picture": { "file": "magnesium-oxide-ash.png",
         "subject": "A small heap of fine white powder in a ceramic crucible on a dark bench, the ash left after burning magnesium, faint wisps of smoke, calm cool light." },
       "background": { "file": "bg-06.png",
-        "subject": "In the bottom right corner only: a calm, soft cool haze with a few faint drifting white particles, like settled ash." },
+        "subject": "Along the right edge only, above the bottom inch: a calm, soft cool haze with a few faint drifting white particles, like settled ash." },
       "takeaway": "Electrons lost by the metal equal electrons gained by the nonmetal.",
       "notes": "Check only, nothing new to write."
     }
