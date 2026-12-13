@@ -20,9 +20,9 @@
 | **Risk** | low. Colour and outline only; no geometry moves, and only existing tokens are used. |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-13, answering the Content Factory channel's report that draft pull request WorkWork #42 (this record) was ready with its checks passing, and its question whether to merge it into main. Verbatim: "Yes, merge it". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | bcdc0b8; merged to main through pull request #42. |
+| **Verified** | yes. The Validate workflow passed on pull request #42; every validator, the three `--check` scripts and `npm test` (53) pass locally. An Auditor who did not make the change confirmed the footer and chip on every slide of builds with and without Matt's pictures, measured 4.0:1 or better at the worst 10% over the glow, and found nothing else changed. |
 
 ## Audit before approval
 
