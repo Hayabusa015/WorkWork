@@ -43,6 +43,19 @@
 7. One sentence each in `brand/SHULL_DESIGN_SYSTEM.md`, `templates/slide/README.md`,
    `standards/QA_GATE.md` and `.claude/skills/build-presentation/SKILL.md`.
 
+## Audit before approval
+
+A separate Auditor (not the builder) checked commit 5d0b831. The 4.2 deck was correct and clean
+with and without pictures, the twelve-layout path was byte-identical, and every validator passed.
+It found five builder defects, fixed in the next commit: (1) Physics and Geology titles were
+misread, so titles now come from `app/curriculum.mjs`; (2) retired codes built with junk titles,
+and are now refused; (3) long blocks could overrun the next block, so blocks now stack by their
+wrapped height and an overrun is refused; (4) a table at the row cap reached the takeaway, which
+is now refused; (5) a long section title overflowed the opener, which now uses the short title
+and refuses more than two lines. Its minor points were taken too: background prompts keep the
+footer band dark, notes lose a stray carriage return, a background-only slide gets the imagery
+note, the shared background is reported and prompted, and more inputs are checked.
+
 ## Not in this change
 
 Content Factory does not offer the Studio look yet; Codex making the pictures automatically is

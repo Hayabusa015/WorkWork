@@ -28,15 +28,10 @@ node templates/slide/studio/build_studio.js templates/slide/studio/decks/<spec>.
 python3 scripts/image_prompts.py templates/slide/studio/decks/<spec>.json   # ChatGPT prompts
 ```
 
-- **Claude writes the content and the structure; ChatGPT or Codex makes the visual layer**: a
-  topic picture and a topic background for each slide, from the spec's `subject` lines, in one
-  shared style. Science that is read (numbers, labels, electron counts) is still built.
-- **Titles are short noun phrases, never questions** ("Bond Dipoles", not "Do the bond dipoles
-  cancel?"). The question goes in the subtitle. The builder refuses a title with a question mark
-  or over six words.
-- **A deck is teachable before its pictures exist.** A missing picture leaves no frame and the
-  text takes the width; a missing background leaves the plain dark ground.
-- Layouts, fields and caps: `templates/slide/studio/README.md`.
+Claude writes the content and structure; ChatGPT or Codex makes each slide's picture and
+background. Titles are short noun phrases, never questions, and a deck is teachable before its
+pictures exist. Who makes what, the layouts, the fallbacks and the rules the builder enforces:
+`templates/slide/studio/README.md`.
 
 The rest of this skill describes the twelve-layout template.
 

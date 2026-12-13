@@ -25,6 +25,11 @@ node templates/slide/studio/build_studio.js templates/slide/studio/decks/<spec>.
 python3 scripts/image_prompts.py templates/slide/studio/decks/<spec>.json [--pictures <dir>]
 ```
 
+Course, unit and section titles are read from the course `DECISIONS.md` by `app/curriculum.mjs`,
+the parser the app's section picker uses; a retired, folded or dropped code is refused. The
+opener uses the section's short title where the Short titles table has one. Works for all three
+courses; the periodic-table button is Chemistry only (`"periodicTable": false` turns it off).
+
 Pictures are read from `--pictures`, else the spec's `"pictures"` folder, else
 `decks/pictures/<spec name>/`. The build lists every missing file, and `image_prompts.py` prints
 the shared style paragraph and one ChatGPT prompt per missing file. Drop the files in and build
@@ -35,7 +40,8 @@ again. Needs pptxgenjs (`scripts/setup-environment.sh`) and Python 3 for the cli
 A deck is teachable before any picture exists, so nothing waits on ChatGPT:
 
 - **Missing picture:** no frame and no placeholder text are drawn; the text takes the width.
-- **Missing background:** the deck's shared `"background"`, else the plain dark ground.
+- **Missing background:** the deck's shared `"background"` (a spec-level `{ "file", "subject" }`),
+  else the plain dark ground.
 - **Figure slides** always keep the plain ground, because their click build hides the moving
   electron under a ground-coloured disc.
 
@@ -70,11 +76,16 @@ A picture or background is `{ "file", "subject" }`; a picture may add `"caption"
 
 - **Titles are short noun phrases**: no question mark, six words at most. The question goes in
   the subtitle.
-- **Caps**: 3 blocks a slide, 110 characters a block, 95 a takeaway, 6 table data rows. Over a
-  cap, split the slide; type never shrinks.
+- **Caps**: 3 blocks a slide, 110 characters a block, 95 a takeaway, 120 a subtitle, 6 table data
+  rows, and a title that fits on one line. Blocks stack by their wrapped height, measured at the
+  width they have beside a picture, and the build refuses a slide whose blocks, or table and
+  text, would run into the takeaway; an opener title over two lines; and a table too wide to sit
+  beside its picture. Over a cap, split the slide; type never shrinks.
 - **16 pt floor** for read text. Below it only navigation: breadcrumb 11, footer 9, thumbnail
   label 8.
-- Every slide with a generated picture carries "Generated imagery is illustrative." in its notes.
+- Every slide with a generated picture or background carries "Generated imagery is
+  illustrative." in its notes.
+- A figure slide's blocks are typed in the spec; check that they name the figure's two atoms.
 
 ## Not yet
 

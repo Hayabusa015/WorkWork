@@ -51,8 +51,8 @@ STUDIO_STYLE = (
 COLOUR_NAMES = {"chemistry": ("orange", "cyan-blue"), "physics": ("amber", "violet"),
                 "geology": ("teal", "burnt orange")}
 BACKGROUND = ("An abstract background that is almost entirely dark charcoal. {subject} The left two "
-              "thirds and the top band must stay nearly black and plain, because the slide's text "
-              "sits there.")
+              "thirds, the top band and the bottom inch must stay nearly black and plain, because "
+              "the slide's text, footer and slide number sit there.")
 
 
 def studio(spec, spec_path, pictures):
@@ -66,36 +66,38 @@ def studio(spec, spec_path, pictures):
                         os.path.join(os.path.dirname(os.path.abspath(spec_path)), "pictures",
                                      os.path.splitext(os.path.basename(spec_path))[0]))
     rows = []
-    for i, sl in enumerate(spec["slides"], 1):
-        for key in ("picture", "background"):
-            p = sl.get(key)
-            if not p or os.path.exists(os.path.join(pics, p["file"])):
-                continue
-            if not p.get("subject"):
-                rows.append((i, key, p["file"], None, None))
-                continue
-            if key == "background":
-                text = BACKGROUND.format(subject=p["subject"])
-                shape = "16:9"
-            else:
-                text = p["subject"]
-                shape = "square, 1:1" if p.get("shape") == "square" else "16:9"
-            rows.append((i, key, p["file"], f"{text}", (shape, p.get("check"))))
+    entries = [(i, key, sl.get(key)) for i, sl in enumerate(spec["slides"], 1)
+               for key in ("picture", "background")]
+    if spec.get("background"):
+        entries.insert(0, ("all", "background", spec["background"]))
+    for i, key, p in entries:
+        if not p or os.path.exists(os.path.join(pics, p["file"])):
+            continue
+        if not p.get("subject"):
+            rows.append((i, key, p["file"], None, None))
+            continue
+        if key == "background":
+            text = BACKGROUND.format(subject=p["subject"])
+            shape = "16:9"
+        else:
+            text = p["subject"]
+            shape = "square, 1:1" if p.get("shape") == "square" else "16:9"
+        rows.append((i, key, p["file"], f"{text}", (shape, p.get("check"))))
+    if not rows:
+        print(f"Studio pictures - {course.upper()} {spec['section']}: all in place in {pics}")
+        return 0
     print(f"Studio pictures still missing - {course.upper()} {spec['section']}")
     print(f"Save each as PNG in: {pics}\n")
-    if not rows:
-        print("All pictures are in place.")
-        return 0
     print("Paste once at the start of the ChatGPT chat:\n")
     print("  " + STUDIO_STYLE.format(ground=tokens["ground"]["asphalt"]["hex"],
                                     primary=c["primary"]["hex"], secondary=c["secondary"]["hex"],
                                     primary_name=names[0], secondary_name=names[1]) + "\n")
     for i, key, fname, text, extra in rows:
         if text is None:
-            print(f"  slide {i:>2}  {key}: {fname}\n    No subject declared. Say what the picture is OF in the spec.\n")
+            print(f"  slide {i!s:>3}  {key}: {fname}\n    No subject declared. Say what the picture is OF in the spec.\n")
             continue
         shape, check = extra
-        print(f"  slide {i:>2}  {key}: {fname}  ({shape})\n    {text}")
+        print(f"  slide {i!s:>3}  {key}: {fname}  ({shape})\n    {text}")
         if check:
             print(f"    Check before class: {check}")
         print()

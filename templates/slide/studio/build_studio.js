@@ -37,6 +37,7 @@ const { documentName, shortTitle } = require(path.join(REPO, "templates", "shull
 const args = process.argv.slice(2);
 const pi = args.indexOf("--pictures");
 const pictureArg = pi >= 0 ? args.splice(pi, 2)[1] : null;
+if (pi >= 0 && !pictureArg) { console.error("build_studio: --pictures needs a folder"); process.exit(1); }
 const [specPath, outArg] = args;
 if (!specPath) {
   console.error("usage: node build_studio.js <spec.json> [out.pptx] [--pictures <dir>]");
@@ -48,30 +49,28 @@ if (spec.look !== "studio") fail(`"${specPath}" is not a Studio spec ("look": "s
 const CO = K.courses[spec.course];
 if (!CO) fail(`unknown course "${spec.course}"`);
 
-/* ---------- course facts from DECISIONS.md (never typed in a spec) ---------- */
-const decisions = fs.readFileSync(path.join(REPO, "courses", spec.course, "DECISIONS.md"), "utf8");
-const mapEnd = decisions.indexOf("## Course sequencing rules");
-const curriculum = (mapEnd > 0 ? decisions.slice(0, mapEnd) : decisions);
-function unitTitle(u) {
-  const m = curriculum.match(new RegExp(`^\\*\\*U${Number(u)} ([^*]+?)\\*\\*`, "m"));
-  return m ? m[1].trim() : null;
-}
-function sectionTitle(code) {
-  const flat = curriculum.replace(/\s*\n\s*/g, " ");
-  const esc = code.replace(".", "\\.");
-  const m = flat.match(new RegExp(`(?<![\\d.])${esc} (.+?)(?= · | —|\\*\\*| \\d{1,2}\\.\\d |$)`));
-  return m ? m[1].trim() : null;
-}
-const UNIT_TITLE = unitTitle(spec.unit);
-const SECTION_TITLE = sectionTitle(spec.section);
-if (!UNIT_TITLE || !SECTION_TITLE) fail(`section ${spec.section} (unit ${spec.unit}) is not in courses/${spec.course}/DECISIONS.md. Nothing is built against a code that is not in the decisions file.`);
-if (parseInt(spec.section, 10) !== Number(spec.unit)) fail(`unit ${spec.unit} disagrees with section ${spec.section}`);
+/* ---------- course facts from DECISIONS.md (never typed in a spec) ----------
+ * Read by app/curriculum.mjs, the same parser the app's section picker uses, so the builder and
+ * the picker can never disagree. It skips retired, folded and dropped codes. */
+const DECISIONS = path.join(REPO, "courses", spec.course, "DECISIONS.md");
+const decisions = fs.readFileSync(DECISIONS, "utf8");
+const CUR = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e",
+  `import { parseCurriculum } from ${JSON.stringify("file://" + path.join(REPO, "app", "curriculum.mjs"))};
+   import fs from "fs";
+   console.log(JSON.stringify(parseCurriculum(fs.readFileSync(${JSON.stringify(DECISIONS)}, "utf8"), ${JSON.stringify(spec.course)})));`]).toString());
+const UNIT = CUR.units.find((u) => u.unit === Number(spec.unit));
+const SECTION = UNIT && UNIT.sections.find((x) => x.code === String(spec.section));
+if (!SECTION) fail(`section ${spec.section} (unit ${spec.unit}) is not a live code in courses/${spec.course}/DECISIONS.md. Nothing is built against a code that is not in the decisions file, or one that is retired.`);
+const UNIT_TITLE = UNIT.title;
 
 const pad = (n) => String(n).padStart(2, "0");
 const COURSE_LABEL = CO.label;
 const CRUMB = `SHULL ${COURSE_LABEL} / ${pad(spec.unit)} / ${UNIT_TITLE.toUpperCase()}`;
 const FOOT = `${COURSE_LABEL} ${spec.section}`;
-const topic = shortTitle(decisions, spec.section) || SECTION_TITLE;
+const SHORT = shortTitle(decisions, spec.section);
+const SECTION_TITLE = SECTION.title;
+const topic = SHORT || SECTION_TITLE;
+const OPENER_TITLE = SHORT || SECTION_TITLE;   // the short title where the course has one
 const OUT = outArg || path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: [spec.section], unit: spec.unit, topic, extension: "pptx" }));
 const PICS = pictureArg || spec.pictures && path.resolve(path.dirname(specPath), spec.pictures)
   || path.join(path.dirname(specPath), "pictures", path.basename(specPath, ".json"));
@@ -89,6 +88,37 @@ const FLOOR = K.floor;   // 16 pt: everything a student reads from a seat
 
 /* ---------- rules a spec must meet (refuse, never shrink) ---------- */
 const plain = (t) => String(t || "").replace(/[\^_]\{([^}]*)\}/g, "$1");
+/* Estimated wrapped lines: greedy word wrap at a characters-per-inch figure for Trade Gothic Next
+ * (about 0.5 em a character; 18 pt is 8 characters an inch). Deliberately a little pessimistic. */
+function lines(t, widthIn, pt) {
+  const perLine = Math.floor(widthIn * 144 / pt);
+  let n = 1, cur = 0;
+  for (const w of plain(t).split(/\s+/).filter(Boolean)) {
+    if (cur && cur + 1 + w.length > perLine) { n += 1; cur = w.length; } else cur += (cur ? 1 : 0) + w.length;
+  }
+  return n;
+}
+const LINE = (pt) => pt * 1.05 / 72 + 0.02;   // inches a line takes
+const BODY_FLOOR_Y = 6.0;                     // nothing may run into the takeaway rule at 6.12
+const BLOCK_TOP = 2.45, TABLE_TOP = 2.5, ROW_H = 0.52;
+/* Blocks stack by their own wrapped height, never by a fixed gap, so a long one cannot overrun
+ * the next. Widths are those beside a picture whenever the slide declares one, so a deck that
+ * fits before its pictures exist still fits once they are placed. */
+function stack(list, w) {
+  let y = BLOCK_TOP;
+  const at = (list || []).map((b) => {
+    const h = lines(b.body, w, 18) * LINE(18);
+    const here = { y, h };
+    y += Math.max(1.15, 0.38 + h + 0.3);
+    return here;
+  });
+  const last = at[at.length - 1];
+  return { at, end: last ? last.y + 0.38 + last.h : BLOCK_TOP };
+}
+const blockW = (sl, hasPic) => sl.layout === "figure" ? 4.1 : hasPic ? 5.9 : CW - 0.5;
+const tableTextW = (hasPic) => (hasPic ? 6.9 : CW - 0.5);
+const TABLE_MAX_W = 7.6 - X - 0.15;   // left of the picture
+const openerTitleW = (hasPic) => (hasPic ? 4.9 : 9.5);
 const problems = [];
 spec.slides.forEach((sl, i) => {
   const n = i + 1, t = plain(sl.title);
@@ -97,10 +127,29 @@ spec.slides.forEach((sl, i) => {
     if (/\?/.test(t)) problems.push(`slide ${n}: the title "${t}" is a question. Titles are short noun phrases ("Bond Dipoles"); put the question in the subtitle.`);
     if (t.split(/\s+/).length > 6) problems.push(`slide ${n}: the title "${t}" is over 6 words. Shorten it.`);
   }
+  if (plain(sl.subtitle).length > 120) problems.push(`slide ${n}: the subtitle is ${plain(sl.subtitle).length} characters; the cap is 120.`);
+  if (sl.layout !== "opener" && lines(sl.title, 9.6, 32) > 1) problems.push(`slide ${n}: the title "${t}" would wrap. Shorten it.`);
+  if (sl.layout === "table" && !(Array.isArray(sl.table) && sl.table.length > 1)) problems.push(`slide ${n}: a table slide needs "table": a header row and at least one data row.`);
   if ((sl.blocks || []).length > 3) problems.push(`slide ${n}: ${sl.blocks.length} blocks; the cap is 3. Split the slide.`);
   (sl.blocks || []).forEach((b, j) => { if (plain(b.body).length > 110) problems.push(`slide ${n}: block ${j + 1} is ${plain(b.body).length} characters; the cap is 110.`); });
   if (plain(sl.takeaway).length > 95) problems.push(`slide ${n}: the takeaway is ${plain(sl.takeaway).length} characters; the cap is 95.`);
   if (sl.table && sl.table.length - 1 > K.lineCaps.tableDataRows) problems.push(`slide ${n}: ${sl.table.length - 1} table rows; the cap is ${K.lineCaps.tableDataRows}.`);
+  const declaresPic = !!(sl.picture && sl.picture.file);
+  if (sl.blocks && sl.blocks.length) {
+    const st = stack(sl.blocks, blockW(sl, declaresPic));
+    if (st.end > BODY_FLOOR_Y) problems.push(`slide ${n}: the blocks run to ${st.end.toFixed(2)} in, into the takeaway. Shorten them or split the slide.`);
+  }
+  if (sl.layout === "table" && Array.isArray(sl.table)) {
+    const bottom = TABLE_TOP + ROW_H * sl.table.length;
+    const end = sl.text ? bottom + 0.3 + lines(sl.text, tableTextW(declaresPic), 18) * LINE(18) : bottom;
+    if (end > BODY_FLOOR_Y) problems.push(`slide ${n}: the table${sl.text ? " and its text" : ""} run to ${end.toFixed(2)} in, into the takeaway. Use fewer rows or split the slide.`);
+    const cw = (sl.colW || []).reduce((a, b) => a + b, 0);
+    if (declaresPic && cw > TABLE_MAX_W) problems.push(`slide ${n}: the table is ${cw.toFixed(2)} in wide; beside a picture it may be ${TABLE_MAX_W.toFixed(2)} in.`);
+  }
+  if (sl.layout === "opener") {
+    const tl = lines(OPENER_TITLE, openerTitleW(declaresPic), 44);
+    if (tl > 2) problems.push(`slide ${n}: the opener title "${OPENER_TITLE}" would take ${tl} lines; add a short title for ${spec.section} to the Short titles table in DECISIONS.md.`);
+  }
   if (sl.layout === "figure" && sl.background) problems.push(`slide ${n}: a figure slide keeps the plain ground; remove its background.`);
 });
 if (problems.length) fail("the spec breaks the Studio rules:\n  " + problems.join("\n  "));
@@ -143,9 +192,15 @@ const PT = spec.course === "chemistry" && spec.periodicTable !== false;
 const content = spec.slides;
 const REF = content.length + 1;   // the hidden periodic-table slide
 
+const SHARED_BG = spec.background && spec.background.file
+  ? (have(spec.background.file) ? path.join(PICS, spec.background.file) : (missing.push(`deck background: ${spec.background.file}`), null))
+  : null;
+const placedBg = new WeakSet();
+const bgPlaced = (s) => placedBg.has(s);
 function ground(s, n, sl, plainGround) {
-  const bg = plainGround ? null : (pictureFile(sl, n, "background") || (spec.background && have(spec.background.file) ? path.join(PICS, spec.background.file) : null));
+  const bg = plainGround ? null : (pictureFile(sl, n, "background") || SHARED_BG);
   s.background = bg ? { path: bg } : { color: C.ground };
+  if (bg) placedBg.add(s);
 }
 function chrome(s, n, sl, { thumb = true, plainGround = false, groundDone = false } = {}) {
   if (!groundDone) ground(s, n, sl, plainGround);
@@ -170,11 +225,12 @@ function takeaway(s, t) {
   s.addShape(pres.ShapeType.roundRect, { x: X, y: 6.2, w: CW, h: 0.58, fill: { color: C.bar }, line: { color: C.bar }, rectRadius: 0.06 });
   txt(s, t, { x: X + 0.2, y: 6.2, w: CW - 0.4, h: 0.58, size: 18, bold: true, valign: "middle" });
 }
-function blocks(s, list, x, y, w, gap = 1.15) {
+function blocks(s, list, x, w) {
+  const { at } = stack(list, w);
   (list || []).forEach((b, i) => {
     const name = b.reveal ? `c${b.reveal}_block${i}` : undefined;
-    txt(s, b.label, { x, y: y + i * gap, w, h: 0.34, size: 18, bold: true, color: colorOf(b.color), name: name && name + "_label" });
-    txt(s, b.body, { x, y: y + i * gap + 0.38, w, h: 0.75, size: 18, name: name && name + "_body" });
+    txt(s, b.label, { x, y: at[i].y, w, h: 0.34, size: 18, bold: true, color: colorOf(b.color), name: name && name + "_label" });
+    txt(s, b.body, { x, y: at[i].y + 0.38, w, h: at[i].h, size: 18, name: name && name + "_body" });
   });
 }
 function picture(s, file, x, y, w, h, caption) {
@@ -248,9 +304,10 @@ content.forEach((sl, i) => {
     if (pic) s.addImage({ path: pic, x: 5.6, y: 0, w: W - 5.6, h: H, sizing: { type: "cover", w: W - 5.6, h: H } });
     chrome(s, n, sl, { thumb: false, groundDone: true });   // after the picture, so the footer sits on top
     txt(s, spec.section, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
-    txt(s, SECTION_TITLE, { x: X, y: 2.55, w: pic ? 4.9 : 9.5, h: 1.2, size: 44, bold: true });
-    if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 3.85, w: pic ? 4.6 : 8.5, h: 1.0, size: 20, color: C.soft });
-    s.addNotes(notesFor(sl, !!pic));
+    const th = lines(OPENER_TITLE, openerTitleW(!!pic), 44) * LINE(44);
+    txt(s, OPENER_TITLE, { x: X, y: 2.55, w: openerTitleW(!!pic), h: th, size: 44, bold: true });
+    if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 2.55 + th + 0.25, w: pic ? 4.6 : 8.5, h: 1.0, size: 20, color: C.soft });
+    s.addNotes(notesFor(sl, !!pic || bgPlaced(s)));
     return;
   }
   const plainGround = sl.layout === "figure";
@@ -259,25 +316,24 @@ content.forEach((sl, i) => {
   if (sl.layout === "figure") {
     if (!sl.figure || sl.figure.type !== "bohr-transfer") fail(`slide ${n}: a figure slide needs a built figure ("type": "bohr-transfer")`);
     bohrTransfer(s, sl.figure);
-    blocks(s, sl.blocks, 8.75, 2.45, 4.1);
+    blocks(s, sl.blocks, 8.75, 4.1);
     takeaway(s, sl.takeaway);
     s.addNotes(notesFor({ notes: ["Built figure, no generated image.", ...[].concat(sl.notes || [])] }, false));
     return;
   }
   const pic = pictureFile(sl, n, "picture");
-  const textW = pic ? 5.9 : CW - 0.5;
   if (sl.layout === "content") {
-    blocks(s, sl.blocks, X, 2.45, textW, sl.blocks && sl.blocks.length === 2 ? 1.3 : 1.15);
+    blocks(s, sl.blocks, X, blockW(sl, !!pic));
     if (pic) picture(s, pic, 6.95, 2.35, 5.85, 3.29, sl.picture.caption);
   } else if (sl.layout === "table") {
     const cols = sl.table[0].length, colW = sl.colW || Array(cols).fill(6.6 / cols);
-    table(s, sl.table, X, 2.5, colW);
-    const below = 2.5 + 0.52 * sl.table.length + 0.3;
-    if (sl.text) txt(s, sl.text, { x: X, y: below, w: pic ? 6.9 : CW - 0.5, h: 0.75, size: 18, color: C.soft });
-    if (pic) picture(s, pic, 7.6, 2.45, 5.2, 2.93, sl.picture.caption);
+    table(s, sl.table, X, TABLE_TOP, colW);
+    const below = TABLE_TOP + ROW_H * sl.table.length + 0.3;
+    if (sl.text) txt(s, sl.text, { x: X, y: below, w: tableTextW(!!pic), h: lines(sl.text, tableTextW(!!pic), 18) * LINE(18), size: 18, color: C.soft });
+    if (pic) picture(s, pic, 7.6, TABLE_TOP, 5.2, 2.93, sl.picture.caption);
   } else fail(`slide ${n}: unknown layout "${sl.layout}" (opener, content, figure, table)`);
   takeaway(s, sl.takeaway);
-  s.addNotes(notesFor(sl, !!pic));
+  s.addNotes(notesFor(sl, !!pic || bgPlaced(s)));
 });
 
 /* The hidden periodic table, reached from every thumbnail; Back returns to the slide you came from. */
@@ -295,10 +351,9 @@ if (PT) {
 
 /* ---------- finish: things pptxgenjs cannot write ---------- */
 const LAST_VIEWED = '<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslideviewed"/>';
-function notesParagraphs(x) {
-  return x.replace(/<a:p><a:r>(<a:rPr[^>]*\/>)<a:t>([^<]*\n[^<]*)<\/a:t><\/a:r>(<a:endParaRPr[^>]*\/>)<\/a:p>/g,
-    (_, rpr, text, end) => text.split("\n").map((l) => `<a:p><a:r>${rpr}<a:t>${l}</a:t></a:r>${end}</a:p>`).join(""));
-}
+// pptxgenjs already writes each notes line as its own paragraph, but leaves a carriage return
+// at the end of the text; PowerPoint shows it as a stray break.
+const notesClean = (x) => x.replace(/\r(?=<\/a:t>)/g, "");
 (async () => {
   const buf = await pres.write({ outputType: "nodebuffer" });
   const zip = await JSZip.loadAsync(buf);
@@ -307,7 +362,7 @@ function notesParagraphs(x) {
       const x = await zip.file(name).async("string");
       zip.file(name, x.replace(/(<p:cNvPr id="\d+" name="back_btn(?:_text)?">)(<\/p:cNvPr>)/g, `$1${LAST_VIEWED}$2`));
     } else if (/^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(name)) {
-      zip.file(name, notesParagraphs(await zip.file(name).async("string")));
+      zip.file(name, notesClean(await zip.file(name).async("string")));
     }
   }
   fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
