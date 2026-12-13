@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0187 | — | Studio footer readable over pictures | PROPOSED | `governance/proposals/SHULL-CHG-0187-studio-footer-over-pictures.md` |
+| SHULL-CHG-0187 | 2026-12-13 | Studio footer readable over pictures | PROPOSED | `governance/proposals/SHULL-CHG-0187-studio-footer-over-pictures.md` |
 | SHULL-CHG-0186 | 2026-12-13 | Studio deck look from the Bonding deck | CONFIRMED | `governance/proposals/SHULL-CHG-0186-studio-deck-look.md` |
 
 ## 2026-12-11

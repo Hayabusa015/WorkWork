@@ -19,8 +19,8 @@
 | **Affected Courses** | All three, Studio decks only. |
 | **Risk** | low. Colour and outline only; no geometry moves, and only existing tokens are used. |
 | **Recommendation** | Approve. |
-| **Decision** | |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-13, answering the Content Factory channel's report that draft pull request WorkWork #42 (this record) was ready with its checks passing, and its question whether to merge it into main. Verbatim: "Yes, merge it". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
+| **Status** | **APPROVED** |
 | **Implemented By** | |
 | **Verified** | |
 
