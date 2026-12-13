@@ -21,9 +21,9 @@
 | **Risk** | low. New files plus two new tokens; `build.js`, `build_deck.js` and every existing deck spec are untouched, and `image_prompts.py` takes the new path only for a spec that says `"look": "studio"`. |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-13, answering the Content Factory channel's report that draft pull request WorkWork #41 (this record) was ready with its checks passing, and its question whether to record his approval and merge it into main. Verbatim: "Yes, merge it". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | 5d0b831 (Studio look), b806e29, ab93a69 and 3e98391 (audit fixes); merged to main through pull request #41. |
+| **Verified** | yes, for plan items 1 to 3. The Validate workflow passed on pull request #41 at 3e98391, with every validator and `--check` script; `npm test` passes (53). The 4.2 spec builds clean with no pictures (no frame, no placeholder text, plain ground) and with a full test set (every picture and background placed). Three Auditors who did not build it viewed every slide and checked the science, sizes, contrast, titles, numbers, links, hidden slide and click builds; every defect they found is fixed (see "Audit before approval"); the last fix was checked by rebuild and render. Item 4, the check in desktop PowerPoint on Matt's PC, is still to do. |
 
 ## What changes
 
