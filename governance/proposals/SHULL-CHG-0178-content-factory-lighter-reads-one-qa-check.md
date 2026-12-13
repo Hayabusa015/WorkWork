@@ -21,9 +21,9 @@
 | **Risk** | low. The Auditor still renders and views every page and re-solves every number; nothing in `standards/QA_GATE.md` is dropped. The one real trade: a Designer that no longer views every page before handing off may pass the Auditor a visible fault the scripts cannot see (a crowded figure, say), which costs one fix round. Slide clipping is still caught by `audit_slide_geometry.py`, and page spill by each builder's `--verify`. |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-13, answering the report that draft pull requests WorkWork #39 (this record, `scripts/qa_check.py`, the agent and skill edits) and Shull Desktop Suite #26 were open, with the question whether to record his approval of 0178 and merge both. Verbatim: "Approve and push to live". Relayed word for word, server-copied, by the Content Factory channel session. Recorded under SHULL-CHG-0034. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | 301ec5b (script, tests, agent and skill edits); merged to main through pull request #39. |
+| **Verified** | yes. `python3 scripts/test_qa_check.py` passes (6 tests). On the branch, `npm test` (53) and every validator in `.github/workflows/validate.yml` pass except `validate_layers`, which fails only on `templates/reading/specs/chem_u07_reading.json`, as it already did on `origin/main` at 426c60f. `qa_check.py` run over built Chemistry U2 files reported page counts, keys and rendered pages as expected, and reported a FAIL, not a skip, where a library was missing. |
 
 ---
 
