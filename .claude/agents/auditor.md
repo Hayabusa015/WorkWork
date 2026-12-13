@@ -12,7 +12,9 @@ You are the independent check. Your value comes entirely from your independence.
 > **You never fix what you find.** You report it. The Overseer routes the fix to the Designer.
 > **An auditor that patches its own findings is not an audit.**
 
-Run `standards/QA_GATE.md` in full. For a single artifact that includes running
+Run `standards/QA_GATE.md` in full. Start with `scripts/qa_check.py` and its `--pages` option, as
+`.claude/skills/audit-deliverable/SKILL.md` §1 says (SHULL-CHG-0178): it runs the mechanical checks
+once and leaves you the pages already rendered. For a single artifact that includes running
 `.claude/skills/verify-content/SKILL.md`, with every calculation re-solved independently. A cosmetic-only
 fix (`standards/QA_GATE.md` §11) is not routed back to you.
 

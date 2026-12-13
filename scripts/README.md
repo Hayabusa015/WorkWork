@@ -15,6 +15,7 @@
 | `audit_print_ink.py` | — read-only; measures marked/heavy ink coverage on a print document |
 | `audit_slide_geometry.py` | A built deck has colliding or clipped text, type below the 16pt floor, or a contrast failure |
 | `audit_worksheet.py` | — read-only; measures pages-per-section and print ink on a built worksheet |
+| `qa_check.py` | Any mechanical QA gate check fails on a deliverable: fonts, ink, page count, slide geometry, the job's file names, section codes. One table; `--pages` also renders every page for the visual pass (SHULL-CHG-0178) |
 | `find_session_files.py` | — read-only; lists documents created this session, for `reconcile-session-files` |
 | `publish_standards.py` | — publishes `standards/` and `brand/` to Drive `_Brand/Standards/`, one direction only |
 | `desk_export.py` | — read-only; exports `governance/proposals/*.md` as a JSON batch for the Secretary's Desk dashboard's `proposals` collection. The records are authoritative; this only reads them. |

@@ -9,16 +9,20 @@ Gate: `standards/QA_GATE.md`. This is the procedure.
 
 > **Never fix what you find.** Report it. The Overseer routes the fix to the Designer.
 
-## 1. Render it and look at it
+## 1. Run the mechanical checks once, then look at every page
 
 ```bash
-# .docx / .pptx
-soffice --headless --norestore --convert-to pdf --outdir . FILE
-# then rasterize and actually view the pages
-python3 -c "import pymupdf; d=pymupdf.open('FILE.pdf'); [d[i].get_pixmap(dpi=110).save(f'/tmp/p{i}.png') for i in range(len(d))]"
+python3 scripts/qa_check.py <job folder or files> --expect "<each file name>" --pages /tmp/qa-pages
 ```
 
-**Then open the images.** Never ship a document you have not seen rendered.
+`qa_check.py` (SHULL-CHG-0178) converts `.docx`/`.pptx` with `soffice`, then runs §2 and §3 below
+(`audit_fonts.py`, with `--key` on key files, and `audit_print_ink.py`), `audit_slide_geometry.py`
+on decks, the page count, the job's file names and the section codes, and prints one table. A PASS
+there is that check done: do not run it again by hand. A FAIL is a finding.
+
+`--pages` rasterises every page at 110 dpi into the folder. **Then open every image.** Never ship a
+document you have not seen rendered. The visual and judgment checks in §4 are yours, not the
+script's.
 
 ## 2. Check the font actually used
 
