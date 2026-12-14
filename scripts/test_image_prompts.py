@@ -41,6 +41,11 @@ class Json(unittest.TestCase):
             out = json.loads(run("--pictures", d, "--json"))
         self.assertNotIn("salt-lattice.png", [p["file"] for p in out["pictures"]])
 
+    def test_json_is_ascii_so_windows_can_save_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            text = run("--pictures", d, "--json")
+        text.encode("ascii")  # raises if any character would need UTF-8
+
     def test_text_output_is_unchanged(self):
         with tempfile.TemporaryDirectory() as d:
             text = run("--pictures", d)

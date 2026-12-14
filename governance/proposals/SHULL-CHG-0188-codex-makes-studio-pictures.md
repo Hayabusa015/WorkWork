@@ -19,10 +19,10 @@
 | **Affected Agents** | Auditor: checks the Codex pictures of a Content Factory deck before they are placed (its existing role; no change to `.claude/agents/`). |
 | **Affected Skills** | None in `.claude/skills/`. `build-presentation` is unchanged; the Content Factory prompt names the steps. |
 | **Affected Courses** | All three, Studio decks only. |
-| **Risk** | medium. A generated picture can look like science and be wrong (the salt lattice). Held by: the `check` line on every science picture, an Auditor who did not build the deck, rejected pictures leaving the plain ground instead of a guess, and Matt's review before anything is filed. Spending is held by Matt picking it per deck, the per-deck cap, no retries, and a stop before any picture if Codex is not signed in with ChatGPT or an API key is set. |
+| **Risk** | medium. A generated picture can look like science and be wrong (the salt lattice). Held by: the `check` line on every science picture, an Auditor who did not build the deck, rejected pictures leaving the plain ground instead of a guess, and Matt's review before anything is filed. Spending is held by Matt picking it per deck (the choice does not stay picked for the next deck), the per-deck cap, one try per picture (a resumed run makes only what is still missing, and never after the place step has started), a stop at a usage-limit message or two failures in a row, and a stop before any picture unless `codex login status` says ChatGPT; API key variables are taken out of Codex's environment. One gap: if Matt's ChatGPT account ever buys Codex credits, Codex may use them once the plan's limit is reached, and Content Factory cannot see that; Content Factory says so beside the choice. |
 | **Recommendation** | Approve. |
 | **Decision** | Pending. Matt's "Start building it" asked for the build; it is not the approval of this record. |
-| **Status** | **PROPOSED** |
+| **Status** | **PENDING** |
 | **Implemented By** | Pending. |
 | **Verified** | no. |
 
@@ -33,6 +33,19 @@ Content Factory offers "Pictures: Codex makes them" on a slide deck only when th
 step itself, from its own code, and stops before the first picture unless `codex login status`
 says ChatGPT and no `OPENAI_API_KEY`, `CODEX_API_KEY` or `OPENAI_BASE_URL` is set for Codex.
 Pictures go into the job folder's `pictures/` folder, which File Butler never files.
+
+## Merge only after the decision
+
+This branch also turns Content Factory's switch on (`"pictures": ["codex"]`). It is not merged until
+Matt's decision is recorded in this record, as with SHULL-CHG-0186 and 0187.
+
+## Review before approval
+
+An independent reviewer read both pull requests (this one and Shull-Desktop-Suite #35) and found
+no blockers. Their points were fixed before this record went to Matt: a resumed place step could run
+Codex again; the choice stayed picked for later decks; `--json` could fail on Windows over a
+character such as H₂O; a JPEG under a `.png` name could be placed; a file left in `made/` before
+Codex ran could pass as Codex's; and this record's Risk row overstated the API-key stop.
 
 ## Verification plan
 

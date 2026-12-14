@@ -102,7 +102,8 @@ def studio(spec, spec_path, pictures, as_json=False):
             out["pictures"].append({"slide": i, "kind": key, "file": fname,
                                     "shape": "1:1" if shape.startswith("square") else "16:9",
                                     "subject": text, "check": check or None})
-        print(json.dumps(out, indent=2, ensure_ascii=False))
+        # ASCII only: on Windows stdout is not UTF-8, and a subject with H₂O or Na⁺ would otherwise stop the list.
+        print(json.dumps(out, indent=2, ensure_ascii=True))
         return 0
     if not rows:
         print(f"Studio pictures - {course.upper()} {spec['section']}: all in place in {pics}")
