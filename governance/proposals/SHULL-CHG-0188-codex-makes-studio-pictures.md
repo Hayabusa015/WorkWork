@@ -21,8 +21,8 @@
 | **Affected Courses** | All three, Studio decks only. |
 | **Risk** | medium. A generated picture can look like science and be wrong (the salt lattice). Held by: the `check` line on every science picture, an Auditor who did not build the deck, rejected pictures leaving the plain ground instead of a guess, and Matt's review before anything is filed. Spending is held by Matt picking it per deck (the choice does not stay picked for the next deck), the per-deck cap, one try per picture (a resumed run makes only what is still missing, and never after the place step has started), a stop at a usage-limit message or two failures in a row, and a stop before any picture unless `codex login status` says ChatGPT; API key variables are taken out of Codex's environment. One gap: if Matt's ChatGPT account ever buys Codex credits, Codex may use them once the plan's limit is reached, and Content Factory cannot see that; Content Factory says so beside the choice. |
 | **Recommendation** | Approve. |
-| **Decision** | Pending. Matt's "Start building it" asked for the build; it is not the approval of this record. |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-14, answering the Content Factory channel's question whether to record his approval on SHULL-CHG-0188, merge both drafts (WorkWork #43, this record, and Shull-Desktop-Suite #35) and republish Content Factory. Verbatim: "Approve and publish". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
+| **Status** | **APPROVED** |
 | **Implemented By** | Pending. |
 | **Verified** | no. |
 
