@@ -29,6 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0190 | 2026-12-14 | Codex pictures in every document that can place one, with a picture style | CONFIRMED | `governance/proposals/SHULL-CHG-0190-codex-pictures-in-every-document.md` |
 | SHULL-CHG-0189 | 2026-12-14 | Content Factory slide decks start in Studio look | CONFIRMED | `governance/proposals/SHULL-CHG-0189-studio-default-slide-look.md` |
 | SHULL-CHG-0188 | 2026-12-14 | Codex makes Studio pictures from Content Factory | CONFIRMED | `governance/proposals/SHULL-CHG-0188-codex-makes-studio-pictures.md` |
 

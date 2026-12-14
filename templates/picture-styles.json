@@ -1,0 +1,26 @@
+{
+  "schema": "shull.picture-styles/1",
+  "about": "The picture styles Content Factory offers when Codex makes a document's pictures (SHULL-CHG-0190). Each style's text is added to every picture's subject. The studio style has no text here: a Studio deck's look comes from image_prompts.py --json, which reads the course colours from brand/tokens.json. Every style keeps the rule that a generated picture carries no text, letters, labels, numbers or formulas; those are built.",
+  "styles": {
+    "studio": {
+      "name": "Detailed render",
+      "hint": "Cinematic, dark, in the course colours. The Studio slide look.",
+      "text": null
+    },
+    "line": {
+      "name": "Simple line drawing",
+      "hint": "Clean black outlines on white, like a lab manual. Prints well in black and white.",
+      "text": "A simple, clean black line drawing on a plain white background, like an illustration in a lab manual: even outlines, light grey fills at most, no shading, no background scenery, the subject large and centred. Hands may appear where the subject is a step someone does; no faces. No text, letters, labels, numbers, chemical symbols, arrows, logos or watermarks."
+    },
+    "illustration": {
+      "name": "Clean illustration",
+      "hint": "Flat, friendly colour illustration on white.",
+      "text": "A clean, flat, modern educational illustration on a plain white background: simple shapes, a few soft colours, no gradients, no clutter, the subject large and centred. No text, letters, labels, numbers, chemical symbols, logos, watermarks or people's faces."
+    },
+    "photo": {
+      "name": "Realistic photo",
+      "hint": "A real-looking photo of the thing itself, on a plain light background.",
+      "text": "A realistic, well-lit photograph of the subject on a plain light grey background, sharp focus, true colours, no clutter. No text, letters, labels, numbers, chemical symbols, logos, watermarks or people's faces."
+    }
+  }
+}
