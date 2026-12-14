@@ -22,9 +22,9 @@
 | **Risk** | medium. A generated picture can look like science and be wrong (the salt lattice). Held by: the `check` line on every science picture, an Auditor who did not build the deck, rejected pictures leaving the plain ground instead of a guess, and Matt's review before anything is filed. Spending is held by Matt picking it per deck (the choice does not stay picked for the next deck), the per-deck cap, one try per picture (a resumed run makes only what is still missing, and never after the place step has started), a stop at a usage-limit message or two failures in a row, and a stop before any picture unless `codex login status` says ChatGPT; API key variables are taken out of Codex's environment. One gap: if Matt's ChatGPT account ever buys Codex credits, Codex may use them once the plan's limit is reached, and Content Factory cannot see that; Content Factory says so beside the choice. |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-14, answering the Content Factory channel's question whether to record his approval on SHULL-CHG-0188, merge both drafts (WorkWork #43, this record, and Shull-Desktop-Suite #35) and republish Content Factory. Verbatim: "Approve and publish". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
-| **Status** | **APPROVED** |
-| **Implemented By** | Pending. |
-| **Verified** | no. |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | 443b1d2 and 6a57a4d; merged to main through pull request #43. The Content Factory side is Shull-Desktop-Suite pull request #35. |
+| **Verified** | yes. The Validate workflow passed on pull request #43; `npm test` (53) and `scripts/test_image_prompts.py` (4) pass locally; `image_prompts.py` without `--json` prints exactly what it did before. An independent reviewer read both pull requests and found no blockers; its points were fixed before approval (below). |
 
 ## What Content Factory does (Shull Desktop Suite, its own pull request)
 
@@ -34,10 +34,10 @@ step itself, from its own code, and stops before the first picture unless `codex
 says ChatGPT and no `OPENAI_API_KEY`, `CODEX_API_KEY` or `OPENAI_BASE_URL` is set for Codex.
 Pictures go into the job folder's `pictures/` folder, which File Butler never files.
 
-## Merge only after the decision
+## Merged only after the decision
 
-This branch also turns Content Factory's switch on (`"pictures": ["codex"]`). It is not merged until
-Matt's decision is recorded in this record, as with SHULL-CHG-0186 and 0187.
+This branch also turns Content Factory's switch on (`"pictures": ["codex"]`), so it was merged only
+after Matt's decision was recorded in this record, as with SHULL-CHG-0186 and 0187.
 
 ## Review before approval
 
