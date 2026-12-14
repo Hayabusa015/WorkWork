@@ -11,7 +11,7 @@ const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const list = JSON.parse(fs.readFileSync(path.join(repo, 'templates', 'content-factory.json'), 'utf8'));
 const styles = JSON.parse(fs.readFileSync(path.join(repo, 'templates', 'picture-styles.json'), 'utf8'));
 // The families whose builder can place a picture from its spec (templates/README.md, "Pictures made by Codex").
-const PICTURE_FAMILIES = new Set(['slide', 'worksheet', 'notes', 'lab', 'study-guide', 'reading', 'test-mc']);
+const PICTURE_FAMILIES = new Set(['slide', 'worksheet', 'notes', 'lab', 'reading', 'test-mc']);
 const catalog = JSON.parse(fs.readFileSync(path.join(repo, 'app', 'public', 'previews', 'catalog.json'), 'utf8'));
 
 // The Types line in standards/NAMING.md §2: "**Types:** `Slides` · `Guided_Notes` · ..."

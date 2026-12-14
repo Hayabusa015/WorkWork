@@ -44,7 +44,7 @@ adds to every picture, are in **`picture-styles.json`**:
 |---|---|---|
 | `studio` | Detailed render, the Studio slide look (its words come from `scripts/image_prompts.py`) | `slide` |
 | `line` | Simple black line drawing on white, like a lab manual; prints in black and white | `lab`, `worksheet`, `test-mc` |
-| `illustration` | Clean, flat colour illustration on white | `notes`, `study-guide` |
+| `illustration` | Clean, flat colour illustration on white | `notes` |
 | `photo` | Realistic photo on a plain light background | `reading` |
 
 **What a generated picture may be.** It shows a thing, a place or a step someone does: a ring stand
@@ -55,19 +55,21 @@ to read a value from it. Anything a student reads as science is built, never gen
 breaks it; a rejected picture is left out and the document stands without it.
 
 **Where a picture goes.** Claude builds the document complete without pictures first. Then, for the
-pictures Codex made and the Auditor passed, it adds each one with its full path and rebuilds:
+pictures Codex made and the Auditor passed, it adds each one with its full path and rebuilds, then
+opens the rebuilt file and confirms every placed picture is really in it (a builder can drop a picture
+it can't find with only a warning):
 
 | Template | Where the picture goes in the spec |
 |---|---|
 | `slide` | the Studio deck spec (`slide/studio/README.md`) |
-| `worksheet`, `test-mc` | a `figure` block: `image`, optional `label`, `lead`, `widthIn` (`worksheet/build_worksheet_docx.py`) |
-| `notes` | the cover's `titleImage`, or a `figure` with `image` and no `keyImage` (`notes/build_notes_docx.py`) |
-| `study-guide` | a `diagram` block's `image` (`study-guide/build_study_guide.py`) |
-| `reading` | a `figure` block's `image` (`reading/build_reading_docx.py`) |
-| `lab` | an `<img>` in the lab's HTML, inside the step it shows, at most half the text width (`lab/README.md`) |
+| `worksheet`, `test-mc` | a `figure` block: `image`, optional `label`, `lead`, `widthIn` (about 3 for a line drawing; the default is the full text width) (`worksheet/build_worksheet_docx.py`). The key builder leaves `figure` blocks out, so a key shows no picture |
+| `notes` | the cover's `titleImage`, an object `{"path": ..., "widthIn": 2.2 at most}`, or a notes row's `figure`, `{"image": ..., "widthIn": ...}` with no `keyImage` (`notes/build_notes_docx.py`) |
+| `reading` | a `figure` block with `image`, `n` and `caption`, all three required; the prose refers to it as "Figure n" just before it (`reading/build_reading_docx.py`) |
+| `lab` | an `<img>` in the lab's HTML, inside the step it shows, at most half the text width, its `src` a `file:///` address with forward slashes (`file:///C:/.../made/x.png` on Windows): the renderer drops a bare `C:\` path without an error (`lab/README.md`) |
 
-A template whose builder cannot place a picture from its spec has no `pictures` entry, so Create
-does not offer it. `app/content-factory.test.mjs` holds that list and checks both files.
+A template whose builder cannot place a plain picture from its spec has no `pictures` entry, so
+Create does not offer it. The study guide's only picture block is a diagram students label, which a
+generated picture must never be, so it has none yet. `app/content-factory.test.mjs` holds that list and checks both files.
 
 `_shull_docx.py`, `_shull_name.py` and `shull_name.cjs` are shared helpers: document furniture and
 the filename rule from `standards/NAMING.md` (the naming helpers take the course and derive the
