@@ -20,8 +20,8 @@
 | **Affected Courses** | All three. The preview is the Chemistry 4.2 sample; a Physics or Geology deck uses its own course colours. |
 | **Risk** | medium. Studio decks have no worked-example or must-write layouts: a section with calculations (most of Physics, some Chemistry) falls back to the classic look, so Matt will still see classic decks there, and a deck built in Studio has no must-write bars for a guided-notes packet to key to. The classic look is one choice away, and nothing already built changes. The Studio preview was rendered with Matt's own 4.2 pictures (`SHULL_STUDIO_PICTURES`); a rerun without them renders the same slides on the plain dark ground. |
 | **Recommendation** | Approve. |
-| **Decision** | Pending. |
-| **Status** | **PENDING** |
+| **Decision** | Approved by the user in chat, 2026-12-14, answering the Content Factory channel's question whether to approve SHULL-CHG-0189, merge WorkWork #44 (this record) and Shull-Desktop-Suite #37 and republish Content Factory, after its report that the Studio look was ready to become Content Factory's default slide template, with worked-example and must-write sections still built in the classic look. Verbatim: "Yes". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
+| **Status** | **APPROVED** |
 | **Implemented By** | Pending. |
 | **Verified** | no. |
 
