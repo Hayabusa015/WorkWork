@@ -29,6 +29,26 @@ node templates/slide/studio/build_studio.js templates/slide/studio/decks/<spec>.
 python3 scripts/image_prompts.py templates/slide/studio/decks/<spec>.json [--pictures <dir>]
 ```
 
+## One section or a whole unit (SHULL-CHG-0191)
+
+A spec is one section's deck (`"section": "4.2"`) or a whole unit's (`"sections": ["7.1", "7.2",
+"7.3", "7.4"]`), never both. Matt makes his decks a unit at a time, so in Content Factory a slide
+deck covers every section picked (`"split": "combined"` on `slide` in `content-factory.json`).
+
+In a whole-unit deck:
+
+- **Every listed section has one opener**, `{ "layout": "opener", "section": "7.2" }`, in the
+  order `"sections"` lists them. Each opener shows that section's code and short title.
+- **The slides after an opener belong to that section**: their footer reads `CHEMISTRY 7.2`. No
+  other slide names a section.
+- **The deck may start with a unit opener**, an opener with no `"section"`: `UNIT 07` and the
+  unit title from `DECISIONS.md`. Slides before the first section opener are the unit's own, with
+  `CHEMISTRY UNIT 7` in the footer.
+- The file is named for the unit (`<letter> Unit <n> Slides - <unit title>.pptx`), and
+  `image_prompts.py` works the same way on it.
+- If any section needs worked examples or must-write blocks (see "Not yet"), the whole deck is
+  built in the classic layouts, and the job's report says why.
+
 Course, unit and section titles are read from the course `DECISIONS.md` by `app/curriculum.mjs`,
 the parser the app's section picker uses; a retired, folded or dropped code is refused. The
 opener uses the section's short title where the Short titles table has one. Works for all three
@@ -76,7 +96,7 @@ as science is still built, never generated.
 
 Breadcrumb `SHULL <COURSE> / <unit> / <UNIT TITLE>` at top left; on Chemistry decks a periodic
 table thumbnail at top right that jumps to a hidden full-size table with a Back button; an
-orange-ruled takeaway bar; footer `SHULL SCIENCE` and `<COURSE> <section>`; a numbered chip in the
+orange-ruled takeaway bar; footer `SHULL SCIENCE` and `<COURSE> <section>` (the slide's own section in a whole-unit deck); a numbered chip in the
 course colour. Over a picture or background the footer turns white and the chip gets a dark edge,
 so neither disappears into a glow (SHULL-CHG-0187). Unit and section titles come from the course `DECISIONS.md`; a spec never types them.
 
@@ -84,7 +104,7 @@ so neither disappears into a glow (SHULL-CHG-0187). Unit and section titles come
 
 | `layout` | Fields | Notes |
 | --- | --- | --- |
-| `opener` | `subtitle`, `picture` (square works best) | Section code and section title from `DECISIONS.md` |
+| `opener` | `subtitle`, `picture` (square works best), `section` (whole-unit decks) | Section code and section title from `DECISIONS.md`; with no `section` in a whole-unit deck, the unit opener |
 | `content` | `title`, `subtitle`, `blocks` (1 to 3), `picture` (+ `caption`), `background`, `takeaway` | |
 | `figure` | `title`, `subtitle`, `figure`, `blocks`, `takeaway` | Built figure; plain ground |
 | `table` | `title`, `subtitle`, `table` (header row first), `colW`, `text`, `picture`, `background`, `takeaway` | |
