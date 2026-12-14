@@ -21,7 +21,9 @@
 | **Risk** | low to medium. Each picture uses Matt's ChatGPT plan, under the same per-job limit (Settings > Jobs) and the same stops as SHULL-CHG-0188. A document builds complete without pictures first, so a failed or rejected picture leaves a working document. Not offered yet: `study-guide` (its only picture block is a diagram students label, which a generated picture must never be), and `practice`, `practice-plain`, `unit-roadmap`, `quiz-versions`, `quiz-written`, `test-written` and `test-bank`. **Release order:** Content Factory's side ships first. An older Content Factory leaves out any template that isn't a deck and lists `pictures`, so this list reaching Matt's PC first would take six templates out of Create. |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-14, answering the Content Factory channel's report that Codex pictures for worksheets, guided notes, labs, readings and multiple-choice tests, with a picture style choice, were ready as drafts (study guides left out), and its question whether to approve SHULL-CHG-0190, merge both drafts (Shull-Desktop-Suite #38 first, then WorkWork #45, this record) and republish Content Factory. Verbatim: "Yes go". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
-| **Status** | **PROPOSED** |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | ce8f791 and 07dbf30; merged to main through pull request #45. The Content Factory side is Shull-Desktop-Suite pull request #38, merged as 200cfaf and published first, as the release order requires. |
+| **Verified** | yes. The Validate workflow passed on pull request #45; `node --test app/content-factory.test.mjs` (5) and the validators pass. An independent reviewer checked every placement against the builder code and found one blocker and five smaller points, all fixed before approval (below). |
 
 ## What Content Factory does (Shull Desktop Suite, its own pull request)
 
