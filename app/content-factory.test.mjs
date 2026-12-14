@@ -9,6 +9,9 @@ import {fileURLToPath} from 'node:url';
 
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const list = JSON.parse(fs.readFileSync(path.join(repo, 'templates', 'content-factory.json'), 'utf8'));
+const styles = JSON.parse(fs.readFileSync(path.join(repo, 'templates', 'picture-styles.json'), 'utf8'));
+// The families whose builder can place a picture from its spec (templates/README.md, "Pictures made by Codex").
+const PICTURE_FAMILIES = new Set(['slide', 'worksheet', 'notes', 'lab', 'study-guide', 'reading', 'test-mc']);
 const catalog = JSON.parse(fs.readFileSync(path.join(repo, 'app', 'public', 'previews', 'catalog.json'), 'utf8'));
 
 // The Types line in standards/NAMING.md §2: "**Types:** `Slides` · `Guided_Notes` · ..."
@@ -42,11 +45,17 @@ test('every listed template is one Content Factory will accept', () => {
     // descriptor: the words after the topic that tell two templates of one Type apart
     // (standards/NAMING.md §2, "A descriptor"), e.g. "Multiple Choice" and "Written" for two Tests.
     if ('descriptor' in t) assert.match(t.descriptor, /^[A-Za-z0-9][A-Za-z0-9 ]{0,30}$/, `${id}: descriptor is a few plain words`);
-    // pictures: who may make a deck's pictures for Content Factory. "codex" (SHULL-CHG-0188): Codex on
-    // Matt's ChatGPT plan makes the Studio pictures and backgrounds; slides only.
+    // pictures: who may make a document's pictures for Content Factory. "codex": Codex on Matt's
+    // ChatGPT plan makes them (SHULL-CHG-0188 for slides, SHULL-CHG-0190 for the other documents
+    // whose builders can place a picture). pictureStyle is the style Create starts on; it must be a
+    // style in templates/picture-styles.json, and "studio" belongs to the Studio deck alone.
     if ('pictures' in t) {
       assert.ok(Array.isArray(t.pictures) && t.pictures.every(x => x === 'codex'), `${id}: pictures lists only "codex"`);
-      assert.equal(t.type, 'Slides', `${id}: only a slide deck can have its pictures made`);
+      assert.ok(PICTURE_FAMILIES.has(id), `${id}: its builder cannot place a picture, so Content Factory cannot offer pictures for it`);
+      assert.ok(t.pictureStyle in styles.styles, `${id}: pictureStyle "${t.pictureStyle}" is not in templates/picture-styles.json`);
+      assert.equal(t.pictureStyle === 'studio', t.type === 'Slides', `${id}: only a slide deck starts on the studio style, and a deck starts on it`);
+    } else {
+      assert.ok(!('pictureStyle' in t), `${id}: pictureStyle without pictures`);
     }
     // look: the slide look Content Factory starts a deck in (SHULL-CHG-0189). "studio" is
     // templates/slide/studio/, "classic" the twelve layouts in templates/slide/build.js; Matt can pick the other.
@@ -54,8 +63,24 @@ test('every listed template is one Content Factory will accept', () => {
       assert.ok(['studio', 'classic'].includes(t.look), `${id}: look is "studio" or "classic"`);
       assert.equal(t.type, 'Slides', `${id}: only a slide deck has a look`);
     }
-    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor', 'pictures', 'look']);
+    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor', 'pictures', 'pictureStyle', 'look']);
     for (const k of Object.keys(t)) assert.ok(known.has(k), `${id}: unknown field ${k}`);
+  }
+});
+
+test('the picture styles file has the shull.picture-styles/1 shape and every style keeps text out', () => {
+  assert.equal(styles.schema, 'shull.picture-styles/1');
+  const ids = Object.keys(styles.styles);
+  assert.deepEqual(ids.sort(), ['illustration', 'line', 'photo', 'studio']);
+  for (const [id, s] of Object.entries(styles.styles)) {
+    assert.match(s.name, /^[A-Z][A-Za-z ]{2,30}$/, `${id}: a short name`);
+    assert.ok(typeof s.hint === 'string' && s.hint.length > 10 && s.hint.length < 120, `${id}: a one-line hint`);
+    if (id === 'studio') { assert.equal(s.text, null, 'studio takes its text from image_prompts.py'); continue; }
+    assert.ok(typeof s.text === 'string' && s.text.length < 600, `${id}: style text`);
+    // A generated picture never carries words or numbers: anything a student reads as science is built.
+    assert.match(s.text, /No text, letters, labels, numbers/, `${id}: the style keeps text, labels and numbers out`);
+    assert.ok(/^[\x20-\x7e]+$/.test(s.text), `${id}: plain ASCII, so it passes through PowerShell unchanged`);
+    assert.ok(!/[%"`$]/.test(s.text), `${id}: no % " \` or $ in a style`);
   }
 });
 

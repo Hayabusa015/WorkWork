@@ -137,6 +137,11 @@ checklist · Missed Lab Analysis guidance.
 - **"Human error" is never an acceptable error analysis.**
 - **Never invent a safety claim.** Flag uncertain handling or disposal for verification.
 - Missed lab → a Missed Lab Analysis, not a re-run.
+- **A picture Codex made (SHULL-CHG-0190) goes inline, inside the procedure step it shows**, as
+  `<img src="..." style="width: 45%; display: block; margin: 4pt auto;">` with the picture's full
+  path. It shows how to set something up or do a step, never a reading, and carries no words
+  (`templates/README.md`, "Pictures made by Codex"). If the pictures make the lab longer than its
+  page count, the smallest-value picture comes out first; the page count does not grow.
 
 ---
 
