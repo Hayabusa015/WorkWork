@@ -18,6 +18,10 @@ the visual layer, a picture and a background for each slide, fitted to its topic
 | Science a student reads: electron counts, ion labels, numbers | Built by this builder, never generated |
 | Topic pictures and slide backgrounds | ChatGPT or Codex, from the spec's `subject` lines |
 
+In Content Factory the Studio look is where every slide deck starts (`"look": "studio"` on `slide`
+in `templates/content-factory.json`, SHULL-CHG-0189); Matt can pick **Classic** for a deck to get the
+twelve layouts instead. The template gallery shows this look, from the Chemistry 4.2 sample.
+
 ## Build
 
 ```bash
@@ -114,6 +118,6 @@ A picture or background is `{ "file", "subject" }`; a picture may add `"caption"
 
 ## Not yet
 
-The Studio look has no worked-example or must-write layouts, and Content Factory does not offer
-it yet. Codex making the pictures automatically is a separate step (Content Factory AI plan, Gate
-2b).
+The Studio look has no worked-example or must-write layouts. A Content Factory deck whose section
+needs worked examples with their solution slides, or must-write blocks for its guided notes, is
+built in the classic twelve layouts instead, and the job's report says why (SHULL-CHG-0189).

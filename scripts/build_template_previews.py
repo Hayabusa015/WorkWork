@@ -182,8 +182,9 @@ FAMILIES = [
         "name": "Section slide deck",
         "course": "all",
         "app": False,
-        "blurb": "Twelve layouts, one file, three courses. Geometry and type scale preserved from "
-                 "the approved deck; a 16pt floor on anything read from a seat.",
+        "blurb": "The Studio look (SHULL-CHG-0186): dark slides, a topic picture and background on "
+                 "each, short noun titles and a slide number on every slide; colours follow the course. "
+                 "The classic twelve layouts stay available (SHULL-CHG-0189).",
         "detail": "templates/slide/README.md",
         "pages": 4,
     },
@@ -560,22 +561,26 @@ def build_quiz_written(workdir):
 
 
 def build_slide(workdir):
+    """The Studio look, the default slide look (SHULL-CHG-0189), shown for every course from the
+    Chemistry 4.2 sample. SHULL_STUDIO_PICTURES may name a folder of that deck's pictures; without
+    it the preview shows the plain dark ground a deck has before its pictures exist."""
     slide_dir = os.path.join(REPO, "templates/slide")
     if not os.path.isdir(os.path.join(slide_dir, "node_modules")):
         raise RuntimeError("templates/slide/node_modules missing. Run scripts/setup-environment.sh.")
-    items = []
-    for course in ("chemistry", "physics", "geology"):
-        pptx = os.path.join(workdir, "deck_" + course + ".pptx")
-        run(["node", os.path.join(slide_dir, "build.js"), pptx],
-            cwd=slide_dir, env={"SHULL_COURSE": course})
-        items.append({
-            "id": "slide-" + course,
-            "title": course.capitalize() + " deck — twelve layouts",
-            "course": course,
-            "source": "templates/slide/build.js",
-            "pdf": to_pdf(pptx, workdir),
-        })
-    return items
+    spec = os.path.join(slide_dir, "studio", "decks", "chem_u04_s04.2_ionic_bonding.json")
+    pptx = os.path.join(workdir, "studio_chem_u04_s04.2.pptx")
+    args = ["node", os.path.join(slide_dir, "studio", "build_studio.js"), spec, pptx]
+    pictures = os.environ.get("SHULL_STUDIO_PICTURES")
+    if pictures and os.path.isdir(pictures):
+        args += ["--pictures", pictures]
+    run(args, cwd=REPO)
+    return [{
+        "id": "slide-studio",
+        "title": "Studio look — Chemistry 4.2 sample",
+        "course": "all",
+        "source": "templates/slide/studio/build_studio.js",
+        "pdf": to_pdf(pptx, workdir),
+    }]
 
 
 # Specs a builder refused in this run. Reported at the end; the family still builds.
