@@ -44,10 +44,13 @@ In a whole-unit deck:
 - **The deck may start with a unit opener**, an opener with no `"section"`: `UNIT 07` and the
   unit title from `DECISIONS.md`. Slides before the first section opener are the unit's own, with
   `CHEMISTRY UNIT 7` in the footer.
-- The file is named for the unit (`<letter> Unit <n> Slides - <unit title>.pptx`), and
+- The file is named for the unit (`<letter> Unit <n> Slides - <unit short title>.pptx`, the
+  unit's row in the Short titles table, else its title), and
   `image_prompts.py` works the same way on it.
 - If any section needs worked examples or must-write blocks (see "Not yet"), the whole deck is
-  built in the classic layouts, and the job's report says why.
+  built in the classic layouts, which take a whole-unit spec the same way (`"sections"`, and
+  `"section"` on the slide that starts each one: `templates/slide/build_deck.js`), and the job's
+  report says why.
 
 Course, unit and section titles are read from the course `DECISIONS.md` by `app/curriculum.mjs`,
 the parser the app's section picker uses; a retired, folded or dropped code is refused. The

@@ -94,6 +94,7 @@ def studio(spec, spec_path, pictures, as_json=False):
                    secondary=c["secondary"]["hex"], primary_name=names[0], secondary_name=names[1])
     if as_json:
         out = {"schema": "shull.pictures/1", "course": course, "section": where,
+               "sections": [str(x) for x in spec.get("sections") or [spec.get("section")]],
                "folder": os.path.abspath(pics), "style": STUDIO_LOOK.format(**colours),
                "pictures": [], "undeclared": []}
         for i, key, fname, text, extra in rows:

@@ -48,3 +48,27 @@ test('a spec names one section or a unit\'s sections, never both, and only live 
   assert.match(build(unitSpec([{layout: 'opener', section: '7.1'}, {layout: 'opener', section: '6.1'}], {sections: ['7.1', '6.1']})).out, /unit 7 disagrees with section 6\.1/);
   assert.match(build(unitSpec([{layout: 'opener', section: '7.1'}], {sections: ['7.1', '7.1']})).out, /lists a code twice/);
 });
+
+test('a one-code "sections" spec is named for its section, and the classic builder takes "sections" too', opts, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-unit-'));
+  fs.writeFileSync(path.join(dir, 'one.json'), JSON.stringify(unitSpec([{layout: 'opener', section: '7.2'}], {sections: ['7.2']})));
+  const one = spawnSync(process.execPath, [builder, path.join(dir, 'one.json')], {cwd: dir, encoding: 'utf8'});
+  assert.equal(one.status, 0, one.stderr);
+  assert.ok(fs.readdirSync(dir).some((f) => /^C7\.2 Slides - /.test(f)), fs.readdirSync(dir).join(', '));
+  // Classic: two Physics section decks joined into one unit deck.
+  const decks = path.join(repo, 'templates', 'slide', 'decks');
+  const a = JSON.parse(fs.readFileSync(path.join(decks, 'phys_u03_s03.1.json'), 'utf8'));
+  const b = JSON.parse(fs.readFileSync(path.join(decks, 'phys_u03_s03.2.json'), 'utf8'));
+  const {section: _s, slides: _sl, ...head} = a;
+  const unit = {...head, sections: [a.section, b.section], slides: [{...a.slides[0], section: a.section}, ...a.slides.slice(1), {...b.slides[0], section: b.section}, ...b.slides.slice(1)]};
+  const spec = path.join(decks, `.unit-test-${process.pid}.json`);   // beside the section specs, whose figures are relative
+  fs.writeFileSync(spec, JSON.stringify(unit));
+  try {
+    const r = spawnSync(process.execPath, [path.join(repo, 'templates', 'slide', 'build_deck.js'), spec, path.join(dir, 'unit.pptx')], {encoding: 'utf8'});
+    assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
+    assert.match(r.stdout, /PHYS U03 S03\.1, S03\.2/);
+    fs.writeFileSync(spec, JSON.stringify({...unit, slides: [...unit.slides.slice(0, 1), ...a.slides.slice(1)]}));
+    const bad = spawnSync(process.execPath, [path.join(repo, 'templates', 'slide', 'build_deck.js'), spec, path.join(dir, 'bad.pptx')], {encoding: 'utf8'});
+    assert.match(bad.stderr, /no slide starts 3\.2/);
+  } finally { fs.rmSync(spec, {force: true}); }
+});

@@ -84,15 +84,23 @@ const SECTIONS = new Map(CODES.map((code) => {
   return [code, { title: sec.title, short, opener }];
 }));
 const UNIT_TITLE = UNIT.title;
-if (UNIT_DECK && !TITLE_OK(UNIT_TITLE)) fail(`the unit title read for unit ${spec.unit} from DECISIONS.md is not clean ("${UNIT_TITLE.slice(0, 60)}...").`);
+/* The unit's short title (a U<n> row in the Short titles table) names a unit deck's file and its unit
+ * opener, as it names Content Factory's expected file; else the full unit title. */
+const UNIT_SHORT = shortTitle(decisions, `U${Number(spec.unit)}`) || UNIT_TITLE;
+if (UNIT_DECK && !TITLE_OK(UNIT_SHORT)) fail(`the unit title read for unit ${spec.unit} from DECISIONS.md is not clean ("${UNIT_SHORT.slice(0, 60)}..."). Add a U${Number(spec.unit)} row to the Short titles table.`);
 
 const pad = (n) => String(n).padStart(2, "0");
 const COURSE_LABEL = CO.label;
 const CRUMB = `SHULL ${COURSE_LABEL} / ${pad(spec.unit)} / ${UNIT_TITLE.toUpperCase()}`;
 const UNIT_FOOT = `${COURSE_LABEL} UNIT ${Number(spec.unit)}`;
 const footFor = (code) => (code ? `${COURSE_LABEL} ${code}` : UNIT_FOOT);
-const topic = UNIT_DECK ? UNIT_TITLE : SECTIONS.get(CODES[0]).opener;
-const OUT = outArg || path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: CODES, unit: spec.unit, topic, unitTitle: UNIT_TITLE, extension: "pptx" }));
+const ONE = CODES.length === 1;   // one section, whichever way the spec names it
+const topic = ONE ? SECTIONS.get(CODES[0]).opener : UNIT_SHORT;
+let OUT = outArg;
+if (!OUT) {
+  try { OUT = path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: CODES, unit: spec.unit, topic, unitTitle: UNIT_SHORT, extension: "pptx" })); }
+  catch (e) { fail(`no file name for this deck: ${e.message}. Give the output path, or add a short title to the Short titles table.`); }
+}
 
 /* Which section each slide belongs to. One-section deck: every slide is that section's. Whole-unit
  * deck: an opener with "section" starts that section, an opener without one is the unit opener, and
@@ -128,7 +136,7 @@ const SLIDE_SECTION = [];
     else if (opened.join() !== CODES.join()) structure.push(`the section openers run ${opened.join(", ")}; "sections" lists ${CODES.join(", ")}. Put them in the same order.`);
   }
 }
-const openerTitle = (i) => (SLIDE_SECTION[i] ? SECTIONS.get(SLIDE_SECTION[i]).opener : UNIT_TITLE);
+const openerTitle = (i) => (SLIDE_SECTION[i] ? SECTIONS.get(SLIDE_SECTION[i]).opener : UNIT_SHORT);
 const PICS = pictureArg || spec.pictures && path.resolve(path.dirname(specPath), spec.pictures)
   || path.join(path.dirname(specPath), "pictures", path.basename(specPath, ".json"));
 
@@ -221,7 +229,7 @@ spec.slides.forEach((sl, i) => {
   if (sl.layout === "opener") {
     const ot = openerTitle(i), code = SLIDE_SECTION[i];
     const tl = lines(ot, openerTitleW(declaresPic), 44);
-    if (tl > 2) problems.push(`slide ${n}: the opener title "${ot}" would take ${tl} lines; ${code ? `add a short title for ${code} to the Short titles table in DECISIONS.md` : "the unit title is too long for a unit opener; start the deck with the first section's opener instead"}.`);
+    if (tl > 2) problems.push(`slide ${n}: the opener title "${ot}" would take ${tl} lines; ${code ? `add a short title for ${code} to the Short titles table in DECISIONS.md` : "add a short U${Number(spec.unit)} title to the Short titles table, or start the deck with the first section's opener"}.`);
   }
   if (sl.layout === "figure" && sl.background) problems.push(`slide ${n}: a figure slide keeps the plain ground; remove its background.`);
 });
@@ -243,7 +251,7 @@ const pres = new PptxGenJS();
 pres.layout = "LAYOUT_WIDE";
 pres.author = "Matthew Shull";
 pres.company = "SHULL Science";
-pres.title = UNIT_DECK ? `SHULL ${COURSE_LABEL} Unit ${Number(spec.unit)} ${UNIT_TITLE}` : `SHULL ${COURSE_LABEL} ${CODES[0]} ${topic}`;
+pres.title = ONE ? `SHULL ${COURSE_LABEL} ${CODES[0]} ${topic}` : `SHULL ${COURSE_LABEL} Unit ${Number(spec.unit)} ${UNIT_SHORT}`;
 
 function runs(t, base = {}) {
   const out = [];
