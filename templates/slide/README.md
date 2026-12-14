@@ -56,7 +56,8 @@ is empty on purpose — it gets filled live on the board.
   The tab is a single 16pt line, right-aligned, in the 0.28 in the masters leave above the footer
   (`SLOTS[master].notestab`). The notes half of the rule: `templates/notes/README.md`.
 - **Dark grounds are structural** — 01, 02, 04, 12. Content slides are light. (The Studio look,
-  `studio/README.md`, is a separate dark look chosen per deck; SHULL-CHG-0186.) 06 is the single
+  `studio/README.md`, is a separate dark look chosen per deck; SHULL-CHG-0186. Content Factory starts every deck in the
+  Studio look unless Matt picks Classic for it; SHULL-CHG-0189.) 06 is the single
   deliberate exception.
 - **Reserve, don't layer.** A block reserves its height and text flows in what remains. Placing
   text first and overlaying the block is how slides 8 and 17 of the U8 preview shipped clipped.

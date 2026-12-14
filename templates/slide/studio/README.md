@@ -18,6 +18,10 @@ the visual layer, a picture and a background for each slide, fitted to its topic
 | Science a student reads: electron counts, ion labels, numbers | Built by this builder, never generated |
 | Topic pictures and slide backgrounds | ChatGPT or Codex, from the spec's `subject` lines |
 
+In Content Factory the Studio look is where every slide deck starts (`"look": "studio"` on `slide`
+in `templates/content-factory.json`, SHULL-CHG-0189); Matt can pick **Classic** for a deck to get the
+twelve layouts instead. The template gallery shows this look, from the Chemistry 4.2 sample.
+
 ## Build
 
 ```bash

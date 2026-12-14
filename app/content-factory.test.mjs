@@ -48,7 +48,13 @@ test('every listed template is one Content Factory will accept', () => {
       assert.ok(Array.isArray(t.pictures) && t.pictures.every(x => x === 'codex'), `${id}: pictures lists only "codex"`);
       assert.equal(t.type, 'Slides', `${id}: only a slide deck can have its pictures made`);
     }
-    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor', 'pictures']);
+    // look: the slide look Content Factory starts a deck in (SHULL-CHG-0189). "studio" is
+    // templates/slide/studio/, "classic" the twelve layouts in templates/slide/build.js; Matt can pick the other.
+    if ('look' in t) {
+      assert.ok(['studio', 'classic'].includes(t.look), `${id}: look is "studio" or "classic"`);
+      assert.equal(t.type, 'Slides', `${id}: only a slide deck has a look`);
+    }
+    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor', 'pictures', 'look']);
     for (const k of Object.keys(t)) assert.ok(known.has(k), `${id}: unknown field ${k}`);
   }
 });

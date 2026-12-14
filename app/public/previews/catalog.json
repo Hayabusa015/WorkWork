@@ -601,48 +601,22 @@
       "name": "Section slide deck",
       "course": "all",
       "app": false,
-      "blurb": "Twelve layouts, one file, three courses. Geometry and type scale preserved from the approved deck; a 16pt floor on anything read from a seat.",
+      "blurb": "The Studio look (SHULL-CHG-0186): dark slides, a topic picture and background on each, short noun titles and a slide number on every slide; colours follow the course. The classic twelve layouts stay available (SHULL-CHG-0189).",
       "detail": "templates/slide/README.md",
       "pages": 4,
       "items": [
         {
-          "id": "slide-chemistry",
-          "title": "Chemistry deck \u2014 twelve layouts",
-          "course": "chemistry",
-          "source": "templates/slide/build.js",
+          "id": "slide-studio",
+          "title": "Studio look \u2014 Chemistry 4.2 sample",
+          "course": "all",
+          "source": "templates/slide/studio/build_studio.js",
           "images": [
-            "slide-chemistry-1.png",
-            "slide-chemistry-2.png",
-            "slide-chemistry-3.png",
-            "slide-chemistry-4.png"
+            "slide-studio-1.png",
+            "slide-studio-2.png",
+            "slide-studio-3.png",
+            "slide-studio-4.png"
           ],
-          "total": 12
-        },
-        {
-          "id": "slide-physics",
-          "title": "Physics deck \u2014 twelve layouts",
-          "course": "physics",
-          "source": "templates/slide/build.js",
-          "images": [
-            "slide-physics-1.png",
-            "slide-physics-2.png",
-            "slide-physics-3.png",
-            "slide-physics-4.png"
-          ],
-          "total": 12
-        },
-        {
-          "id": "slide-geology",
-          "title": "Geology deck \u2014 twelve layouts",
-          "course": "geology",
-          "source": "templates/slide/build.js",
-          "images": [
-            "slide-geology-1.png",
-            "slide-geology-2.png",
-            "slide-geology-3.png",
-            "slide-geology-4.png"
-          ],
-          "total": 12
+          "total": 6
         }
       ],
       "status": "built"
