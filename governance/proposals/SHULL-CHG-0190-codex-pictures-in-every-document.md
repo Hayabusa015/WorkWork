@@ -20,7 +20,7 @@
 | **Affected Courses** | All three. |
 | **Risk** | low to medium. Each picture uses Matt's ChatGPT plan, under the same per-job limit (Settings > Jobs) and the same stops as SHULL-CHG-0188. A document builds complete without pictures first, so a failed or rejected picture leaves a working document. Not offered yet: `study-guide` (its only picture block is a diagram students label, which a generated picture must never be), and `practice`, `practice-plain`, `unit-roadmap`, `quiz-versions`, `quiz-written`, `test-written` and `test-bank`. **Release order:** Content Factory's side ships first. An older Content Factory leaves out any template that isn't a deck and lists `pictures`, so this list reaching Matt's PC first would take six templates out of Create. |
 | **Recommendation** | Approve. |
-| **Decision** | PENDING. |
+| **Decision** | Approved by the user in chat, 2026-12-14, answering the Content Factory channel's report that Codex pictures for worksheets, guided notes, labs, readings and multiple-choice tests, with a picture style choice, were ready as drafts (study guides left out), and its question whether to approve SHULL-CHG-0190, merge both drafts (Shull-Desktop-Suite #38 first, then WorkWork #45, this record) and republish Content Factory. Verbatim: "Yes go". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
 | **Status** | **PROPOSED** |
 
 ## What Content Factory does (Shull Desktop Suite, its own pull request)
