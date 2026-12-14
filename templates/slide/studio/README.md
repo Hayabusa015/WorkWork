@@ -118,6 +118,6 @@ A picture or background is `{ "file", "subject" }`; a picture may add `"caption"
 
 ## Not yet
 
-The Studio look has no worked-example or must-write layouts, and Content Factory does not offer
-it yet. Codex making the pictures automatically is a separate step (Content Factory AI plan, Gate
-2b).
+The Studio look has no worked-example or must-write layouts. A Content Factory deck whose section
+needs worked examples with their solution slides, or must-write blocks for its guided notes, is
+built in the classic twelve layouts instead, and the job's report says why (SHULL-CHG-0189).
