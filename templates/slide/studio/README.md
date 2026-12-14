@@ -45,6 +45,29 @@ A deck is teachable before any picture exists, so nothing waits on ChatGPT:
 - **Figure slides** always keep the plain ground, because their click build hides the moving
   electron under a ground-coloured disc.
 
+## Pictures by Codex, from Content Factory (SHULL-CHG-0188)
+
+Matt can pick **Pictures: Codex makes them** for a deck in Content Factory. Then, and only then:
+
+1. **Claude builds the deck first, with no pictures**, keeps the spec in the job folder's
+   `pictures/` folder, and writes the list of missing files with
+   `python3 scripts/image_prompts.py <spec> --pictures <job>/pictures/made --json`. Claude does not
+   make, draw or download a picture, and does not run Codex.
+2. **Content Factory runs Codex** (`codex exec`), one picture at a time, signed in with Matt's
+   ChatGPT plan: never an API key, and it stops before the first picture if Codex is signed in any
+   other way. It makes at most the number of pictures Matt set in Content Factory, and it never
+   retries a picture by itself. Each prompt is the file's `subject` and this look, from
+   `image_prompts.py --json`.
+3. **An Auditor checks them**, never the session that built the deck: each picture with a
+   `"check"` line against that line and the slide's science, and every picture for text, letters,
+   numbers, logos or people, which are never allowed. A picture that fails is moved to
+   `pictures/rejected/` with its reason. No picture is edited.
+4. **Claude places the ones that passed** and builds the deck again. A slide whose picture was not
+   made or was rejected keeps the plain dark ground, as above.
+
+The manual loop (Matt makes them in ChatGPT and saves them) is unchanged. Anything a student reads
+as science is still built, never generated.
+
 ## Every slide
 
 Breadcrumb `SHULL <COURSE> / <unit> / <UNIT TITLE>` at top left; on Chemistry decks a periodic

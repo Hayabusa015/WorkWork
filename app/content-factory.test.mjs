@@ -42,7 +42,13 @@ test('every listed template is one Content Factory will accept', () => {
     // descriptor: the words after the topic that tell two templates of one Type apart
     // (standards/NAMING.md §2, "A descriptor"), e.g. "Multiple Choice" and "Written" for two Tests.
     if ('descriptor' in t) assert.match(t.descriptor, /^[A-Za-z0-9][A-Za-z0-9 ]{0,30}$/, `${id}: descriptor is a few plain words`);
-    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor']);
+    // pictures: who may make a deck's pictures for Content Factory. "codex" (SHULL-CHG-0188): Codex on
+    // Matt's ChatGPT plan makes the Studio pictures and backgrounds; slides only.
+    if ('pictures' in t) {
+      assert.ok(Array.isArray(t.pictures) && t.pictures.every(x => x === 'codex'), `${id}: pictures lists only "codex"`);
+      assert.equal(t.type, 'Slides', `${id}: only a slide deck can have its pictures made`);
+    }
+    const known = new Set(['type', 'skill', 'formats', 'split', 'noKey', 'descriptor', 'pictures']);
     for (const k of Object.keys(t)) assert.ok(known.has(k), `${id}: unknown field ${k}`);
   }
 });

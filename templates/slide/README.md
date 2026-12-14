@@ -81,6 +81,12 @@ Images come from the loop in `SHULL_Slide_System_v2.md` §5: Claude supplies a p
 user generates and saves it, Claude places it. Anything a student *reads* as science — a diagram
 with a number, a label, or a formula — is built, never generated.
 
+For a Studio deck (`studio/README.md`) there is a second way to fill the loop's middle step:
+when Matt picks "Codex makes them" for a deck in Content Factory, Content Factory has Codex make
+the declared pictures and backgrounds on his ChatGPT plan, an Auditor checks them, and Claude
+places the ones that pass (SHULL-CHG-0188). The rule above is unchanged: never a diagram, label,
+number or formula.
+
 ## Spec markup and notes
 
 Optional, backwards-compatible; documented at the top of `build_deck.js`.

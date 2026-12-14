@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-14
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0188 | 2026-12-14 | Codex makes Studio pictures from Content Factory | CONFIRMED | `governance/proposals/SHULL-CHG-0188-codex-makes-studio-pictures.md` |
+
 ## 2026-12-13
 
 | ID | Date | Change | Status | Record |
