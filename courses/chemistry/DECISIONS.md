@@ -1,7 +1,7 @@
 # CHEMISTRY — Course Decisions
 
 **Owner:** Matthew Shull · James A. Garfield Local Schools
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-15
 **Authority:** This file wins over any course fact stated in a skill or standard. If a skill
 disagrees with anything here, the skill is stale and gets reported, not obeyed.
 **Governed by:** `governance/GOVERNANCE.md`
@@ -257,6 +257,24 @@ nuclear particle symbols, acid naming rules.
 
 Do not test pure recall of anything in the packet unless the learning target explicitly
 requires memorization.
+
+---
+
+## Reference folder
+
+Every Chemistry reference sheet is filed in `Chemistry/Reference/`, whatever it covers: one
+section, one unit or the whole year. Flowcharts are filed there too. It is the same course-level
+folder as the reference packet (`standards/DRIVE_ARCHITECTURE.md`); a file's name does not change.
+Each row is a document type and, where given, the descriptor its name ends with; `any` means every
+file of that type. File Butler reads this table, so it is the one place the rule lives
+(SHULL-CHG-0194).
+
+| Type | Descriptor |
+|---|---|
+| `Reference` | any |
+| `Organizer` | `Flowchart` |
+
+Other organizers keep their usual folder (`Worksheets`, or loose in the section or unit).
 
 ---
 
@@ -583,6 +601,16 @@ filename. Never shorten a title automatically; add a row when the user approves 
 | REF | Course Outline |
 
 ## Decision log
+
+### 2026-12-15 — Reference sheets and flowcharts filed in Chemistry/Reference
+Every Chemistry reference sheet, whatever its scope, and every flowchart is filed in
+`Chemistry/Reference/` ("Reference folder" above). Before this, only whole-year reference files went
+there; section and unit reference sheets and flowcharts filed in their unit or section. Matt had
+already put the Unit 6 naming toolkit, the Unit 6 naming flowchart and the Unit 7 reactions toolkit in
+that folder. Asked by Matt 2026-12-15 ("i need to make a rule that all chemistry reference sheets need
+filed in the chemistry reference sheet folder."). Decision: awaiting Matt's yes on SHULL-CHG-0194.
+Supersedes: `standards/DRIVE_ARCHITECTURE.md` §1, for Chemistry `Reference` files and flowcharts only.
+Status: PENDING · SHULL-CHG-0194
 
 ### 2026-12-12 — U7 short title
 U7 Chemical Reactions gets the short title "Chemical Reactions", so its unit-level files are named
