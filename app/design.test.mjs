@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {curriculum, parseCurriculum, documentTypes, documentName, courseLetter, COURSE_LETTER, shortTitle, referenceTitles} from './curriculum.mjs';
+import {curriculum, parseCurriculum, documentTypes, documentName, courseLetter, COURSE_LETTER, shortTitle, referenceTitles, referenceFolder} from './curriculum.mjs';
 import {checkScope} from './agents.mjs';
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -289,4 +289,14 @@ test('an exam Test takes the descriptor Written after the units, for any course,
     assert.throws(() => documentName({course: 'physics', type: 'Test', scope: 'midterm', units: [1, 2], descriptor}), /no descriptor except/);
   }
   assert.throws(() => documentName({course: 'physics', type: 'Study_Guide', scope: 'midterm', units: [1, 2], descriptor: 'Written'}), /for Test only/);
+});
+
+test('Reference folder table: the types a course files in [Course]/Reference whatever their scope (SHULL-CHG-0194)', () => {
+  const chem = fs.readFileSync(new URL('../courses/chemistry/DECISIONS.md', import.meta.url), 'utf8');
+  assert.deepEqual(referenceFolder(chem), [{type: 'Reference', descriptor: null}, {type: 'Organizer', descriptor: 'Flowchart'}]);
+  for (const c of ['physics', 'geology']) {
+    assert.deepEqual(referenceFolder(fs.readFileSync(new URL(`../courses/${c}/DECISIONS.md`, import.meta.url), 'utf8')), []);
+  }
+  assert.deepEqual(referenceFolder('## Reference folder\n\n| Type | Descriptor |\n|---|---|\n| Reference | any |\n'), [{type: 'Reference', descriptor: null}]);
+  assert.deepEqual(referenceFolder('## Other\n| Reference | any |\n'), []);
 });
