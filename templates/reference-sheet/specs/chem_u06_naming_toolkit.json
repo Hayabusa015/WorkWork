@@ -1,0 +1,64 @@
+{
+  "_comment": "Chemistry U6 naming toolkit: one page of the lists students look up while naming. Every list is printed from templates/reference/chem_data.py (data blocks), never retyped: polyatomic ions, metals with more than one charge, prefixes, Roman numerals and diatomics are the reference packet's own data (sheets 6-8, SHULL-CHG-0068); main-group charges and the eight monatomic anions follow the U6 Reading. No naming procedure or rules, the same line the packet holds (courses/chemistry/DECISIONS.md, Reference packet contents, item 7). Whether students may use it on the U6 Day 2 naming test is Matt's call: the group charges and -ide names are not on the packet. Titled apart from packet sheet 7 (Naming Toolkit), which the Reading points students to for the diatomics.",
+  "course": "chemistry",
+  "unit": 6,
+  "title": "Compound Naming Toolkit",
+  "descriptor": "Toolkit",
+  "columns": 2,
+  "blocks": [
+    {
+      "kind": "data",
+      "title": "Main-Group Ion Charges",
+      "from": "chemistry.main-group-charges",
+      "lead": "Metals lose electrons to become cations; nonmetals gain electrons to become anions. Aluminum is Al^{3+}."
+    },
+    {
+      "kind": "data",
+      "title": "Monatomic Anions",
+      "sections": [
+        "6.3"
+      ],
+      "from": "chemistry.monatomic-anions"
+    },
+    {
+      "kind": "data",
+      "title": "Metals with More Than One Charge",
+      "sections": [
+        "6.3"
+      ],
+      "from": "chemistry.multi-charge-metals",
+      "lead": "The Roman numeral in the name is the charge on one metal ion."
+    },
+    {
+      "kind": "data",
+      "from": "chemistry.fixed-charge-metals"
+    },
+    {
+      "kind": "data",
+      "title": "Covalent Prefixes",
+      "sections": [
+        "6.1"
+      ],
+      "from": "chemistry.covalent-prefixes"
+    },
+    {
+      "kind": "data",
+      "title": "Roman Numerals",
+      "from": "chemistry.roman-numerals"
+    },
+    {
+      "kind": "data",
+      "title": "Diatomic Elements",
+      "from": "chemistry.diatomic-elements",
+      "lead": "These seven exist as two-atom molecules when the element is on its own."
+    },
+    {
+      "kind": "data",
+      "title": "Polyatomic Ions",
+      "sections": [
+        "6.2"
+      ],
+      "from": "chemistry.polyatomic-ions"
+    }
+  ]
+}

@@ -302,6 +302,17 @@
       "pages": 1,
       "items": [
         {
+          "id": "reference-sheet-chem-u06",
+          "title": "Chemistry Unit 6 naming toolkit",
+          "course": "chemistry",
+          "spec": "chem_u06_naming_toolkit.json",
+          "source": "templates/reference-sheet/specs/chem_u06_naming_toolkit.json",
+          "images": [
+            "reference-sheet-chem-u06-1.png"
+          ],
+          "total": 1
+        },
+        {
           "id": "reference-sheet-phys-u03",
           "title": "Physics Unit 3 reference sheet",
           "course": "physics",

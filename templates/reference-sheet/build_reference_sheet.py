@@ -22,9 +22,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from _shull_onepage import build, header, md, page, scope, title_of  # noqa: E402
+sys.path.insert(0, str(HERE))
+from datasets import DATASETS  # noqa: E402
 
 NEEDS = {"list": "items", "steps": "items", "terms": "items", "examples": "items",
-         "equations": "items", "table": "rows", "note": "text"}
+         "equations": "items", "table": "rows", "note": "text", "data": "from"}
 
 
 def check(spec, codes):
@@ -41,6 +43,11 @@ def check(spec, codes):
             raise SystemExit(f"{where}: kind is one of {', '.join(NEEDS)}, not {kind!r}")
         if not b.get(NEEDS[kind]):
             raise SystemExit(f"{where}: a {kind} block needs {NEEDS[kind]}")
+        if kind == "data":
+            if b["from"] not in DATASETS:
+                raise SystemExit(f"{where}: from is one of {', '.join(sorted(DATASETS))}, not {b['from']!r}")
+            if b["from"].split(".")[0] != spec["course"]:
+                raise SystemExit(f"{where}: {b['from']} is not {spec['course']} data")
         if kind == "table":
             width = len(b.get("headers") or b["rows"][0])
             if any(len(r) != width for r in b["rows"]):
@@ -84,8 +91,12 @@ def block(b):
         head = f"<thead><tr>{head}</tr></thead>" if head else ""
         body = "".join("<tr>" + "".join(f"<td>{md(c)}</td>" for c in r) + "</tr>" for r in b["rows"])
         inner = f'<table class="rs-table">{head}<tbody>{body}</tbody></table>'
+    elif kind == "data":
+        inner = DATASETS[b["from"]]()
     else:  # note
         inner = f'<p class="rs-note">{md(b["text"])}</p>'
+    if b.get("lead"):
+        inner = f'<p class="rs-lead">{md(b["lead"])}</p>' + inner
     cls = "rs-block span" if b.get("span") else "rs-block"
     return f'<section class="{cls} k-{kind}">{title}{inner}</section>'
 

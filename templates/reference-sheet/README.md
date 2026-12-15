@@ -14,10 +14,13 @@ to `templates/reference/`.
 | `build_reference_sheet.py` | Spec → HTML → PDF (WeasyPrint), with the checks below |
 | `reference_sheet.css` | Layout. Colours only through `../lab/shull-lab-tokens.css`; fonts from `brand/fonts/` |
 | `specs/<course>_u<NN>_<topic>.json` | One spec per sheet (`chem_`, `phys_`, `geo_`) |
+| `datasets.py` | The lists a `data` block can print, read from where they already live |
 | `../_shull_onepage.py` | Shared with the flowchart: the code check, the header, naming, binding side, render |
 
 The first one is `specs/phys_u03_forces.json`, for Physics Unit 3, written from the
-Unit 3 study guide so every symbol matches what the class already uses.
+Unit 3 study guide so every symbol matches what the class already uses. The second is
+`specs/chem_u06_naming_toolkit.json`, the Chemistry Unit 6 naming toolkit: every list on it is a
+`data` block, and like the reference packet it carries no naming procedure.
 
 ## Build
 
@@ -65,6 +68,17 @@ folder instead (the template gallery uses it). Open only the PDF written there: 
 | `terms` | term, then its meaning | `items`: `["term", "meaning"]` |
 | `examples` | given → answer | `items`: `["given", "answer"]` |
 | `note` | one outlined box | `text` |
+| `data` | a list that already lives in the repository, printed from its source | `from`: a name in `datasets.py` |
+
+Any block may also carry a `lead`: one line under its title.
+
+**`data` blocks** print a table straight from where the fact already lives, so a sheet never retypes
+it (CLAUDE.md §1). The names are in `datasets.py`; the course before the dot must be the sheet's course.
+Chemistry's come from `templates/reference/chem_data.py`, the reference packet's own data:
+`chemistry.polyatomic-ions`, `chemistry.multi-charge-metals`, `chemistry.fixed-charge-metals`,
+`chemistry.covalent-prefixes`, `chemistry.roman-numerals`, `chemistry.diatomic-elements`,
+`chemistry.main-group-charges`, `chemistry.monatomic-anions`. To add one, put the list in its source
+file and a function in `datasets.py`; never type the values into a spec.
 
 Spec text accepts `**bold**`, `_{sub}`, `^{sup}` and `[[no line break]]`. θ is drawn, because
 Archivo has no theta. Course facts follow the course `DECISIONS.md` (Physics: ∑F, never Fnet; g =

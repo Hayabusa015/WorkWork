@@ -60,3 +60,30 @@ table { border-collapse: collapse; width: 100%; }
 .rs-ex td.a::before { content: "→ "; color: var(--label); }
 
 .rs-note { border: 1px solid var(--rs-rule); border-radius: 3px; padding: 5px 8px; }
+
+.rs-lead { font-size: 8.8pt; color: var(--label); margin-bottom: 3px; }
+
+/* `data` blocks: tables printed from a list that lives elsewhere (templates/reference-sheet/datasets.py). */
+.rs-data td, .rs-data th { padding: 1.6px 4px; border-bottom: 0.6px solid var(--rule-hairline); vertical-align: middle; }
+.rs-data tr:last-child td { border-bottom: none; }
+.rs-data th { font-family: var(--condensed); font-weight: 600; font-size: 8.2pt; text-transform: uppercase; letter-spacing: .06em;
+  text-align: left; border-bottom: 1px solid var(--rs-rule); }
+.rs-data .f { white-space: nowrap; font-weight: 600; }
+.rs-data.pa td { font-size: 9pt; padding: 1.2px 4px; }
+.rs-data.pa .s { width: 12px; padding: 0 0 0 1px; color: var(--rs-text); }
+.rs-data.pa .f { text-align: right; }
+.rs-data.pa tr.m td { font-weight: 700; }
+.rs-data.pa tr.grp td { font-family: var(--condensed); font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--rs-text); border-bottom: 1px solid var(--rs-rule); padding-top: 5px; }
+.rs-data.mc .mt { font-weight: 700; }
+.rs-data.grid .k { font-weight: 700; white-space: nowrap; }
+.rs-data.grid td.v { padding-right: 12px; }
+.rs-data.mg th, .rs-data.mg td { text-align: center; }
+.rs-data.mg thead th { font-family: var(--body); font-size: 9pt; text-transform: none; letter-spacing: 0; font-weight: 700; }
+.rs-data.mg thead th.h { font-family: var(--condensed); font-size: 8.2pt; text-transform: uppercase; letter-spacing: .06em; }
+.rs-data.mg .h { text-align: left; font-weight: 700; }
+.rs-key { font-size: 8.6pt; margin-bottom: 2px; }
+.rs-key .star, .rs-data .star { color: var(--rs-text); vertical-align: 0; }
+.rs-line { font-size: 9pt; margin-top: 3px; }
+.rs-dia { display: flex; gap: 6px; margin-top: 2px; }
+.rs-dia .dm { border: 1px solid var(--structure); border-radius: 3px; padding: 2px 0; width: 40px; text-align: center; font-weight: 700; font-size: 11pt; }

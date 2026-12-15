@@ -457,7 +457,9 @@ def _one_page(folder, builder, spec, item_id, title, course, workdir):
 
 
 def build_reference_sheet(workdir):
-    return [_one_page("reference-sheet", "build_reference_sheet.py", "phys_u03_forces.json",
+    return [_one_page("reference-sheet", "build_reference_sheet.py", "chem_u06_naming_toolkit.json",
+                      "reference-sheet-chem-u06", "Chemistry Unit 6 naming toolkit", "chemistry", workdir),
+            _one_page("reference-sheet", "build_reference_sheet.py", "phys_u03_forces.json",
                       "reference-sheet-phys-u03", "Physics Unit 3 reference sheet", "physics", workdir)]
 
 

@@ -11,7 +11,7 @@
 |---|---|
 | **Change ID** | SHULL-CHG-0192 |
 | **Date** | 2026-12-15 |
-| **Source** | User. Matt, 2026-12-15, in the Content Factory channel: "I'm looking for like a template for maybe a reference sheet of some kind. So like if I can make a reference sheet for a whole bunch of different items. I'm thinking right now, like, what if we could make a flowchart for naming acids, ionic compounds, and molecular compounds. And then each of those have their own rules. So a lovely flow chart that we could use, and then have like a flowchart resource, or maybe have just a regular template for a reference sheet, something that I can put in the template form of work for that. Maybe also just make an example flowchart for naming those compounds." Relayed word for word, server-copied. |
+| **Source** | User. Matt, 2026-12-15, in the Content Factory channel, then the same morning: "What if we made a reference sheet toolkit. Like, 1 singular sheet to help with all the things naming compounds. All the metals with variable charge and their charges, polyatomic ions, all the prefixes for molecular compounds. Etc. Fit to 1 page." First message: "I'm looking for like a template for maybe a reference sheet of some kind. So like if I can make a reference sheet for a whole bunch of different items. I'm thinking right now, like, what if we could make a flowchart for naming acids, ionic compounds, and molecular compounds. And then each of those have their own rules. So a lovely flow chart that we could use, and then have like a flowchart resource, or maybe have just a regular template for a reference sheet, something that I can put in the template form of work for that. Maybe also just make an example flowchart for naming those compounds." Relayed word for word, server-copied. |
 | **Current Rule** | `templates/content-factory.json` lists fourteen templates; none makes a `Reference` or an `Organizer`. The only reference builder is the year-long Chemistry packet (`templates/reference/build_reference.py`, course-level names, SHULL-CHG-0068/0069). There is no flowchart builder: the notes builder draws one fixed matter flowchart (`templates/notes/build_notes_docx.py`). |
 | **Proposed Rule** | Two new template families, both one printed page, PDF, never keyed, for one section or several sections of one unit, any course: **`reference-sheet`** (Type `Reference`; blocks of lists, steps, tables, equations, terms, examples and a note in one or two columns; `templates/reference-sheet/`) and **`flowchart`** (Type `Organizer`, descriptor `Flowchart`; a decision tree written as a spec, every box, line and arrow drawn by the builder; `templates/flowchart/`). Both read the unit and section titles from the course `DECISIONS.md`, refuse a code that is not there, name the file through `_shull_name.py`, add the binding side (SHULL-CHG-0103), use only token colours and Archivo, and fail past their page budget. Shared plumbing: `templates/_shull_onepage.py`. Both are added to `templates/content-factory.json` (`split: combined`, `noKey: true`) and to the template gallery. `build-document` points to their READMEs. The year-long packet keeps its own builder; this reference sheet never makes a course-level name. |
 | **Supersedes** | Nothing. New families; no rule replaced. |
@@ -33,6 +33,9 @@
 | `templates/_shull_onepage.py` | Code check against DECISIONS.md (the Unit Roadmap's reader), header, naming, binding side, WeasyPrint render, page check |
 | `templates/reference-sheet/` | Builder, CSS, README, and `specs/phys_u03_forces.json` (every fact and symbol from the Physics U3 study guide spec and the Physics rules: ∑F, g = 9.81 m/s², f_k = μ_k F_N) |
 | `templates/flowchart/` | Builder, CSS, README, and `specs/chem_u06_naming.json` |
+| `templates/reference-sheet/datasets.py`, `specs/chem_u06_naming_toolkit.json` | `data` blocks that print a list from where it already lives; the one-page Chemistry U6 naming toolkit built only from them |
+| `templates/reference/chem_data.py`, `build_reference.py` | The packet's Roman numerals, prefixes and diatomics move from inline in `sheet_naming()` into `chem_data.py` (packet HTML unchanged, compared file by file); main-group charges and the eight monatomic anions added there from the U6 Reading |
+| `output/chemistry/u06/C Unit 6 Reference - Nomenclature Toolkit.pdf` | The naming toolkit |
 | `output/chemistry/u06/C Unit 6 Organizer - Nomenclature Flowchart.pdf` | The naming flowchart |
 | `output/physics/u03/P Unit 3 Reference.pdf` | The reference sheet example |
 | `templates/content-factory.json`, `scripts/build_template_previews.py`, `app/public/previews/` | Content Factory list and gallery entries |
@@ -43,6 +46,13 @@ covalent ("also called molecular"); an ‑ide anion gives hydro‑...‑ic acid,
 ‑ous; the Stock system for metals on the Multi-Charge Metals sheet, with Ag+, Zn2+ and Cd2+ taking no
 numeral; prefixes with mono‑ never first and the vowel dropped before oxide (Matt's D5). **Left out on
 purpose:** NH3 and CH4 common names and HCN, both open questions in SHULL-CHG-0183.
+
+**The naming toolkit carries data only, no naming procedure,** the line the reference packet holds.
+Its polyatomic ions, metals and lists are the packet's own data. Two blocks are not on the packet:
+main-group ion charges and the eight monatomic anions with their ‑ide names. Whether students may use
+the toolkit on the U6 Day 2 naming test is Matt's decision and is not recorded here; if he decides,
+it is a course fact for `courses/chemistry/DECISIONS.md`. Titled "Compound Naming Toolkit" so it is not
+confused with packet sheet 7 "Naming Toolkit", which the Reading points students to.
 
 ## Content Factory
 
@@ -62,6 +72,11 @@ card says water keeps its common name; the ionic box uses the Reading's "don't u
 ions"; the flowchart's start box now meets the line when the whole chart is stacked; the root's layout,
 widths and start title are checked; an equation item of the wrong length is refused; a numeric section
 code reads as a string; a wrapping equation and an awkward label on the physics sheet.
+
+An independent reviewer checked every fact on the naming toolkit (37 ions with charges and the 15
+stars, all ten metals' ions and Stock names, Ag/Zn/Cd, group charges, the eight anions, prefixes,
+numerals, diatomics): no errors. Fixed after review: the title, the formula markup now reused from the
+packet builder rather than copied, escaping and short-row padding in `datasets.py`.
 
 ## Verification plan
 

@@ -308,12 +308,9 @@ def sheet_polyatomic():
 
 # ---------- 7 Naming toolkit ----------
 def sheet_naming():
-    roman = [("I",1),("II",2),("III",3),("IV",4),("V",5),("VI",6),("VII",7),("VIII",8)]
-    rt = "".join(f"<tr><td class='big'>{a}</td><td class='c'>{b}</td></tr>" for a, b in roman)
-    pre = [("mono-",1),("di-",2),("tri-",3),("tetra-",4),("penta-",5),("hexa-",6),("hepta-",7),("octa-",8),("nona-",9),("deca-",10)]
-    pt = "".join(f"<tr><td class='big'>{a}</td><td class='c'>{b}</td></tr>" for a, b in pre)
-    di = ["H2","N2","O2","F2","Cl2","Br2","I2"]
-    dt = "".join(f"<span class='dm'>{F(x)}</span>" for x in di)
+    rt = "".join(f"<tr><td class='big'>{a}</td><td class='c'>{b}</td></tr>" for a, b in D.ROMAN)
+    pt = "".join(f"<tr><td class='big'>{a}</td><td class='c'>{b}</td></tr>" for a, b in D.PREFIXES)
+    dt = "".join(f"<span class='dm'>{F(x)}</span>" for x in D.DIATOMIC)
     body = (f"<div class='cols3'><section><h2>Roman Numerals</h2><p class='note'>The charge on a metal ion in a name: "
             f"iron(III) is Fe<sup>3+</sup>.</p><table class='nt'><tr><th>Numeral</th><th>Value</th></tr>{rt}</table></section>"
             f"<section><h2>Covalent Prefixes</h2><p class='note'>The number of each atom in a molecular compound.</p>"
