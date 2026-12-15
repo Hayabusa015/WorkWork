@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0194 | 2026-12-15 | Chemistry reference sheets and flowcharts filed in Chemistry/Reference | PENDING | `governance/proposals/SHULL-CHG-0194-chem-reference-sheets-in-reference-folder.md` |
+| SHULL-CHG-0194 | 2026-12-15 | Chemistry reference sheets and flowcharts filed in Chemistry/Reference | APPROVED | `governance/proposals/SHULL-CHG-0194-chem-reference-sheets-in-reference-folder.md` |
 | SHULL-CHG-0192 | 2026-12-15 | Reference sheet and flowchart templates, Chem U6 naming examples | CONFIRMED | `governance/proposals/SHULL-CHG-0192-reference-sheet-and-flowchart-templates.md` |
 
 ## 2026-12-14

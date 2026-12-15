@@ -23,7 +23,7 @@
 | **Affected Courses** | Chemistry. Physics and Geology have no table, so nothing changes for them. |
 | **Risk** | low. Filing only; no name, builder or output changes. Two things to know: (1) the flowchart row matches on the name ending in `Flowchart`, the descriptor the flowchart template adds (SHULL-CHG-0192). (2) Files already filed elsewhere are not moved by this record; moving any is a separate step Matt approves. On 2026-12-15 the three such files in his school Drive were already in `Chemistry/Reference/`. |
 | **Recommendation** | Approve. |
-| **Decision** | PENDING |
-| **Status** | **PENDING** |
+| **Decision** | Matt, 2026-12-15, approving validation and merge of WorkWork #46 and #48: "yes" |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | `node --test app/*.test.mjs` passes, including a new test that Chemistry's table parses to `Reference` (any) and `Organizer` (`Flowchart`), and Physics and Geology to none; all validators pass. File Butler side: Hayabusa015/Shull-Desktop-Suite draft PR (router and rule pack). |

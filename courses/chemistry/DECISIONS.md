@@ -608,9 +608,9 @@ Every Chemistry reference sheet, whatever its scope, and every flowchart is file
 there; section and unit reference sheets and flowcharts filed in their unit or section. Matt had
 already put the Unit 6 naming toolkit, the Unit 6 naming flowchart and the Unit 7 reactions toolkit in
 that folder. Asked by Matt 2026-12-15 ("i need to make a rule that all chemistry reference sheets need
-filed in the chemistry reference sheet folder."). Decision: awaiting Matt's yes on SHULL-CHG-0194.
+filed in the chemistry reference sheet folder."). Decision: Matt, 2026-12-15, on merging SHULL-CHG-0194: "yes".
 Supersedes: `standards/DRIVE_ARCHITECTURE.md` §1, for Chemistry `Reference` files and flowcharts only.
-Status: PENDING · SHULL-CHG-0194
+Status: CONFIRMED · SHULL-CHG-0194
 
 ### 2026-12-12 — U7 short title
 U7 Chemical Reactions gets the short title "Chemical Reactions", so its unit-level files are named
