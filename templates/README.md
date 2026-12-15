@@ -19,6 +19,8 @@ detail lives there, not here.
 | `missing-work/` | One-page Missing Work sheet, a neutral master and one version per course (HTML to PDF) | `missing-work/TEACHER_NOTES.md` |
 | `quiz/` | Quiz student copy, Physics worked keys and the one-page quick grader (`.docx`) | `quiz/build_quiz_docx.py` |
 | `reference/` | Chemistry reference packet (HTML to PDF) and the Physics direction reference | `reference/build_reference.py` |
+| `reference-sheet/` | One-page reference sheet for a section or a unit, any course (HTML to PDF) | `reference-sheet/README.md` |
+| `flowchart/` | One-page decision flowchart (Type `Organizer`), written as a tree in a spec (HTML to PDF) | `flowchart/README.md` |
 | `teacher_aids/` | Teacher-only board aids; the incline-components board guide (SVG) | `teacher_aids/make_incline_components_board_guide.py` |
 | `test/` | Physics Unit 2 test (multiple choice, written, gradesheet) and the midterm written-problem pool; its README maps every test and quiz style to its builder | `test/README.md` |
 

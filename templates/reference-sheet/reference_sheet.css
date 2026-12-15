@@ -1,0 +1,62 @@
+/* Reference sheet page (Type Reference, section- or unit-level). Print, ink-light: outlines and rules, no fills.
+   Colours come only from ../lab/shull-lab-tokens.css (generated from brand/tokens.json).
+   The page-1 header is templates/_shull_header.css (SHULL-CHG-0101, LOCKED); nothing here restyles it.
+   The binding side (@page :left/:right margins, hole guides) is added by templates/_shull_print.py.
+   Never type a hex here: validate_tokens.py checks. No text below 8pt except the running footer. */
+
+@font-face { font-family: "Archivo"; font-weight: 400; src: url("../../brand/fonts/Archivo-Regular.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 400; font-style: italic; src: url("../../brand/fonts/Archivo-RegularItalic.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 500; src: url("../../brand/fonts/Archivo-Medium.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("../../brand/fonts/Archivo-SemiBold.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 700; src: url("../../brand/fonts/Archivo-Bold.ttf"); }
+@font-face { font-family: "Archivo Narrow"; src: url("../../brand/fonts/ArchivoNarrow[wght].ttf"); }
+
+@page { size: Letter;
+  @bottom-left { content: string(code) " · Page " counter(page) " of " counter(pages); font: 7.4pt var(--body); color: var(--footer); }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* The two course colours on this page. Repoint these to recolour every reference sheet. Token variables only. */
+body { --rs-rule: var(--accent-display); --rs-text: var(--accent); }
+body { font-family: var(--body); color: var(--ink); font-size: 9.6pt; line-height: 1.32; background: var(--ground); }
+.code-string { string-set: code content(); display: block; height: 0; line-height: 0; overflow: hidden; font-size: 0; }
+sub, sup { font-size: 70%; line-height: 0; }
+.nw { white-space: nowrap; }
+.gl { width: 0.62em; height: 0.78em; vertical-align: -0.05em; margin: 0 0.03em; }
+
+.rs-intro { font-size: 10pt; color: var(--label); margin: -2px 0 8px; }
+.rs-body.two { column-count: 2; column-gap: 18px; column-rule: 0.6px solid var(--rule-hairline); }
+.rs-block { break-inside: avoid; margin-bottom: 11px; }
+.rs-block.span { column-span: all; }
+
+h2 { font-family: var(--condensed); font-weight: 700; font-size: 11.5pt; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--rs-text); border-bottom: 1.2px solid var(--rs-rule); padding-bottom: 1px; margin-bottom: 4px; line-height: 1.15; }
+.rs-tag { display: inline-block; font-family: var(--body); font-size: 8pt; font-weight: 700; letter-spacing: .06em;
+  border: 0.9px solid var(--rs-rule); border-radius: 2px; padding: 0 3px; margin-left: 6px; vertical-align: 1.5px; }
+
+.rs-list li { list-style: none; padding-left: 10px; text-indent: -10px; margin-top: 2.5px; }
+.rs-list li::before { content: "› "; font-weight: 700; color: var(--rs-text); }
+
+.rs-steps li { list-style: none; position: relative; padding-left: 19px; margin-top: 3px; }
+.rs-steps .n { position: absolute; left: 0; top: 0.5px; width: 13px; height: 13px; border: 1px solid var(--rs-rule);
+  border-radius: 2px; text-align: center; font-size: 8pt; font-weight: 700; line-height: 11.5px; }
+
+.rs-terms dt { font-weight: 700; margin-top: 3px; }
+.rs-terms dd { margin-left: 10px; }
+
+table { border-collapse: collapse; width: 100%; }
+.rs-table th { font-family: var(--condensed); font-weight: 600; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .06em;
+  text-align: left; padding: 0 5px 2px; border-bottom: 1px solid var(--rs-rule); }
+.rs-table td { padding: 2.5px 5px; border-bottom: 0.6px solid var(--rule-hairline); vertical-align: top; }
+.rs-table td:first-child { font-weight: 600; }
+
+.rs-eq td { padding: 3px 4px; border-bottom: 0.6px solid var(--rule-hairline); vertical-align: middle; }
+.rs-eq tr:last-child td, .rs-table tr:last-child td, .rs-ex tr:last-child td { border-bottom: none; }
+.rs-eq td.lab { font-size: 8.6pt; color: var(--label); width: 40%; }
+.rs-eq td.eq { font-size: 11pt; font-weight: 600; white-space: nowrap; }
+
+.rs-ex td { padding: 2px 0; border-bottom: 0.6px solid var(--rule-hairline); vertical-align: top; }
+.rs-ex td.g { padding-right: 6px; width: 1%; white-space: nowrap; }
+.rs-ex td.a::before { content: "→ "; color: var(--label); }
+
+.rs-note { border: 1px solid var(--rs-rule); border-radius: 3px; padding: 5px 8px; }

@@ -293,6 +293,52 @@
       "status": "built"
     },
     {
+      "id": "reference-sheet",
+      "name": "Reference sheet",
+      "course": "all",
+      "app": false,
+      "blurb": "One page of blocks in one or two columns: rules, numbered steps, tables, equations, terms, worked examples and a note, each tagged with its section. For one section or several sections of a unit; the build fails if it runs past its page.",
+      "detail": "templates/reference-sheet/README.md",
+      "pages": 1,
+      "items": [
+        {
+          "id": "reference-sheet-phys-u03",
+          "title": "Physics Unit 3 reference sheet",
+          "course": "physics",
+          "spec": "phys_u03_forces.json",
+          "source": "templates/reference-sheet/specs/phys_u03_forces.json",
+          "images": [
+            "reference-sheet-phys-u03-1.png"
+          ],
+          "total": 1
+        }
+      ],
+      "status": "built"
+    },
+    {
+      "id": "flowchart",
+      "name": "Flowchart",
+      "course": "all",
+      "app": false,
+      "blurb": "A one-page decision flowchart written as text: a start box, questions whose answers branch side by side or one under another, and rule cards with worked examples at the end of each path. The builder draws every box, line and arrow.",
+      "detail": "templates/flowchart/README.md",
+      "pages": 1,
+      "items": [
+        {
+          "id": "flowchart-chem-u06",
+          "title": "Chemistry Unit 6 naming flowchart",
+          "course": "chemistry",
+          "spec": "chem_u06_naming.json",
+          "source": "templates/flowchart/specs/chem_u06_naming.json",
+          "images": [
+            "flowchart-chem-u06-1.png"
+          ],
+          "total": 1
+        }
+      ],
+      "status": "built"
+    },
+    {
       "id": "reading",
       "name": "Unit reading",
       "course": "all",

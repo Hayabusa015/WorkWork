@@ -1,0 +1,162 @@
+{
+  "_comment": "Physics U3 reference sheet: the template's first example. Every fact and symbol is taken from Matt's own Unit 3 study guide spec (templates/study-guide/specs/physics_u03.json) and the Physics rules in courses/physics/DECISIONS.md: net force is written ∑F (SHULL-CHG-0070), g = 9.81 m/s² (SHULL-CHG-0153), f_k = μ_k F_N with = (SHULL-CHG-0158), FBD arrows scaled to size and no arrow for motion, the positive direction stated. F_app follows the existing Unit 3 specs. No title: the page takes the unit title from courses/physics/DECISIONS.md. U3 has no short title, so the file is P Unit 3 Reference.pdf.",
+  "course": "physics",
+  "unit": 3,
+  "columns": 2,
+  "blocks": [
+    {
+      "kind": "list",
+      "title": "Newton's Laws",
+      "sections": [
+        "3.1"
+      ],
+      "items": [
+        "**First law:** an object keeps doing what it is doing (resting, or moving at a constant velocity) unless a net force acts on it. Inertia is that resistance to a change in motion, and mass measures it.",
+        "**Second law:** ∑F = ma. The net force sets the acceleration, and the acceleration points the same way as the net force.",
+        "**Third law:** if A pushes on B, B pushes back on A with the same size force in the opposite direction. The two forces act on different objects, so they never cancel.",
+        "Mass (kg) is the same everywhere. Weight, F_{g} = mg, is in newtons and changes with g."
+      ]
+    },
+    {
+      "kind": "table",
+      "title": "Forces on a Free-Body Diagram",
+      "sections": [
+        "3.2"
+      ],
+      "headers": [
+        "Force",
+        "Symbol",
+        "Points"
+      ],
+      "rows": [
+        [
+          "Gravity",
+          "F_{g} = mg",
+          "straight down"
+        ],
+        [
+          "Normal",
+          "F_{N}",
+          "out of the surface, perpendicular to it"
+        ],
+        [
+          "Tension",
+          "T",
+          "along the string, away from the object"
+        ],
+        [
+          "Friction",
+          "f",
+          "along the surface, against the sliding"
+        ],
+        [
+          "Applied",
+          "F_{app}",
+          "the way the push or pull goes"
+        ]
+      ]
+    },
+    {
+      "kind": "steps",
+      "title": "Drawing a Free-Body Diagram",
+      "sections": [
+        "3.2"
+      ],
+      "items": [
+        "Draw the object as a box or a dot.",
+        "Draw one arrow for each real force, starting at the object and pointing the way it pulls or pushes.",
+        "Label every arrow, and draw bigger forces as longer arrows.",
+        "Never draw an arrow for motion: only forces with a source go on the diagram.",
+        "State your positive direction before you add the forces."
+      ]
+    },
+    {
+      "kind": "list",
+      "title": "Net Force and Acceleration",
+      "sections": [
+        "3.4"
+      ],
+      "items": [
+        "Add the forces along each axis with signs: ∑F_{x} and ∑F_{y}.",
+        "∑F = 0: at rest or moving at a constant velocity (balanced forces).",
+        "∑F ≠ 0: it speeds up, slows down or changes direction.",
+        "Double the net force and a doubles. Double the mass with the same net force and a is cut in half."
+      ]
+    },
+    {
+      "kind": "equations",
+      "title": "Equations",
+      "items": [
+        [
+          "Second law",
+          "∑F = ma"
+        ],
+        [
+          "Weight",
+          "F_{g} = mg"
+        ],
+        [
+          "Gravity",
+          "g = 9.81 m/s^{2}"
+        ],
+        [
+          "Ramp, along it",
+          "F_{g,parallel} = mg sin θ"
+        ],
+        [
+          "Ramp, into it",
+          "F_{g,perp} = mg cos θ"
+        ],
+        [
+          "Static friction, maximum",
+          "f_{s,max} = μ_{s}F_{N}"
+        ],
+        [
+          "Kinetic friction",
+          "f_{k} = μ_{k}F_{N}"
+        ],
+        [
+          "Connected objects",
+          "∑F = m_{total}a"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": "Forces on an Incline",
+      "sections": [
+        "3.3"
+      ],
+      "items": [
+        "Tilt the axes so x runs along the ramp.",
+        "Gravity splits into mg sin θ down the ramp and mg cos θ into the ramp.",
+        "With nothing else pushing into or pulling off the ramp, [[F_{N} = mg cos θ]].",
+        "Frictionless ramp: a = g sin θ, whatever the mass."
+      ]
+    },
+    {
+      "kind": "list",
+      "title": "Friction",
+      "sections": [
+        "3.5"
+      ],
+      "items": [
+        "Static friction holds a resting object in place and grows only as large as it needs to, up to f_{s,max} = μ_{s}F_{N}.",
+        "Push harder than f_{s,max} and the object starts to slide.",
+        "Sliding: f_{k} = μ_{k}F_{N}, opposite the motion. μ_{k} is usually smaller than μ_{s}."
+      ]
+    },
+    {
+      "kind": "steps",
+      "title": "Connected Objects",
+      "sections": [
+        "3.6"
+      ],
+      "items": [
+        "Objects tied by a tight string share the same size of acceleration.",
+        "To find a, treat them as one system: [[∑F = m_{total}a]], outside forces only.",
+        "To find the tension, go back to one object's FBD and use [[∑F = ma]] for that object alone."
+      ]
+    }
+  ]
+}

@@ -165,6 +165,19 @@ Both are unit-level and cover every section of the unit; the details live in the
 
 Start either with `python3 templates/new_unit_spec.py roadmap|reading <course> <unit>`.
 
+## Reference sheets and flowcharts
+
+Both are one printed page, PDF, never keyed, for one section or several sections of a unit
+(SHULL-CHG-0192). The details live in their READMEs, not here.
+
+- **Reference sheet** (Type `Reference`): blocks of rules, steps, tables, equations, terms and worked
+  examples in one or two columns. `templates/reference-sheet/README.md`. The year-long Chemistry
+  reference packet is a different document: `templates/reference/`.
+- **Flowchart** (Type `Organizer`, descriptor `Flowchart`): a decision tree written as a spec, drawn by
+  the builder. `templates/flowchart/README.md`. A flowchart that teaches a procedure the reference
+  packet leaves out on purpose (Chemistry naming) is never added to the packet or given out on a test
+  that assesses that procedure.
+
 ## Page budget
 
 If over: `@page` margins → base font size → line-height → block margins. **In that order. Never

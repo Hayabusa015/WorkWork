@@ -8,6 +8,8 @@
     "practice":       { "type": "Activity", "skill": "build-document", "formats": ["docx", "pdf"] },
     "study-guide":    { "type": "Study_Guide", "skill": "build-document", "formats": ["docx", "pdf"] },
     "unit-roadmap":   { "type": "Roadmap", "skill": "build-document", "formats": ["pdf"], "split": "combined", "noKey": true },
+    "reference-sheet": { "type": "Reference", "skill": "build-document", "formats": ["pdf"], "split": "combined", "noKey": true },
+    "flowchart":      { "type": "Organizer", "skill": "build-document", "formats": ["pdf"], "split": "combined", "noKey": true, "descriptor": "Flowchart" },
     "reading":        { "type": "Reading", "skill": "build-document", "formats": ["docx", "pdf"], "split": "combined", "pictures": ["codex"], "pictureStyle": "photo" },
     "quiz-versions":  { "type": "Quiz", "skill": "build-assessment", "formats": ["docx", "pdf"], "split": "combined" },
     "quiz-written":   { "type": "Quiz", "skill": "build-assessment", "formats": ["docx", "pdf"] },
