@@ -22,9 +22,9 @@
 | **Risk** | low. New files only; no existing builder, spec or output changes. Two things to know: (1) Content Factory matches a filed document to its template by Type, so a revision job on a year-long `C Reference - ...` packet sheet now names `templates/reference-sheet/`; its README sends such a job to `templates/reference/`. (2) The naming flowchart teaches the procedure the reference packet leaves out on purpose (`courses/chemistry/DECISIONS.md`, "Reference packet contents", item 7), so it is a Unit 6 learning material, never added to the packet and never given out on the U6 Day 2 naming test. |
 | **Recommendation** | Approve. |
 | **Decision** | Approved by the user in chat, 2026-12-15, answering the Content Factory channel's question "A yes approves SHULL-CHG-0192 and merges both templates, the flowchart and this toolkit into WorkWork. Should I merge them?". Verbatim: "Yes". Relayed word for word, server-copied, by the Content Factory channel. Recorded by the main session's thread. |
-| **Status** | **APPROVED** |
-| **Implemented By** | |
-| **Verified** | |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | b7b112a and 9bec853 (templates, examples, toolkit); merged to main through the WorkWork pull request for branch `claude/project-thread-whccer`. No Content Factory change. |
+| **Verified** | yes. All nine validators, the token `--check` scripts and `npm test` (54) pass; the three examples build on one page each and pass `audit_fonts.py`, `audit_print_ink.py` and `audit_binding.py`; the packet HTML is unchanged after the data move (compared file by file); two independent reviews checked the chemistry, physics and code (below). Not yet checked: the two templates in Create on Matt's PC. |
 
 ## What was built (on this branch, not merged)
 
