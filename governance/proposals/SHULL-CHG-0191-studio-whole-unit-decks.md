@@ -20,8 +20,8 @@
 | **Affected Courses** | All three. |
 | **Risk** | low to medium. A one-section spec builds as before in both looks (checked against the Studio 4.2 sample and the classic 1.4 sample). Two things a one-section spec could carry before are now refused: an opener naming another section, and a section on any other Studio slide. In Content Factory's Whole Unit run, slides start ticked only when no section of the unit has a deck yet, and a stopped run retries the whole unit's deck, not one section. A whole-unit deck falls back to the classic layouts when any of its sections needs worked examples or must-write blocks (SHULL-CHG-0189), which is more likely across a unit. Matt can still pick one deck per section in Create. A unit deck asks Codex for more pictures than a section deck; the per-job limit in Settings is unchanged. |
 | **Recommendation** | Approve. |
-| **Decision** | PENDING. |
-| **Status** | **PROPOSED** |
+| **Decision** | Matt, 2026-12-15, approving validation and merge of WorkWork #46 and #48: "yes" |
+| **Status** | **APPROVED** |
 
 ## Review before approval
 
