@@ -87,3 +87,8 @@ table { border-collapse: collapse; width: 100%; }
 .rs-line { font-size: 9pt; margin-top: 3px; }
 .rs-dia { display: flex; gap: 6px; margin-top: 2px; }
 .rs-dia .dm { border: 1px solid var(--structure); border-radius: 3px; padding: 2px 0; width: 40px; text-align: center; font-weight: 700; font-size: 11pt; }
+.rs-act { font-weight: 700; font-size: 10pt; line-height: 1.55; margin-top: 2px; }
+.rs-act .lab { font-family: var(--condensed); font-weight: 600; font-size: 8.2pt; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--label); margin-right: 6px; }
+.rs-act .gt { color: var(--rs-text); font-weight: 700; }
+.rs-act .h { border: 1px dashed var(--structure); border-radius: 2px; padding: 0 2px; }

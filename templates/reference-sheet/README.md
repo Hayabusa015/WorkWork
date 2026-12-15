@@ -20,7 +20,9 @@ to `templates/reference/`.
 The first one is `specs/phys_u03_forces.json`, for Physics Unit 3, written from the
 Unit 3 study guide so every symbol matches what the class already uses. The second is
 `specs/chem_u06_naming_toolkit.json`, the Chemistry Unit 6 naming toolkit: every list on it is a
-`data` block, and like the reference packet it carries no naming procedure.
+`data` block, and like the reference packet it carries no naming procedure. The third is
+`specs/chem_u07_reactions_toolkit.json`, the Chemistry Unit 7 reactions toolkit (SHULL-CHG-0193), worded
+from the Unit 7 Reading and keeping its banned later-unit words out.
 
 ## Build
 
@@ -77,7 +79,7 @@ it (CLAUDE.md §1). The names are in `datasets.py`; the course before the dot mu
 Chemistry's come from `templates/reference/chem_data.py`, the reference packet's own data:
 `chemistry.polyatomic-ions`, `chemistry.multi-charge-metals`, `chemistry.fixed-charge-metals`,
 `chemistry.covalent-prefixes`, `chemistry.roman-numerals`, `chemistry.diatomic-elements`,
-`chemistry.main-group-charges`, `chemistry.monatomic-anions`. To add one, put the list in its source
+`chemistry.main-group-charges`, `chemistry.monatomic-anions`, `chemistry.activity-series`. To add one, put the list in its source
 file and a function in `datasets.py`; never type the values into a spec.
 
 Spec text accepts `**bold**`, `_{sub}`, `^{sup}` and `[[no line break]]`. θ is drawn, because
