@@ -64,6 +64,8 @@ def studio(spec, spec_path, pictures, as_json=False):
     subject text and the spec's "check" line (what an Auditor must see before it is placed)."""
     tokens = json.load(open(os.path.join(REPO, "brand", "tokens.json")))
     course = spec["course"]
+    # One section, or a whole unit's deck (SHULL-CHG-0191): "sections" lists its codes.
+    where = spec["section"] if spec.get("section") is not None else f"Unit {int(spec['unit'])}"
     c = tokens["courses"][course]
     names = COLOUR_NAMES.get(course, ("warm", "cool"))
     pics = pictures or (os.path.join(os.path.dirname(os.path.abspath(spec_path)), spec["pictures"])
@@ -91,7 +93,8 @@ def studio(spec, spec_path, pictures, as_json=False):
     colours = dict(ground=tokens["ground"]["asphalt"]["hex"], primary=c["primary"]["hex"],
                    secondary=c["secondary"]["hex"], primary_name=names[0], secondary_name=names[1])
     if as_json:
-        out = {"schema": "shull.pictures/1", "course": course, "section": spec["section"],
+        out = {"schema": "shull.pictures/1", "course": course, "section": where,
+               "sections": [str(x) for x in spec.get("sections") or [spec.get("section")]],
                "folder": os.path.abspath(pics), "style": STUDIO_LOOK.format(**colours),
                "pictures": [], "undeclared": []}
         for i, key, fname, text, extra in rows:
@@ -106,9 +109,9 @@ def studio(spec, spec_path, pictures, as_json=False):
         print(json.dumps(out, indent=2, ensure_ascii=True))
         return 0
     if not rows:
-        print(f"Studio pictures - {course.upper()} {spec['section']}: all in place in {pics}")
+        print(f"Studio pictures - {course.upper()} {where}: all in place in {pics}")
         return 0
-    print(f"Studio pictures still missing - {course.upper()} {spec['section']}")
+    print(f"Studio pictures still missing - {course.upper()} {where}")
     print(f"Save each as PNG in: {pics}\n")
     print("Paste once at the start of the ChatGPT chat:\n")
     print("  " + STUDIO_STYLE.format(**colours) + "\n")
