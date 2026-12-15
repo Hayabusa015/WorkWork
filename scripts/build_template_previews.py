@@ -104,6 +104,28 @@ FAMILIES = [
         "pages": 1,
     },
     {
+        "id": "reference-sheet",
+        "name": "Reference sheet",
+        "course": "all",
+        "app": False,
+        "blurb": "One page of blocks in one or two columns: rules, numbered steps, tables, equations, "
+                 "terms, worked examples and a note, each tagged with its section. For one section or "
+                 "several sections of a unit; the build fails if it runs past its page.",
+        "detail": "templates/reference-sheet/README.md",
+        "pages": 1,
+    },
+    {
+        "id": "flowchart",
+        "name": "Flowchart",
+        "course": "all",
+        "app": False,
+        "blurb": "A one-page decision flowchart written as text: a start box, questions whose answers "
+                 "branch side by side or one under another, and rule cards with worked examples at the "
+                 "end of each path. The builder draws every box, line and arrow.",
+        "detail": "templates/flowchart/README.md",
+        "pages": 1,
+    },
+    {
         "id": "reading",
         "name": "Unit reading",
         "course": "all",
@@ -424,6 +446,28 @@ def build_unit_roadmap(workdir):
     return items
 
 
+def _one_page(folder, builder, spec, item_id, title, course, workdir):
+    """Build one spec of a one-page HTML template into its own folder and return its gallery item."""
+    out = os.path.join(workdir, item_id)
+    run([python_exe(), os.path.join(REPO, "templates", folder, builder),
+         os.path.join(REPO, "templates", folder, "specs", spec), out])
+    produced = sorted(f for f in os.listdir(out) if f.endswith(".pdf"))
+    return {"id": item_id, "title": title, "course": course, "spec": spec,
+            "source": f"templates/{folder}/specs/{spec}", "pdf": os.path.join(out, produced[0])}
+
+
+def build_reference_sheet(workdir):
+    return [_one_page("reference-sheet", "build_reference_sheet.py", "chem_u06_naming_toolkit.json",
+                      "reference-sheet-chem-u06", "Chemistry Unit 6 naming toolkit", "chemistry", workdir),
+            _one_page("reference-sheet", "build_reference_sheet.py", "phys_u03_forces.json",
+                      "reference-sheet-phys-u03", "Physics Unit 3 reference sheet", "physics", workdir)]
+
+
+def build_flowchart(workdir):
+    return [_one_page("flowchart", "build_flowchart.py", "chem_u06_naming.json",
+                      "flowchart-chem-u06", "Chemistry Unit 6 naming flowchart", "chemistry", workdir)]
+
+
 def build_reading(workdir):
     """Every reading spec builds its student copy; the first one also shows its key."""
     spec_dir = os.path.join(REPO, "templates/reading/specs")
@@ -592,7 +636,8 @@ BUILDERS = {"worksheet": build_worksheet, "notes": build_notes, "lab": build_lab
             "practice-plain": build_practice_plain, "test-mc": build_test_mc,
             "test-written": build_test_written, "test-bank": build_test_bank,
             "quiz-versions": build_quiz_versions, "quiz-written": build_quiz_written,
-            "slide": build_slide}
+            "slide": build_slide, "reference-sheet": build_reference_sheet,
+            "flowchart": build_flowchart}
 
 # Spec-file prefix -> course, as the roadmap and reading spec names use it.
 COURSE_OF = {"chem": "chemistry", "phys": "physics", "geo": "geology"}

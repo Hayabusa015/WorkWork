@@ -1,0 +1,239 @@
+{
+  "_comment": "Chemistry U6 naming flowchart (acids, ionic, covalent). Wording follows the U6 Reading (templates/reading/specs/chem_u06_reading.json): check for an acid first, the (aq) is the signal; a metal or NH4+ means ionic; only nonmetals means covalent; the vowel drops before 'oxide' (Matt's D5). Left out on purpose: NH3 and CH4 common names and HCN (both open in SHULL-CHG-0183). Not test-usable: the U6 Day 2 test is a naming test (courses/chemistry/DECISIONS.md, 2026-12-01 and 2026-12-10), and the reference packet carries no naming procedure.",
+  "course": "chemistry",
+  "unit": 6,
+  "title": "Naming Compounds",
+  "descriptor": "Flowchart",
+  "start": {
+    "title": "Start with the formula",
+    "text": "Run the three checks in order. The first one that fits tells you how to name it."
+  },
+  "branches": [
+    {
+      "edge": "1 · Starts with H and written (aq)",
+      "node": {
+        "kind": "category",
+        "title": "Acid",
+        "sections": [
+          "6.4"
+        ],
+        "text": "Hydrogen ions paired with an anion. The anion's ending decides the name.",
+        "next": {
+          "kind": "decision",
+          "text": "What does the anion's name end in?",
+          "branches": [
+            {
+              "edge": "‑ide",
+              "node": {
+                "kind": "rule",
+                "title": "Binary acid",
+                "rule": "hydro‑ + root + ‑ic acid",
+                "examples": [
+                  [
+                    "HCl(aq)",
+                    "hydrochloric acid",
+                    "chloride"
+                  ],
+                  [
+                    "HBr(aq)",
+                    "hydrobromic acid",
+                    "bromide"
+                  ]
+                ],
+                "notes": [
+                  "Only an ‑ide anion takes hydro‑."
+                ]
+              }
+            },
+            {
+              "edge": "‑ate",
+              "node": {
+                "kind": "rule",
+                "title": "Oxyacid",
+                "rule": "root + ‑ic acid",
+                "examples": [
+                  [
+                    "HNO_{3}(aq)",
+                    "nitric acid",
+                    "nitrate"
+                  ],
+                  [
+                    "H_{2}SO_{4}(aq)",
+                    "sulfuric acid",
+                    "sulfate"
+                  ]
+                ],
+                "notes": [
+                  "No hydro‑ on an oxyacid.",
+                  "per‑ stays: perchlorate gives perchloric acid.",
+                  "Sulfur and phosphorus keep more of the name: sulfuric, phosphoric."
+                ]
+              }
+            },
+            {
+              "edge": "‑ite",
+              "node": {
+                "kind": "rule",
+                "title": "Oxyacid",
+                "rule": "root + ‑ous acid",
+                "examples": [
+                  [
+                    "HNO_{2}(aq)",
+                    "nitrous acid",
+                    "nitrite"
+                  ],
+                  [
+                    "H_{2}SO_{3}(aq)",
+                    "sulfurous acid",
+                    "sulfite"
+                  ]
+                ],
+                "notes": [
+                  "No hydro‑ on an oxyacid.",
+                  "hypo‑ stays: hypochlorite gives hypochlorous acid."
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edge": "2 · Starts with a metal or NH_{4}^{+}",
+      "node": {
+        "kind": "category",
+        "title": "Ionic",
+        "sections": [
+          "6.2",
+          "6.3"
+        ],
+        "text": "Name the cation first, then the anion. Ionic names don't use prefixes to count ions.",
+        "next": {
+          "kind": "decision",
+          "text": "Can the metal form more than one charge? Check your Metals with Multiple Charges sheet: Ag, Zn and Cd have only one.",
+          "branches": [
+            {
+              "edge": "No · one charge",
+              "node": {
+                "kind": "rule",
+                "title": "Cation + anion",
+                "rule": "cation name + anion name",
+                "examples": [
+                  [
+                    "NaCl",
+                    "sodium chloride"
+                  ],
+                  [
+                    "CaCl_{2}",
+                    "calcium chloride"
+                  ],
+                  [
+                    "NH_{4}NO_{3}",
+                    "ammonium nitrate"
+                  ]
+                ],
+                "notes": [
+                  "A one‑atom anion ends in ‑ide: oxide, chloride.",
+                  "A polyatomic ion keeps its name.",
+                  "Ag^{+}, Zn^{2+} and Cd^{2+} have one charge: no numeral."
+                ]
+              }
+            },
+            {
+              "edge": "Yes · more than one charge",
+              "node": {
+                "kind": "rule",
+                "title": "Stock system",
+                "rule": "metal(Roman numeral) + anion",
+                "examples": [
+                  [
+                    "FeCl_{3}",
+                    "iron(III) chloride"
+                  ],
+                  [
+                    "PbO_{2}",
+                    "lead(IV) oxide"
+                  ],
+                  [
+                    "CuSO_{4}",
+                    "copper(II) sulfate"
+                  ]
+                ],
+                "notes": [
+                  "Find the numeral: total anion charge ÷ number of metal ions. PbO_{2}: two O^{2−} make 4−, so Pb is 4+.",
+                  "The numeral is the charge on one metal ion, not the number of atoms."
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edge": "3 · Only nonmetals",
+      "node": {
+        "kind": "category",
+        "title": "Covalent",
+        "sections": [
+          "6.1"
+        ],
+        "text": "Also called molecular. Nonmetals share electrons, so prefixes count the atoms.",
+        "next": {
+          "kind": "step",
+          "text": "Count the atoms of each element in the formula.",
+          "next": {
+            "kind": "rule",
+            "title": "Prefix names",
+            "rule": "prefix + first element, then prefix + root + ‑ide",
+            "examples": [
+              [
+                "CO",
+                "carbon monoxide"
+              ],
+              [
+                "CO_{2}",
+                "carbon dioxide"
+              ],
+              [
+                "N_{2}O_{4}",
+                "dinitrogen tetroxide"
+              ],
+              [
+                "CCl_{4}",
+                "carbon tetrachloride"
+              ],
+              [
+                "P_{2}O_{5}",
+                "diphosphorus pentoxide"
+              ]
+            ],
+            "notes": [
+              "A name never starts with mono‑.",
+              "The second element always takes a prefix, mono‑ included.",
+              "Before oxide, drop the a or o: monoxide, tetroxide, pentoxide.",
+              "Hydrogen with one nonmetal takes no prefixes: HCl is hydrogen chloride. Water, H_{2}O, keeps its common name."
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "strips": [
+    {
+      "title": "Watch for",
+      "items": [
+        "No (aq), no acid name. HCl(g) is hydrogen chloride; HCl(aq) is hydrochloric acid.",
+        "Prefixes are for covalent names only. CaCl_{2} is calcium chloride, not calcium dichloride.",
+        "In an acid, ‑ic and ‑ous come from the anion's ‑ate or ‑ite ending, not from a metal's charge."
+      ]
+    },
+    {
+      "title": "From your reference packet",
+      "items": [
+        "**Naming Toolkit:** prefixes mono‑ to deca‑ and Roman numerals.",
+        "**Polyatomic Ions:** names and charges.",
+        "**Metals with Multiple Charges:** which metals take a numeral."
+      ]
+    }
+  ]
+}

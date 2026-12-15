@@ -1,0 +1,101 @@
+/* Flowchart page (Type Organizer). Print, one page, ink-light: outlined boxes, no fills.
+   Colours come only from ../lab/shull-lab-tokens.css (generated from brand/tokens.json).
+   The page-1 header is templates/_shull_header.css (SHULL-CHG-0101, LOCKED); nothing here restyles it.
+   The binding side (@page :left/:right margins, hole guides) is added by templates/_shull_print.py.
+   Never type a hex here: validate_tokens.py checks. No text below 8pt except the running footer. */
+
+@font-face { font-family: "Archivo"; font-weight: 400; src: url("../../brand/fonts/Archivo-Regular.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 400; font-style: italic; src: url("../../brand/fonts/Archivo-RegularItalic.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 500; src: url("../../brand/fonts/Archivo-Medium.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("../../brand/fonts/Archivo-SemiBold.ttf"); }
+@font-face { font-family: "Archivo"; font-weight: 700; src: url("../../brand/fonts/Archivo-Bold.ttf"); }
+@font-face { font-family: "Archivo Narrow"; src: url("../../brand/fonts/ArchivoNarrow[wght].ttf"); }
+
+@page { size: Letter;
+  @bottom-left { content: string(code) " · Page " counter(page) " of " counter(pages); font: 7.4pt var(--body); color: var(--footer); }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* The two course colours on this page. Repoint these to recolour every flowchart. Token variables only. */
+body { --fc-rule: var(--accent-display); --fc-text: var(--accent); --fc-line: var(--structure); --fc-w: 1.1px; }
+body { font-family: var(--body); color: var(--ink); font-size: 9.5pt; line-height: 1.28; background: var(--ground); }
+.code-string { string-set: code content(); display: block; height: 0; line-height: 0; overflow: hidden; font-size: 0; }
+sub, sup { font-size: 70%; line-height: 0; }
+.nw { white-space: nowrap; }
+.gl { width: 0.62em; height: 0.78em; vertical-align: -0.05em; margin: 0 0.03em; }
+.label { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--fc-text); margin-bottom: 3px; }
+
+.fc-intro { font-size: 9.5pt; color: var(--label); margin: -2px 0 6px; }
+.fc-tree { margin-top: 2px; }
+
+/* ---------- boxes ---------- */
+.fc-box { border-radius: 3px; padding: 5px 7px; }
+.fc-title { font-weight: 700; }
+.fc-text { margin-top: 1px; }
+.fc-tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .06em; color: var(--fc-text);
+  border: 0.9px solid var(--fc-rule); border-radius: 2px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
+
+.fc-start { width: 64%; margin: 0 auto; text-align: center; border: 1.6px solid var(--fc-rule); border-radius: 16px; padding: 5px 12px; }
+.fc-start .fc-title { font-family: var(--condensed); font-size: 13pt; text-transform: uppercase; letter-spacing: .04em; line-height: 1.1; }
+.fc-start .fc-text { font-size: 9pt; color: var(--label); }
+
+.fc-category { border: 1.6px solid var(--fc-rule); text-align: center; }
+.fc-category .fc-title { font-family: var(--condensed); font-size: 15pt; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--fc-text); line-height: 1.1; }
+.fc-category .fc-text { font-size: 9pt; }
+
+.fc-decision { border: var(--fc-w) solid var(--fc-line); border-left: 3.5px double var(--fc-line); font-weight: 600; font-size: 9.5pt; }
+.fc-step { border: 0.8px solid var(--rule-hairline); font-size: 9.3pt; }
+
+.fc-rule { border: 1.4px solid var(--fc-rule); }
+.fc-rule .fc-title { font-family: var(--condensed); font-size: 11pt; text-transform: uppercase; letter-spacing: .05em; color: var(--fc-text); line-height: 1.15; }
+.fc-pat { font-weight: 700; font-size: 10pt; padding: 2px 0 3px; border-bottom: 0.8px solid var(--rule-hairline); margin-bottom: 2px; }
+.fc-ex { width: 100%; border-collapse: collapse; font-size: 9.3pt; }
+.fc-ex td { padding: 1.5px 0; vertical-align: top; border-bottom: 0.6px solid var(--rule-hairline); }
+.fc-ex tr:last-child td { border-bottom: none; }
+.fc-ex td.g { white-space: nowrap; padding-right: 5px; width: 1%; }
+.fc-ex td.a::before { content: "→ "; color: var(--label); }
+.fc-ex .h { color: var(--label); font-size: 8.4pt; }
+.fc-notes { margin-top: 3px; font-size: 8.6pt; color: var(--structure); line-height: 1.25; }
+.fc-notes li { list-style: none; padding-left: 9px; text-indent: -9px; margin-top: 1.5px; }
+.fc-notes li::before { content: "› "; font-weight: 700; color: var(--fc-text); }
+
+/* ---------- lines and arrows ---------- */
+.fc-v { display: block; width: 0; height: 9px; margin: 0 auto; border-left: var(--fc-w) solid var(--fc-line); }
+.fc-v.short { height: 4px; }
+.fc-tip { display: block; width: 0; height: 0; margin: 0 auto; border-left: 3.6px solid transparent;
+  border-right: 3.6px solid transparent; border-top: 5px solid var(--fc-line); }
+.fc-down { padding: 0; }
+.fc-down .fc-v { height: 8px; }
+.fc-stem .fc-v { height: 8px; }
+/* Edge labels keep their case: an uppercase transform would turn (aq) into (AQ) and HCl into HCL. */
+.fc-edge { font-size: 8.6pt; font-weight: 700; color: var(--fc-text); text-align: center; line-height: 1.2; padding: 1px 2px; }
+
+/* Answers side by side: a bar from the first column's centre to the last one's, a line down into each. */
+.fc-row { display: flex; align-items: flex-start; }
+.fc-col { position: relative; min-width: 0; padding: 0 4px; }
+.fc-col::before, .fc-col::after { content: ""; position: absolute; top: 0; width: 50%; border-top: var(--fc-w) solid var(--fc-line); }
+.fc-col::before { left: 0; }
+.fc-col::after { left: 50%; }
+.fc-col:first-child::before, .fc-col:last-child::after { border-top: none; }
+.fc-edgewrap .fc-v { height: 7px; }
+.fc-edgewrap .fc-v.short { height: 3px; }
+
+/* Answers one under another: a line down the left side, a stub and an arrow into each answer. */
+.fc-stack { padding-left: 9px; }
+.fc-opt { position: relative; padding: 6px 0 0 14px; }
+.fc-opt::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: var(--fc-w) solid var(--fc-line); }
+.fc-opt:last-child::before { bottom: auto; height: 12px; }
+.fc-stub { position: absolute; left: 0; top: 12px; width: 9px; border-top: var(--fc-w) solid var(--fc-line); }
+.fc-tip.r { position: absolute; left: 8px; top: 8.9px; margin: 0; border-top: 3.6px solid transparent;
+  border-bottom: 3.6px solid transparent; border-left: 5px solid var(--fc-line); border-right: none; }
+.fc-edge.s { text-align: left; padding: 3px 0 2px; }
+/* A whole flowchart stacked under the start box: the box sits left, over the line down the side. */
+.fc-tree.stack > .fc-start { margin-left: 0; }
+.fc-tree.stack > .fc-stack { padding-left: 24px; }
+
+/* ---------- strips under the tree ---------- */
+.fc-strips { display: flex; gap: 12px; margin-top: 10px; }
+.fc-strip { flex: 1 1 0; border-top: 1.4px solid var(--fc-rule); padding-top: 4px; font-size: 9pt; }
+.fc-strip li { list-style: none; padding-left: 9px; text-indent: -9px; margin-top: 2px; }
+.fc-strip li::before { content: "› "; font-weight: 700; color: var(--fc-text); }

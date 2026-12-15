@@ -92,6 +92,19 @@ POLYATOMIC = [
          ("borate","BO3^3-",False)]),
 ]
 
+# Naming Toolkit lists (packet sheet 7, SHULL-CHG-0068). Read by the packet builder and by the
+# reference-sheet template's `data` blocks (SHULL-CHG-0192), so they are written once, here.
+ROMAN = [("I",1),("II",2),("III",3),("IV",4),("V",5),("VI",6),("VII",7),("VIII",8)]
+PREFIXES = [("mono-",1),("di-",2),("tri-",3),("tetra-",4),("penta-",5),("hexa-",6),("hepta-",7),("octa-",8),("nona-",9),("deca-",10)]
+DIATOMIC = ["H2","N2","O2","F2","Cl2","Br2","I2"]
+
+# Main-group ion charges by group, and the eight monatomic anions students name most, as the U6
+# Reading's Key Refreshers and Figure 6.4 give them (templates/reading/specs/chem_u06_reading.json,
+# make_chem_u06_figures.py). Not on any reference-packet sheet.
+MAIN_GROUP_CHARGES = [("1","1+"),("2","2+"),("13","3+"),("15","3−"),("16","2−"),("17","1−")]
+MONATOMIC_ANIONS = [("F^-","fluoride"),("Cl^-","chloride"),("Br^-","bromide"),("I^-","iodide"),
+                    ("O^2-","oxide"),("S^2-","sulfide"),("N^3-","nitride"),("P^3-","phosphide")]
+
 # Metals with more than one common charge, then fixed-charge exceptions. SHULL-CHG-0068.
 MULTI_CHARGE = [
  ("Copper", [("Cu^+","copper(I)"),("Cu^2+","copper(II)")]),
