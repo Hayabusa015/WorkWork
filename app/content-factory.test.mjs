@@ -75,7 +75,10 @@ test('the picture styles file has the shull.picture-styles/1 shape and every sty
   for (const [id, s] of Object.entries(styles.styles)) {
     assert.match(s.name, /^[A-Z][A-Za-z ]{2,30}$/, `${id}: a short name`);
     assert.ok(typeof s.hint === 'string' && s.hint.length > 10 && s.hint.length < 120, `${id}: a one-line hint`);
-    if (id === 'studio') { assert.equal(s.text, null, 'studio takes its text from image_prompts.py'); continue; }
+    if (id === 'studio') { assert.equal(s.text, null, 'studio takes its text from image_prompts.py'); assert.equal(s.print, undefined, 'the deck look keeps its colour'); continue; }
+    // Every style but studio is for a printed page that goes through a black and white copier (SHULL-CHG-0195).
+    assert.equal(s.print, 'greyscale', `${id}: printed pictures are greyscale`);
+    assert.match(s.text, /photocopier/, `${id}: the words ask for copier-ready pictures`);
     assert.ok(typeof s.text === 'string' && s.text.length < 600, `${id}: style text`);
     // A generated picture never carries words or numbers: anything a student reads as science is built.
     assert.match(s.text, /No text, letters, labels, numbers/, `${id}: the style keeps text, labels and numbers out`);
