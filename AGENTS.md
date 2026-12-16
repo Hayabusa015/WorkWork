@@ -39,7 +39,26 @@ job folder. It does not authorize repository edits or apply to picture-only requ
 3. Keep all writes inside this job folder. Preserve originals, ticket and prompt.
    Follow the requested picture stage only. For placement, read the placement brief,
    have the pictures checked and repeat independent QA on the changed files.
-4. Verify the required outputs and QA results before writing the completion marker
+4. **Template fidelity (factory-template-v1).** The selected template is mandatory.
+   Read its actual builder, README, skill and approved examples before generating.
+   Supply the content through that builder. Never recreate the layout from memory,
+   substitute a similar template or draw a replacement header. If a builder is missing
+   or fails, stop with the reason. Use the worksheet and key builders for worksheets.
+   Preserve the current header, footer, type, rules, margins and spacing on revisions.
+   The independent Auditor must render and compare each variant against its own
+   template, including the exact code, title, course, teacher, school, unit, colours,
+   header geometry and page breaks. Check every page after picture placement too.
+   Reject differences and send them back for a rebuild. Only after passing, the
+   Auditor runs the following from WorkWork with the job folder and the actual
+   relative template source substituted. Use Python 3 in UTF-8 mode.
+
+   `python -B -X utf8 scripts/check_factory_template.py --job "<job folder>" --record "<templates/...>"`
+
+   For worksheets use `templates/worksheet/build_worksheet_docx.py` as the source
+   even when keys accompany the handout. The script checks Word headers against
+   the shared renderer and PDF header text against Word. Other families rely on
+   the Auditor's rendered comparison. The receipt binds that review to file hashes.
+5. Verify the required outputs and QA results before writing the completion marker
    specified in the prompt. No marker on a blocked or unfinished job. File Butler
    handles filing after Matt reviews the results. Do not commit job files.
 
