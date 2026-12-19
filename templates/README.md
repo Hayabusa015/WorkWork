@@ -35,7 +35,7 @@ files it leaves, whether several sections make one document (`split`), and wheth
 key (`noKey`). Content Factory reads it from the WorkWork clone; a family listed here also needs a
 gallery preview (`scripts/build_template_previews.py`). `app/content-factory.test.mjs` checks both.
 
-## Pictures made by Codex (SHULL-CHG-0188, SHULL-CHG-0190)
+## Pictures made by Codex (SHULL-CHG-0188, SHULL-CHG-0190, SHULL-CHG-0195)
 
 A template with `"pictures": ["codex"]` in `content-factory.json` lets Content Factory have Codex,
 on Matt's ChatGPT plan, make the document's pictures after Claude has built it. `pictureStyle` is
@@ -45,9 +45,9 @@ adds to every picture, are in **`picture-styles.json`**:
 | Style | What it looks like | Starts on |
 |---|---|---|
 | `studio` | Detailed render, the Studio slide look (its words come from `scripts/image_prompts.py`) | `slide` |
-| `line` | Simple black line drawing on white, like a lab manual; prints in black and white | `lab`, `worksheet`, `test-mc` |
-| `illustration` | Clean, flat colour illustration on white | `notes` |
-| `photo` | Realistic photo on a plain light background | `reading` |
+| `line` | Simple black line drawing on white, like a lab manual; copier-ready greyscale | `lab`, `worksheet`, `test-mc` |
+| `illustration` | Clean, flat illustration in a few light greys on white; copier-ready greyscale | `notes` |
+| `photo` | Black and white photo on a plain white background; copier-ready greyscale | `reading` |
 
 **What a generated picture may be.** It shows a thing, a place or a step someone does: a ring stand
 with a funnel, filter paper folded in half, a salt crystal, a burning ribbon of magnesium. It never
@@ -55,6 +55,15 @@ carries text, letters, labels, numbers, formulas or arrows, and nothing on the p
 to read a value from it. Anything a student reads as science is built, never generated
 (`slide/studio/README.md`). Every style's words say so, and the Auditor rejects a picture that
 breaks it; a rejected picture is left out and the document stands without it.
+
+**Printed pictures are greyscale (SHULL-CHG-0195).** Every document but a deck is printed, often on
+a black and white photocopier, so `line`, `illustration` and `photo` carry `"print": "greyscale"`.
+Their words ask for black outlines, a white background, a few clearly different light greys and no
+large dark areas, which copy cleanly. Content Factory then turns each picture to greyscale as soon as
+Codex makes it (true luminance, lightened slightly so a near-white background prints white) and keeps
+the colour original in the job's `pictures/originals/`, which never goes in the document. A picture
+in colour fails the Auditor's greyscale check. The `studio` deck look is for the screen and keeps its
+colour.
 
 **Where a picture goes.** Claude builds the document complete without pictures first. Then, for the
 pictures Codex made and the Auditor passed, it adds each one with its full path and rebuilds, then
