@@ -24,6 +24,6 @@
 | **Risk** | low. Filing only; no name, builder or output changes. Two things to know: (1) the flowchart row matches on the name ending in `Flowchart`, the descriptor the flowchart template adds (SHULL-CHG-0192). (2) Files already filed elsewhere are not moved by this record; moving any is a separate step Matt approves. On 2026-12-15 the three such files in his school Drive were already in `Chemistry/Reference/`. |
 | **Recommendation** | Approve. |
 | **Decision** | Matt, 2026-12-15, approving validation and merge of WorkWork #46 and #48: "yes" |
-| **Status** | **APPROVED** |
-| **Implemented By** | WorkWork: pull request #48, merged as `2d5034f` (2026-12-15). File Butler: Shull-Desktop-Suite pull request #44, merged as `175063c`. Not on the PCs yet: File Butler 0.8.6 was published from `e42a4f6`, before #44 merged, so the routing reaches the PCs with File Butler 0.8.7. Status moves to IMPLEMENTED once 0.8.7 is published. |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | WorkWork: pull request #48, merged as `2d5034f` (2026-12-15). File Butler: Shull-Desktop-Suite pull request #44, merged as `175063c`. File Butler 0.8.6 was published before #44 merged; the routing reached the PCs with File Butler 0.8.7, published 2026-12-19 from Shull-Desktop-Suite `2d5c386`. |
 | **Verified** | `node --test app/*.test.mjs` passes, including a new test that Chemistry's table parses to `Reference` (any) and `Organizer` (`Flowchart`), and Physics and Geology to none; all validators pass. File Butler side: Hayabusa015/Shull-Desktop-Suite draft PR (router and rule pack). |

@@ -29,19 +29,14 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0196 | 2026-12-19 | Codex may coordinate Content Factory document jobs Matt assigns | CONFIRMED | `governance/proposals/SHULL-CHG-0196-codex-content-factory-document-jobs.md` |
 | SHULL-CHG-0193 | 2026-12-19 | Chemistry U7 reactions toolkit reference sheet | CONFIRMED | `governance/proposals/SHULL-CHG-0193-chem-u07-reactions-toolkit.md` |
-
-## 2026-12-16
-
-| ID | Date | Change | Status | Record |
-|---|---|---|---|---|
-| SHULL-CHG-0196 | 2026-12-16 | Codex may coordinate Content Factory document jobs Matt assigns | PROPOSED | `governance/proposals/SHULL-CHG-0196-codex-content-factory-document-jobs.md` |
 
 ## 2026-12-15
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0194 | 2026-12-15 | Chemistry reference sheets and flowcharts filed in Chemistry/Reference | APPROVED | `governance/proposals/SHULL-CHG-0194-chem-reference-sheets-in-reference-folder.md` |
+| SHULL-CHG-0194 | 2026-12-15 | Chemistry reference sheets and flowcharts filed in Chemistry/Reference | CONFIRMED | `governance/proposals/SHULL-CHG-0194-chem-reference-sheets-in-reference-folder.md` |
 | SHULL-CHG-0192 | 2026-12-15 | Reference sheet and flowchart templates, Chem U6 naming examples | CONFIRMED | `governance/proposals/SHULL-CHG-0192-reference-sheet-and-flowchart-templates.md` |
 
 ## 2026-12-14
