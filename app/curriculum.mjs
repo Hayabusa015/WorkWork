@@ -178,6 +178,21 @@ export const shortTitle = (decisionsText, key) => buildShortTitle(decisionsText,
 /** The course-level Reference topics (REF rows) from a course's decisions text. SHULL-CHG-0069. */
 export const referenceTitles = (decisionsText) => buildReferenceTitles(decisionsText);
 
+/**
+ * A course's "Reference folder" table (SHULL-CHG-0194): the document types that file in
+ * `[Course]/Reference/` whatever their scope. Each row is {type, descriptor}; descriptor null means
+ * every file of that type, otherwise the file's topic must end with that word. No table, no rows.
+ */
+export function referenceFolder(decisionsText) {
+  const m = decisionsText.match(/^## Reference folder[ \t]*$([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  if (!m) return [];
+  const bare = (x) => x.replace(/`/g, '').trim();
+  return [...m[1].matchAll(/^\|([^|\n]+)\|([^|\n]+)\|[ \t]*$/gm)]
+    .map((r) => [bare(r[1]), bare(r[2])])
+    .filter(([type]) => /^[A-Za-z_]+$/.test(type) && type.toLowerCase() !== 'type')
+    .map(([type, d]) => ({type, descriptor: /^(any)?$/i.test(d) ? null : d}));
+}
+
 export const COURSE_CODE = {chemistry: 'CHEM', physics: 'PHYS', geology: 'GEO'};
 
 /** The one-letter filename prefix for a course (SHULL-CHG-0148); the map lives in shull_name.cjs. */

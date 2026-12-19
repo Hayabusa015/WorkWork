@@ -21,6 +21,8 @@ created on demand. Supersedes in part 0029, 0030 and 0035, for new-layout units 
 **Amended by SHULL-CHG-0166** (2026-12-08): a third course-level folder, `Exams`, for midterm and
 final exams, created by File Butler. See
 `governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md`.
+**Amended by SHULL-CHG-0194** (2026-12-15): a course may send all files of a type to its `Reference`
+folder, whatever their scope, by listing the type in its `DECISIONS.md` "Reference folder" table.
 **Folder IDs and operational notes:** `config/drive.json`. This file does not repeat them.
 **Google Drive is the canonical location for finished teaching documents.** The repository is
 canonical for the system. Claude Projects are working context, never storage.
@@ -139,6 +141,10 @@ section-level `Labs-Case Studies-Projects` folder is recognised when present in 
     `[Course]/Reference/`, a sibling of the Unit folders. Match it case-insensitively. The system
     does not create it (SHULL-CHG-0035): before filing, the Librarian confirms it exists in that
     course, and if it does not, asks the user.
+    A course's `DECISIONS.md` may also list document types in a "Reference folder" table
+    (SHULL-CHG-0194). Every file of a listed type, with the listed descriptor where one is given,
+    files in `[Course]/Reference/` whatever its scope, and the "What goes where" tables below do not
+    apply to it. The table is the only place that list lives.
   - `Exams` (SHULL-CHG-0166). A midterm or final exam (exam-level name, `standards/NAMING.md` §2)
     belongs to no single unit, so it is filed in `[Course]/Exams/<YYYY-YY> Midterm/` or
     `[Course]/Exams/<YYYY-YY> Final/`, siblings of the Unit folders. `<YYYY-YY>` is the school year,
@@ -156,6 +162,9 @@ section-level `Labs-Case Studies-Projects` folder is recognised when present in 
   missing `Section ##.#` folder may still be created (§2 rule 3).
 
 ### What goes where
+
+First check the course's "Reference folder" table (SHULL-CHG-0194, course-level folders above). A file
+it lists goes to `[Course]/Reference/`; the tables below are for every other file.
 
 #### New-layout units (SHULL-CHG-0104)
 
@@ -182,7 +191,7 @@ parent given in the Level column. Nothing is created.
 | Presentations | Unit | Decks built on the slide template, plus exported PDFs. Same reasoning as Guided Notes. |
 | Quiz | Unit | Quizzes, unit tests, exit tickets, bell ringers, A–D versions, keys. Formerly `Tests-Quizizz` at the Section level; renamed and moved up by **SHULL-CHG-0030** for the same reason as Guided Notes and Presentations. |
 | Labs-Case Studies-Projects | Section | Lab handouts, case studies, project instructions, rubrics |
-| Reference | Course | Whole-year Reference documents, named at course level (`standards/NAMING.md` §2): each sheet and the combined print packet. Section-scope `Reference` files stay loose in their Section (row below). **SHULL-CHG-0069.** |
+| Reference | Course | Whole-year Reference documents, named at course level (`standards/NAMING.md` §2): each sheet and the combined print packet. Section-scope `Reference` files stay loose in their Section (row below), unless the course's "Reference folder" table lists them (SHULL-CHG-0194). **SHULL-CHG-0069.** |
 | *(no folder — loose in Section)* | Section | Homework: practice sets, worksheets, take-home work, keys. Filed directly in `Section ##.# - Section Name/`, not in a subfolder. **SHULL-CHG-0030.** |
 | *(no folder — loose in Section)* | Section | Activities and any other file for a single section with no matching folder, including `Reference` and `Organizer` files (SHULL-CHG-0035). |
 | *(no folder — loose in Unit)* | Unit | Unit reviews, study guides, homework or files spanning several sections, and unit-scope files with no matching folder (SHULL-CHG-0035). |

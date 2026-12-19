@@ -1,6 +1,6 @@
 {
   "schema": "shull.picture-styles/1",
-  "about": "The picture styles Content Factory offers when Codex makes a document's pictures (SHULL-CHG-0190). Each style's text is added to every picture's subject. The studio style has no text here: a Studio deck's look comes from image_prompts.py --json, which reads the course colours from brand/tokens.json. Every style keeps the rule that a generated picture carries no text, letters, labels, numbers or formulas; those are built.",
+  "about": "The picture styles Content Factory offers when Codex makes a document's pictures (SHULL-CHG-0190). Each style's text is added to every picture's subject. The studio style has no text here: a Studio deck's look comes from image_prompts.py --json, which reads the course colours from brand/tokens.json. Every style keeps the rule that a generated picture carries no text, letters, labels, numbers or formulas; those are built. A style with \"print\": \"greyscale\" is for a printed page that goes through a black and white photocopier (SHULL-CHG-0195): its words ask for copier-ready greyscale, and Content Factory turns each picture to greyscale as soon as Codex makes it, keeping the colour original beside the job. The studio style is for the screen and keeps its colour.",
   "styles": {
     "studio": {
       "name": "Detailed render",
@@ -9,18 +9,21 @@
     },
     "line": {
       "name": "Simple line drawing",
-      "hint": "Clean black outlines on white, like a lab manual. Prints well in black and white.",
-      "text": "A simple, clean black line drawing on a plain white background, like an illustration in a lab manual: even outlines, light grey fills at most, no shading, no background scenery, the subject large and centred. Hands may appear where the subject is a step someone does; no faces. No text, letters, labels, numbers, chemical symbols, arrows, logos or watermarks."
+      "hint": "Bold black outlines on white, like a lab manual. Copier-ready greyscale.",
+      "text": "A simple, clean black line drawing on a pure white background, like an illustration in a lab manual, made to print well on a black and white photocopier: bold even black outlines, a few flat light grey fills at most, no shading, no large dark or black areas, no background scenery, the subject large and centred. Hands may appear where the subject is a step someone does; no faces. No text, letters, labels, numbers, chemical symbols, arrows, logos or watermarks.",
+      "print": "greyscale"
     },
     "illustration": {
       "name": "Clean illustration",
-      "hint": "Flat, friendly colour illustration on white.",
-      "text": "A clean, flat, modern educational illustration on a plain white background: simple shapes, a few soft colours, no gradients, no clutter, the subject large and centred. No text, letters, labels, numbers, chemical symbols, logos, watermarks or people's faces."
+      "hint": "Flat illustration in a few light greys on white. Copier-ready greyscale.",
+      "text": "A clean, flat educational illustration in greyscale only, on a pure white background, made to print well on a black and white photocopier: crisp black outlines, flat fills in two or three clearly different light and mid greys, strong contrast between neighbouring parts, no colour, no gradients, no large dark areas, no clutter, the subject large and centred. No text, letters, labels, numbers, chemical symbols, logos, watermarks or people's faces.",
+      "print": "greyscale"
     },
     "photo": {
       "name": "Realistic photo",
-      "hint": "A real-looking photo of the thing itself, on a plain light background.",
-      "text": "A realistic, well-lit photograph of the subject on a plain light grey background, sharp focus, true colours, no clutter. No text, letters, labels, numbers, chemical symbols, logos, watermarks or people's faces."
+      "hint": "A black and white photo of the thing itself on white. Copier-ready greyscale.",
+      "text": "A realistic, well-lit black and white photograph of the subject on a plain white background, made to print well on a black and white photocopier: bright even lighting, strong contrast, clear edges, light shadows only, no large dark areas, no colour, no clutter, sharp focus. No text, letters, labels, numbers, chemical symbols, logos, watermarks or people's faces.",
+      "print": "greyscale"
     }
   }
 }

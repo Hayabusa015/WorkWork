@@ -37,8 +37,11 @@ The rest of this skill describes the twelve-layout template.
 
 ## Scope
 
-**One deck covers one section**, not a whole unit. Default 12–20 content slides for a one-period
-section.
+**A deck covers one section, or a whole unit when Matt asks for one** (he makes his decks a unit at
+a time; Content Factory's default, SHULL-CHG-0191). A whole unit's spec lists `"sections"`, and the
+slide that starts each section carries `"section"`, so every footer names its own section
+(`templates/slide/build_deck.js`; the Studio look, `templates/slide/studio/README.md`). Default
+12–20 content slides for each one-period section.
 
 ## The reserved-height rule — the constraint that matters most
 

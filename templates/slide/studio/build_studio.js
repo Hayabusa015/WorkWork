@@ -2,6 +2,11 @@
  *
  *   node templates/slide/studio/build_studio.js <spec.json> [out.pptx] [--pictures <dir>]
  *
+ * A spec is one section ("section": "4.2") or a whole unit's deck ("sections": ["7.1", ..., "7.4"],
+ * SHULL-CHG-0191): then each listed section has its own opener slide, in the listed order, and the
+ * slides after an opener belong to that section (its code is in their footer). A whole-unit deck may
+ * start with a unit opener: an opener slide with no "section".
+ *
  * A second look beside the twelve-layout template in ../build.js, taken from Matt's Chemistry
  * Units 04-05 Bonding and Molecular Structure deck: dark ground on every slide, a breadcrumb,
  * a periodic-table button (Chemistry), framed topic pictures, brown-header tables, an
@@ -58,24 +63,80 @@ const CUR = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-
   `import { parseCurriculum } from ${JSON.stringify("file://" + path.join(REPO, "app", "curriculum.mjs"))};
    import fs from "fs";
    console.log(JSON.stringify(parseCurriculum(fs.readFileSync(${JSON.stringify(DECISIONS)}, "utf8"), ${JSON.stringify(spec.course)})));`]).toString());
-if (Number(String(spec.section).split(".")[0]) !== Number(spec.unit)) fail(`unit ${spec.unit} disagrees with section ${spec.section}`);
+/* One section ("section") or a whole unit's deck ("sections", SHULL-CHG-0191). */
+const UNIT_DECK = Array.isArray(spec.sections);
+if (UNIT_DECK && spec.section != null) fail('a spec names "section" (one section) or "sections" (a whole unit\'s deck), not both');
+const CODES = UNIT_DECK ? spec.sections.map(String) : [String(spec.section)];
+if (!CODES.length || CODES.includes("undefined")) fail('a spec needs "section", or "sections" with at least one code');
+if (new Set(CODES).size !== CODES.length) fail(`"sections" lists a code twice: ${CODES.join(", ")}`);
 const UNIT = CUR.units.find((u) => u.unit === Number(spec.unit));
-const SECTION = UNIT && UNIT.sections.find((x) => x.code === String(spec.section));
-if (!SECTION) fail(`section ${spec.section} (unit ${spec.unit}) is not a live code in courses/${spec.course}/DECISIONS.md. Nothing is built against a code that is not in the decisions file, or one that is retired.`);
+const TITLE_OK = (t) => !/[*#`]|\s---\s/.test(t) && t.length <= 80;
+/* code -> { title, short, opener }: the short title where the course has one. The curriculum parser can
+ * carry a unit's trailing notes into its last section's title; a title with markdown in it is never
+ * shown or written into the file. */
+const SECTIONS = new Map(CODES.map((code) => {
+  if (Number(code.split(".")[0]) !== Number(spec.unit)) fail(`unit ${spec.unit} disagrees with section ${code}`);
+  const sec = UNIT && UNIT.sections.find((x) => x.code === code);
+  if (!sec) fail(`section ${code} (unit ${spec.unit}) is not a live code in courses/${spec.course}/DECISIONS.md. Nothing is built against a code that is not in the decisions file, or one that is retired.`);
+  const short = shortTitle(decisions, code);
+  const opener = short || sec.title;
+  if (!TITLE_OK(opener)) fail(`the title read for ${code} from DECISIONS.md is not clean ("${opener.slice(0, 60)}..."). Add a row for ${code} to the Short titles table.`);
+  return [code, { title: sec.title, short, opener }];
+}));
 const UNIT_TITLE = UNIT.title;
+/* The unit's short title (a U<n> row in the Short titles table) names a unit deck's file and its unit
+ * opener, as it names Content Factory's expected file; else the full unit title. */
+const UNIT_SHORT = shortTitle(decisions, `U${Number(spec.unit)}`) || UNIT_TITLE;
+if (UNIT_DECK && !TITLE_OK(UNIT_SHORT)) fail(`the unit title read for unit ${spec.unit} from DECISIONS.md is not clean ("${UNIT_SHORT.slice(0, 60)}..."). Add a U${Number(spec.unit)} row to the Short titles table.`);
 
 const pad = (n) => String(n).padStart(2, "0");
 const COURSE_LABEL = CO.label;
 const CRUMB = `SHULL ${COURSE_LABEL} / ${pad(spec.unit)} / ${UNIT_TITLE.toUpperCase()}`;
-const FOOT = `${COURSE_LABEL} ${spec.section}`;
-const SHORT = shortTitle(decisions, spec.section);
-const SECTION_TITLE = SECTION.title;
-const topic = SHORT || SECTION_TITLE;
-const OPENER_TITLE = SHORT || SECTION_TITLE;   // the short title where the course has one
-/* The curriculum parser can carry a unit's trailing notes into its last section's title. A title
- * with markdown in it is never shown or written into the file. */
-if (/[*#`]|\s---\s/.test(OPENER_TITLE) || OPENER_TITLE.length > 80) fail(`the title read for ${spec.section} from DECISIONS.md is not clean ("${OPENER_TITLE.slice(0, 60)}..."). Add a row for ${spec.section} to the Short titles table.`);
-const OUT = outArg || path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: [spec.section], unit: spec.unit, topic, extension: "pptx" }));
+const UNIT_FOOT = `${COURSE_LABEL} UNIT ${Number(spec.unit)}`;
+const footFor = (code) => (code ? `${COURSE_LABEL} ${code}` : UNIT_FOOT);
+const ONE = CODES.length === 1;   // one section, whichever way the spec names it
+const topic = ONE ? SECTIONS.get(CODES[0]).opener : UNIT_SHORT;
+let OUT = outArg;
+if (!OUT) {
+  try { OUT = path.join(process.cwd(), documentName({ course: spec.course, type: "Slides", sections: CODES, unit: spec.unit, topic, unitTitle: UNIT_SHORT, extension: "pptx" })); }
+  catch (e) { fail(`no file name for this deck: ${e.message}. Give the output path, or add a short title to the Short titles table.`); }
+}
+
+/* Which section each slide belongs to. One-section deck: every slide is that section's. Whole-unit
+ * deck: an opener with "section" starts that section, an opener without one is the unit opener, and
+ * every other slide belongs to the opener before it (null: the unit's own slides, before the first
+ * section opener). Each listed section has exactly one opener, in the listed order. */
+const structure = [];
+const SLIDE_SECTION = [];
+{
+  let current = UNIT_DECK ? null : CODES[0];
+  const opened = [];
+  spec.slides.forEach((sl, i) => {
+    const n = i + 1;
+    if (sl.layout === "opener") {
+      if (!UNIT_DECK) {
+        if (sl.section != null && String(sl.section) !== CODES[0]) structure.push(`slide ${n}: the opener names section ${sl.section}, but this deck is ${CODES[0]}.`);
+      } else if (sl.section == null) {
+        if (opened.length) structure.push(`slide ${n}: a unit opener (an opener with no "section") comes before the first section's opener.`);
+        current = null;
+      } else {
+        const code = String(sl.section);
+        if (!SECTIONS.has(code)) structure.push(`slide ${n}: the opener names section ${code}, which "sections" does not list.`);
+        else if (opened.includes(code)) structure.push(`slide ${n}: section ${code} already has an opener.`);
+        else { opened.push(code); current = code; }
+      }
+    } else if (sl.section != null) {
+      structure.push(`slide ${n}: only an opener names a section; this slide belongs to the opener before it.`);
+    }
+    SLIDE_SECTION.push(current);
+  });
+  if (UNIT_DECK) {
+    const missingOpeners = CODES.filter((c) => !opened.includes(c));
+    if (missingOpeners.length) structure.push(`no opener slide for ${missingOpeners.join(", ")}. A whole-unit deck gives every listed section its own opener ({ "layout": "opener", "section": "${missingOpeners[0]}" }).`);
+    else if (opened.join() !== CODES.join()) structure.push(`the section openers run ${opened.join(", ")}; "sections" lists ${CODES.join(", ")}. Put them in the same order.`);
+  }
+}
+const openerTitle = (i) => (SLIDE_SECTION[i] ? SECTIONS.get(SLIDE_SECTION[i]).opener : UNIT_SHORT);
 const PICS = pictureArg || spec.pictures && path.resolve(path.dirname(specPath), spec.pictures)
   || path.join(path.dirname(specPath), "pictures", path.basename(specPath, ".json"));
 
@@ -138,7 +199,7 @@ const blockW = (sl, hasPic) => sl.layout === "figure" ? 4.1 : hasPic ? 5.9 : CW 
 const tableTextW = (hasPic) => (hasPic ? 6.9 : CW - 0.5);
 const TABLE_MAX_W = 7.6 - X - 0.15;   // left of the picture
 const openerTitleW = (hasPic) => (hasPic ? 4.9 : 9.5);
-const problems = [];
+const problems = [...structure];
 spec.slides.forEach((sl, i) => {
   const n = i + 1, t = plain(sl.title);
   if (sl.layout !== "opener") {
@@ -166,8 +227,9 @@ spec.slides.forEach((sl, i) => {
     if (declaresPic && cw > TABLE_MAX_W) problems.push(`slide ${n}: the table is ${cw.toFixed(2)} in wide; beside a picture it may be ${TABLE_MAX_W.toFixed(2)} in.`);
   }
   if (sl.layout === "opener") {
-    const tl = lines(OPENER_TITLE, openerTitleW(declaresPic), 44);
-    if (tl > 2) problems.push(`slide ${n}: the opener title "${OPENER_TITLE}" would take ${tl} lines; add a short title for ${spec.section} to the Short titles table in DECISIONS.md.`);
+    const ot = openerTitle(i), code = SLIDE_SECTION[i];
+    const tl = lines(ot, openerTitleW(declaresPic), 44);
+    if (tl > 2) problems.push(`slide ${n}: the opener title "${ot}" would take ${tl} lines; ${code ? `add a short title for ${code} to the Short titles table in DECISIONS.md` : "add a short U${Number(spec.unit)} title to the Short titles table, or start the deck with the first section's opener"}.`);
   }
   if (sl.layout === "figure" && sl.background) problems.push(`slide ${n}: a figure slide keeps the plain ground; remove its background.`);
 });
@@ -189,7 +251,7 @@ const pres = new PptxGenJS();
 pres.layout = "LAYOUT_WIDE";
 pres.author = "Matthew Shull";
 pres.company = "SHULL Science";
-pres.title = `SHULL ${COURSE_LABEL} ${spec.section} ${topic}`;
+pres.title = ONE ? `SHULL ${COURSE_LABEL} ${CODES[0]} ${topic}` : `SHULL ${COURSE_LABEL} Unit ${Number(spec.unit)} ${UNIT_SHORT}`;
 
 function runs(t, base = {}) {
   const out = [];
@@ -234,7 +296,7 @@ function chrome(s, n, sl, { thumb = true, plainGround = false, groundDone = fals
     txt(s, "PERIODIC TABLE • CLICK TO ENLARGE", { x: 10.42, y: 1.48, w: 2.62, h: 0.2, size: 8, color: C.muted });
   }
   txt(s, "SHULL SCIENCE", { x: X, y: 7.05, w: 3, h: 0.25, size: 9, color: footColor });
-  txt(s, FOOT, { x: 9.6, y: 7.05, w: 2.5, h: 0.25, size: 9, color: footColor, align: "right" });
+  txt(s, footFor(SLIDE_SECTION[n - 1]), { x: 9.6, y: 7.05, w: 2.5, h: 0.25, size: 9, color: footColor, align: "right" });
   s.addShape(pres.ShapeType.roundRect, { x: 12.25, y: 6.93, w: 0.6, h: 0.42, fill: { color: C.primary },
     line: overPicture ? { color: C.ground, width: 1.5 } : { color: C.primary }, rectRadius: 0.08 });
   txt(s, String(n), { x: 12.25, y: 6.93, w: 0.6, h: 0.42, size: 16, bold: true, color: C.ground, align: "center", valign: "middle" });
@@ -327,9 +389,10 @@ content.forEach((sl, i) => {
     const pic = pictureFile(sl, n, "picture");
     if (pic) s.addImage({ path: pic, x: 5.6, y: 0, w: W - 5.6, h: H, sizing: { type: "cover", w: W - 5.6, h: H } });
     chrome(s, n, sl, { thumb: false, groundDone: true, onPicture: !!pic });   // after the picture, so the footer sits on top
-    txt(s, spec.section, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
-    const th = lines(OPENER_TITLE, openerTitleW(!!pic), 44) * TITLE_LINE;
-    txt(s, OPENER_TITLE, { x: X, y: 2.55, w: openerTitleW(!!pic), h: th, size: 44, bold: true });
+    const code = SLIDE_SECTION[i], ot = openerTitle(i);
+    txt(s, code || `UNIT ${pad(spec.unit)}`, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
+    const th = lines(ot, openerTitleW(!!pic), 44) * TITLE_LINE;
+    txt(s, ot, { x: X, y: 2.55, w: openerTitleW(!!pic), h: th, size: 44, bold: true });
     if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 2.55 + th + 0.25, w: pic ? 4.6 : 8.5, h: 1.0, size: 20, color: C.soft });
     s.addNotes(notesFor(sl, !!pic || bgPlaced(s)));
     return;

@@ -1,4 +1,9 @@
-/* Build one section deck from a JSON spec, on the twelve-layout masters.
+/* Build a section's deck, or a whole unit's, from a JSON spec, on the twelve-layout masters.
+ *
+ * One section: "section": "4.2". A whole unit (SHULL-CHG-0191): "sections": ["7.1", ..., "7.4"],
+ * and the slide that starts each section (normally its 02_SECTION_TITLE) carries "section": "7.2".
+ * Each listed section is started once, in the listed order; every slide after it carries that
+ * section's code in its footer, and slides before the first carry the unit's code only.
  *
  *   SHULL_COURSE=chemistry node build_deck.js decks/chem_u01_s01.4.json out.pptx
  *
@@ -54,15 +59,44 @@ const decisions = fs.readFileSync(DECISIONS, "utf8");
 const mapEnd = decisions.indexOf("## Course sequencing rules");
 const curriculum = mapEnd > 0 ? decisions.slice(0, mapEnd) : decisions;
 const known = new Set((curriculum.match(/(?<![\d.])\d{1,2}\.\d(?![\d])/g) || []));
-if (!known.has(spec.section)) {
-  console.error(`build_deck: section ${spec.section} is not in courses/${spec.course}/DECISIONS.md`);
-  console.error("Nothing is built against a code that is not in the decisions file. Stop and ask.");
-  process.exit(1);
+const UNIT_DECK = Array.isArray(spec.sections);
+if (UNIT_DECK && spec.section != null) { console.error('build_deck: a spec names "section" or "sections", not both'); process.exit(1); }
+const CODES = UNIT_DECK ? spec.sections.map(String) : [String(spec.section)];
+if (!CODES.length || CODES.includes("undefined") || new Set(CODES).size !== CODES.length) {
+  console.error('build_deck: a spec needs "section", or "sections" listing each code once'); process.exit(1);
 }
-const declaredUnit = parseInt(spec.section.split(".")[0], 10);
-if (parseInt(spec.unit, 10) !== declaredUnit) {
-  console.error(`build_deck: unit ${spec.unit} disagrees with section ${spec.section}`);
-  process.exit(1);
+for (const c of CODES) {
+  if (!known.has(c)) {
+    console.error(`build_deck: section ${c} is not in courses/${spec.course}/DECISIONS.md`);
+    console.error("Nothing is built against a code that is not in the decisions file. Stop and ask.");
+    process.exit(1);
+  }
+  if (parseInt(spec.unit, 10) !== parseInt(c.split(".")[0], 10)) {
+    console.error(`build_deck: unit ${spec.unit} disagrees with section ${c}`);
+    process.exit(1);
+  }
+}
+/* Which section each slide belongs to (a whole unit's deck: the last slide that named one). */
+const SLIDE_SECTION = [];
+{
+  const started = [], bad = [];
+  let current = UNIT_DECK ? null : CODES[0];
+  spec.slides.forEach((sl, i) => {
+    if (sl.section != null) {
+      const c = String(sl.section);
+      if (!UNIT_DECK) { if (c !== CODES[0]) bad.push(`slide ${i + 1} names section ${c}, but this deck is ${CODES[0]}`); }
+      else if (!CODES.includes(c)) bad.push(`slide ${i + 1} names section ${c}, which "sections" does not list`);
+      else if (started.includes(c)) bad.push(`slide ${i + 1} starts section ${c} a second time`);
+      else { started.push(c); current = c; }
+    }
+    SLIDE_SECTION.push(current);
+  });
+  if (UNIT_DECK) {
+    const none = CODES.filter((c) => !started.includes(c));
+    if (none.length) bad.push(`no slide starts ${none.join(", ")}; give the slide that opens each section "section"`);
+    else if (started.join() !== CODES.join()) bad.push(`sections start in the order ${started.join(", ")}; "sections" lists ${CODES.join(", ")}`);
+  }
+  if (bad.length) { console.error("build_deck: " + bad.join("\nbuild_deck: ")); process.exit(1); }
 }
 
 /* PNG header read, so an image can be fitted to its slot without pulling in a library. */
@@ -74,14 +108,19 @@ function pngSize(file) {
 
 const pad = (n) => String(n).padStart(2, "0");
 const UNIT = `U${pad(spec.unit)}`;
-const SECT = `S${pad(spec.section.split(".")[0])}.${spec.section.split(".")[1]}`;
+const sectCode = (c) => `S${pad(c.split(".")[0])}.${c.split(".")[1]}`;
 const { documentName, shortTitle } = require("../shull_name.cjs");
-const sectionTopic = shortTitle(fs.readFileSync(DECISIONS, "utf8"), spec.section);
-const OUT = process.argv[3] || documentName({ course: spec.course, type: "Slides", sections: [spec.section], unit: spec.unit,
-  topic: sectionTopic, extension: "pptx" });
+const sectionTopic = shortTitle(fs.readFileSync(DECISIONS, "utf8"), CODES[0]);
+// A unit deck is named for the unit's short title (a U<n> row in the Short titles table), as Content Factory names it.
+const unitShort = UNIT_DECK && CODES.length > 1 ? shortTitle(decisions, `U${parseInt(spec.unit, 10)}`) : undefined;
+let OUT = process.argv[3];
+if (!OUT) {
+  try { OUT = documentName({ course: spec.course, type: "Slides", sections: CODES, unit: spec.unit, topic: sectionTopic, unitTitle: unitShort, extension: "pptx" }); }
+  catch (e) { console.error(`build_deck: no file name for this deck: ${e.message}. Give the output path.`); process.exit(1); }
+}
 
 const EYEBROW = `UNIT ${pad(spec.unit)}  •  ${spec.course.toUpperCase()}`;
-const FOOTER_CODE = `${UNIT} • ${SECT}`;
+const footerCode = (c) => (c ? `${UNIT} • ${sectCode(c)}` : UNIT);
 
 /* The line caps are the reason this file exists rather than someone hand-placing text.
    Slide System v2: over the cap you split the slide, you never shrink type to fit. */
@@ -145,7 +184,7 @@ for (const slide of spec.slides) {
   // text box in whatever font the renderer picks.
   if (declared.includes("eyebrow") && !("eyebrow" in fields)) fields.eyebrow = EYEBROW;
   if (declared.includes("code") && !("code" in fields)) {
-    fields.code = slide.master === "12_DECK_INDEX" ? "TEMPLATE" : FOOTER_CODE;
+    fields.code = slide.master === "12_DECK_INDEX" ? "TEMPLATE" : footerCode(SLIDE_SECTION[n - 1]);
   }
 
   /* Images go into a named slot, never at coordinates. A deck that could place an image
@@ -265,7 +304,7 @@ if (problems.length) {
 }
 
 pres.writeFile({ fileName: OUT }).then(f => {
-  console.log(`wrote ${f}  —  ${code} ${UNIT} ${SECT}, ${n} slides`);
+  console.log(`wrote ${f}  —  ${code} ${UNIT} ${CODES.map(sectCode).join(", ")}, ${n} slides`);
   // pptxgenjs stores its zip parts almost uncompressed - about 5x larger than it
   // needs to be. Found during T-7, when the file size turned out to matter.
   const r = require("child_process").spawnSync(

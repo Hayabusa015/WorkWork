@@ -25,16 +25,24 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-16
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0196 | 2026-12-16 | Codex may coordinate Content Factory document jobs Matt assigns | PROPOSED | `governance/proposals/SHULL-CHG-0196-codex-content-factory-document-jobs.md` |
+
 ## 2026-12-15
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0194 | 2026-12-15 | Chemistry reference sheets and flowcharts filed in Chemistry/Reference | APPROVED | `governance/proposals/SHULL-CHG-0194-chem-reference-sheets-in-reference-folder.md` |
 | SHULL-CHG-0192 | 2026-12-15 | Reference sheet and flowchart templates, Chem U6 naming examples | CONFIRMED | `governance/proposals/SHULL-CHG-0192-reference-sheet-and-flowchart-templates.md` |
 
 ## 2026-12-14
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
+| SHULL-CHG-0191 | 2026-12-14 | Slide decks for a whole unit, in both looks, and unit decks by default | CONFIRMED | `governance/proposals/SHULL-CHG-0191-studio-whole-unit-decks.md` |
 | SHULL-CHG-0190 | 2026-12-14 | Codex pictures in every document that can place one, with a picture style | CONFIRMED | `governance/proposals/SHULL-CHG-0190-codex-pictures-in-every-document.md` |
 | SHULL-CHG-0189 | 2026-12-14 | Content Factory slide decks start in Studio look | CONFIRMED | `governance/proposals/SHULL-CHG-0189-studio-default-slide-look.md` |
 | SHULL-CHG-0188 | 2026-12-14 | Codex makes Studio pictures from Content Factory | CONFIRMED | `governance/proposals/SHULL-CHG-0188-codex-makes-studio-pictures.md` |
