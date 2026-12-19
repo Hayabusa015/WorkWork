@@ -25,5 +25,5 @@
 | **Recommendation** | Approve. |
 | **Decision** | Matt, 2026-12-15, approving validation and merge of WorkWork #46 and #48: "yes" |
 | **Status** | **APPROVED** |
-| **Implemented By** | — |
+| **Implemented By** | WorkWork: pull request #48, merged as `2d5034f` (2026-12-15). File Butler: Shull-Desktop-Suite pull request #44, merged as `175063c`. Not on the PCs yet: File Butler 0.8.6 was published from `e42a4f6`, before #44 merged, so the routing reaches the PCs with File Butler 0.8.7. Status moves to IMPLEMENTED once 0.8.7 is published. |
 | **Verified** | `node --test app/*.test.mjs` passes, including a new test that Chemistry's table parses to `Reference` (any) and `Organizer` (`Flowchart`), and Physics and Geology to none; all validators pass. File Butler side: Hayabusa015/Shull-Desktop-Suite draft PR (router and rule pack). |

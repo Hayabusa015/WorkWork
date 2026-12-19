@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-16
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0196 | 2026-12-16 | Codex may coordinate Content Factory document jobs Matt assigns | PROPOSED | `governance/proposals/SHULL-CHG-0196-codex-content-factory-document-jobs.md` |
+
 ## 2026-12-15
 
 | ID | Date | Change | Status | Record |
