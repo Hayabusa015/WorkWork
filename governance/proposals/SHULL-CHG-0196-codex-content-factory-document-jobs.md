@@ -24,7 +24,7 @@
 | **Affected Courses** | All three. |
 | **Risk** | medium. A Codex build is held to the same templates and audit, but the template check script verifies worksheet headers only; other document families rely on the Auditor's visual comparison. The receipt is local evidence, not proof of who reviewed. Content Factory checks that `AGENTS.md` carries `factory-template-v1` before it starts a Codex job, so a PC on an older WorkWork refuses Codex jobs until WorkWork is updated. |
 | **Recommendation** | Confirm. |
-| **Decision** | Waiting on Matt. He merged pull request #50 on GitHub, but no record existed for him to approve. His yes to this record is the approval `CHANGE_CONTROL.md` asks for. |
-| **Status** | **PROPOSED** |
+| **Decision** | Approved by Matt in the Content Factory channel, 2026-12-19, answering Claude's question "Should I record your approval of the Codex document-job rule (SHULL-CHG-0196)?". Verbatim: "Approve 0196". Recorded by the main session. |
+| **Status** | **IMPLEMENTED** |
 | **Implemented By** | `e0113b5` and `c6b5278`, merged to `main` through pull request #50 (`eae97f7`). |
 | **Verified** | The Validate workflow passed on `c6b5278` and on `eae97f7`. `scripts/test_factory_template.py` covers the Geology worksheet example and key, ten header defects and a change after review. |
