@@ -85,6 +85,17 @@ def monatomic_anions():
     return _grid([(F(f), E(n)) for f, n in D.MONATOMIC_ANIONS], 2, ("Ion", "Name"))
 
 
+def activity_series():
+    """The packet's Activity Series (sheet 10) on two lines, most active first: every metal in the
+    packet's order with H<sub>2</sub> in its place, then the halogens. The source strings already
+    carry their HTML (H<sub>2</sub>), as on the packet sheet."""
+    sep = ' <span class="gt">›</span> '
+    metals = sep.join(f'<span class="{"h" if label is None else "e"}">{x}</span>'
+                      for label, group in D.ACTIVITY_METALS for x in group)
+    return (f'<p class="rs-act"><span class="lab">Metals</span>{metals}</p>'
+            f'<p class="rs-act"><span class="lab">Halogens</span>{sep.join(D.ACTIVITY_HALOGENS)}</p>')
+
+
 DATASETS = {
     "chemistry.polyatomic-ions": polyatomic,
     "chemistry.multi-charge-metals": multi_charge,
@@ -94,4 +105,5 @@ DATASETS = {
     "chemistry.diatomic-elements": diatomic,
     "chemistry.main-group-charges": main_group,
     "chemistry.monatomic-anions": monatomic_anions,
+    "chemistry.activity-series": activity_series,
 }

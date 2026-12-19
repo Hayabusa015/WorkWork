@@ -1,0 +1,198 @@
+{
+  "_comment": "Chemistry U7 reactions toolkit (SHULL-CHG-0193): one page for reading, writing, balancing, sorting and predicting reactions, 7.1-7.4. Wording, order, patterns and every equation follow the U7 Reading (templates/reading/specs/chem_u07_reading.json) and its dossier (reports/chem_u07_reactions_reading_dossier.md): the five types only, no redox (A-7); combustion means a hydrocarbon burning completely, and 2Mg + O2 is synthesis (A-4); the sort order is the Reading's Figure 7.3; 'no reaction' in words (A-8, PROVISIONAL as in the Reading); a metal with more than one charge gets its charge from the problem (A-3); precipitate examples use clear I-or-S cells only, and SS or X cells go to the teacher (A-2). The Reading's banned later-unit words are kept out (no mole, solubility outside the grid's name, net ionic, enthalpy, neutralization, oxidation). The diatomic elements and the activity series are data blocks printed from templates/reference/chem_data.py, never retyped. Using the Activity Series and Solubility Grid for 7.4 is PROVISIONAL in the Reading (dossier A-1), as here.",
+  "course": "chemistry",
+  "unit": 7,
+  "title": "Reactions & Equations Toolkit",
+  "descriptor": "Toolkit",
+  "columns": 2,
+  "blocks": [
+    {
+      "kind": "table",
+      "title": "Five Reaction Types",
+      "sections": [
+        "7.3"
+      ],
+      "lead": "Each letter stands for an element or a group of atoms.",
+      "headers": [
+        "Type",
+        "Pattern",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Synthesis",
+          "A + B → AB",
+          "2Na + Cl_{2} → 2NaCl"
+        ],
+        [
+          "Decomposition",
+          "AB → A + B",
+          "2H_{2}O → 2H_{2} + O_{2}"
+        ],
+        [
+          "Single replacement",
+          "A + BC → AC + B",
+          "Zn + CuSO_{4} → ZnSO_{4} + Cu"
+        ],
+        [
+          "Double replacement",
+          "AB + CD → AD + CB",
+          "AgNO_{3} + NaCl → AgCl + NaNO_{3}"
+        ],
+        [
+          "Combustion",
+          "hydrocarbon (C and H only) + O_{2} → CO_{2} + H_{2}O",
+          "CH_{4} + 2O_{2} → CO_{2} + 2H_{2}O"
+        ]
+      ],
+      "span": true
+    },
+    {
+      "kind": "table",
+      "title": "Reading an Equation",
+      "sections": [
+        "7.1"
+      ],
+      "rows": [
+        [
+          "→",
+          "“yields”: reactants on the left, products on the right, + between substances"
+        ],
+        [
+          "[[(s) (l) (g) (aq)]]",
+          "solid, liquid, gas, dissolved in water"
+        ],
+        [
+          "2H_{2}O",
+          "**coefficient** 2: two molecules. **Subscript** 2: part of the substance"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": "Evidence of a Reaction",
+      "sections": [
+        "7.1"
+      ],
+      "lead": "Clues only suggest a reaction. Boiling water bubbles, but it stays [[H_{2}O.]]",
+      "items": [
+        "A color change",
+        "A gas forming that was in neither starting substance",
+        "A solid forming when two solutions mix: a **precipitate**",
+        "Energy given off or taken in as heat or light"
+      ]
+    },
+    {
+      "kind": "steps",
+      "title": "Words to a Formula Equation",
+      "sections": [
+        "7.1"
+      ],
+      "items": [
+        "Write each formula from its name, as in Unit 6.",
+        "Write a diatomic element (list below) with its 2 when it stands alone: “oxygen gas” is O_{2}. Any other element is its symbol alone: Zn, not Zn^{2+}.",
+        "Add a state symbol after each formula.",
+        "Reactants → products, with + between substances: the **skeleton equation**. Then balance it."
+      ]
+    },
+    {
+      "kind": "data",
+      "title": "Diatomic Elements",
+      "from": "chemistry.diatomic-elements"
+    },
+    {
+      "kind": "steps",
+      "title": "Balancing an Equation",
+      "sections": [
+        "7.2"
+      ],
+      "lead": "Atoms are rearranged: change **coefficients**, never subscripts.",
+      "items": [
+        "Count each element on both sides. Treat a group such as NO_{3} as one unit if it stays together.",
+        "Start with an element in only one substance on each side. Leave H, O and lone elements for last.",
+        "Add coefficients until the counts match. If you would need a fraction, double every coefficient.",
+        "Recount every element. The coefficients share no common factor."
+      ]
+    },
+    {
+      "kind": "table",
+      "title": "One Equation, Start to Finish",
+      "rows": [
+        [
+          "Words",
+          "hydrogen gas + oxygen gas → liquid water"
+        ],
+        [
+          "Skeleton",
+          "H_{2}(g) + O_{2}(g) → H_{2}O(l)"
+        ],
+        [
+          "Balanced",
+          "2H_{2}(g) + O_{2}(g) → 2H_{2}O(l)"
+        ]
+      ]
+    },
+    {
+      "kind": "steps",
+      "title": "Sorting a Reaction",
+      "sections": [
+        "7.3"
+      ],
+      "lead": "Ask in this order and stop at the first yes.",
+      "items": [
+        "Only one reactant? **Decomposition**",
+        "Only one product? **Synthesis**",
+        "A hydrocarbon burning in O_{2}? **Combustion**",
+        "An element and a compound? **Single replacement**",
+        "Two ionic compounds? **Double replacement**"
+      ]
+    },
+    {
+      "kind": "steps",
+      "title": "Predicting Products",
+      "sections": [
+        "7.4"
+      ],
+      "items": [
+        "Decide the type from the reactants.",
+        "Follow that type's pattern. Write each product's formula from its ion charges, never by copying subscripts. If a metal can have more than one charge, the problem gives it.",
+        "Check that it happens (Activity Series or Solubility Grid). If not, write → no reaction.",
+        "Balance last."
+      ]
+    },
+    {
+      "kind": "data",
+      "title": "Activity Series",
+      "sections": [
+        "7.4"
+      ],
+      "lead": "An element replaces only one **below** it in its own list. [[Cu + ZnSO_{4} → no reaction.]]",
+      "from": "chemistry.activity-series"
+    },
+    {
+      "kind": "steps",
+      "title": "Is There a Precipitate?",
+      "sections": [
+        "7.4"
+      ],
+      "items": [
+        "Swap the positive ions, then write the two new formulas from the charges.",
+        "Look each up on the Solubility Grid. **I**: a solid precipitate, write (s). **S**: stays dissolved, write (aq). **SS** or **X**: ask your teacher.",
+        "If both are S, write → no reaction."
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Pb(NO_{3})_{2}(aq) + 2KI(aq)",
+          "→ PbI_{2}(s) + 2KNO_{3}(aq)"
+        ],
+        [
+          "NaCl(aq) + KNO_{3}(aq)",
+          "→ no reaction"
+        ]
+      ]
+    }
+  ]
+}
