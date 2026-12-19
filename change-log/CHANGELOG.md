@@ -25,6 +25,12 @@ supersedes it, exactly as the decision logs work.
 
 ---
 
+## 2026-12-19
+
+| ID | Date | Change | Status | Record |
+|---|---|---|---|---|
+| SHULL-CHG-0193 | 2026-12-19 | Chemistry U7 reactions toolkit reference sheet | CONFIRMED | `governance/proposals/SHULL-CHG-0193-chem-u07-reactions-toolkit.md` |
+
 ## 2026-12-16
 
 | ID | Date | Change | Status | Record |

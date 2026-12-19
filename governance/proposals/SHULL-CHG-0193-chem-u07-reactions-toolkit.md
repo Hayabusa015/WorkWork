@@ -4,7 +4,8 @@
 > No course fact changes, so no `DECISIONS.md` edit.
 > **Numbering:** after a fresh fetch of every branch on `origin`, the highest ID on `origin/main` was
 > SHULL-CHG-0192, and SHULL-CHG-0191 is taken by the open pull request #46. No branch uses 0193.
-> It is final when it reaches `origin/main` (`governance/CHANGE_CONTROL.md` §2).
+> It is final when it reaches `origin/main` (`governance/CHANGE_CONTROL.md` §2). SHULL-CHG-0194 to 0196
+> reached main first and name this branch as holding 0193, so the number stands.
 
 | Field | Value |
 |---|---|
@@ -20,10 +21,10 @@
 | **Affected Courses** | Chemistry (U7). |
 | **Risk** | low. New files and one new `data` function; the U6 toolkit and the Physics sheet build unchanged. One thing to know: unlike the reference packet, this sheet prints procedures (balancing, sorting, predicting), so it would answer 7.2–7.4 test items. Whether students may use it on the U7 test is Matt's decision; if he decides, it is a course fact for `courses/chemistry/DECISIONS.md`. |
 | **Recommendation** | Approve. |
-| **Decision** | PENDING |
-| **Status** | **PENDING** |
-| **Implemented By** | — |
-| **Verified** | Built on one page; `audit_fonts.py`, `audit_print_ink.py` and `audit_binding.py` pass; all nine validators pass. |
+| **Decision** | Approved by the user in the task thread, 2026-12-19, answering "Should I approve SHULL-CHG-0193 and merge the Unit 7 reactions toolkit into WorkWork?". Verbatim: "Merge it". Recorded by the main session's thread. |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | 6d7564c (spec, `data` block, CSS, README, example); merged to main through the WorkWork pull request for branch `claude/project-thread-mu7qbl`. Filing in Drive follows SHULL-CHG-0194 (`Chemistry/Reference/`). |
+| **Verified** | Built on one page; `audit_fonts.py`, `audit_print_ink.py` and `audit_binding.py` pass; all nine validators pass, again after merging main on 2026-12-19; the U6 toolkit and the Physics U3 sheet still build on one page. |
 
 ## How it follows the Unit 7 Reading
 
