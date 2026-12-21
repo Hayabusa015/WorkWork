@@ -117,3 +117,17 @@ Kept: `P Unit 3 Test C - Written` and its key (4 files), because the newer set h
 | 1yxR1PG0GDxqC7ShxQa8PTACMXLe_rvL_ | Unit 2 Quiz C.pdf | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
 
 Practice sets and the 5.3 activity in CHEM U04-U06: Matt, 2026-12-21, "They can stay in their section folder." The standard's `Worksheets` row still says otherwise; that change needs its own record.
+
+## Part 4: Chemistry U08 practice set to its section (logged before the change)
+
+Matt, 2026-12-21: "yes section folder for every unit". The connector can't move these (canMoveItemWithinDrive
+false), so Matt runs a script, which also does the six quiz copies in Part 3. Undo is in the script.
+From `Worksheets` `193AokhxDR_9Ep8MqWHzn41rIILBaO_qw` to `Section 08.1 - Mathematical Tools`
+`1PiwygLuUaNKzjrWoIGyRLgBEa_VxWCTo`. Names are not changed (they still say C7.1).
+
+| Object ID | Name | Result |
+|---|---|---|
+| 1BonFUIpMA82g1pSlTofor4NDL19X_xEl | C7.1 Practice Set - Mathematical Tools.docx | waiting for Matt to run it |
+| 1gCueqNB0z3BUypNhtJNxdy4crkVko6Wb | C7.1 Practice Set - Mathematical Tools.pdf | waiting for Matt to run it |
+| 1o35cm2293XwczGCxlv_OFD_jnUHGBUtx | C7.1 Practice Set Key - Mathematical Tools.docx | waiting for Matt to run it |
+| 1_3r1D14Zs6ycr5QY57GKYyo1D1Vd0gKZ | C7.1 Practice Set Key - Mathematical Tools.pdf | waiting for Matt to run it |
