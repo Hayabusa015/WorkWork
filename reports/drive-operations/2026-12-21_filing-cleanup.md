@@ -87,3 +87,33 @@ new parent and the new name below. Rollback: the script's `putBack`, or the prio
   in `Worksheets`, then moved from Matt's account on 2026-12-11 at 23:12-23:13 UTC. The standard says
   `Worksheets`. Matt to confirm which he wants.
 - Second copies and possible duplicates: reported to Matt, not moved.
+
+
+## Part 3: older copies to trash (logged before the change)
+
+Matt, 2026-12-21, asked which Physics U3 tests to keep: "newer version". Asked whether to keep the
+October 23 Chemistry U2 quizzes: "yeah". Trash only; restore from Drive trash to undo.
+Kept: `P Unit 3 Test C - Written` and its key (4 files), because the newer set has no Test C.
+
+| Object ID | Name | Parent | Result |
+|---|---|---|---|
+| 1APWDEMRuJK4j3t3UosgYFaDsMMEJd8mj | P Unit 3 Test A - Multiple Choice.docx | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1_9-WZ3G6ph-n0nkWvInGITiilKxyu8pj | P Unit 3 Test A - Multiple Choice.pdf | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1a5a5ksj76C0Q9NrADklyL-5L5ZcT1WVE | P Unit 3 Test A Key - Multiple Choice.docx | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1jjH4GonzHM160yQkfq8uZB-xCUfs4wL0 | P Unit 3 Test A Key - Multiple Choice.pdf | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 18JxPuRmJbHuDTbARUDI7H3TsGRIxoX8Y | P Unit 3 Test A - Written.docx | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1eY30zNujvINK8ZR0RoIjetJgft3Uu3TW | P Unit 3 Test A - Written.pdf | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1Ra7A_kWBgCnK9XRFJx2yIOpocRjU9OIW | P Unit 3 Test A Key - Written.docx | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1XmPV2Bl6qJqU4SI41FuR82T_9anGOH2o | P Unit 3 Test A Key - Written.pdf | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1OXO6xuRoEMA1CA-iZhb6gJb-pCDbaz_7 | P Unit 3 Test B - Written.docx | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1xDWeij-7kdcpj2XFfwF-tjSuUX65H3HD | P Unit 3 Test B - Written.pdf | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1VZqR-aR_s7fLF6fzQVXmWF2eURGcY39S | P Unit 3 Test B Key - Written.docx | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1Xq458eF9RedTWjC3by3w2fL0tJ7pWq_9 | P Unit 3 Test B Key - Written.pdf | 1MnuIBURUxh2z0MGJ6WgQl3ub1zspB_6o | trashed, verified absent from the folder 2026-12-21 |
+| 1GJY8hXfKNKqYDeXa0aySdcnmI-nd-eqM | Unit 2 Quiz A.docx | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
+| 1UtEKPPmsUq9q1-YIPTaNBPgv8Yy5hYWU | Unit 2 Quiz A.pdf | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
+| 13evY-msQPo0wdQLf6CNuvFpXf6tgPfKW | Unit 2 Quiz B.docx | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
+| 1qDZRWBpd2R8-83YyiLGcx5a0XSq64KXZ | Unit 2 Quiz B.pdf | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
+| 11vEpok6MPjXKtXZkgKohmZMFzURdbNiF | Unit 2 Quiz C.docx | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
+| 1yxR1PG0GDxqC7ShxQa8PTACMXLe_rvL_ | Unit 2 Quiz C.pdf | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | not done: connector refused (canTrash false); script given to Matt |
+
+Practice sets and the 5.3 activity in CHEM U04-U06: Matt, 2026-12-21, "They can stay in their section folder." The standard's `Worksheets` row still says otherwise; that change needs its own record.
