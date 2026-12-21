@@ -23,12 +23,15 @@ a section and holds only an empty labs folder. Trashing it needs Matt's approval
 `courses/physics/DECISIONS.md` still says Drive holds the old titles (note at the end of the U3 entry).
 That line is now out of date and needs a Secretary edit.
 
-## Part 2: 45 misfiled files, NOT MOVED YET
+## Part 2: 45 misfiled files, moved by Matt with the script
 
 The Drive connector reports `canMoveItemWithinDrive: false` for all 45, so they were not attempted.
 Matt was given a Google Apps Script that moves them by ID, with a preview and an undo. Where the
 name is already taken in the destination, the arriving file gets a version suffix; nothing is
-overwritten. Update this table after he runs it and a parentId listing confirms it.
+overwritten.
+
+**Result, 2026-12-21:** Matt ran the script. A fresh Drive search afterwards showed all 45 IDs with the
+new parent and the new name below. Rollback: the script's `putBack`, or the prior parents below.
 
 | Object ID | Name | Prior parent | New parent | Name after |
 |---|---|---|---|---|
