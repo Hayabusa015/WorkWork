@@ -5,7 +5,7 @@
  * Each listed section is started once, in the listed order; every slide after it carries that
  * section's code in its footer, and slides before the first carry the unit's code only.
  *
- *   SHULL_COURSE=chemistry node build_deck.js decks/chem_u01_s01.4.json out.pptx
+ *   SHULL_COURSE=chemistry node build_deck.js decks/chem_u01_s01.4_isotopes.json out.pptx
  *
  * Optional spec features (both backwards-compatible; absent = no change):
  *   Run markup inside any field string:  ^{...} superscript run,  _{...} subscript run.
