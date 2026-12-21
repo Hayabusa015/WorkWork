@@ -174,9 +174,10 @@ Both are one printed page, PDF, never keyed, for one section or several sections
   examples in one or two columns. `templates/reference-sheet/README.md`. The year-long Chemistry
   reference packet is a different document: `templates/reference/`.
 - **Flowchart** (Type `Organizer`, descriptor `Flowchart`): a decision tree written as a spec, drawn by
-  the builder. `templates/flowchart/README.md`. A flowchart that teaches a procedure the reference
-  packet leaves out on purpose (Chemistry naming) is never added to the packet or given out on a test
-  that assesses that procedure.
+  the builder. `templates/flowchart/README.md`.
+  Check the course's `DECISIONS.md` for procedures intentionally omitted from the reference packet
+  (see `courses/chemistry/DECISIONS.md` for an example). Keep flowcharts that teach those procedures
+  out of the packet and off tests that assess them.
 
 ## Page budget
 
