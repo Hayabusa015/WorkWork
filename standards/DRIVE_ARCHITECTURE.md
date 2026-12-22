@@ -23,6 +23,9 @@ final exams, created by File Butler. See
 `governance/proposals/SHULL-CHG-0166-midterm-final-exam-names-and-folder.md`.
 **Amended by SHULL-CHG-0194** (2026-12-15): a course may send all files of a type to its `Reference`
 folder, whatever their scope, by listing the type in its `DECISIONS.md` "Reference folder" table.
+**Amended by SHULL-CHG-0202** (2026-12-22): in new-layout units, one section's worksheets,
+practice sets, homework, activities and organizers are filed loose in its Section folder. See
+`governance/proposals/SHULL-CHG-0202-one-section-practice-sets-in-section-folder.md`.
 **Folder IDs and operational notes:** `config/drive.json`. This file does not repeat them.
 **Google Drive is the canonical location for finished teaching documents.** The repository is
 canonical for the system. Claude Projects are working context, never storage.
@@ -55,9 +58,9 @@ New-layout unit (SHULL-CHG-0104; layout test in Grammar)
         ├── Presentations + Guided Notes/      created on demand
         ├── Quiz/                              created on demand
         ├── Test/                              created on demand
-        ├── Worksheets/                        created on demand
+        ├── Worksheets/                        created on demand; whole-unit or multi-section only
         └── Section ##.# - Section Name/
-            ├── (only files with no unit folder: single-section reviews, references)
+            ├── (one section's worksheets, practice sets, homework and activities, and files with no unit folder)
             └── Labs-Case Studies-Projects/    if the user made it
 
 Legacy-layout unit (existing units; unchanged)
@@ -95,18 +98,20 @@ section-level `Labs-Case Studies-Projects` folder is recognised when present in 
   | 1 | does not exist yet (it is being created now) | **New** |
   | 2 | has a direct child folder named `Test`, `Worksheets` or `Presentations + Guided Notes` | **New** (CHEM U04 and U05 today) |
   | 3 | has a direct child folder named `Guided Notes`, `Presentations`, `Tests-Quizizz` or `Homework`, or any of its Section folders has a direct child folder named `Tests-Quizizz` or `Homework` | **Legacy** |
-  | 4 | holds, anywhere inside it, a file whose type is one that the two layouts file differently: `Slides`, `Guided Notes`, `Quiz`, `Test`, `Practice Set`, `Activity`, `Organizer` | **Legacy** |
+  | 4 | holds, anywhere inside it, a file whose type is one that the two layouts file differently: `Slides`, `Guided Notes`, `Quiz`, `Test` | **Legacy** |
   | 5 | holds a file whose type cannot be read from its name, in a place step 4 would care about | **Stop.** Report the file and ask; do not guess |
-  | 6 | none of the above (empty, only Section folders, or only labs, rubrics, study guides, reviews, references) | **New** |
+  | 6 | none of the above (empty, only Section folders, or only worksheets, practice sets, homework, take-home work, activities, organizers, labs, rubrics, study guides, reviews, references) | **New** |
 
-  A unit's layout is stable. A new unit gets one of the four folders at its first step-4-type
-  filing, and from then on step 2 keeps it new. A legacy unit keeps its legacy files, so step 3 or 4
-  keeps it legacy. Only a separate, approved retrofit changes a legacy unit; none is part of
-  SHULL-CHG-0104.
+  A unit's layout is stable. A new unit may hold one section's practice sets and other step-6 files
+  before it has any of the four folders, and step 6 keeps it new. Once it has a `Test`, `Worksheets`
+  or `Presentations + Guided Notes` folder, step 2 keeps it new. A `Quiz` folder alone does not,
+  because both layouts have one. A legacy unit keeps its legacy files, so step 3 or 4 keeps it
+  legacy. Only a separate, approved retrofit changes a legacy unit; none is part of SHULL-CHG-0104.
 
   **Mixed unit** (step 2 matches, and a step-3 folder or step-4 file is also present, e.g. a
-  `Presentations` folder beside `Worksheets`): it is new-layout. New files go to the four folders.
-  The legacy folders and files are **left alone and reported**, never merged, moved or renamed.
+  `Presentations` folder beside `Worksheets`): it is new-layout. New files are filed by the
+  new-layout table. The legacy folders and files are **left alone and reported**, never merged, moved
+  or renamed.
 - **New-layout units — unit-level content folders (SHULL-CHG-0104):** `Presentations + Guided
   Notes`, `Quiz`, `Test`, `Worksheets` — **exactly** those four names, including the `+`. Siblings
   of the Section folders, one copy per unit, never duplicated into sections. Each is created on
@@ -128,9 +133,10 @@ section-level `Labs-Case Studies-Projects` folder is recognised when present in 
 - **Section-level content folder recognised:** `Labs-Case Studies-Projects` — the only one. (**SHULL-CHG-0030**,
   superseding the prior three-item section list.)
 - **No `Homework` folder exists at any level, in either layout.** Homework files — practice sets,
-  worksheets, take-home work, keys — are filed as loose files directly inside the Section folder
-  itself in **legacy-layout units** (**SHULL-CHG-0030**), and in the unit's `Worksheets` folder in
-  **new-layout units** (**SHULL-CHG-0104**).
+  worksheets, take-home work, keys — for one section are filed as loose files directly inside the
+  Section folder itself, in **both layouts** (**SHULL-CHG-0030**, **SHULL-CHG-0202**). In
+  **new-layout units**, one that covers the whole unit or several sections goes in the unit's
+  `Worksheets` folder (**SHULL-CHG-0104**).
 - **Three course-level folders are recognised: `Snow Day`, `Reference` and `Exams`.**
   - `Snow Day` (SHULL-CHG-0057). A snow-day assignment belongs to no unit or section, so it is
     filed in `[Course]/Snow Day/`, a sibling of the Unit folders. The user created it in all three
@@ -176,7 +182,8 @@ filed once, in the first unit's folder, and not duplicated.
 | Slides (decks and exported PDFs) and guided notes (student copy, key, PDF) | `Presentations + Guided Notes` |
 | Quizzes, exit tickets, bell ringers, quiz banks (+ keys, A–D versions) | `Quiz` |
 | Unit tests: Day 1 / Day 2, A–D versions, keys | `Test` |
-| Worksheets, practice sets, homework, take-home work, activities, organizers (+ keys), for one section or several | `Worksheets`. Still no folder named `Homework` |
+| Worksheets, practice sets, homework, take-home work, activities, organizers (+ keys), for one section | Loose in that `Section ##.# - Section Name/` folder (SHULL-CHG-0202) |
+| The same types covering the whole unit or several sections | `Worksheets`, created on demand. Still no folder named `Homework` |
 | Labs, case studies, projects, rubrics | `Section ##.#/Labs-Case Studies-Projects/` if present, else loose in the section |
 | Unit reviews, study guides, `Reference` files, anything with no row above | Loose in the unit folder, or loose in the section if single-section |
 
