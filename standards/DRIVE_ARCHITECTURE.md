@@ -26,6 +26,9 @@ folder, whatever their scope, by listing the type in its `DECISIONS.md` "Referen
 **Amended by SHULL-CHG-0202** (2026-12-22): in new-layout units, one section's worksheets,
 practice sets, homework, activities and organizers are filed loose in its Section folder. See
 `governance/proposals/SHULL-CHG-0202-one-section-practice-sets-in-section-folder.md`.
+**Amended by SHULL-CHG-0203** (2026-12-22): a finished app document is saved once, in
+`SHULL Science/`, with no second copy on the PC. See
+`governance/proposals/SHULL-CHG-0203-one-home-for-app-documents-in-shull-science.md`.
 **Folder IDs and operational notes:** `config/drive.json`. This file does not repeat them.
 **Google Drive is the canonical location for finished teaching documents.** The repository is
 canonical for the system. Claude Projects are working context, never storage.
@@ -297,7 +300,7 @@ Projects can read them. **One direction only.** Projects never write back, and n
 8. **Content Factory jobs (SHULL-CHG-0149).** When the prompt says it is a Content Factory job, the chain runs as usual (Overseer, Researcher where it matters, Designer, independent Auditor), except for these differences:
    - **Where files are saved.** The build saves the finished files, under the names the job lists, into the job folder the prompt gives.
    - **The queue.** No row is added to `reports/filing-queue.md`. The final spec is still committed, so the job can be rebuilt.
-   - **Approval and filing.** The approval is Matt pressing **File** in Content Factory. File Butler then files the set, on the PC and in `SHULL Science/`. It follows §1–§2, verifies both copies by fingerprint, and records the result in the job's `receipt.json` and in its own History. That record stands in for `reports/drive-operations/` for these files. File Butler never deletes, moves or renames anything in `SHULL Science/`, and replaces a file only with a newer revision of the same document it filed itself.
-   - **The Librarian.** The Librarian does not shelve a Content Factory job. In the task report its line reads `LIBRARIAN — not required: filed by File Butler when Matt presses File (job <jobId>)`.
+   - **Approval and filing.** The approval is Matt pressing **Approve & Save** (or **Save**) in the app (the button was **File** before File Butler 0.9.0). File Butler then saves the set once, in `SHULL Science/`; there is no second copy on the PC. It follows §1–§2, reads each file back to verify it by fingerprint, and records the result in the job's `receipt.json` and in its own History. That record stands in for `reports/drive-operations/` for these files. By itself, File Butler never deletes, moves or renames anything in `SHULL Science/`, and replaces a file only with a newer revision of the same document it filed itself. Anything more happens only when Matt does it in the app: moving, renaming, replacing or sending a document to the bin.
+   - **The Librarian.** The Librarian does not shelve a Content Factory job. In the task report its line reads `LIBRARIAN — not required: filed by File Butler when Matt saves it (job <jobId>)`.
    - **Location and status.** `LOCATION` is the verified job folder, and `STATUS: WORK COMPLETE` means built, QA'd and in the job folder. Filing is reported by File Butler, not by the session.
    - **Reconcile.** `reconcile-session-files` lists Content Factory job folders separately, as "filed by File Butler", and does not offer to shelve them.
