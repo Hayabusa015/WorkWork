@@ -19,8 +19,8 @@
 | **Affected Courses** | Chemistry, Physics, Geology. |
 | **Risk** | medium. File Butler 0.9.0 is not released yet, and it has not been tried on a real PC with Google Drive for desktop. |
 | **Recommendation** | Approve. |
-| **Decision** | — |
-| **Status** | **PENDING** |
+| **Decision** | Matt, 2026-12-22, told that this rule "still says documents are kept on the PC and in SHULL Science. It should say one place, SHULL Science, and that you can move, rename or bin documents from the app" and asked "Once the Windows build and checks pass, do you want me to (1) merge this into the main branch of Shull Desktop Suite, update the live Content Factory app as Cortex and release File Butler 0.9.0, and (2) change that WorkWork filing rule and push it to WorkWork's main branch?": "yes merge to main branch when complete, ensure up to date. i have a full name and design overhaul coming from codex" |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | — |
 
