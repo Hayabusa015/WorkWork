@@ -20,9 +20,9 @@
 | **Risk** | low. Filing only; no name, builder or output changes. See "Things to know" below. |
 | **Recommendation** | Approve. |
 | **Decision** | Matt, 2026-12-22, asked "Do you approve the new practice set rule (SHULL-CHG-0202), including adding it to WorkWork main and releasing the matching File Butler update?": "yes, approve the rule and release the update" |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | no |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | WorkWork: `83902b0` on `main` (2026-12-22): `standards/DRIVE_ARCHITECTURE.md` (items A to H) and `config/drive.json` (items I and J). File Butler: Shull-Desktop-Suite `eddefe7` on `main`, released as File Butler 0.8.8 (2026-12-22). PCs follow the new rule once 0.8.8 is installed; that has not happened yet. |
+| **Verified** | yes, 2026-12-22. All nine `scripts/validate_*.py` exit 0; 48 of 48 app tests passed; the GitHub Validate run on `83902b0` succeeded. File Butler: file-registry tests 33 passed, ingest tests 229 passed; the GitHub Windows release build succeeded and the published update file lists 0.8.8. Not done under this record: moving the four existing C7.1 Practice Set files (a separate Drive step, waiting for Matt). |
 
 ## Things to know
 

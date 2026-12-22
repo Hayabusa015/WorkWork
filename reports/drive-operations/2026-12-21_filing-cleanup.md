@@ -137,8 +137,8 @@ From `Worksheets` `193AokhxDR_9Ep8MqWHzn41rIILBaO_qw` to `Section 08.1 - Mathema
 Matt, 2026-12-22, "yes, add them to the script", answering "Do you want me to add the extra moves and
 trash items from my last message to the script?" One script now covers the six quizzes in Part 3, the
 four files in Part 4 and the rows below: 29 items. It replaces the script sent on 2026-12-21, which was
-not run. Trash only; `undo` in the script reverses everything. Each item was opened and compared with
-the copy being kept, except the moves and the empty folder.
+not run. Trash only; `undo` in the script reverses everything. Each file to trash below was opened and compared with
+the copy being kept.
 
 Moves:
 

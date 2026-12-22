@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0202 | 2026-12-21 | One section's practice sets go in Section folder | APPROVED 2026-12-22 | `governance/proposals/SHULL-CHG-0202-one-section-practice-sets-in-section-folder.md` |
+| SHULL-CHG-0202 | 2026-12-21 | One section's practice sets go in Section folder | CONFIRMED | `governance/proposals/SHULL-CHG-0202-one-section-practice-sets-in-section-folder.md` |
 
 ## 2026-12-19
 
