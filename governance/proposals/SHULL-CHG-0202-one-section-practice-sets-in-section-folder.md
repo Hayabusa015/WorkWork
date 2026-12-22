@@ -19,8 +19,8 @@
 | **Affected Courses** | Chemistry, Physics, Geology. |
 | **Risk** | low. Filing only; no name, builder or output changes. See "Things to know" below. |
 | **Recommendation** | Approve. |
-| **Decision** | awaiting Matt |
-| **Status** | **PENDING** |
+| **Decision** | Matt, 2026-12-22, asked "Do you approve the new practice set rule (SHULL-CHG-0202), including adding it to WorkWork main and releasing the matching File Butler update?": "yes, approve the rule and release the update" |
+| **Status** | **APPROVED** |
 | **Implemented By** | — |
 | **Verified** | no |
 
