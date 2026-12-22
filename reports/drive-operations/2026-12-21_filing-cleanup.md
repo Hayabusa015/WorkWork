@@ -176,3 +176,15 @@ Offered, then left out after opening them:
 - `10P_8T3zaPOgQeTY-PE0mTO9Xz52suzvj`, Physics 1.1 practice set of 2026-09-06: it is the Word copy of
   the filed PDF and answer key. The 2026-09-14 Word file has nine different questions and no key.
 - The pictures in `_Brand/Templates`: `build.js` and `demo_u1.js` in the same folder use them.
+
+## Part 6: newer Geology Unit 1 notes replace the filed copy (logged before the change)
+
+Matt, 2026-12-22: "yes, replace the geology notes with the newer version". This settles the first item
+left out of Part 5. Added to the same script, now 31 items; the 29-item script was not run. Both files
+are named `GEO_U1_S1.2-S1.4_Guided_Cornell_Notes.docx`. The newer one adds the "Evidence for nebular theory" row and
+rewords one self-check line in S1.3; the rest of the text is the same.
+
+| Object ID | Change | Result |
+|---|---|---|
+| 1fo8LhjpYfcxep-Dvb4grtz3QzuOmIKc4 | newer (2026-09-05): move from `_Brand/Templates` 1cFgdQbW8SSJaaXxzfCCr-IZMFjvaMg6J to Geology Unit 01 `Guided Notes` 13or8vDciecTyueJRQ7xKQ6TllyAkr7hC | waiting for Matt to run it |
+| 1o9tibpojTp76ZGf0ltcljXSRE2JitQU9 | older (2026-09-02): trash, from Geology Unit 01 `Guided Notes` | waiting for Matt to run it |
