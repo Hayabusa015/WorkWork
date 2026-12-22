@@ -131,3 +131,48 @@ From `Worksheets` `193AokhxDR_9Ep8MqWHzn41rIILBaO_qw` to `Section 08.1 - Mathema
 | 1gCueqNB0z3BUypNhtJNxdy4crkVko6Wb | C7.1 Practice Set - Mathematical Tools.pdf | waiting for Matt to run it |
 | 1o35cm2293XwczGCxlv_OFD_jnUHGBUtx | C7.1 Practice Set Key - Mathematical Tools.docx | waiting for Matt to run it |
 | 1_3r1D14Zs6ycr5QY57GKYyo1D1Vd0gKZ | C7.1 Practice Set Key - Mathematical Tools.pdf | waiting for Matt to run it |
+
+## Part 5: items from the first weekly check (logged before the change)
+
+Matt, 2026-12-22, "yes, add them to the script", answering "Do you want me to add the extra moves and
+trash items from my last message to the script?" One script now covers the six quizzes in Part 3, the
+four files in Part 4 and the rows below: 29 items. It replaces the script sent on 2026-12-21, which was
+not run. Trash only; `undo` in the script reverses everything. Each item was opened and compared with
+the copy being kept, except the moves and the empty folder.
+
+Moves:
+
+| Object ID | Name | From | To | Result |
+|---|---|---|---|---|
+| 1r6I4P8MceojQrF8YS5Djosc_ecKGfXqd | Unit 1 Test A - Matter & Atoms Day 2.docx | 1vYISUV443AAVTmODSnUIwxSUgxCc5i8b | 1cwiX68GJE4OGxsI_wC8IGE-g8Ejz2sO7 | waiting for Matt to run it |
+| 1WiQ0HO40LtGna32OLky8ao-RNRCWHJ1C | Unit 1 Test B - Matter & Atoms Day 2.docx | 1vYISUV443AAVTmODSnUIwxSUgxCc5i8b | 1cwiX68GJE4OGxsI_wC8IGE-g8Ejz2sO7 | waiting for Matt to run it |
+| 1Jund6oTiUPgqnnqF7J5Yn-dRF58UXX-X | Unit 1 Test C - Matter & Atoms Day 2.docx | 1vYISUV443AAVTmODSnUIwxSUgxCc5i8b | 1cwiX68GJE4OGxsI_wC8IGE-g8Ejz2sO7 | waiting for Matt to run it |
+| 1xN_513QPbF-2dUu9Y2ZNDvLSDqF1HRgg | Unit 1 Test C Key - Matter & Atoms Day 2.docx | 1vYISUV443AAVTmODSnUIwxSUgxCc5i8b | 1cwiX68GJE4OGxsI_wC8IGE-g8Ejz2sO7 | waiting for Matt to run it |
+| 1m6oU28Z8F8u0EtZ9VR2coqAOAWM_X58z | Unit 1 Test ABC Key - Matter & Atoms Day 2.docx | 1vYISUV443AAVTmODSnUIwxSUgxCc5i8b | 1cwiX68GJE4OGxsI_wC8IGE-g8Ejz2sO7 | waiting for Matt to run it |
+| 1TS8Cr2EbXZ0q9qos-yxoxOLHALyNgIjm | Unit 1 Test ABC Key - Matter & Atoms Day 2.pdf | 1vYISUV443AAVTmODSnUIwxSUgxCc5i8b | 1cwiX68GJE4OGxsI_wC8IGE-g8Ejz2sO7 | waiting for Matt to run it |
+| 1NKyLfb7rnGj6Km-DYlU2T1cPGvjZW3Ex | u02_test_energy_drops.png | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | 1zazjtB-6j0G-YMgIziESVT6I5CkMrkKI | waiting for Matt to run it |
+| 1GVu8SuLdhPit5Xj0ygDwiXgNLRjKbBxC | u02_test_periodic_blocks.png | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | 1zazjtB-6j0G-YMgIziESVT6I5CkMrkKI | waiting for Matt to run it |
+| 1EFYTMOo4IJaVmNSEZcP0WGMyJy2xxUa0 | u02_test_sulfur_orbitals.png | 1WFRGEoIjT6N49lzQBDYHCOw-scjAdRZM | 1zazjtB-6j0G-YMgIziESVT6I5CkMrkKI | waiting for Matt to run it |
+
+To trash:
+
+| Object ID | Name | Parent | Kept instead | Result |
+|---|---|---|---|---|
+| 16rtViluwRJYbTg_Nj16kpJofQV2qjJXT | Unit 7 Reading - The Mole.docx | 1ZDu0cSY2GKMspyboYQUH4t460p1_FYFy | C Unit 8 Reading PDFs in Unit 08: same text, Unit 8 numbers | waiting for Matt to run it |
+| 1QId3S-jJhVZjU7bmzyLOwr5mi5kmEny1 | Unit 7 Reading Key - The Mole.docx | 1ZDu0cSY2GKMspyboYQUH4t460p1_FYFy | C Unit 8 Reading PDFs in Unit 08: same text, Unit 8 numbers | waiting for Matt to run it |
+| 1acGH7qHg5f6iHU-HSSNsXxtRo4ocaQBW | 2.4 Organizer - Electron Stability & Valence Electrons.docx | 1JzSSNSC7rntJRNnk3ORgPQVAcSwEJFwp | Version 3: same table, with neon and argon added to the blank periodic table | waiting for Matt to run it |
+| 1S5AGFP3JxB4u15Z_mmeJTy-Mr0b9C3Yi | 2.4 Organizer - Electron Stability & Valence Electrons.pdf | 1JzSSNSC7rntJRNnk3ORgPQVAcSwEJFwp | Version 3: same table, with neon and argon added to the blank periodic table | waiting for Matt to run it |
+| 1VcxC7l33FLH-xnRIOyMChmA-BETR9zbr | 2.4 Organizer Key - Electron Stability & Valence Electrons.docx | 1JzSSNSC7rntJRNnk3ORgPQVAcSwEJFwp | Version 3: same table, with neon and argon added to the blank periodic table | waiting for Matt to run it |
+| 1-2nj91Yl4FFwrSA_gjOa8nwQqdrkxiJz | 2.4 Organizer Version 2 - Electron Stability & Valence Electrons.docx | 1JzSSNSC7rntJRNnk3ORgPQVAcSwEJFwp | Version 3: same table, with neon and argon added to the blank periodic table | waiting for Matt to run it |
+| 1Vz7zMvujc5jOy-P4NRs8GmfLSw_ipk3m | 2.4 Organizer Version 2 - Electron Stability & Valence Electrons.pdf | 1JzSSNSC7rntJRNnk3ORgPQVAcSwEJFwp | Version 3: same table, with neon and argon added to the blank periodic table | waiting for Matt to run it |
+| 1QeLItYAiIDyuHItyVyAJKS6U07Hsj3TH | 2.4 Organizer Version 2 Key - Electron Stability & Valence Electrons.docx | 1JzSSNSC7rntJRNnk3ORgPQVAcSwEJFwp | Version 3: same table, with neon and argon added to the blank periodic table | waiting for Matt to run it |
+| 1pYgqhT7CHGncbDSApwy-ZijMtGierhxH | 2.3 Activity - Electron Configs Battleship.docx | 12xbue3vJTgnkZwn1Fh65ZdaOjRRSmDrT | Version 2: same game, with neon and argon added | waiting for Matt to run it |
+| 1seLBcUK_IXW5FYzuw_qyLX7gcMZ2AAw3 | Section 03.7 - Multi-Body Systems | 1kA2z-SObx8o_AYaCihf9iWXhw3uTXE2f | nothing; no files inside, and 3.7 is not a section | waiting for Matt to run it |
+
+Offered, then left out after opening them:
+
+- `1fo8LhjpYfcxep-Dvb4grtz3QzuOmIKc4`, Geology notes in `_Brand/Templates`: newer and fuller than the
+  filed copy `1o9tibpojTp76ZGf0ltcljXSRE2JitQU9` (extra "Evidence for nebular theory" row in S1.3).
+- `10P_8T3zaPOgQeTY-PE0mTO9Xz52suzvj`, Physics 1.1 practice set of 2026-09-06: it is the Word copy of
+  the filed PDF and answer key. The 2026-09-14 Word file has nine different questions and no key.
+- The pictures in `_Brand/Templates`: `build.js` and `demo_u1.js` in the same folder use them.
