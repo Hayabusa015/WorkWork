@@ -18,6 +18,7 @@
  * here, never generated.
  *
  * Pictures are optional, so a deck is always teachable before they exist:
+ *   - an opener with no art specified can use a local FENIX backdrop (see README);
  *   - a slide's "picture" file missing -> no frame is drawn and the text takes the full width;
  *   - a slide's "background" file missing -> the deck's shared "background", else the plain
  *     dark ground. Figure slides always keep the plain ground, because their click build
@@ -278,8 +279,18 @@ const SHARED_BG = spec.background && spec.background.file
   : null;
 const placedBg = new WeakSet();
 const bgPlaced = (s) => placedBg.has(s);
-function ground(s, n, sl, plainGround) {
-  const bg = plainGround ? null : (pictureFile(sl, n, "background") || SHARED_BG);
+// FENIX is decoration. A request for art, even a file still to come, wins.
+// Keep the right side clear of text. Never reject a previously valid long title.
+const FENIX_WIDTH = 7.5;
+function openerBackdrop(sl, title) {
+  if (sl.fenix === false || spec.fenix === false || sl.picture || sl.background || spec.background) return null;
+  if (lines(title, FENIX_WIDTH, 44) > 2 || lines(sl.subtitle, FENIX_WIDTH, 20) > 2) return null;
+  const file = path.join(HERE, "assets", "fenix", spec.course + ".jpg");
+  return fs.existsSync(file) ? file : null;
+}
+
+function ground(s, n, sl, plainGround, fallback = null) {
+  const bg = plainGround ? null : (pictureFile(sl, n, "background") || SHARED_BG || fallback);
   s.background = bg ? { path: bg } : { color: C.ground };
   if (bg) placedBg.add(s);
 }
@@ -385,15 +396,18 @@ const notesFor = (sl, picturesOnSlide) => [picturesOnSlide ? NOTE : null, ...[].
 content.forEach((sl, i) => {
   const n = i + 1, s = pres.addSlide();
   if (sl.layout === "opener") {
-    ground(s, n, sl, false);
+    const code = SLIDE_SECTION[i], ot = openerTitle(i);
+    const backdrop = openerBackdrop(sl, ot);
+    ground(s, n, sl, false, backdrop);
     const pic = pictureFile(sl, n, "picture");
     if (pic) s.addImage({ path: pic, x: 5.6, y: 0, w: W - 5.6, h: H, sizing: { type: "cover", w: W - 5.6, h: H } });
     chrome(s, n, sl, { thumb: false, groundDone: true, onPicture: !!pic });   // after the picture, so the footer sits on top
-    const code = SLIDE_SECTION[i], ot = openerTitle(i);
+    const titleW = backdrop ? FENIX_WIDTH : openerTitleW(!!pic);
+    const subW = backdrop ? FENIX_WIDTH : (pic ? 4.6 : 8.5);
     txt(s, code || `UNIT ${pad(spec.unit)}`, { x: X, y: 2.1, w: 4.9, h: 0.4, size: 20, bold: true, color: C.primary });
-    const th = lines(ot, openerTitleW(!!pic), 44) * TITLE_LINE;
-    txt(s, ot, { x: X, y: 2.55, w: openerTitleW(!!pic), h: th, size: 44, bold: true });
-    if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 2.55 + th + 0.25, w: pic ? 4.6 : 8.5, h: 1.0, size: 20, color: C.soft });
+    const th = lines(ot, titleW, 44) * TITLE_LINE;
+    txt(s, ot, { x: X, y: 2.55, w: titleW, h: th, size: 44, bold: true });
+    if (sl.subtitle) txt(s, sl.subtitle, { x: X, y: 2.55 + th + 0.25, w: subW, h: 1.0, size: 20, color: C.soft });
     s.addNotes(notesFor(sl, !!pic || bgPlaced(s)));
     return;
   }

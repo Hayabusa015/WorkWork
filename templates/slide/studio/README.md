@@ -62,6 +62,25 @@ Pictures are read from `--pictures`, else the spec's `"pictures"` folder, else
 the shared style paragraph and one ChatGPT prompt per missing file. Drop the files in and build
 again. Needs pptxgenjs (`scripts/setup-environment.sh`) and Python 3 for the click builds.
 
+## FENIX opener backgrounds
+
+Studio uses a bundled course background for unit and section openers with no art specified.
+Set `"fenix": false` on a deck or an individual opener to keep the previous plain fallback.
+The deck opt-out applies to all openers. Any requested picture, slide background or shared
+background keeps its normal priority and missing-file behavior. No extra image prompt is queued.
+Long titles or subtitles that need the wider text area, and installations missing the local
+asset, retain the plain layout. Content, tables, figures and the periodic table are unchanged.
+
+Recommended references for new topic art. Keep the subject on the right, the left side quiet,
+and the footer dark. Use a topic-specific picture when it explains the concept better.
+These illustrations are decorative. Keep labels, measurements and scientific diagrams editable.
+
+| Chemistry | Physics | Geology |
+| --- | --- | --- |
+| ![Flask](assets/fenix/chemistry.jpg) | ![Newton's cradle](assets/fenix/physics.jpg) | ![Crystal cluster](assets/fenix/geology.jpg) |
+
+After setup, run `node --test templates/slide/studio/fenix.test.cjs` to check the actual PowerPoint output.
+
 ## Pictures are optional
 
 A deck is teachable before any picture exists, so nothing waits on ChatGPT:
