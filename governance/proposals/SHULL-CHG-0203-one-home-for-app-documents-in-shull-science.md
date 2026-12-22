@@ -20,9 +20,9 @@
 | **Risk** | medium. File Butler 0.9.0 is not released yet, and it has not been tried on a real PC with Google Drive for desktop. |
 | **Recommendation** | Approve. |
 | **Decision** | Matt, 2026-12-22, told that this rule "still says documents are kept on the PC and in SHULL Science. It should say one place, SHULL Science, and that you can move, rename or bin documents from the app" and asked "Once the Windows build and checks pass, do you want me to (1) merge this into the main branch of Shull Desktop Suite, update the live Content Factory app as Cortex and release File Butler 0.9.0, and (2) change that WorkWork filing rule and push it to WorkWork's main branch?": "yes merge to main branch when complete, ensure up to date. i have a full name and design overhaul coming from codex" |
-| **Status** | **APPROVED** |
-| **Implemented By** | — |
-| **Verified** | — |
+| **Status** | **IMPLEMENTED** |
+| **Implemented By** | WorkWork: `3f1ca07` on `main` (2026-12-22): `standards/DRIVE_ARCHITECTURE.md` (items A, B and C). The programs: Shull-Desktop-Suite `d918047` on `main`, released as File Butler 0.9.0 (2026-12-22). The app window, called Fenix from this version on (it was Content Factory), was updated from the same commit the same day. PCs follow the new rule once File Butler 0.9.0 is installed there and the one-time move is done; neither has happened yet on Matt's two PCs. |
+| **Verified** | yes, 2026-12-22. All nine `scripts/validate_*.py` exit 0 and the three generated-file checks pass; the GitHub Validate run on `3f1ca07` succeeded (it also runs the app tests). Shull-Desktop-Suite `d918047`: its three GitHub checks succeeded, and the published update file lists 0.9.0. Filing was simulated with the real window and the real File Butler on Linux, with a folder standing in for Google Drive: two PCs, an update from 0.8.9, Google Drive closed, File Butler cut off during a save. Not verified: it has not been tried on a real PC with Google Drive for desktop. |
 
 ## Things to know
 

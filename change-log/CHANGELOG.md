@@ -29,7 +29,7 @@ supersedes it, exactly as the decision logs work.
 
 | ID | Date | Change | Status | Record |
 |---|---|---|---|---|
-| SHULL-CHG-0203 | 2026-12-22 | A finished app document is saved once, in SHULL Science | APPROVED | `governance/proposals/SHULL-CHG-0203-one-home-for-app-documents-in-shull-science.md` |
+| SHULL-CHG-0203 | 2026-12-22 | A finished app document is saved once, in SHULL Science | CONFIRMED | `governance/proposals/SHULL-CHG-0203-one-home-for-app-documents-in-shull-science.md` |
 
 ## 2026-12-21
 
